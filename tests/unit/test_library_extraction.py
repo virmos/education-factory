@@ -38,8 +38,28 @@ def test_empty_malformed_and_unsafe_inputs_rejected():
 
 def test_sandbox_cannot_read_host_files_or_open_network():
     import os
+    import shutil
     import subprocess
     import sys
+
+    if shutil.which("bwrap") is None:
+        pytest.skip("bubblewrap not installed")
+    probe = subprocess.run(
+        [
+            "bwrap", "--unshare-all", "--die-with-parent",
+            "--ro-bind", "/usr", "/usr",
+            "--ro-bind", "/lib", "/lib",
+            "--ro-bind", "/lib64", "/lib64",
+            "--proc", "/proc",
+            "--dev", "/dev",
+            "--tmpfs", "/tmp",
+            "/usr/bin/true",
+        ],
+        capture_output=True, timeout=30,
+    )
+    if probe.returncode != 0:
+        detail = probe.stderr.decode(errors="replace").strip() or f"exit {probe.returncode}"
+        pytest.skip(f"namespaced sandbox unavailable on this host: {detail}")
 
     code = """import pathlib,socket
 assert not pathlib.Path('/home/ubuntu/.codex/AGENTS.md').exists()

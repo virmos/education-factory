@@ -479,8 +479,39 @@ def missing_tool_stage(tool: str, reason: str) -> dict[str, object]:
 BWRAP = "bwrap"
 
 
+BWRAP_PROBE = (
+    "bwrap", "--unshare-all", "--die-with-parent",
+    "--ro-bind", "/usr", "/usr",
+    "--ro-bind", "/lib", "/lib",
+    "--ro-bind", "/lib64", "/lib64",
+    "--proc", "/proc",
+    "--dev", "/dev",
+    "--tmpfs", "/tmp",
+    "/usr/bin/true",
+)
+
+BWRAP_PROBE_CACHE: dict[str, bool] = {}
+
+
 def bwrap_available() -> bool:
-    return shutil.which(BWRAP) is not None
+    """Whether a namespaced sandbox can actually start on this host.
+
+    ``shutil.which`` only proves the binary exists. Inside an unprivileged
+    container (a GitHub Actions runner, for one) ``bwrap --unshare-all`` aborts
+    with "Failed RTM_NEWADDR: Operation not permitted", so a presence check
+    reports a sandbox that cannot exist. The probe is the honest question, and
+    it binds the same roots the real profile does because an unbound path makes
+    the exec fail for a reason unrelated to namespaces.
+    """
+    if "value" in BWRAP_PROBE_CACHE:
+        return BWRAP_PROBE_CACHE["value"]
+    binary = shutil.which(BWRAP)
+    available = False
+    if binary is not None:
+        completed, _ = run([binary, *BWRAP_PROBE[1:]], check=False, timeout=30)
+        available = completed.returncode == 0
+    BWRAP_PROBE_CACHE["value"] = available
+    return available
 
 
 def venv_root(repo: Path, python: str) -> Path:
