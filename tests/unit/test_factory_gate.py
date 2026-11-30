@@ -185,7 +185,77 @@ def test_junit_floor_reads_failures(tmp_path):
     junit = tmp_path / "junit.xml"
     junit.write_text('<testsuite tests="3" failures="1" errors="0"/>', encoding="utf-8")
     parsed = gate.parse_junit(junit)
-    assert parsed == {"present": True, "tests": 3, "failures": 1, "errors": 0}
+    assert parsed == {"present": True, "tests": 3, "failures": 1, "errors": 0, "skipped": 0}
+
+
+def test_all_skipped_junit_is_not_green(tmp_path):
+    """A module-level `pytestmark = skipif` must not read as executed coverage.
+
+    `tests/e2e/test_browser_journeys.py` skips all 20 cases when agent-browser is
+    absent. pytest then writes `tests="20" skipped="20" failures="0"`, exits 0,
+    and the old `tests > 0` floor accepted it — so `--run-browser` could attest
+    UI coverage that never ran.
+    """
+    junit = tmp_path / "junit.xml"
+    junit.write_text('<testsuite tests="20" skipped="20" failures="0" errors="0"/>',
+                     encoding="utf-8")
+    parsed = gate.parse_junit(junit)
+    assert parsed["skipped"] == 20
+    assert parsed["tests"] - parsed["skipped"] == 0
+    assert gate.pytest_verdict(0, parsed) is False
+
+
+def test_a_partly_skipped_suite_that_executed_is_green(tmp_path):
+    junit = tmp_path / "junit.xml"
+    junit.write_text('<testsuite tests="20" skipped="19" failures="0" errors="0"/>',
+                     encoding="utf-8")
+    assert gate.pytest_verdict(0, gate.parse_junit(junit)) is True
+
+
+def test_a_green_exit_with_failures_recorded_is_not_green(tmp_path):
+    junit = tmp_path / "junit.xml"
+    junit.write_text('<testsuite tests="4" skipped="0" failures="1" errors="0"/>',
+                     encoding="utf-8")
+    assert gate.pytest_verdict(0, gate.parse_junit(junit)) is False
+    assert gate.pytest_verdict(1, gate.parse_junit(junit)) is False
+
+
+def test_a_failing_rule_stage_shows_the_rule_and_the_offender(capsys):
+    """The diagnostic is what the agent acts on, so it must reach stdout.
+
+    `run_pytest` stores pytest's output under `output`; `emit` read only
+    `findings`, so every ARCH/SLOP/SQL/WEB rule printed as a bare
+    "invariants: FAIL (2.1s)" with the rule id and offender discarded.
+    """
+    stage = {"skipped": False, "returncode": 1, "seconds": 2.1,
+             "output": "tests/architecture/test_invariants.py:112: AssertionError\n"
+                       "E   AssertionError: ARCH-001 violations: "
+                       "[('src/khtn/domain/x.py', 'khtn.api')]\n"
+                       "FAILED tests/architecture/test_invariants.py::"
+                       "test_architectural_layering[ARCH-001]\n"
+                       "1 failed, 35 passed in 2.10s"}
+    block = gate.diagnostic_lines(stage)
+    joined = "\n".join(block)
+    assert "ARCH-001" in joined
+    assert "test_architectural_layering" in joined
+    gate.emit({"command": "check", "lane": 2, "governance_touched": False,
+               "changed_count": 1, "ok": False, "invariants": stage}, False)
+    printed = capsys.readouterr().out
+    assert "invariants: FAIL" in printed
+    assert "ARCH-001" in printed
+
+
+def test_a_linter_finding_keeps_its_file_and_line():
+    """Parsed `findings` win over raw output: they already carry path:line:col."""
+    stage = {"findings": ["src/khtn/api/routes.py:12:1: F821 undefined name 'x'"],
+             "output": "noise\n" * 50}
+    assert gate.diagnostic_lines(stage) == [
+        "src/khtn/api/routes.py:12:1: F821 undefined name 'x'"]
+
+
+def test_a_stage_with_nothing_to_say_prints_nothing():
+    assert gate.diagnostic_lines({"skipped": True}) == []
+    assert gate.diagnostic_lines({"findings": [], "output": ""}) == []
 
 
 def test_missing_junit_is_not_success(tmp_path):
@@ -388,6 +458,7 @@ def _fresh_repo(tmp_path):
     subprocess.run(["git", "config", "user.email", "t@t.t"], cwd=repo, check=True)
     subprocess.run(["git", "config", "user.name", "t"], cwd=repo, check=True)
     (repo / "a.txt").write_text("x\n", encoding="utf-8")
+    (repo / ".gitignore").write_text(".agent-factory/\n", encoding="utf-8")
     subprocess.run(["git", "add", "-A"], cwd=repo, check=True)
     subprocess.run(["git", "commit", "-qm", "init"], cwd=repo, check=True)
     return repo
@@ -462,7 +533,7 @@ def test_receipts_survive_evidence_pruning(tmp_path):
 
 
 def test_owned_path_excludes_non_product_trees():
-    repo = Path("/home/ubuntu/Documents/education")
+    repo = ROOT
     for excluded in ("node_modules/x/y.py", "materials/source/a.py",
                      "kindergarten-reporting/src/a.py", ".local/x.py"):
         assert gate.owned_path(repo, excluded) is False, excluded
@@ -654,6 +725,116 @@ def test_land_refuses_a_python_only_receipt_for_a_go_diff(tmp_path):
         gate.land_command(repo, args)
 
 
+def test_land_recomputes_the_lane_from_the_live_diff(tmp_path):
+    """A receipt claiming lane 1 must not launder a regulated diff past approval.
+
+    `land` re-derives `languages` from the live diff and refuses a mismatch, with
+    the note that otherwise `languages` is inert metadata. `lane` had exactly
+    that defect and it is the more dangerous one: a receipt is plain JSON the
+    authoring agent writes, so claiming `lane: 1` for a diff under `src/khtn/`
+    skipped `HUMAN_APPROVAL_REQUIRED` entirely — the statutory tier was a field
+    the constrained agent controlled.
+    """
+    repo = _fresh_repo(tmp_path)
+    base = subprocess.run(["git", "rev-parse", "refs/heads/main"], cwd=repo,
+                          capture_output=True, text=True).stdout.strip()
+    subprocess.run(["git", "checkout", "-q", "-b", "feat/regulated"], cwd=repo, check=True)
+    (repo / "src" / "khtn").mkdir(parents=True)
+    (repo / "src" / "khtn" / "regulated.py").write_text("x = 1\n", encoding="utf-8")
+    subprocess.run(["git", "add", "-A"], cwd=repo, check=True)
+    subprocess.run(["git", "commit", "-qm", "regulated"], cwd=repo, check=True)
+    head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=repo,
+                          capture_output=True, text=True).stdout.strip()
+    tree = subprocess.run(["git", "rev-parse", f"{head}^{{tree}}"], cwd=repo,
+                          capture_output=True, text=True).stdout.strip()
+    gate.write_receipt(repo, {
+        "schema_version": gate.SCHEMA_VERSION, "trust_boundary": gate.TRUST_BOUNDARY,
+        "branch": "feat/regulated", "base_ref": "main", "base_sha": base,
+        "commit_sha": head,
+        "tree_sha": tree, "diff_sha256": gate.diff_sha256(repo, base, head),
+        "languages": ["python"], "lane": 1,
+        "governance_touched": False, "test_count_decreased": False,
+        "verdict": "APPROVED",
+    })
+    subprocess.run(["git", "checkout", "-q", "main"], cwd=repo, check=True)
+    with pytest.raises(gate.GateError) as error:
+        gate.land_command(repo, _land_args(branch="feat/regulated"))
+    assert error.value.code == "HUMAN_APPROVAL_REQUIRED"
+    landed = gate.land_command(repo, _land_args(branch="feat/regulated", human_approved=True))
+    assert landed["lane"] == 2, "the receipt's stale lane must not be reported as 1"
+    assert landed["landed"] is True
+
+
+def test_a_lane_2_receipt_still_requires_approval(tmp_path):
+    """The positive control: recomputation must not erase a genuine lane 2."""
+    repo = _fresh_repo(tmp_path)
+    branch = subprocess.run(["git", "symbolic-ref", "--short", "HEAD"], cwd=repo,
+                            capture_output=True, text=True).stdout.strip()
+    head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=repo,
+                          capture_output=True, text=True).stdout.strip()
+    tree = subprocess.run(["git", "rev-parse", f"{head}^{{tree}}"], cwd=repo,
+                          capture_output=True, text=True).stdout.strip()
+    gate.write_receipt(repo, {
+        "schema_version": gate.SCHEMA_VERSION, "trust_boundary": gate.TRUST_BOUNDARY,
+        "branch": branch, "base_ref": branch, "base_sha": head, "commit_sha": head,
+        "tree_sha": tree, "diff_sha256": gate.diff_sha256(repo, head, head),
+        "languages": ["python"], "lane": 2,
+        "governance_touched": False, "test_count_decreased": False,
+        "verdict": "APPROVED",
+    })
+    with pytest.raises(gate.GateError) as error:
+        gate.land_command(repo, _land_args(branch=branch))
+    assert error.value.code == "HUMAN_APPROVAL_REQUIRED"
+
+
+def test_bwrap_profile_rejects_a_worktree_write_and_has_no_network(tmp_path):
+    """The profile's two load-bearing guarantees, asserted rather than described.
+
+    Configured isolation is not isolation. `--ro-bind <worktree> /work` and
+    `--unshare-net` were only recorded in prose, and the one existing bwrap test
+    hand-rolled its own argv, so flipping either flag in the real profile left
+    every test green. The probe reports both facts from inside the sandbox the
+    gate actually builds, through the runner that actually builds it.
+    """
+    if not gate.bwrap_available():
+        pytest.skip("bubblewrap not installed")
+    worktree = tmp_path / "wt"
+    worktree.mkdir()
+    (worktree / "probe.py").write_text(
+        "import json, pathlib, socket\n"
+        "observed = {}\n"
+        "try:\n"
+        "    pathlib.Path('/work/escaped.txt').write_text('x')\n"
+        "    observed['work_writable'] = True\n"
+        "except OSError:\n"
+        "    observed['work_writable'] = False\n"
+        "try:\n"
+        "    socket.create_connection(('1.1.1.1', 443), timeout=1).close()\n"
+        "    observed['network'] = True\n"
+        "except OSError:\n"
+        "    observed['network'] = False\n"
+        "pathlib.Path('/evidence/observed.json').write_text(json.dumps(observed))\n",
+        encoding="utf-8")
+    evidence = tmp_path / "ev"
+    gate.run_repro_against(ROOT, evidence, gate.find_python(ROOT), "probe.py", worktree)
+    observed = json.loads((evidence / "repro-0" / "observed.json").read_text())
+    assert observed == {"work_writable": False, "network": False}
+
+
+def test_bwrap_profile_keeps_the_candidate_worktree_read_only():
+    """A structural backstop for the behavioural probe above.
+
+    The probe needs bubblewrap and a live network attempt; this asserts the two
+    argv entries directly, so a machine without bwrap still fails on a profile
+    that stopped mounting the worktree read-only.
+    """
+    argv = gate.bwrap_profile(ROOT, Path("/tmp/wt"), Path("/tmp/ev"), Path("/tmp/cfg"))
+    assert "--unshare-net" in argv
+    worktree_index = argv.index("/work")
+    assert argv[worktree_index - 2] == "--ro-bind", argv[worktree_index - 2:worktree_index + 1]
+    assert argv[worktree_index - 1] == "/tmp/wt"
+
+
 def test_attribution_catches_a_multiline_signature_edit(tmp_path):
     """A wrapped signature edited on its parameter lines must be attributed.
 
@@ -719,7 +900,7 @@ def test_eslint_with_nothing_to_check_may_still_skip(tmp_path):
 
 
 def test_eslint_command_finds_the_local_binary():
-    repo = Path("/home/ubuntu/Documents/education")
+    repo = ROOT
     command = gate.eslint_command(repo)
     if (repo / "node_modules/.bin/eslint").exists():
         assert command is not None and command[0].endswith("eslint")
@@ -737,7 +918,7 @@ def test_stage_failed_treats_skipped_as_not_failed():
 
 def load_pg_sandbox():
     import importlib.util
-    module_path = Path("/home/ubuntu/Documents/education/tools/pg_sandbox.py")
+    module_path = ROOT / "tools" / "pg_sandbox.py"
     spec = importlib.util.spec_from_file_location("test_pg_sandbox", module_path)
     module = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = module
@@ -800,7 +981,7 @@ def test_isolated_db_flag_is_opt_in():
 
 def load_type_ratchet():
     import importlib.util
-    module_path = Path("/home/ubuntu/Documents/education/tools/type_ratchet.py")
+    module_path = ROOT / "tools" / "type_ratchet.py"
     spec = importlib.util.spec_from_file_location("test_type_ratchet", module_path)
     module = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = module

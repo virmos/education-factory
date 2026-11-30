@@ -66,10 +66,14 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then
             echo "ref=${{ github.event.pull_request.base.sha }}" >> "$GITHUB_OUTPUT"
+          elif [ -n "${{ github.event.before }}" ] && \
+               [ "${{ github.event.before }}" != "0000000000000000000000000000000000000000" ] && \
+               git rev-parse --verify --quiet "${{ github.event.before }}^{commit}" >/dev/null; then
+            echo "ref=${{ github.event.before }}" >> "$GITHUB_OUTPUT"
           elif git rev-parse --verify --quiet HEAD~1 >/dev/null; then
             echo "ref=HEAD~1" >> "$GITHUB_OUTPUT"
           else
-            echo "ref=$(git hash-object -t tree /dev/null)" >> "$GITHUB_OUTPUT"
+            echo "ref=$(git rev-list --max-parents=0 HEAD | tail -1)" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Factory gate check
