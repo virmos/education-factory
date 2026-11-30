@@ -24,6 +24,19 @@ jobs:
     name: machine lint gate
     runs-on: ubuntu-24.04
     timeout-minutes: 25
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_PASSWORD: ci-postgres-password
+          POSTGRES_DB: khtn
+        ports:
+          - 55439:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d khtn"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -52,6 +65,11 @@ jobs:
           uv pip install --python .venv/bin/python \
             numpy==2.2.6 transformers==4.56.2 sentencepiece==0.2.1 safetensors==0.6.2
 
+      - name: Install sandbox and PostgreSQL client tooling
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends bubblewrap postgresql-client
+
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
@@ -60,6 +78,19 @@ jobs:
 
       - name: Install node dev dependencies
         run: npm ci --no-audit --no-fund
+
+      - name: Provision database configuration
+        run: |
+          mkdir -p .local
+          printf '%s\n' \
+            '{' \
+            '  "admin_password": "ci-postgres-password",' \
+            '  "runtime_password": "ci-runtime-password",' \
+            '  "identity_password": "ci-identity-password",' \
+            '  "port": 55439,' \
+            '  "container": "ci-postgres"' \
+            '}' > .local/database.json
+          python3 -c "import json;json.load(open('.local/database.json'))"
 
       - name: Resolve diff base
         id: base

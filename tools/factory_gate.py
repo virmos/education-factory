@@ -60,6 +60,7 @@ LANE1_PREFIXES = (
 )
 
 GOV_EXACT = frozenset({
+    "AGENTS.md",
     "pyproject.toml",
     "uv.lock",
     ".specify/memory/constitution.md",
@@ -72,6 +73,7 @@ GOV_EXACT = frozenset({
     "src/khtn/persistence/db.py",
     "tests/integration/_data_harness.py",
     "tests/architecture/test_invariants.py",
+    "tests/architecture/test_ledger.py",
     "tests/integration/test_schema_governance.py",
     "tests/unit/test_factory_gate.py",
     "tools/pg_sandbox.py",
@@ -602,13 +604,23 @@ def sandbox_environment(repo: Path, venv: Path, python: str) -> dict[str, str]:
 
 
 def run_sandboxed(repo: Path, worktree: Path, evidence: Path, python: str,
-                  targets: list[str], timeout: int = 1800
+                  targets: list[str], timeout: int = 1800,
+                  extra_ro_binds: tuple[tuple[str, str], ...] = (),
+                  extra_rw_binds: tuple[tuple[str, str], ...] = (),
+                  extra_env: dict[str, str] | None = None,
                   ) -> tuple[subprocess.CompletedProcess[str], float, dict[str, object]]:
     """Run pytest for ``targets`` inside bwrap, falling back to a bare run.
 
     The fallback is reported explicitly as ``sandbox: "none"`` in the receipt.
     Silently running unsandboxed while the design claims isolation is the failure
     mode this function exists to remove.
+
+    ``extra_ro_binds`` and ``extra_env`` exist for the disposable database. A
+    sandbox with ``--unshare-net`` cannot open a TCP connection, so an
+    ``--isolated-db`` verify has to reach Postgres over a Unix socket bind. The
+    caller used to pass a ``KHTN_SANDBOX_PG_CONFIG`` value in an environment
+    dict that this function replaced with its own, so the flag provisioned a
+    container and then ran the suite against the developer's cluster.
     """
     venv = venv_root(repo, python)
     config_dir = state_dir(repo) / "factory-cfg"
@@ -617,6 +629,7 @@ def run_sandboxed(repo: Path, worktree: Path, evidence: Path, python: str,
     if trusted.exists():
         shutil.copyfile(trusted, config_dir / "pyproject.toml")
     evidence.mkdir(parents=True, exist_ok=True)
+    extra_env = dict(extra_env or {})
     if not bwrap_available():
         environment = {
             "HOME": os.environ.get("HOME", "/tmp"),
@@ -628,16 +641,20 @@ def run_sandboxed(repo: Path, worktree: Path, evidence: Path, python: str,
             "FACTORY_WORK": str(worktree),
             "FACTORY_EVIDENCE": str(evidence),
             "FACTORY_PYTEST_CONFIG": str(trusted),
+            **extra_env,
         }
         completed, elapsed = run([python, "-I", "-S",
                                   str(Path(repo) / "tools" / "sandbox_exec.py"), *targets],
                                  cwd=worktree, env=environment, check=False, timeout=timeout)
         return completed, elapsed, {"sandbox": "none", "reason": "bwrap not installed"}
-    argv = bwrap_profile(repo, worktree, evidence, config_dir, venv=venv)
+    argv = bwrap_profile(repo, worktree, evidence, config_dir, venv=venv,
+                         extra_ro_binds=extra_ro_binds,
+                         extra_rw_binds=extra_rw_binds)
     argv.extend([sandbox_interpreter(venv, python), "-I", "-S",
                  "/opt/factory-bin/sandbox_exec.py", *targets])
-    completed, elapsed = run(argv, cwd=worktree,
-                             env=sandbox_environment(repo, venv, python),
+    environment = sandbox_environment(repo, venv, python)
+    environment.update(extra_env)
+    completed, elapsed = run(argv, cwd=worktree, env=environment,
                              check=False, timeout=timeout)
     return completed, elapsed, {"sandbox": "bwrap", "network": "none",
                                 "worktree": "read-only"}
@@ -765,15 +782,37 @@ def parse_junit(path: Path) -> dict[str, object]:
     import xml.etree.ElementTree as ElementTree
 
     if not path.exists():
-        return {"present": False, "tests": 0, "failures": 0, "errors": 0}
+        return {"present": False, "tests": 0, "failures": 0, "errors": 0, "skipped": 0}
     root = ElementTree.parse(path).getroot()
     suites = [root] if root.tag == "testsuite" else root.findall("testsuite")
-    tests = failures = errors = 0
+    tests = failures = errors = skipped = 0
     for suite in suites:
         tests += int(suite.get("tests", 0))
         failures += int(suite.get("failures", 0))
         errors += int(suite.get("errors", 0))
-    return {"present": True, "tests": tests, "failures": failures, "errors": errors}
+        skipped += int(suite.get("skipped", 0))
+    return {"present": True, "tests": tests, "failures": failures, "errors": errors,
+            "skipped": skipped}
+
+
+def pytest_verdict(returncode: int, junit: dict[str, object]) -> bool:
+    """A green run needs executed tests, not merely declared ones.
+
+    ``tests > 0`` alone was satisfied by a module-level ``pytestmark = skipif``:
+    pytest writes ``tests="20" skipped="20"``, the return code is 0, and the
+    receipt attested UI coverage that never ran. Requiring at least one test to
+    have actually executed is what separates "the suite passed" from "the suite
+    declined to run".
+    """
+    tests = int(junit.get("tests") or 0)
+    skipped = int(junit.get("skipped") or 0)
+    return (
+        returncode == 0
+        and bool(junit.get("present"))
+        and tests - skipped > 0
+        and int(junit.get("failures") or 0) == 0
+        and int(junit.get("errors") or 0) == 0
+    )
 
 
 def find_python(repo: Path) -> str:
@@ -1220,6 +1259,9 @@ def verify_command(repo: Path, args: argparse.Namespace, python: str) -> dict[st
     sandbox = None
     repro_ok = True
     repro_verified = 0
+    sandbox_ro_binds: tuple[tuple[str, str], ...] = ()
+    sandbox_rw_binds: tuple[tuple[str, str], ...] = ()
+    sandbox_env: dict[str, str] = {}
     try:
         if args.isolated_db:
             pg_sandbox = load_pg_sandbox()
@@ -1230,7 +1272,17 @@ def verify_command(repo: Path, args: argparse.Namespace, python: str) -> dict[st
             stages["isolated_db"] = {"container": sandbox.name,
                                      "image": pg_sandbox.IMAGE,
                                      "ready": True}
-            environment["KHTN_SANDBOX_PG_CONFIG"] = str(sandbox.stage2_config)
+            # The container publishes no TCP port on purpose, so the only path to
+            # it is its Unix socket. That socket has to be mounted into the
+            # sandbox and the config named at the in-sandbox path, or the suite
+            # silently falls back to the developer's cluster.
+            socket_dir = str(sandbox.socket_dir.resolve())
+            # Read-write is required: connecting to a Unix socket needs write
+            # permission on the socket node, and a read-only bind denies it.
+            sandbox_ro_binds = ()
+            sandbox_rw_binds = ((socket_dir, "/pgsock"),)
+            sandbox_env["KHTN_SANDBOX_PG_CONFIG"] = "/etc/factory-cfg/pg-stage2.json"
+            stages["isolated_db"]["socket"] = "/pgsock"
         create_worktree(repo, commit_sha, worktree)
         stages["local_state"] = provision_local_state(repo, worktree)
         stages["go"] = go_adapter.check(worktree, paths, state_dir(repo), hermetic=True)
@@ -1265,8 +1317,17 @@ def verify_command(repo: Path, args: argparse.Namespace, python: str) -> dict[st
                 and any(f.suffix == ".py" for f in journeys.iterdir())):
             targets = [*targets, "tests/e2e"]
         if targets:
+            if sandbox is not None:
+                config_dir = state_dir(repo) / "factory-cfg"
+                config_dir.mkdir(parents=True, exist_ok=True)
+                staged = json.loads(sandbox.stage2_config.read_text(encoding="utf-8"))
+                staged["socket_dir"] = "/pgsock"
+                staged["host"] = "/pgsock"
+                (config_dir / "pg-stage2.json").write_text(json.dumps(staged), encoding="utf-8")
             completed, elapsed, isolation = run_sandboxed(
-                repo, worktree, evidence, python, targets)
+                repo, worktree, evidence, python, targets,
+                extra_ro_binds=sandbox_ro_binds, extra_rw_binds=sandbox_rw_binds,
+                extra_env=sandbox_env)
             junit = parse_junit(evidence / "junit.xml")
             stages["pytest"] = {
                 "returncode": completed.returncode,
@@ -1306,14 +1367,7 @@ def verify_command(repo: Path, args: argparse.Namespace, python: str) -> dict[st
     pytest_stage = stages["pytest"]
     pytest_ok = True
     if not pytest_stage.get("skipped"):
-        junit = pytest_stage["junit"]
-        pytest_ok = (
-            pytest_stage["returncode"] == 0
-            and junit["present"]
-            and junit["tests"] > 0
-            and junit["failures"] == 0
-            and junit["errors"] == 0
-        )
+        pytest_ok = pytest_verdict(int(pytest_stage["returncode"]), pytest_stage["junit"])
     skip_ok = not skip_offenders
     go = assess_go(paths, stages)
     static_failures = [name for name in STATIC_STAGES
@@ -1404,11 +1458,18 @@ def land_command(repo: Path, args: argparse.Namespace) -> dict[str, object]:
             raise GateError(
                 "RECEIPT_ADAPTER_MISMATCH",
                 f"diff touches Go but the receipt covers {recorded_languages or ['none']}")
+        # `lane` is the statutory tier, and a receipt is plain JSON the authoring
+        # agent writes. Trusting it meant a receipt claiming lane 1 landed a
+        # diff under `src/khtn/` with no --human-approved at all. The live diff
+        # is the only input the agent cannot rewrite, so recompute and take the
+        # maximum: a receipt may escalate the tier, never lower it.
+        live_lane = classify(diff_paths)["lane"]
+        effective_lane = max(int(receipt["lane"]), live_lane)
         if git(repo, "rev-parse", "--abbrev-ref", "HEAD") != "main":
             raise GateError("NOT_ON_MAIN", "landing must run with main checked out")
         if git(repo, "status", "--porcelain"):
             raise GateError("DIRTY_TREE", "working tree must be clean to land")
-        requires_approval = (receipt["lane"] == 2 or receipt["governance_touched"]
+        requires_approval = (effective_lane == 2 or receipt["governance_touched"]
                              or receipt["test_count_decreased"])
         if requires_approval and not args.human_approved:
             raise GateError("HUMAN_APPROVAL_REQUIRED",
@@ -1418,12 +1479,54 @@ def land_command(repo: Path, args: argparse.Namespace) -> dict[str, object]:
             subprocess.run(["git", "worktree", "prune"], cwd=repo,
                            capture_output=True, text=True)
         return {"command": "land", "commit_sha": head_sha, "landed": True,
-                "lane": receipt["lane"], "human_approved": bool(args.human_approved)}
+                "lane": effective_lane, "human_approved": bool(args.human_approved)}
     finally:
         try:
             fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
         finally:
             handle.close()
+
+
+PYTEST_FAILURE = re.compile(r"^(FAILED|ERROR)\s+(\S+)")
+PYTEST_MESSAGE = re.compile(r"^E\s+(?:AssertionError:\s*)?(\S.*)$")
+
+
+def diagnostic_lines(block: dict[str, object], limit: int = 10) -> list[str]:
+    """The lines a stage wants a reader to see, in the most specific form it has.
+
+    ``run_pytest`` stores pytest's own output under ``output`` while the linters
+    store parsed lines under ``findings``. Reading only ``findings`` printed a
+    stage name and a duration for every rule in ``tests/architecture`` and
+    ``tests/schema_governance`` — the rule id, the offender and the assertion
+    message were all in the result and never shown, so an agent got "invariants:
+    FAIL" with nothing to act on.
+
+    For pytest output the useful pair is the failing test id *and* its assertion
+    message: the id names the rule, the message names the offending file and
+    module. The message is preferred over pytest's own ``assert [...] == []``
+    echo, which restates the diff without naming the violation.
+    """
+    findings = block.get("findings") or []
+    if findings:
+        return [str(line) for line in findings[:limit]]
+    output = block.get("output")
+    if not isinstance(output, str):
+        return []
+    titled = [line.strip() for line in output.splitlines()
+              if PYTEST_FAILURE.match(line.strip())]
+    messages = []
+    for line in output.splitlines():
+        match = PYTEST_MESSAGE.match(line.strip())
+        if not match:
+            continue
+        text = match.group(1)
+        if text.startswith("assert ") or text.startswith("Left contains"):
+            continue
+        messages.append(text)
+    picked = [*titled[:limit], *messages[:limit]]
+    if picked:
+        return picked[:limit]
+    return [line for line in output.splitlines() if line.strip()][-limit:]
 
 
 def emit(result: dict[str, object], as_json: bool) -> None:
@@ -1444,8 +1547,7 @@ def emit(result: dict[str, object], as_json: bool) -> None:
                 continue
             bad = stage_failed(result, key)
             print(f"  {key}: {'FAIL' if bad else 'ok'} ({block.get('seconds', '?')}s)")
-            findings = block.get("findings") or []
-            for line in findings[:10]:
+            for line in diagnostic_lines(block):
                 print(f"    {line}")
             failures = block.get("failures") or []
             for failure in failures[:5]:
@@ -1456,6 +1558,13 @@ def emit(result: dict[str, object], as_json: bool) -> None:
               f"commit={str(result.get('commit_sha'))[:12]} "
               f"receipt=.agent-factory/receipts/{result.get('commit_sha')}.json")
         stages = result.get("stages") or {}
+        static = stages.get("static") if isinstance(stages, dict) else None
+        if isinstance(static, dict):
+            for key in STATIC_STAGES:
+                if stage_failed(static, key):
+                    print(f"  static/{key}: FAIL")
+                    for line in diagnostic_lines(static[key]):
+                        print(f"    {line}")
         stage = stages.get("pytest") if isinstance(stages, dict) else None
         if not isinstance(stage, dict):
             print("  pytest: no stage recorded")
@@ -1464,10 +1573,15 @@ def emit(result: dict[str, object], as_json: bool) -> None:
         else:
             junit = stage.get("junit") or {}
             print(f"  pytest: rc={stage.get('returncode')} tests={junit.get('tests')} "
-                  f"failures={junit.get('failures')} errors={junit.get('errors')}")
+                  f"failures={junit.get('failures')} errors={junit.get('errors')} "
+                  f"skipped={junit.get('skipped')}")
+            for line in diagnostic_lines(stage):
+                print(f"    {line}")
         print(f"  test defs: head={result.get('test_count_head')} "
               f"base={result.get('test_count_base')} "
               f"decreased={result.get('test_count_decreased')}")
+        if result.get("new_skips"):
+            print(f"  new skips: {len(result['new_skips'])}")
     elif command == "land":
         print(f"landed {str(result.get('commit_sha'))[:12]} lane={result.get('lane')}")
     else:
