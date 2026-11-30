@@ -1,0 +1,105 @@
+{
+  "schema_version": "competitive-mvc-gates-v1",
+  "serving_authorized": false,
+  "gates": [
+    {
+      "id": "P0",
+      "scope": "authoring_only",
+      "obligations": [],
+      "prerequisites": [],
+      "acceptance": "Valid pack and negative validator controls; no product verdict"
+    },
+    {
+      "id": "L1",
+      "scope": "local_evaluation_integrity",
+      "obligations": [
+        "CM01",
+        "CM02",
+        "CM03",
+        "CM04",
+        "CM26"
+      ],
+      "prerequisites": [],
+      "acceptance": "Current actual evaluator controls; explicitly synthetic model evidence"
+    },
+    {
+      "id": "L2",
+      "scope": "local_product_parity",
+      "obligations": [
+        "CM05",
+        "CM06",
+        "CM07",
+        "CM08",
+        "CM09",
+        "CM10",
+        "CM11",
+        "CM12",
+        "CM13",
+        "CM14",
+        "CM15",
+        "CM16",
+        "CM17",
+        "CM18",
+        "CM19"
+      ],
+      "prerequisites": [
+        "L1"
+      ],
+      "acceptance": "All persisted API/worker/browser/artifact consumer children verified"
+    },
+    {
+      "id": "L3",
+      "scope": "local_operations",
+      "obligations": [
+        "CM20",
+        "CM21",
+        "CM22",
+        "CM23",
+        "CM24",
+        "CM27"
+      ],
+      "prerequisites": [
+        "L2"
+      ],
+      "acceptance": "Real local load/recovery/security/accessibility/cost receipts"
+    },
+    {
+      "id": "L4",
+      "scope": "ai_engineering_ready",
+      "obligations": [
+        "CM34"
+      ],
+      "prerequisites": [
+        "L3"
+      ],
+      "acceptance": "Current local inventory reconciles; all product obligations current; no external acceptance inferred"
+    },
+    {
+      "id": "C1",
+      "scope": "measured_competitive_parity",
+      "obligations": [
+        "CM25"
+      ],
+      "prerequisites": [
+        "L4"
+      ],
+      "acceptance": "Every selected competitor and overlapping capability measured under locked protocol; unavailable comparator stays NOT_EXECUTED"
+    },
+    {
+      "id": "M1",
+      "scope": "school_mvc_acceptance",
+      "obligations": [
+        "CM28",
+        "CM29",
+        "CM30",
+        "CM31",
+        "CM32",
+        "CM33"
+      ],
+      "prerequisites": [
+        "L4"
+      ],
+      "acceptance": "All A1\u2013A6 existing exact-deployment acceptance contracts satisfied with genuine inputs; no AI substitute"
+    }
+  ]
+}

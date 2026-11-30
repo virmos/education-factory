@@ -1,0 +1,226 @@
+name: verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.12"
+  UV_VERSION: "0.12.19"
+  NODE_VERSION: "20"
+
+jobs:
+  lint:
+    name: machine lint gate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: true
+
+      - name: Set up Python
+        run: uv python install ${{ env.PYTHON_VERSION }}
+
+      - name: Create virtualenv
+        run: uv venv .venv --python ${{ env.PYTHON_VERSION }}
+
+      - name: Install project and dev dependencies
+        run: |
+          uv pip install --python .venv/bin/python -e .
+          uv pip install --python .venv/bin/python \
+            pytest==8.4.2 pytest-cov==6.3.0 ruff==0.12.12 \
+            jsonschema==4.25.1 referencing==0.36.2 hypothesis==6.140.3 pyright==1.1.407
+          uv pip install --python .venv/bin/python torch==2.8.0 \
+            --index-url https://download.pytorch.org/whl/cpu
+          uv pip install --python .venv/bin/python \
+            numpy==2.2.6 transformers==4.56.2 sentencepiece==0.2.1 safetensors==0.6.2
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Install node dev dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Resolve diff base
+        id: base
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            echo "ref=${{ github.event.pull_request.base.sha }}" >> "$GITHUB_OUTPUT"
+          elif git rev-parse --verify --quiet HEAD~1 >/dev/null; then
+            echo "ref=HEAD~1" >> "$GITHUB_OUTPUT"
+          else
+            echo "ref=$(git hash-object -t tree /dev/null)" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Factory gate check
+        run: |
+          .venv/bin/python -I tools/factory_gate.py --repo-root "$PWD" check \
+            --diff-base "${{ steps.base.outputs.ref }}"
+        env:
+          KHTN_ESLINT_BASE_PATH: ${{ github.workspace }}
+
+  architecture:
+    name: architecture invariants
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: true
+
+      - name: Set up Python
+        run: uv python install ${{ env.PYTHON_VERSION }}
+
+      - name: Create virtualenv and install
+        run: |
+          uv venv .venv --python ${{ env.PYTHON_VERSION }}
+          uv pip install --python .venv/bin/python -e .
+          uv pip install --python .venv/bin/python \
+            pytest==8.4.2 jsonschema==4.25.1 referencing==0.36.2 hypothesis==6.140.3
+
+      - name: Architecture invariants
+        run: .venv/bin/python -m pytest tests/architecture -q --junitxml=arch-junit.xml
+
+      - name: Upload junit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: arch-junit
+          path: arch-junit.xml
+          if-no-files-found: ignore
+
+  unit:
+    name: unit tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: true
+
+      - name: Set up Python
+        run: uv python install ${{ env.PYTHON_VERSION }}
+
+      - name: Create virtualenv and install
+        run: |
+          uv venv .venv --python ${{ env.PYTHON_VERSION }}
+          uv pip install --python .venv/bin/python -e .
+          uv pip install --python .venv/bin/python \
+            pytest==8.4.2 pytest-cov==6.3.0 ruff==0.12.12 \
+            jsonschema==4.25.1 referencing==0.36.2 hypothesis==6.140.3 pyright==1.1.407
+          uv pip install --python .venv/bin/python torch==2.8.0 \
+            --index-url https://download.pytorch.org/whl/cpu
+          uv pip install --python .venv/bin/python \
+            numpy==2.2.6 transformers==4.56.2 sentencepiece==0.2.1 safetensors==0.6.2
+
+      - name: Provision database configuration
+        run: |
+          mkdir -p .local
+          printf '%s\n' \
+            '{' \
+            '  "admin_password": "ci-postgres-password",' \
+            '  "runtime_password": "ci-runtime-password",' \
+            '  "identity_password": "ci-identity-password",' \
+            '  "port": 55439,' \
+            '  "container": "ci-postgres"' \
+            '}' > .local/database.json
+          python3 -c "import json;json.load(open('.local/database.json'))"
+
+      - name: Unit tests
+        run: .venv/bin/python -m pytest tests/unit -q --junitxml=unit-junit.xml
+
+      - name: Upload junit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unit-junit
+          path: unit-junit.xml
+          if-no-files-found: ignore
+
+  formal:
+    name: formal concurrency tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_PASSWORD: ci-postgres-password
+          POSTGRES_DB: khtn
+        ports:
+          - 55439:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d khtn"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: true
+
+      - name: Set up Python
+        run: uv python install ${{ env.PYTHON_VERSION }}
+
+      - name: Create virtualenv and install
+        run: |
+          uv venv .venv --python ${{ env.PYTHON_VERSION }}
+          uv pip install --python .venv/bin/python -e .
+          uv pip install --python .venv/bin/python \
+            pytest==8.4.2 jsonschema==4.25.1 referencing==0.36.2 hypothesis==6.140.3
+
+      - name: Provision database configuration
+        run: |
+          mkdir -p .local
+          printf '%s\n' \
+            '{' \
+            '  "admin_password": "ci-postgres-password",' \
+            '  "runtime_password": "ci-runtime-password",' \
+            '  "identity_password": "ci-identity-password",' \
+            '  "port": 55439,' \
+            '  "container": "ci-postgres"' \
+            '}' > .local/database.json
+          python3 -c "import json;json.load(open('.local/database.json'))"
+
+      - name: Formal tests
+        run: .venv/bin/python -m pytest tests/formal -q --junitxml=formal-junit.xml
+
+      - name: Upload junit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: formal-junit
+          path: formal-junit.xml
+          if-no-files-found: ignore

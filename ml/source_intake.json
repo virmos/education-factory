@@ -1,0 +1,56 @@
+{
+  "status": "REFERENCE_ONLY_PENDING_RIGHTS",
+  "books": [
+    {
+      "id": "user-book-1",
+      "path": "/home/ubuntu/Downloads/tmp/sach-bai-tap-toan-8-tap-2-ket-noi-tri-thuc-voi-cuoc-song.pdf",
+      "sha256": "c646c0db99a5cc3d93939868a84a4bc1cbf3601cb6bf4073b56218d3c09fdd8a",
+      "bytes": 19129875,
+      "metadata": "Producer:       Pdftools SDK\nModDate:        Sun Aug 18 15:24:22 2024 +07\nTagged:         no\nUserProperties: no\nSuspects:       no\nForm:           none\nJavaScript:     no\nPages:          141\nEncrypted:      no\nPage size:      491.52 x 699.84 pts\nPage rot:       0\nFile size:      19129875 bytes\nOptimized:      no\nPDF version:    1.7\n",
+      "front_text_characters": 0,
+      "training_rights": "UNCONFIRMED",
+      "allowed_current_use": "User-authorized local experimental processing; not rights-verified for accepted model or production release",
+      "training_eligible": false,
+      "source": "user-provided file; not independently authenticated"
+    },
+    {
+      "id": "user-book-2",
+      "path": "/home/ubuntu/Downloads/tmp/sach-bai-tap-toan-9-tap-1-ket-noi-tri-thuc-voi-cuoc-song.pdf",
+      "sha256": "ae9a23c66c5d9d273a0726d322c48be4cefa813bc6be9e69fc5d64a40e70a986",
+      "bytes": 6075308,
+      "metadata": "Title:          \nCreator:        Adobe Acrobat Pro DC (32-bit) 21.1.20135\nProducer:       Haru Free PDF Library 2.1.0\nCreationDate:   Wed Jun 17 22:42:11 2026 +07\nModDate:        Wed Jun 17 22:42:11 2026 +07\nTagged:         no\nUserProperties: no\nSuspects:       no\nForm:           none\nJavaScript:     no\nPages:          124\nEncrypted:      no\nPage size:      444 x 674.88 pts\nPage rot:       0\nFile size:      6075308 bytes\nOptimized:      yes\nPDF version:    1.6\n",
+      "front_text_characters": 49,
+      "training_rights": "UNCONFIRMED",
+      "allowed_current_use": "User-authorized local experimental processing; not rights-verified for accepted model or production release",
+      "training_eligible": false,
+      "source": "user-provided file; not independently authenticated"
+    },
+    {
+      "id": "user-book-3",
+      "path": "/home/ubuntu/Downloads/tmp/sach-bai-tap-toan-9-tap-2-ket-noi-tri-thuc-voi-cuoc-song.pdf",
+      "sha256": "5ff01fd213d1adc75f9c54b4408d6a9642a4d8038e685040efef3311a196196c",
+      "bytes": 5983545,
+      "metadata": "Title:          \nCreator:        Adobe Acrobat Pro DC (32-bit) 21.1.20135\nProducer:       Haru Free PDF Library 2.1.0\nCreationDate:   Wed Jun 17 22:48:32 2026 +07\nModDate:        Wed Jun 17 22:48:32 2026 +07\nTagged:         no\nUserProperties: no\nSuspects:       no\nForm:           none\nJavaScript:     no\nPages:          144\nEncrypted:      no\nPage size:      442.56 x 672.96 pts\nPage rot:       0\nFile size:      5983545 bytes\nOptimized:      yes\nPDF version:    1.6\n",
+      "front_text_characters": 0,
+      "training_rights": "UNCONFIRMED",
+      "allowed_current_use": "User-authorized local experimental processing; not rights-verified for accepted model or production release",
+      "training_eligible": false,
+      "source": "user-provided file; not independently authenticated"
+    },
+    {
+      "id": "user-book-4",
+      "path": "/home/ubuntu/Downloads/tmp/sach-giao-khoa-toan-8-tap-1-ket-noi-tri-thuc-voi-cuoc-song.pdf",
+      "sha256": "2a98285ab48890892a8e10bb3bc5d252f37b152f8a038b9a2d25f1db354614a2",
+      "bytes": 13979516,
+      "metadata": "Title:          \nCreator:        Adobe Acrobat 21.1\nProducer:       Adobe Acrobat 21.1 Image Conversion Plug-in\nCreationDate:   Sun Jun  7 19:49:56 2026 +07\nModDate:        Sun Jun  7 19:49:56 2026 +07\nTagged:         no\nUserProperties: no\nSuspects:       no\nForm:           none\nJavaScript:     no\nPages:          126\nEncrypted:      no\nPage size:      1093 x 1536 pts\nPage rot:       0\nFile size:      13979516 bytes\nOptimized:      yes\nPDF version:    1.6\n",
+      "front_text_characters": 0,
+      "training_rights": "UNCONFIRMED",
+      "allowed_current_use": "User-authorized local experimental processing; not rights-verified for accepted model or production release",
+      "training_eligible": false,
+      "source": "user-provided file; not independently authenticated"
+    }
+  ],
+  "user_statement": "Books are publicly available; user requests local experimental training.",
+  "permission_reference": "No license or permission document supplied; earlier statement of reference clarified as public availability.",
+  "experimental_local_use_authorized_by_user": true
+}

@@ -1,0 +1,78 @@
+{
+  "schema": "reasonix-human-scenario/v1",
+  "id": "fr007-audit-only-hidden-from-hre",
+  "feature": "audit-employee-update",
+  "requirements": [
+    "FR-007",
+    "ER-01"
+  ],
+  "journey": "audit-employee-create-isolation",
+  "risk": "browser-required",
+  "given": {
+    "fixture": "audit-employee.fixture",
+    "facts": {
+      "identity_mode": "logical aliases mapped to run-owned actual IDs",
+      "client_id": 901,
+      "branch_id": 9101,
+      "group_id": 101,
+      "sibling_group_id": 102,
+      "foreign_branch_id": 9102,
+      "foreign_client_id": 902,
+      "subject_employee_id": 91001,
+      "control_employee_id": 91002,
+      "base_title": "Kỹ sư phần mềm",
+      "audit_title": "Chuyên viên vận hành",
+      "base_department_code": "TECH01",
+      "audit_department_code": "OPS01"
+    }
+  },
+  "when": [
+    "After Audit create, exercise HRE list/detail/search/filter/export/picker/report/dashboard, feature/biometric reads and operational worker/partner selection with the new ID.",
+    "Observe HRE employee/picker/dashboard/report browser surfaces after creation, refresh exact control rows and parse HRE export row set."
+  ],
+  "then": [
+    {
+      "id": "OB-FR007",
+      "requirement_ids": [
+        "FR-007"
+      ],
+      "outcome": "Audit-only ID is absent from every operational collection and artifact; HRE direct employee detail is 404. No Audit-only data enters operational recompute, camera bootstrap or partner output."
+    },
+    {
+      "id": "OB-FR007-bypass",
+      "requirement_ids": [
+        "ER-01"
+      ],
+      "outcome": "V1/v2/partner delete, restore and direct mutation paths cannot access or convert an Audit-only record outside approved scope. Each independent reader/action is bound or explicitly denied, never inferred from list filtering."
+    }
+  ],
+  "forbid": [
+    {
+      "outcome": "Success/row existence/HTTP status/probe silence without the exact changed values, scoped identity, independent consumer results and unchanged controls."
+    },
+    {
+      "outcome": "HRE user seeing NV003 in list, search, or receiving HTTP 200 on detail"
+    }
+  ],
+  "control": {
+    "fixture": "audit-employee.control",
+    "assert": {
+      "hre_visible_control_ids": [
+        91001,
+        91002
+      ],
+      "audit_visible_target": "returned Cường ID"
+    }
+  },
+  "evidence": {
+    "require": [
+      "api-response",
+      "database-row",
+      "screenshot",
+      "browser-network",
+      "browser-console"
+    ]
+  },
+  "status": "active",
+  "review_required": true
+}

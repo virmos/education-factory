@@ -1,0 +1,1213 @@
+[
+  {
+    "id": "OB-001-failure",
+    "obligation": "OB-001",
+    "kind": "failure",
+    "expected": "chemistry=1/1 and arithmetic=0/1 emits two scoped observations; one arithmetic failure is observed difficulty, not confirmed gap",
+    "status": "planned"
+  },
+  {
+    "id": "OB-001-control",
+    "obligation": "OB-001",
+    "kind": "control",
+    "expected": "unmapped legacy criterion stays explicitly unmapped; unrelated learner unchanged",
+    "status": "planned"
+  },
+  {
+    "id": "OB-001-replay",
+    "obligation": "OB-001",
+    "kind": "replay",
+    "expected": "Repeat the persisted action/read with the same scope and revision: no duplicate effects or changed result; stale revisions are rejected.",
+    "status": "planned"
+  },
+  {
+    "id": "OB-002-failure",
+    "obligation": "OB-002",
+    "kind": "failure",
+    "expected": "missing and null concept rows produce the same UNKNOWN state and no confirmed bottleneck",
+    "status": "planned"
+  },
+  {
+    "id": "OB-002-control",
+    "obligation": "OB-002",
+    "kind": "control",
+    "expected": "repeated reviewed comparable failures can support a candidate",
+    "status": "planned"
+  },
+  {
+    "id": "OB-002-replay",
+    "obligation": "OB-002",
+    "kind": "replay",
+    "expected": "Repeat the persisted action/read with the same scope and revision: no duplicate effects or changed result; stale revisions are rejected.",
+    "status": "planned"
+  },
+  {
+    "id": "OB-003-failure",
+    "obligation": "OB-003",
+    "kind": "failure",
+    "expected": "two 1-point criteria changed to total=1 without allocation rejected 422; allocated [1,0] yields exactly 0.5 everywhere",
+    "status": "planned"
+  },
+  {
+    "id": "OB-003-control",
+    "obligation": "OB-003",
+    "kind": "control",
+    "expected": "unchanged second submission keeps its original revision",
+    "status": "planned"
+  },
+  {
+    "id": "OB-003-replay",
+    "obligation": "OB-003",
+    "kind": "replay",
+    "expected": "Repeat the persisted action/read with the same scope and revision: no duplicate effects or changed result; stale revisions are rejected.",
+    "status": "planned"
+  },
+  {
+    "id": "OB-004-failure",
+    "obligation": "OB-004",
+    "kind": "failure",
+    "expected": "retraction through API and separate worker removes effective evidence; crash/retry produces one effective revision",
+    "status": "planned"
+  },
+  {
+    "id": "OB-004-control",
+    "obligation": "OB-004",
+    "kind": "control",
+    "expected": "other tenant queued job completes",
+    "status": "planned"
+  },
+  {
+    "id": "OB-004-replay",
+    "obligation": "OB-004",
+    "kind": "replay",
+    "expected": "Repeat the persisted action/read with the same scope and revision: no duplicate effects or changed result; stale revisions are rejected.",
+    "status": "planned"
+  },
+  {
+    "id": "OB-005-failure",
+    "obligation": "OB-005",
+    "kind": "failure",
+    "expected": "CSV/XLSX/PDF/DOCX jobs each finish and parsed visible values equal corrected criteria; stale artifact is denied",
+    "status": "planned"
+  },
+  {
+    "id": "OB-005-control",
+    "obligation": "OB-005",
+    "kind": "control",
+    "expected": "unmodified learner row and literal-safe formula text preserved",
+    "status": "planned"
+  },
+  {
+    "id": "OB-005-replay",
+    "obligation": "OB-005",
+    "kind": "replay",
+    "expected": "Repeat the persisted action/read with the same scope and revision: no duplicate effects or changed result; stale revisions are rejected.",
+    "status": "planned"
+  },
+  {
+    "id": "OB-006-failure",
+    "obligation": "OB-006",
+    "kind": "failure",
+    "expected": "unselected same-class learner cannot discover or submit a selected learner variant through generic APIs: 403 on direct access",
+    "status": "planned"
+  },
+  {
+    "id": "OB-006-control",
+    "obligation": "OB-006",
+    "kind": "control",
+    "expected": "selected learner succeeds; foreign tenant receives 403",
+    "status": "planned"
+  },
+  {
+    "id": "OB-006-replay",
+    "obligation": "OB-006",
+    "kind": "replay",
+    "expected": "Repeat the persisted action/read with the same scope and revision: no duplicate effects or changed result; stale revisions are rejected.",
+    "status": "planned"
+  },
+  {
+    "id": "OB-007-failure",
+    "obligation": "OB-007",
+    "kind": "failure",
+    "expected": "choice A submits successfully and scores against frozen key; unknown choice returns 422",
+    "status": "planned"
+  },
+  {
+    "id": "OB-007-control",
+    "obligation": "OB-007",
+    "kind": "control",
+    "expected": "free response retains its own validation; key absent from learner JSON",
+    "status": "planned"
+  },
+  {
+    "id": "OB-007-replay",
+    "obligation": "OB-007",
+    "kind": "replay",
+    "expected": "Repeat the persisted action/read with the same scope and revision: no duplicate effects or changed result; stale revisions are rejected.",
+    "status": "planned"
+  },
+  {
+    "id": "OB-008-failure",
+    "obligation": "OB-008",
+    "kind": "failure",
+    "expected": "edit question and rubric after publish; first and later learners receive identical frozen version and scoring basis",
+    "status": "planned"
+  },
+  {
+    "id": "OB-008-control",
+    "obligation": "OB-008",
+    "kind": "control",
+    "expected": "new publication uses the new versions",
+    "status": "planned"
+  },
+  {
+    "id": "OB-008-replay",
+    "obligation": "OB-008",
+    "kind": "replay",
+    "expected": "Repeat the persisted action/read with the same scope and revision: no duplicate effects or changed result; stale revisions are rejected.",
+    "status": "planned"
+  },
+  {
+    "id": "OB-009-failure",
+    "obligation": "OB-009",
+    "kind": "failure",
+    "expected": "container 16g, product 160g scores product criterion 0/1 for expected16g; correct product16g earns1/1",
+    "status": "planned"
+  },
+  {
+    "id": "OB-009-control",
+    "obligation": "OB-009",
+    "kind": "control",
+    "expected": "quoted worked example16g without an answer is insufficient",
+    "status": "planned"
+  },
+  {
+    "id": "OB-009-replay",
+    "obligation": "OB-009",
+    "kind": "replay",
+    "expected": "Repeat the persisted action/read with the same scope and revision: no duplicate effects or changed result; stale revisions are rejected.",
+    "status": "planned"
+  },
+  {
+    "id": "OB-010-failure",
+    "obligation": "OB-010",
+    "kind": "failure",
+    "expected": "0.5 \u00d7 32 = 160 is quoted on 0-point criterion; byte/codepoint conversion highlights exact text",
+    "status": "planned"
+  },
+  {
+    "id": "OB-010-control",
+    "obligation": "OB-010",
+    "kind": "control",
+    "expected": "correct chemistry criterion remains1/1; absent quote is never fabricated",
+    "status": "planned"
+  },
+  {
+    "id": "OB-010-replay",
+    "obligation": "OB-010",
+    "kind": "replay",
+    "expected": "Repeat the persisted action/read with the same scope and revision: no duplicate effects or changed result; stale revisions are rejected.",
+    "status": "planned"
+  },
+  {
+    "id": "OB-011-failure",
+    "obligation": "OB-011",
+    "kind": "failure",
+    "expected": "fallback excluded before full human regrade, included exactly once after valid criterion regrade in both consumers",
+    "status": "planned"
+  },
+  {
+    "id": "OB-011-control",
+    "obligation": "OB-011",
+    "kind": "control",
+    "expected": "mere approval of unchanged fallback remains excluded",
+    "status": "planned"
+  },
+  {
+    "id": "OB-011-replay",
+    "obligation": "OB-011",
+    "kind": "replay",
+    "expected": "Repeat the persisted action/read with the same scope and revision: no duplicate effects or changed result; stale revisions are rejected.",
+    "status": "planned"
+  },
+  {
+    "id": "OB-012-failure",
+    "obligation": "OB-012",
+    "kind": "failure",
+    "expected": "five failures followed by five comparable reviewed full successes yields RECOVERED, no active deficit; old failures remain audit-visible",
+    "status": "planned"
+  },
+  {
+    "id": "OB-012-control",
+    "obligation": "OB-012",
+    "kind": "control",
+    "expected": "mixed or incomparable observations do not imply recovery",
+    "status": "planned"
+  },
+  {
+    "id": "OB-012-replay",
+    "obligation": "OB-012",
+    "kind": "replay",
+    "expected": "Repeat the persisted action/read with the same scope and revision: no duplicate effects or changed result; stale revisions are rejected.",
+    "status": "planned"
+  },
+  {
+    "id": "OB-013-failure",
+    "obligation": "OB-013",
+    "kind": "failure",
+    "expected": "revoke source then select old candidate:409 CANDIDATE_STALE; fresh diagnosis excludes it",
+    "status": "planned"
+  },
+  {
+    "id": "OB-013-control",
+    "obligation": "OB-013",
+    "kind": "control",
+    "expected": "unrelated active candidate remains actionable",
+    "status": "planned"
+  },
+  {
+    "id": "OB-013-replay",
+    "obligation": "OB-013",
+    "kind": "replay",
+    "expected": "Repeat the persisted action/read with the same scope and revision: no duplicate effects or changed result; stale revisions are rejected.",
+    "status": "planned"
+  },
+  {
+    "id": "OB-014-failure",
+    "obligation": "OB-014",
+    "kind": "failure",
+    "expected": "at start-1ms no question disclosure and submission409; at start allowed; at effective deadline submission409",
+    "status": "planned"
+  },
+  {
+    "id": "OB-014-control",
+    "obligation": "OB-014",
+    "kind": "control",
+    "expected": "allowed accommodation is frozen in attempt; client clock irrelevant",
+    "status": "planned"
+  },
+  {
+    "id": "OB-014-replay",
+    "obligation": "OB-014",
+    "kind": "replay",
+    "expected": "Repeat the persisted action/read with the same scope and revision: no duplicate effects or changed result; stale revisions are rejected.",
+    "status": "planned"
+  },
+  {
+    "id": "OB-015-failure",
+    "obligation": "OB-015",
+    "kind": "failure",
+    "expected": "A\u2192B then B\u2192A rejects23514 with CURRICULUM_CYCLE_DETECTED; update and multirow equivalents rollback atomically",
+    "status": "planned"
+  },
+  {
+    "id": "OB-015-control",
+    "obligation": "OB-015",
+    "kind": "control",
+    "expected": "valid diamond and same IDs in another tenant allowed",
+    "status": "planned"
+  },
+  {
+    "id": "OB-015-replay",
+    "obligation": "OB-015",
+    "kind": "replay",
+    "expected": "Repeat the persisted action/read with the same scope and revision: no duplicate effects or changed result; stale revisions are rejected.",
+    "status": "planned"
+  },
+  {
+    "id": "OB-016-failure",
+    "obligation": "OB-016",
+    "kind": "failure",
+    "expected": "two independent connections insert opposite edges concurrently: at most one commits; loser retries and receives cycle rejection",
+    "status": "planned"
+  },
+  {
+    "id": "OB-016-control",
+    "obligation": "OB-016",
+    "kind": "control",
+    "expected": "disjoint tenant writes both succeed; isolation downgrade rejected25001",
+    "status": "planned"
+  },
+  {
+    "id": "OB-016-replay",
+    "obligation": "OB-016",
+    "kind": "replay",
+    "expected": "Repeat the persisted action/read with the same scope and revision: no duplicate effects or changed result; stale revisions are rejected.",
+    "status": "planned"
+  },
+  {
+    "id": "OB-017-failure",
+    "obligation": "OB-017",
+    "kind": "failure",
+    "expected": "Volume\u2192Density\u2192Volume rejected with those IDs repeated at end; SCC/self-loop/missing reference fail; old active revision unchanged",
+    "status": "planned"
+  },
+  {
+    "id": "OB-017-control",
+    "obligation": "OB-017",
+    "kind": "control",
+    "expected": "acyclic diamond activates; equation-only reciprocal references accepted separately",
+    "status": "planned"
+  },
+  {
+    "id": "OB-017-replay",
+    "obligation": "OB-017",
+    "kind": "replay",
+    "expected": "Repeat the persisted action/read with the same scope and revision: no duplicate effects or changed result; stale revisions are rejected.",
+    "status": "planned"
+  },
+  {
+    "id": "OB-018-failure",
+    "obligation": "OB-018",
+    "kind": "failure",
+    "expected": "density=mass/volume associates all three concepts while prerequisite traversal receives zero implicit equation edges",
+    "status": "planned"
+  },
+  {
+    "id": "OB-018-control",
+    "obligation": "OB-018",
+    "kind": "control",
+    "expected": "explicit reviewed temporal edge remains traversable",
+    "status": "planned"
+  },
+  {
+    "id": "OB-018-replay",
+    "obligation": "OB-018",
+    "kind": "replay",
+    "expected": "Repeat the persisted action/read with the same scope and revision: no duplicate effects or changed result; stale revisions are rejected.",
+    "status": "planned"
+  },
+  {
+    "id": "OB-019-failure",
+    "obligation": "OB-019",
+    "kind": "failure",
+    "expected": "legacy cyclic tenant version is unavailable for diagnosis until reviewed replacement; full SCC report retains source IDs",
+    "status": "planned"
+  },
+  {
+    "id": "OB-019-control",
+    "obligation": "OB-019",
+    "kind": "control",
+    "expected": "valid tenant stays available; dry-run changes no rows",
+    "status": "planned"
+  },
+  {
+    "id": "OB-019-replay",
+    "obligation": "OB-019",
+    "kind": "replay",
+    "expected": "Repeat the persisted action/read with the same scope and revision: no duplicate effects or changed result; stale revisions are rejected.",
+    "status": "planned"
+  },
+  {
+    "id": "OB-020-failure",
+    "obligation": "OB-020",
+    "kind": "failure",
+    "expected": "no old value labelled current after committed correction; projection revision compared to authority revision",
+    "status": "planned"
+  },
+  {
+    "id": "OB-020-control",
+    "obligation": "OB-020",
+    "kind": "control",
+    "expected": "untouched class and learner remain stable",
+    "status": "planned"
+  },
+  {
+    "id": "OB-020-replay",
+    "obligation": "OB-020",
+    "kind": "replay",
+    "expected": "Repeat the persisted action/read with the same scope and revision: no duplicate effects or changed result; stale revisions are rejected.",
+    "status": "planned"
+  },
+  {
+    "id": "OB-021-failure",
+    "obligation": "OB-021",
+    "kind": "failure",
+    "expected": "foreign concept403; invalid own concept422; graph over10000 nodes or50000 edges422 GRAPH_LIMIT_EXCEEDED; no data committed",
+    "status": "planned"
+  },
+  {
+    "id": "OB-021-control",
+    "obligation": "OB-021",
+    "kind": "control",
+    "expected": "largest allowed valid synthetic batch accepted within benchmark budget",
+    "status": "planned"
+  },
+  {
+    "id": "OB-021-replay",
+    "obligation": "OB-021",
+    "kind": "replay",
+    "expected": "Repeat the persisted action/read with the same scope and revision: no duplicate effects or changed result; stale revisions are rejected.",
+    "status": "planned"
+  },
+  {
+    "id": "OB-022-failure",
+    "obligation": "OB-022",
+    "kind": "failure",
+    "expected": "qualifier rejects missing browser/export/concurrency children and stale source hashes; rollback disables new diagnosis without re-admitting cycles",
+    "status": "planned"
+  },
+  {
+    "id": "OB-022-control",
+    "obligation": "OB-022",
+    "kind": "control",
+    "expected": "complete current manifest accepted only in its recorded environment",
+    "status": "planned"
+  },
+  {
+    "id": "OB-022-replay",
+    "obligation": "OB-022",
+    "kind": "replay",
+    "expected": "Repeat the persisted action/read with the same scope and revision: no duplicate effects or changed result; stale revisions are rejected.",
+    "status": "planned"
+  },
+  {
+    "id": "OB-001-same-concept-two-criteria-one-independent-source",
+    "obligation": "OB-001",
+    "kind": "boundary",
+    "expected": "same-concept-two-criteria-one-independent-source: enforce FR-001 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert chemistry=1/1 and arithmetic=0/1 emits two scoped observations; one arithmetic failure is observed difficulty, not confirmed gap; preserve control: unmapped legacy criterion stays explicitly unmapped; unrelated learner unchanged",
+    "status": "planned"
+  },
+  {
+    "id": "OB-001-unknown-taxonomy-no-inferred-mapping",
+    "obligation": "OB-001",
+    "kind": "boundary",
+    "expected": "unknown-taxonomy-no-inferred-mapping: enforce FR-001 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert chemistry=1/1 and arithmetic=0/1 emits two scoped observations; one arithmetic failure is observed difficulty, not confirmed gap; preserve control: unmapped legacy criterion stays explicitly unmapped; unrelated learner unchanged",
+    "status": "planned"
+  },
+  {
+    "id": "OB-001-criterion-mapping-save-reload",
+    "obligation": "OB-001",
+    "kind": "boundary",
+    "expected": "criterion-mapping-save-reload: enforce FR-001 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert chemistry=1/1 and arithmetic=0/1 emits two scoped observations; one arithmetic failure is observed difficulty, not confirmed gap; preserve control: unmapped legacy criterion stays explicitly unmapped; unrelated learner unchanged",
+    "status": "planned"
+  },
+  {
+    "id": "OB-003-total-only-rejected",
+    "obligation": "OB-003",
+    "kind": "boundary",
+    "expected": "total-only-rejected: enforce FR-003 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert two 1-point criteria changed to total=1 without allocation rejected 422; allocated [1,0] yields exactly 0.5 everywhere; preserve control: unchanged second submission keeps its original revision",
+    "status": "planned"
+  },
+  {
+    "id": "OB-003-ticks20-scale100-and-quarter-point",
+    "obligation": "OB-003",
+    "kind": "boundary",
+    "expected": "ticks20-scale100-and-quarter-point: enforce FR-003 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert two 1-point criteria changed to total=1 without allocation rejected 422; allocated [1,0] yields exactly 0.5 everywhere; preserve control: unchanged second submission keeps its original revision",
+    "status": "planned"
+  },
+  {
+    "id": "OB-003-sql-versus-event-replay-source-inventory",
+    "obligation": "OB-003",
+    "kind": "boundary",
+    "expected": "sql-versus-event-replay-source-inventory: enforce FR-003 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert two 1-point criteria changed to total=1 without allocation rejected 422; allocated [1,0] yields exactly 0.5 everywhere; preserve control: unchanged second submission keeps its original revision",
+    "status": "planned"
+  },
+  {
+    "id": "OB-004-crash-before-commit",
+    "obligation": "OB-004",
+    "kind": "boundary",
+    "expected": "crash-before-commit: enforce FR-004 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert retraction through API and separate worker removes effective evidence; crash/retry produces one effective revision; preserve control: other tenant queued job completes",
+    "status": "planned"
+  },
+  {
+    "id": "OB-004-crash-after-commit-before-ack",
+    "obligation": "OB-004",
+    "kind": "boundary",
+    "expected": "crash-after-commit-before-ack: enforce FR-004 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert retraction through API and separate worker removes effective evidence; crash/retry produces one effective revision; preserve control: other tenant queued job completes",
+    "status": "planned"
+  },
+  {
+    "id": "OB-004-late-old-revision",
+    "obligation": "OB-004",
+    "kind": "boundary",
+    "expected": "late-old-revision: enforce FR-004 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert retraction through API and separate worker removes effective evidence; crash/retry produces one effective revision; preserve control: other tenant queued job completes",
+    "status": "planned"
+  },
+  {
+    "id": "OB-004-real-retraction-dispatch",
+    "obligation": "OB-004",
+    "kind": "boundary",
+    "expected": "real-retraction-dispatch: enforce FR-004 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert retraction through API and separate worker removes effective evidence; crash/retry produces one effective revision; preserve control: other tenant queued job completes",
+    "status": "planned"
+  },
+  {
+    "id": "OB-005-csv",
+    "obligation": "OB-005",
+    "kind": "boundary",
+    "expected": "csv: enforce FR-005 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert CSV/XLSX/PDF/DOCX jobs each finish and parsed visible values equal corrected criteria; stale artifact is denied; preserve control: unmodified learner row and literal-safe formula text preserved",
+    "status": "planned"
+  },
+  {
+    "id": "OB-005-xlsx",
+    "obligation": "OB-005",
+    "kind": "boundary",
+    "expected": "xlsx: enforce FR-005 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert CSV/XLSX/PDF/DOCX jobs each finish and parsed visible values equal corrected criteria; stale artifact is denied; preserve control: unmodified learner row and literal-safe formula text preserved",
+    "status": "planned"
+  },
+  {
+    "id": "OB-005-pdf",
+    "obligation": "OB-005",
+    "kind": "boundary",
+    "expected": "pdf: enforce FR-005 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert CSV/XLSX/PDF/DOCX jobs each finish and parsed visible values equal corrected criteria; stale artifact is denied; preserve control: unmodified learner row and literal-safe formula text preserved",
+    "status": "planned"
+  },
+  {
+    "id": "OB-005-docx",
+    "obligation": "OB-005",
+    "kind": "boundary",
+    "expected": "docx: enforce FR-005 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert CSV/XLSX/PDF/DOCX jobs each finish and parsed visible values equal corrected criteria; stale artifact is denied; preserve control: unmodified learner row and literal-safe formula text preserved",
+    "status": "planned"
+  },
+  {
+    "id": "OB-005-retract-after-enqueue",
+    "obligation": "OB-005",
+    "kind": "boundary",
+    "expected": "retract-after-enqueue: enforce FR-005 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert CSV/XLSX/PDF/DOCX jobs each finish and parsed visible values equal corrected criteria; stale artifact is denied; preserve control: unmodified learner row and literal-safe formula text preserved",
+    "status": "planned"
+  },
+  {
+    "id": "OB-005-correct-during-render",
+    "obligation": "OB-005",
+    "kind": "boundary",
+    "expected": "correct-during-render: enforce FR-005 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert CSV/XLSX/PDF/DOCX jobs each finish and parsed visible values equal corrected criteria; stale artifact is denied; preserve control: unmodified learner row and literal-safe formula text preserved",
+    "status": "planned"
+  },
+  {
+    "id": "OB-005-revoke-before-download",
+    "obligation": "OB-005",
+    "kind": "boundary",
+    "expected": "revoke-before-download: enforce FR-005 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert CSV/XLSX/PDF/DOCX jobs each finish and parsed visible values equal corrected criteria; stale artifact is denied; preserve control: unmodified learner row and literal-safe formula text preserved",
+    "status": "planned"
+  },
+  {
+    "id": "OB-006-generic-list",
+    "obligation": "OB-006",
+    "kind": "boundary",
+    "expected": "generic-list: enforce FR-006 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert unselected same-class learner cannot discover or submit a selected learner variant through generic APIs: 403 on direct access; preserve control: selected learner succeeds; foreign tenant receives 403",
+    "status": "planned"
+  },
+  {
+    "id": "OB-006-generic-detail",
+    "obligation": "OB-006",
+    "kind": "boundary",
+    "expected": "generic-detail: enforce FR-006 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert unselected same-class learner cannot discover or submit a selected learner variant through generic APIs: 403 on direct access; preserve control: selected learner succeeds; foreign tenant receives 403",
+    "status": "planned"
+  },
+  {
+    "id": "OB-006-draft",
+    "obligation": "OB-006",
+    "kind": "boundary",
+    "expected": "draft: enforce FR-006 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert unselected same-class learner cannot discover or submit a selected learner variant through generic APIs: 403 on direct access; preserve control: selected learner succeeds; foreign tenant receives 403",
+    "status": "planned"
+  },
+  {
+    "id": "OB-006-submit",
+    "obligation": "OB-006",
+    "kind": "boundary",
+    "expected": "submit: enforce FR-006 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert unselected same-class learner cannot discover or submit a selected learner variant through generic APIs: 403 on direct access; preserve control: selected learner succeeds; foreign tenant receives 403",
+    "status": "planned"
+  },
+  {
+    "id": "OB-006-poll",
+    "obligation": "OB-006",
+    "kind": "boundary",
+    "expected": "poll: enforce FR-006 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert unselected same-class learner cannot discover or submit a selected learner variant through generic APIs: 403 on direct access; preserve control: selected learner succeeds; foreign tenant receives 403",
+    "status": "planned"
+  },
+  {
+    "id": "OB-006-download",
+    "obligation": "OB-006",
+    "kind": "boundary",
+    "expected": "download: enforce FR-006 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert unselected same-class learner cannot discover or submit a selected learner variant through generic APIs: 403 on direct access; preserve control: selected learner succeeds; foreign tenant receives 403",
+    "status": "planned"
+  },
+  {
+    "id": "OB-006-foreign-tenant",
+    "obligation": "OB-006",
+    "kind": "boundary",
+    "expected": "foreign-tenant: enforce FR-006 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert unselected same-class learner cannot discover or submit a selected learner variant through generic APIs: 403 on direct access; preserve control: selected learner succeeds; foreign tenant receives 403",
+    "status": "planned"
+  },
+  {
+    "id": "OB-007-one-character-choice-A",
+    "obligation": "OB-007",
+    "kind": "boundary",
+    "expected": "one-character-choice-A: enforce FR-007 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert choice A submits successfully and scores against frozen key; unknown choice returns 422; preserve control: free response retains its own validation; key absent from learner JSON",
+    "status": "planned"
+  },
+  {
+    "id": "OB-007-invalid-choice",
+    "obligation": "OB-007",
+    "kind": "boundary",
+    "expected": "invalid-choice: enforce FR-007 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert choice A submits successfully and scores against frozen key; unknown choice returns 422; preserve control: free response retains its own validation; key absent from learner JSON",
+    "status": "planned"
+  },
+  {
+    "id": "OB-007-no-answer-key",
+    "obligation": "OB-007",
+    "kind": "boundary",
+    "expected": "no-answer-key: enforce FR-007 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert choice A submits successfully and scores against frozen key; unknown choice returns 422; preserve control: free response retains its own validation; key absent from learner JSON",
+    "status": "planned"
+  },
+  {
+    "id": "OB-007-free-response-sibling",
+    "obligation": "OB-007",
+    "kind": "boundary",
+    "expected": "free-response-sibling: enforce FR-007 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert choice A submits successfully and scores against frozen key; unknown choice returns 422; preserve control: free response retains its own validation; key absent from learner JSON",
+    "status": "planned"
+  },
+  {
+    "id": "OB-008-question-edited-after-publish",
+    "obligation": "OB-008",
+    "kind": "boundary",
+    "expected": "question-edited-after-publish: enforce FR-008 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert edit question and rubric after publish; first and later learners receive identical frozen version and scoring basis; preserve control: new publication uses the new versions",
+    "status": "planned"
+  },
+  {
+    "id": "OB-008-rubric-edited-after-publish",
+    "obligation": "OB-008",
+    "kind": "boundary",
+    "expected": "rubric-edited-after-publish: enforce FR-008 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert edit question and rubric after publish; first and later learners receive identical frozen version and scoring basis; preserve control: new publication uses the new versions",
+    "status": "planned"
+  },
+  {
+    "id": "OB-008-publish-races-edit",
+    "obligation": "OB-008",
+    "kind": "boundary",
+    "expected": "publish-races-edit: enforce FR-008 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert edit question and rubric after publish; first and later learners receive identical frozen version and scoring basis; preserve control: new publication uses the new versions",
+    "status": "planned"
+  },
+  {
+    "id": "OB-008-legacy-unrecoverable-snapshot",
+    "obligation": "OB-008",
+    "kind": "boundary",
+    "expected": "legacy-unrecoverable-snapshot: enforce FR-008 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert edit question and rubric after publish; first and later learners receive identical frozen version and scoring basis; preserve control: new publication uses the new versions",
+    "status": "planned"
+  },
+  {
+    "id": "OB-009-incidental-number",
+    "obligation": "OB-009",
+    "kind": "boundary",
+    "expected": "incidental-number: enforce FR-009 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert container 16g, product 160g scores product criterion 0/1 for expected16g; correct product16g earns1/1; preserve control: quoted worked example16g without an answer is insufficient",
+    "status": "planned"
+  },
+  {
+    "id": "OB-009-target-correct",
+    "obligation": "OB-009",
+    "kind": "boundary",
+    "expected": "target-correct: enforce FR-009 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert container 16g, product 160g scores product criterion 0/1 for expected16g; correct product16g earns1/1; preserve control: quoted worked example16g without an answer is insufficient",
+    "status": "planned"
+  },
+  {
+    "id": "OB-009-wrong-unit",
+    "obligation": "OB-009",
+    "kind": "boundary",
+    "expected": "wrong-unit: enforce FR-009 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert container 16g, product 160g scores product criterion 0/1 for expected16g; correct product16g earns1/1; preserve control: quoted worked example16g without an answer is insufficient",
+    "status": "planned"
+  },
+  {
+    "id": "OB-009-quoted-example",
+    "obligation": "OB-009",
+    "kind": "boundary",
+    "expected": "quoted-example: enforce FR-009 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert container 16g, product 160g scores product criterion 0/1 for expected16g; correct product16g earns1/1; preserve control: quoted worked example16g without an answer is insufficient",
+    "status": "planned"
+  },
+  {
+    "id": "OB-009-ambiguous-target",
+    "obligation": "OB-009",
+    "kind": "boundary",
+    "expected": "ambiguous-target: enforce FR-009 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert container 16g, product 160g scores product criterion 0/1 for expected16g; correct product16g earns1/1; preserve control: quoted worked example16g without an answer is insufficient",
+    "status": "planned"
+  },
+  {
+    "id": "OB-010-zero-score",
+    "obligation": "OB-010",
+    "kind": "boundary",
+    "expected": "zero-score: enforce FR-010 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert 0.5 \u00d7 32 = 160 is quoted on 0-point criterion; byte/codepoint conversion highlights exact text; preserve control: correct chemistry criterion remains1/1; absent quote is never fabricated",
+    "status": "planned"
+  },
+  {
+    "id": "OB-010-partial-score",
+    "obligation": "OB-010",
+    "kind": "boundary",
+    "expected": "partial-score: enforce FR-010 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert 0.5 \u00d7 32 = 160 is quoted on 0-point criterion; byte/codepoint conversion highlights exact text; preserve control: correct chemistry criterion remains1/1; absent quote is never fabricated",
+    "status": "planned"
+  },
+  {
+    "id": "OB-010-unicode-span",
+    "obligation": "OB-010",
+    "kind": "boundary",
+    "expected": "unicode-span: enforce FR-010 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert 0.5 \u00d7 32 = 160 is quoted on 0-point criterion; byte/codepoint conversion highlights exact text; preserve control: correct chemistry criterion remains1/1; absent quote is never fabricated",
+    "status": "planned"
+  },
+  {
+    "id": "OB-010-missing-span-review",
+    "obligation": "OB-010",
+    "kind": "boundary",
+    "expected": "missing-span-review: enforce FR-010 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert 0.5 \u00d7 32 = 160 is quoted on 0-point criterion; byte/codepoint conversion highlights exact text; preserve control: correct chemistry criterion remains1/1; absent quote is never fabricated",
+    "status": "planned"
+  },
+  {
+    "id": "OB-011-approve-only-fallback-excluded",
+    "obligation": "OB-011",
+    "kind": "boundary",
+    "expected": "approve-only-fallback-excluded: enforce FR-011 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert fallback excluded before full human regrade, included exactly once after valid criterion regrade in both consumers; preserve control: mere approval of unchanged fallback remains excluded",
+    "status": "planned"
+  },
+  {
+    "id": "OB-011-full-human-replacement-included",
+    "obligation": "OB-011",
+    "kind": "boundary",
+    "expected": "full-human-replacement-included: enforce FR-011 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert fallback excluded before full human regrade, included exactly once after valid criterion regrade in both consumers; preserve control: mere approval of unchanged fallback remains excluded",
+    "status": "planned"
+  },
+  {
+    "id": "OB-011-incomplete-human-replacement-excluded",
+    "obligation": "OB-011",
+    "kind": "boundary",
+    "expected": "incomplete-human-replacement-excluded: enforce FR-011 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert fallback excluded before full human regrade, included exactly once after valid criterion regrade in both consumers; preserve control: mere approval of unchanged fallback remains excluded",
+    "status": "planned"
+  },
+  {
+    "id": "OB-012-five-fail-five-success",
+    "obligation": "OB-012",
+    "kind": "boundary",
+    "expected": "five-fail-five-success: enforce FR-012 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert five failures followed by five comparable reviewed full successes yields RECOVERED, no active deficit; old failures remain audit-visible; preserve control: mixed or incomparable observations do not imply recovery",
+    "status": "planned"
+  },
+  {
+    "id": "OB-012-incomparable-success",
+    "obligation": "OB-012",
+    "kind": "boundary",
+    "expected": "incomparable-success: enforce FR-012 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert five failures followed by five comparable reviewed full successes yields RECOVERED, no active deficit; old failures remain audit-visible; preserve control: mixed or incomparable observations do not imply recovery",
+    "status": "planned"
+  },
+  {
+    "id": "OB-012-revoked-success",
+    "obligation": "OB-012",
+    "kind": "boundary",
+    "expected": "revoked-success: enforce FR-012 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert five failures followed by five comparable reviewed full successes yields RECOVERED, no active deficit; old failures remain audit-visible; preserve control: mixed or incomparable observations do not imply recovery",
+    "status": "planned"
+  },
+  {
+    "id": "OB-012-equal-timestamp-stable-order",
+    "obligation": "OB-012",
+    "kind": "boundary",
+    "expected": "equal-timestamp-stable-order: enforce FR-012 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert five failures followed by five comparable reviewed full successes yields RECOVERED, no active deficit; old failures remain audit-visible; preserve control: mixed or incomparable observations do not imply recovery",
+    "status": "planned"
+  },
+  {
+    "id": "OB-013-revoked-before-display",
+    "obligation": "OB-013",
+    "kind": "boundary",
+    "expected": "revoked-before-display: enforce FR-013 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert revoke source then select old candidate:409 CANDIDATE_STALE; fresh diagnosis excludes it; preserve control: unrelated active candidate remains actionable",
+    "status": "planned"
+  },
+  {
+    "id": "OB-013-revoked-after-display-before-click",
+    "obligation": "OB-013",
+    "kind": "boundary",
+    "expected": "revoked-after-display-before-click: enforce FR-013 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert revoke source then select old candidate:409 CANDIDATE_STALE; fresh diagnosis excludes it; preserve control: unrelated active candidate remains actionable",
+    "status": "planned"
+  },
+  {
+    "id": "OB-013-revoke-races-apply",
+    "obligation": "OB-013",
+    "kind": "boundary",
+    "expected": "revoke-races-apply: enforce FR-013 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert revoke source then select old candidate:409 CANDIDATE_STALE; fresh diagnosis excludes it; preserve control: unrelated active candidate remains actionable",
+    "status": "planned"
+  },
+  {
+    "id": "OB-014-start-minus1ms",
+    "obligation": "OB-014",
+    "kind": "boundary",
+    "expected": "start-minus1ms: enforce FR-014 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert at start-1ms no question disclosure and submission409; at start allowed; at effective deadline submission409; preserve control: allowed accommodation is frozen in attempt; client clock irrelevant",
+    "status": "planned"
+  },
+  {
+    "id": "OB-014-at-start",
+    "obligation": "OB-014",
+    "kind": "boundary",
+    "expected": "at-start: enforce FR-014 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert at start-1ms no question disclosure and submission409; at start allowed; at effective deadline submission409; preserve control: allowed accommodation is frozen in attempt; client clock irrelevant",
+    "status": "planned"
+  },
+  {
+    "id": "OB-014-deadline-minus1ms",
+    "obligation": "OB-014",
+    "kind": "boundary",
+    "expected": "deadline-minus1ms: enforce FR-014 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert at start-1ms no question disclosure and submission409; at start allowed; at effective deadline submission409; preserve control: allowed accommodation is frozen in attempt; client clock irrelevant",
+    "status": "planned"
+  },
+  {
+    "id": "OB-014-at-deadline",
+    "obligation": "OB-014",
+    "kind": "boundary",
+    "expected": "at-deadline: enforce FR-014 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert at start-1ms no question disclosure and submission409; at start allowed; at effective deadline submission409; preserve control: allowed accommodation is frozen in attempt; client clock irrelevant",
+    "status": "planned"
+  },
+  {
+    "id": "OB-014-duration-before-end",
+    "obligation": "OB-014",
+    "kind": "boundary",
+    "expected": "duration-before-end: enforce FR-014 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert at start-1ms no question disclosure and submission409; at start allowed; at effective deadline submission409; preserve control: allowed accommodation is frozen in attempt; client clock irrelevant",
+    "status": "planned"
+  },
+  {
+    "id": "OB-014-end-before-duration",
+    "obligation": "OB-014",
+    "kind": "boundary",
+    "expected": "end-before-duration: enforce FR-014 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert at start-1ms no question disclosure and submission409; at start allowed; at effective deadline submission409; preserve control: allowed accommodation is frozen in attempt; client clock irrelevant",
+    "status": "planned"
+  },
+  {
+    "id": "OB-014-accepted-retry-after-end",
+    "obligation": "OB-014",
+    "kind": "boundary",
+    "expected": "accepted-retry-after-end: enforce FR-014 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert at start-1ms no question disclosure and submission409; at start allowed; at effective deadline submission409; preserve control: allowed accommodation is frozen in attempt; client clock irrelevant",
+    "status": "planned"
+  },
+  {
+    "id": "OB-014-repeat-start-no-extension",
+    "obligation": "OB-014",
+    "kind": "boundary",
+    "expected": "repeat-start-no-extension: enforce FR-014 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert at start-1ms no question disclosure and submission409; at start allowed; at effective deadline submission409; preserve control: allowed accommodation is frozen in attempt; client clock irrelevant",
+    "status": "planned"
+  },
+  {
+    "id": "OB-015-self-edge",
+    "obligation": "OB-015",
+    "kind": "boundary",
+    "expected": "self-edge: enforce FR-015 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert A\u2192B then B\u2192A rejects23514 with CURRICULUM_CYCLE_DETECTED; update and multirow equivalents rollback atomically; preserve control: valid diamond and same IDs in another tenant allowed",
+    "status": "planned"
+  },
+  {
+    "id": "OB-015-two-cycle",
+    "obligation": "OB-015",
+    "kind": "boundary",
+    "expected": "two-cycle: enforce FR-015 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert A\u2192B then B\u2192A rejects23514 with CURRICULUM_CYCLE_DETECTED; update and multirow equivalents rollback atomically; preserve control: valid diamond and same IDs in another tenant allowed",
+    "status": "planned"
+  },
+  {
+    "id": "OB-015-long-cycle",
+    "obligation": "OB-015",
+    "kind": "boundary",
+    "expected": "long-cycle: enforce FR-015 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert A\u2192B then B\u2192A rejects23514 with CURRICULUM_CYCLE_DETECTED; update and multirow equivalents rollback atomically; preserve control: valid diamond and same IDs in another tenant allowed",
+    "status": "planned"
+  },
+  {
+    "id": "OB-015-update",
+    "obligation": "OB-015",
+    "kind": "boundary",
+    "expected": "update: enforce FR-015 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert A\u2192B then B\u2192A rejects23514 with CURRICULUM_CYCLE_DETECTED; update and multirow equivalents rollback atomically; preserve control: valid diamond and same IDs in another tenant allowed",
+    "status": "planned"
+  },
+  {
+    "id": "OB-015-multirow",
+    "obligation": "OB-015",
+    "kind": "boundary",
+    "expected": "multirow: enforce FR-015 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert A\u2192B then B\u2192A rejects23514 with CURRICULUM_CYCLE_DETECTED; update and multirow equivalents rollback atomically; preserve control: valid diamond and same IDs in another tenant allowed",
+    "status": "planned"
+  },
+  {
+    "id": "OB-015-valid-diamond",
+    "obligation": "OB-015",
+    "kind": "boundary",
+    "expected": "valid-diamond: enforce FR-015 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert A\u2192B then B\u2192A rejects23514 with CURRICULUM_CYCLE_DETECTED; update and multirow equivalents rollback atomically; preserve control: valid diamond and same IDs in another tenant allowed",
+    "status": "planned"
+  },
+  {
+    "id": "OB-015-rls-runtime-role",
+    "obligation": "OB-015",
+    "kind": "boundary",
+    "expected": "rls-runtime-role: enforce FR-015 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert A\u2192B then B\u2192A rejects23514 with CURRICULUM_CYCLE_DETECTED; update and multirow equivalents rollback atomically; preserve control: valid diamond and same IDs in another tenant allowed",
+    "status": "planned"
+  },
+  {
+    "id": "OB-016-two-concurrent-edges",
+    "obligation": "OB-016",
+    "kind": "boundary",
+    "expected": "two-concurrent-edges: enforce FR-016 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert two independent connections insert opposite edges concurrently: at most one commits; loser retries and receives cycle rejection; preserve control: disjoint tenant writes both succeed; isolation downgrade rejected25001",
+    "status": "planned"
+  },
+  {
+    "id": "OB-016-three-concurrent-edges",
+    "obligation": "OB-016",
+    "kind": "boundary",
+    "expected": "three-concurrent-edges: enforce FR-016 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert two independent connections insert opposite edges concurrently: at most one commits; loser retries and receives cycle rejection; preserve control: disjoint tenant writes both succeed; isolation downgrade rejected25001",
+    "status": "planned"
+  },
+  {
+    "id": "OB-016-concurrent-update",
+    "obligation": "OB-016",
+    "kind": "boundary",
+    "expected": "concurrent-update: enforce FR-016 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert two independent connections insert opposite edges concurrently: at most one commits; loser retries and receives cycle rejection; preserve control: disjoint tenant writes both succeed; isolation downgrade rejected25001",
+    "status": "planned"
+  },
+  {
+    "id": "OB-016-read-committed-denied",
+    "obligation": "OB-016",
+    "kind": "boundary",
+    "expected": "read-committed-denied: enforce FR-016 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert two independent connections insert opposite edges concurrently: at most one commits; loser retries and receives cycle rejection; preserve control: disjoint tenant writes both succeed; isolation downgrade rejected25001",
+    "status": "planned"
+  },
+  {
+    "id": "OB-016-repeatable-read-denied",
+    "obligation": "OB-016",
+    "kind": "boundary",
+    "expected": "repeatable-read-denied: enforce FR-016 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert two independent connections insert opposite edges concurrently: at most one commits; loser retries and receives cycle rejection; preserve control: disjoint tenant writes both succeed; isolation downgrade rejected25001",
+    "status": "planned"
+  },
+  {
+    "id": "OB-016-retry-exhaustion",
+    "obligation": "OB-016",
+    "kind": "boundary",
+    "expected": "retry-exhaustion: enforce FR-016 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert two independent connections insert opposite edges concurrently: at most one commits; loser retries and receives cycle rejection; preserve control: disjoint tenant writes both succeed; isolation downgrade rejected25001",
+    "status": "planned"
+  },
+  {
+    "id": "OB-016-disjoint-tenants",
+    "obligation": "OB-016",
+    "kind": "boundary",
+    "expected": "disjoint-tenants: enforce FR-016 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert two independent connections insert opposite edges concurrently: at most one commits; loser retries and receives cycle rejection; preserve control: disjoint tenant writes both succeed; isolation downgrade rejected25001",
+    "status": "planned"
+  },
+  {
+    "id": "OB-017-self-scc",
+    "obligation": "OB-017",
+    "kind": "boundary",
+    "expected": "self-scc: enforce FR-017 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert Volume\u2192Density\u2192Volume rejected with those IDs repeated at end; SCC/self-loop/missing reference fail; old active revision unchanged; preserve control: acyclic diamond activates; equation-only reciprocal references accepted separately",
+    "status": "planned"
+  },
+  {
+    "id": "OB-017-multi-scc",
+    "obligation": "OB-017",
+    "kind": "boundary",
+    "expected": "multi-scc: enforce FR-017 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert Volume\u2192Density\u2192Volume rejected with those IDs repeated at end; SCC/self-loop/missing reference fail; old active revision unchanged; preserve control: acyclic diamond activates; equation-only reciprocal references accepted separately",
+    "status": "planned"
+  },
+  {
+    "id": "OB-017-exact-real-chain",
+    "obligation": "OB-017",
+    "kind": "boundary",
+    "expected": "exact-real-chain: enforce FR-017 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert Volume\u2192Density\u2192Volume rejected with those IDs repeated at end; SCC/self-loop/missing reference fail; old active revision unchanged; preserve control: acyclic diamond activates; equation-only reciprocal references accepted separately",
+    "status": "planned"
+  },
+  {
+    "id": "OB-017-missing-ref",
+    "obligation": "OB-017",
+    "kind": "boundary",
+    "expected": "missing-ref: enforce FR-017 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert Volume\u2192Density\u2192Volume rejected with those IDs repeated at end; SCC/self-loop/missing reference fail; old active revision unchanged; preserve control: acyclic diamond activates; equation-only reciprocal references accepted separately",
+    "status": "planned"
+  },
+  {
+    "id": "OB-017-merge-creates-cycle",
+    "obligation": "OB-017",
+    "kind": "boundary",
+    "expected": "merge-creates-cycle: enforce FR-017 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert Volume\u2192Density\u2192Volume rejected with those IDs repeated at end; SCC/self-loop/missing reference fail; old active revision unchanged; preserve control: acyclic diamond activates; equation-only reciprocal references accepted separately",
+    "status": "planned"
+  },
+  {
+    "id": "OB-017-long-chain-no-recursion",
+    "obligation": "OB-017",
+    "kind": "boundary",
+    "expected": "long-chain-no-recursion: enforce FR-017 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert Volume\u2192Density\u2192Volume rejected with those IDs repeated at end; SCC/self-loop/missing reference fail; old active revision unchanged; preserve control: acyclic diamond activates; equation-only reciprocal references accepted separately",
+    "status": "planned"
+  },
+  {
+    "id": "OB-017-batch-atomicity",
+    "obligation": "OB-017",
+    "kind": "boundary",
+    "expected": "batch-atomicity: enforce FR-017 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert Volume\u2192Density\u2192Volume rejected with those IDs repeated at end; SCC/self-loop/missing reference fail; old active revision unchanged; preserve control: acyclic diamond activates; equation-only reciprocal references accepted separately",
+    "status": "planned"
+  },
+  {
+    "id": "OB-017-direction-adapter",
+    "obligation": "OB-017",
+    "kind": "boundary",
+    "expected": "direction-adapter: enforce FR-017 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert Volume\u2192Density\u2192Volume rejected with those IDs repeated at end; SCC/self-loop/missing reference fail; old active revision unchanged; preserve control: acyclic diamond activates; equation-only reciprocal references accepted separately",
+    "status": "planned"
+  },
+  {
+    "id": "OB-018-reciprocal-equation-valid",
+    "obligation": "OB-018",
+    "kind": "boundary",
+    "expected": "reciprocal-equation-valid: enforce FR-018 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert density=mass/volume associates all three concepts while prerequisite traversal receives zero implicit equation edges; preserve control: explicit reviewed temporal edge remains traversable",
+    "status": "planned"
+  },
+  {
+    "id": "OB-018-reciprocal-prerequisite-invalid",
+    "obligation": "OB-018",
+    "kind": "boundary",
+    "expected": "reciprocal-prerequisite-invalid: enforce FR-018 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert density=mass/volume associates all three concepts while prerequisite traversal receives zero implicit equation edges; preserve control: explicit reviewed temporal edge remains traversable",
+    "status": "planned"
+  },
+  {
+    "id": "OB-018-equation-excluded-from-diagnosis",
+    "obligation": "OB-018",
+    "kind": "boundary",
+    "expected": "equation-excluded-from-diagnosis: enforce FR-018 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert density=mass/volume associates all three concepts while prerequisite traversal receives zero implicit equation edges; preserve control: explicit reviewed temporal edge remains traversable",
+    "status": "planned"
+  },
+  {
+    "id": "OB-019-dry-run-no-write",
+    "obligation": "OB-019",
+    "kind": "boundary",
+    "expected": "dry-run-no-write: enforce FR-019 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert legacy cyclic tenant version is unavailable for diagnosis until reviewed replacement; full SCC report retains source IDs; preserve control: valid tenant stays available; dry-run changes no rows",
+    "status": "planned"
+  },
+  {
+    "id": "OB-019-legacy-cycle-quarantine",
+    "obligation": "OB-019",
+    "kind": "boundary",
+    "expected": "legacy-cycle-quarantine: enforce FR-019 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert legacy cyclic tenant version is unavailable for diagnosis until reviewed replacement; full SCC report retains source IDs; preserve control: valid tenant stays available; dry-run changes no rows",
+    "status": "planned"
+  },
+  {
+    "id": "OB-019-reviewed-repair",
+    "obligation": "OB-019",
+    "kind": "boundary",
+    "expected": "reviewed-repair: enforce FR-019 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert legacy cyclic tenant version is unavailable for diagnosis until reviewed replacement; full SCC report retains source IDs; preserve control: valid tenant stays available; dry-run changes no rows",
+    "status": "planned"
+  },
+  {
+    "id": "OB-019-valid-tenant-control",
+    "obligation": "OB-019",
+    "kind": "boundary",
+    "expected": "valid-tenant-control: enforce FR-019 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert legacy cyclic tenant version is unavailable for diagnosis until reviewed replacement; full SCC report retains source IDs; preserve control: valid tenant stays available; dry-run changes no rows",
+    "status": "planned"
+  },
+  {
+    "id": "OB-019-migration-write-fence",
+    "obligation": "OB-019",
+    "kind": "boundary",
+    "expected": "migration-write-fence: enforce FR-019 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert legacy cyclic tenant version is unavailable for diagnosis until reviewed replacement; full SCC report retains source IDs; preserve control: valid tenant stays available; dry-run changes no rows",
+    "status": "planned"
+  },
+  {
+    "id": "OB-020-teacher",
+    "obligation": "OB-020",
+    "kind": "boundary",
+    "expected": "teacher: enforce FR-020 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert no old value labelled current after committed correction; projection revision compared to authority revision; preserve control: untouched class and learner remain stable",
+    "status": "planned"
+  },
+  {
+    "id": "OB-020-learner",
+    "obligation": "OB-020",
+    "kind": "boundary",
+    "expected": "learner: enforce FR-020 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert no old value labelled current after committed correction; projection revision compared to authority revision; preserve control: untouched class and learner remain stable",
+    "status": "planned"
+  },
+  {
+    "id": "OB-020-diagnostic",
+    "obligation": "OB-020",
+    "kind": "boundary",
+    "expected": "diagnostic: enforce FR-020 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert no old value labelled current after committed correction; projection revision compared to authority revision; preserve control: untouched class and learner remain stable",
+    "status": "planned"
+  },
+  {
+    "id": "OB-020-aggregate",
+    "obligation": "OB-020",
+    "kind": "boundary",
+    "expected": "aggregate: enforce FR-020 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert no old value labelled current after committed correction; projection revision compared to authority revision; preserve control: untouched class and learner remain stable",
+    "status": "planned"
+  },
+  {
+    "id": "OB-020-export",
+    "obligation": "OB-020",
+    "kind": "boundary",
+    "expected": "export: enforce FR-020 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert no old value labelled current after committed correction; projection revision compared to authority revision; preserve control: untouched class and learner remain stable",
+    "status": "planned"
+  },
+  {
+    "id": "OB-020-101-row-pagination",
+    "obligation": "OB-020",
+    "kind": "boundary",
+    "expected": "101-row-pagination: enforce FR-020 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert no old value labelled current after committed correction; projection revision compared to authority revision; preserve control: untouched class and learner remain stable",
+    "status": "planned"
+  },
+  {
+    "id": "OB-020-context-switch",
+    "obligation": "OB-020",
+    "kind": "boundary",
+    "expected": "context-switch: enforce FR-020 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert no old value labelled current after committed correction; projection revision compared to authority revision; preserve control: untouched class and learner remain stable",
+    "status": "planned"
+  },
+  {
+    "id": "OB-021-foreign-concept",
+    "obligation": "OB-021",
+    "kind": "boundary",
+    "expected": "foreign-concept: enforce FR-021 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert foreign concept403; invalid own concept422; graph over10000 nodes or50000 edges422 GRAPH_LIMIT_EXCEEDED; no data committed; preserve control: largest allowed valid synthetic batch accepted within benchmark budget",
+    "status": "planned"
+  },
+  {
+    "id": "OB-021-unknown-concept",
+    "obligation": "OB-021",
+    "kind": "boundary",
+    "expected": "unknown-concept: enforce FR-021 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert foreign concept403; invalid own concept422; graph over10000 nodes or50000 edges422 GRAPH_LIMIT_EXCEEDED; no data committed; preserve control: largest allowed valid synthetic batch accepted within benchmark budget",
+    "status": "planned"
+  },
+  {
+    "id": "OB-021-injection",
+    "obligation": "OB-021",
+    "kind": "boundary",
+    "expected": "injection: enforce FR-021 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert foreign concept403; invalid own concept422; graph over10000 nodes or50000 edges422 GRAPH_LIMIT_EXCEEDED; no data committed; preserve control: largest allowed valid synthetic batch accepted within benchmark budget",
+    "status": "planned"
+  },
+  {
+    "id": "OB-021-at-node-edge-limit",
+    "obligation": "OB-021",
+    "kind": "boundary",
+    "expected": "at-node-edge-limit: enforce FR-021 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert foreign concept403; invalid own concept422; graph over10000 nodes or50000 edges422 GRAPH_LIMIT_EXCEEDED; no data committed; preserve control: largest allowed valid synthetic batch accepted within benchmark budget",
+    "status": "planned"
+  },
+  {
+    "id": "OB-021-over-node-edge-limit",
+    "obligation": "OB-021",
+    "kind": "boundary",
+    "expected": "over-node-edge-limit: enforce FR-021 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert foreign concept403; invalid own concept422; graph over10000 nodes or50000 edges422 GRAPH_LIMIT_EXCEEDED; no data committed; preserve control: largest allowed valid synthetic batch accepted within benchmark budget",
+    "status": "planned"
+  },
+  {
+    "id": "OB-022-missing-child",
+    "obligation": "OB-022",
+    "kind": "boundary",
+    "expected": "missing-child: enforce FR-022 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert qualifier rejects missing browser/export/concurrency children and stale source hashes; rollback disables new diagnosis without re-admitting cycles; preserve control: complete current manifest accepted only in its recorded environment",
+    "status": "planned"
+  },
+  {
+    "id": "OB-022-stale-hash",
+    "obligation": "OB-022",
+    "kind": "boundary",
+    "expected": "stale-hash: enforce FR-022 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert qualifier rejects missing browser/export/concurrency children and stale source hashes; rollback disables new diagnosis without re-admitting cycles; preserve control: complete current manifest accepted only in its recorded environment",
+    "status": "planned"
+  },
+  {
+    "id": "OB-022-mock-only-browser",
+    "obligation": "OB-022",
+    "kind": "boundary",
+    "expected": "mock-only-browser: enforce FR-022 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert qualifier rejects missing browser/export/concurrency children and stale source hashes; rollback disables new diagnosis without re-admitting cycles; preserve control: complete current manifest accepted only in its recorded environment",
+    "status": "planned"
+  },
+  {
+    "id": "OB-022-migration-forward",
+    "obligation": "OB-022",
+    "kind": "boundary",
+    "expected": "migration-forward: enforce FR-022 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert qualifier rejects missing browser/export/concurrency children and stale source hashes; rollback disables new diagnosis without re-admitting cycles; preserve control: complete current manifest accepted only in its recorded environment",
+    "status": "planned"
+  },
+  {
+    "id": "OB-022-rollback-pending-worker",
+    "obligation": "OB-022",
+    "kind": "boundary",
+    "expected": "rollback-pending-worker: enforce FR-022 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert qualifier rejects missing browser/export/concurrency children and stale source hashes; rollback disables new diagnosis without re-admitting cycles; preserve control: complete current manifest accepted only in its recorded environment",
+    "status": "planned"
+  },
+  {
+    "id": "OB-022-rollback-open-attempt",
+    "obligation": "OB-022",
+    "kind": "boundary",
+    "expected": "rollback-open-attempt: enforce FR-022 and the corresponding C1\u2013C6 boundary in contracts/interfaces.md; assert qualifier rejects missing browser/export/concurrency children and stale source hashes; rollback disables new diagnosis without re-admitting cycles; preserve control: complete current manifest accepted only in its recorded environment",
+    "status": "planned"
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "schema_version": "competitive-synthetic-browser-receipt-v1",
+  "dataset_origin": "SYNTHETIC",
+  "actor_kind": "AI",
+  "actor_id": "synthetic-browser-operator",
+  "steps": ["load", "interact", "assert-render"],
+  "observed": {"rendered": true, "console_errors": 0}
+}

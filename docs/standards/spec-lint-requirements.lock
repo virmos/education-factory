@@ -1,0 +1,11 @@
+# Pinned runtime dependencies for the external spec-lint engine bundle.
+#
+# The engine executes JSON Schema Draft 2020-12 validation (jsonschema) and
+# parses canonical YAML (PyYAML). Version pinning is mandatory; hash pinning is
+# a remaining W08/OP-02 CI-provisioning gate, not a substitute for review.
+jsonschema==4.26.0
+attrs==26.1.0
+referencing==0.37.0
+rpds-py==2026.6.3
+jsonschema-specifications==2025.9.1
+PyYAML==6.0.2

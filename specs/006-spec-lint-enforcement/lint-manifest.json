@@ -1,0 +1,198 @@
+{
+  "schema": "spec-lint-manifest/v1",
+  "consumers": {
+    "required": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C08",
+      "C09"
+    ],
+    "instances": {
+      "C01": {
+        "entrypoint": "scripts/lint_spec.py CLI",
+        "writer": "external cli/report",
+        "artifact": "local-lint-report",
+        "independent": true
+      },
+      "C02": {
+        "entrypoint": "source intake/review",
+        "writer": "source inventory provider proposed",
+        "artifact": "reviewed-intake",
+        "independent": true
+      },
+      "C03": {
+        "entrypoint": "spec/pack validation",
+        "writer": "graph/parity",
+        "artifact": "artifact-parity-report",
+        "independent": true
+      },
+      "C04": {
+        "entrypoint": "task handoff",
+        "writer": "graph/structural",
+        "artifact": "binding-diagnostics",
+        "independent": true
+      },
+      "C05": {
+        "entrypoint": "registry/changed-since",
+        "writer": "subject selector proposed",
+        "artifact": "selection-report",
+        "independent": true
+      },
+      "C06": {
+        "entrypoint": "admission receipt",
+        "writer": "read-only provider proposed",
+        "artifact": "admission-report",
+        "independent": true
+      },
+      "C07": {
+        "entrypoint": "Spec Kit stage action",
+        "writer": "workflow gate proposed",
+        "artifact": "transition-report",
+        "independent": true
+      },
+      "C08": {
+        "entrypoint": "GitHub Actions job",
+        "writer": "bundle installer/CLI",
+        "artifact": "ci-artifact",
+        "independent": true
+      },
+      "C09": {
+        "entrypoint": "docs/rule inventory",
+        "writer": "coverage projection proposed",
+        "artifact": "coverage-report",
+        "independent": true
+      }
+    }
+  },
+  "fields": [
+    {
+      "id": "transitionEligible",
+      "representations": [
+        {
+          "kind": "stored",
+          "type": "boolean",
+          "units": "dimensionless",
+          "mutability": "read-only",
+          "postBack": false
+        },
+        {
+          "kind": "displayed",
+          "type": "boolean",
+          "units": "dimensionless",
+          "mutability": "read-only-display",
+          "postBack": false,
+          "errorOracle": "exact stage and blocking diagnostic in JSON/text"
+        }
+      ]
+    }
+  ],
+  "failureLenses": [
+    {
+      "id": "transport",
+      "applicable": true,
+      "rationale": "Raw file/schema/CLI boundary",
+      "reviewer": "planning author; independent review remains pending and is not asserted by this string",
+      "obligations": [
+        "OB-001",
+        "OB-002",
+        "OB-037",
+        "OB-042",
+        "OB-054",
+        "OB-055",
+        "OB-056",
+        "OB-057"
+      ]
+    },
+    {
+      "id": "temporal",
+      "applicable": true,
+      "rationale": "Receipt/review window and invalidation",
+      "reviewer": "planning author; independent review remains pending and is not asserted by this string",
+      "obligations": [
+        "OB-032",
+        "OB-033",
+        "OB-034",
+        "OB-035",
+        "OB-050",
+        "OB-051",
+        "OB-058"
+      ]
+    },
+    {
+      "id": "cascade",
+      "applicable": true,
+      "rationale": "Source removal invalidates dependent graph",
+      "reviewer": "planning author; independent review remains pending and is not asserted by this string",
+      "obligations": [
+        "OB-004",
+        "OB-005"
+      ]
+    },
+    {
+      "id": "query",
+      "applicable": true,
+      "rationale": "Registry and reverse selection completeness",
+      "reviewer": "planning author; independent review remains pending and is not asserted by this string",
+      "obligations": [
+        "OB-024",
+        "OB-025",
+        "OB-046",
+        "OB-047"
+      ]
+    },
+    {
+      "id": "async",
+      "applicable": true,
+      "rationale": "Provider deadline and run/context ownership",
+      "reviewer": "planning author; independent review remains pending and is not asserted by this string",
+      "obligations": [
+        "OB-034",
+        "OB-035",
+        "OB-036",
+        "OB-050",
+        "OB-051",
+        "OB-052",
+        "OB-053"
+      ]
+    }
+  ],
+  "sourceConservation": {
+    "clauseIds": [
+      "CL-001",
+      "CL-002",
+      "CL-003",
+      "CL-004",
+      "CL-005",
+      "CL-006",
+      "CL-007",
+      "CL-008",
+      "CL-009",
+      "CL-010",
+      "CL-011",
+      "CL-012",
+      "CL-013",
+      "CL-014",
+      "CL-015",
+      "CL-016",
+      "CL-017",
+      "CL-018",
+      "CL-019",
+      "CL-020",
+      "CL-021",
+      "CL-022",
+      "CL-023",
+      "CL-024",
+      "CL-025",
+      "CL-026"
+    ],
+    "digests": {
+      "specs/006-spec-lint-enforcement/evidence/review.md": "1646788ace78d11cf5e4e9da76e0122a99a764f85599224c8be1997bc588ee82",
+      "specs/006-spec-lint-enforcement/evidence/review-probe-summary.json": "979305265a64a1d9e1f2346698fd3ece28320e26078d0bdc5c05923824e70c39"
+    }
+  }
+}

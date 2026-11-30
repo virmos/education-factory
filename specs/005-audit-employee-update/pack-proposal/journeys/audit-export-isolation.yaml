@@ -1,0 +1,20 @@
+{
+  "schema": "reasonix-human-journey/v1",
+  "id": "audit-export-isolation",
+  "feature": "audit-employee-update",
+  "actor": "authorized HRA auditor",
+  "goal": "Export employee list in Audit and verify cells reflect audit overrides",
+  "steps": [
+    "Click employee export in Audit and HRE; then execute each independent Audit report download, report-items/subjects and HRA history/filter-options consumer against the same fixture."
+  ],
+  "checkpoints": [
+    "Every independent obligation and variant has its own exact result; sharing setup never permits skipped assertions.",
+    "Immediate and fresh consumer values match fixture expectations; nearest controls and cleanup verified."
+  ],
+  "consumers": [
+    "audit-report-export",
+    "downstream-audit-reports",
+    "audit-employee-management-ui"
+  ],
+  "status": "draft"
+}

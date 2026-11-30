@@ -1,0 +1,69 @@
+{
+  "policy_version": "pre-policy-v1",
+  "weights": {
+    "misconception_resolution": 35,
+    "cognitive_load_fit": 30,
+    "time_feasibility": 20,
+    "active_engagement": 15
+  },
+  "catalog": {
+    "A": {
+      "strategy": "FIVE_E_LAB_POE",
+      "framework": "FIVE_E",
+      "minimum_minutes": 35,
+      "transition_minutes": 3,
+      "engagement": 4,
+      "structure": "NUMBERED_HEADS_TOGETHER"
+    },
+    "B": {
+      "strategy": "FIVE_E_DEMO_POE",
+      "framework": "FIVE_E",
+      "minimum_minutes": 30,
+      "transition_minutes": 2,
+      "engagement": 2,
+      "structure": "THINK_PAIR_SHARE"
+    },
+    "C": {
+      "strategy": "FIVE_E_SIM_POE",
+      "framework": "FIVE_E",
+      "minimum_minutes": 30,
+      "transition_minutes": 2,
+      "engagement": 2,
+      "structure": "THINK_PAIR_SHARE"
+    },
+    "D": {
+      "strategy": "GUIDED_WORKED_DUAL",
+      "framework": "GAGNE",
+      "minimum_minutes": 25,
+      "transition_minutes": 2,
+      "engagement": 3,
+      "structure": "THINK_PAIR_SHARE"
+    },
+    "E": {
+      "strategy": "EXPLICIT_RETRIEVAL",
+      "framework": "GAGNE",
+      "minimum_minutes": 24,
+      "transition_minutes": 1,
+      "engagement": 3,
+      "structure": "SOLO_RETRIEVAL"
+    },
+    "F": {
+      "strategy": "JIGSAW_TRANSFER",
+      "framework": "GAGNE",
+      "minimum_minutes": 60,
+      "transition_minutes": 8,
+      "engagement": 4,
+      "structure": "JIGSAW"
+    }
+  },
+  "rule_version": "research-pre-rules-v1",
+  "science_status": "UNCALIBRATED_PRODUCT_HEURISTICS",
+  "principles": {
+    "CLT_2019": "https://link.springer.com/article/10.1007/s10648-019-09465-5",
+    "CONCEPTUAL_CHANGE_1982": "https://doi.org/10.1002/sce.3730660207",
+    "COOPERATIVE_ACCOUNTABILITY": "https://www.co-operation.org/what-is-cooperative-learning",
+    "DUAL_CODING_1991": "https://link.springer.com/article/10.1007/BF01320076",
+    "JIGSAW": "https://www.jigsaw.org/"
+  },
+  "rule_source_sha256": "12e65d1e074b99ebd0f8c484d254a73205094aabdf8f50e4e2c08dbb27aefffc"
+}

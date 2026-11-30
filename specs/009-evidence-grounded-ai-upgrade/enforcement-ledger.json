@@ -1,0 +1,318 @@
+[
+  {
+    "obligation_id": "AI-001",
+    "requirement_id": "FR-011",
+    "evaluator": "tests/integration/test_ai_upgrade_evaluation.py::test_protocol",
+    "enforcement_state": "partial-local-inventory",
+    "owner": "evaluation lead",
+    "wrong_behavior_assertion": "Missing/refused attempts or consumed R6 labeled fresh makes qualification invalid",
+    "nearest_control": "Same complete frozen inventory remains valid",
+    "current_rejection_evidence": "evidence/codex-ai-upgrade-20260919T072903Z/omitted-refusals/receipt.json",
+    "tasks": {
+      "evaluator": "T001",
+      "implementation": "T002",
+      "verification": "T003"
+    },
+    "detail_ledger": "obligations.json",
+    "limitation": "Partial local CLI inventory evaluator implemented. Declared consumed-source rejection and retained refusal counts are mechanical only; durable execution/custody integration and live-model comparison remain open. T001-T003 are not complete."
+  },
+  {
+    "obligation_id": "AI-002",
+    "requirement_id": "FR-001",
+    "evaluator": "tests/integration/test_ai_upgrade_routing.py::test_kind_roundtrip",
+    "enforcement_state": "written-only",
+    "owner": "assessment lead",
+    "wrong_behavior_assertion": "A numeric or manual criterion routes semantic siblings away from the selected adapter",
+    "nearest_control": "Mixed semantic/numeric/manual all keep their declared route",
+    "current_rejection_evidence": null,
+    "tasks": {
+      "evaluator": "T004",
+      "implementation": "T005",
+      "verification": "T006"
+    },
+    "detail_ledger": "obligations.json",
+    "partial_domain_evaluator": {
+      "selector": "tests/unit/test_ai_upgrade_proposals.py",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/unit/test_ai_upgrade_proposals.py"
+      ],
+      "scope": "synthetic domain callbacks only",
+      "evidence": "evidence/codex-ai-proposal-core-20260919T073626Z/core-tests-final.log"
+    },
+    "implementation_limitation": "Domain core exists; persisted authoring, provider/worker and native consumer integration remain open. Planned integration selector not yet implemented."
+  },
+  {
+    "obligation_id": "AI-003",
+    "requirement_id": "FR-002",
+    "evaluator": "tests/integration/test_ai_upgrade_receipts.py::test_provenance",
+    "enforcement_state": "partial-local-database",
+    "owner": "backend lead",
+    "wrong_behavior_assertion": "Rubric/answer/model identity changes across replay without new proposal",
+    "nearest_control": "Identical packet reproduces exact receipt projection",
+    "current_rejection_evidence": "evidence/codex-ai-packets-20260919T074509Z/final-tests-r2.log",
+    "tasks": {
+      "evaluator": "T007",
+      "implementation": "T008",
+      "verification": "T009"
+    },
+    "detail_ledger": "obligations.json",
+    "limitation": "Partial HTTP-submission/database packet and transport-attempt custody implemented. Worker/model proposal persistence not integrated; full obligation remains open."
+  },
+  {
+    "obligation_id": "AI-004",
+    "requirement_id": "FR-003",
+    "evaluator": "tests/integration/test_ai_upgrade_routing.py::test_mixed_authority",
+    "enforcement_state": "written-only",
+    "owner": "assessment lead",
+    "wrong_behavior_assertion": "Unknown/manual criterion becomes zero or model awards final authority",
+    "nearest_control": "Known objective score remains exact and incomplete total remains null",
+    "current_rejection_evidence": null,
+    "tasks": {
+      "evaluator": "T010",
+      "implementation": "T011",
+      "verification": "T012"
+    },
+    "detail_ledger": "obligations.json",
+    "partial_domain_evaluator": {
+      "selector": "tests/unit/test_ai_upgrade_proposals.py",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/unit/test_ai_upgrade_proposals.py"
+      ],
+      "scope": "synthetic domain callbacks only",
+      "evidence": "evidence/codex-ai-proposal-core-20260919T073626Z/core-tests-final.log"
+    },
+    "implementation_limitation": "Domain core exists; persisted authoring, provider/worker and native consumer integration remain open. Planned integration selector not yet implemented."
+  },
+  {
+    "obligation_id": "AI-005",
+    "requirement_id": "FR-005",
+    "evaluator": "tests/integration/test_ai_upgrade_gateway.py::test_failure_matrix",
+    "enforcement_state": "written-only",
+    "owner": "AI engineer",
+    "wrong_behavior_assertion": "Invalid/refused response appears successful or repair usage is lost",
+    "nearest_control": "Valid response retains attempt identity and exact usage",
+    "current_rejection_evidence": null,
+    "tasks": {
+      "evaluator": "T013",
+      "implementation": "T014",
+      "verification": "T015"
+    },
+    "detail_ledger": "obligations.json"
+  },
+  {
+    "obligation_id": "AI-006",
+    "requirement_id": "ER-001",
+    "evaluator": "tests/integration/test_ai_upgrade_lifecycle.py::test_frozen_current",
+    "enforcement_state": "written-only",
+    "owner": "backend lead",
+    "wrong_behavior_assertion": "Explicitly withdrawn source or revoked scope publishes queued output, or ordinary newer rubric publication invalidates an older frozen attempt",
+    "nearest_control": "Unchanged authorized packet and older still-valid published rubric can publish after teacher review",
+    "current_rejection_evidence": null,
+    "tasks": {
+      "evaluator": "T016",
+      "implementation": "T017",
+      "verification": "T018"
+    },
+    "detail_ledger": "obligations.json"
+  },
+  {
+    "obligation_id": "AI-007",
+    "requirement_id": "ER-002",
+    "evaluator": "tests/integration/test_ai_upgrade_lifecycle.py::test_lost_response",
+    "enforcement_state": "written-only",
+    "owner": "backend lead",
+    "wrong_behavior_assertion": "Lost ACK causes duplicate local operation or unrecorded attempt",
+    "nearest_control": "Same key/body reuses operation; different body409",
+    "current_rejection_evidence": null,
+    "tasks": {
+      "evaluator": "T019",
+      "implementation": "T020",
+      "verification": "T021"
+    },
+    "detail_ledger": "obligations.json"
+  },
+  {
+    "obligation_id": "AI-008",
+    "requirement_id": "FR-004",
+    "evaluator": "tests/integration/test_ai_upgrade_explanations.py::test_views",
+    "enforcement_state": "written-only",
+    "owner": "frontend lead",
+    "wrong_behavior_assertion": "Existing quote falsely treated as semantic proof; stale card remains actionable",
+    "nearest_control": "Supported judgment highlights correct revision; learner sees approved projection",
+    "current_rejection_evidence": null,
+    "tasks": {
+      "evaluator": "T022",
+      "implementation": "T023",
+      "verification": "T024"
+    },
+    "detail_ledger": "obligations.json"
+  },
+  {
+    "obligation_id": "AI-009",
+    "requirement_id": "ER-003",
+    "evaluator": "tests/integration/test_ai_upgrade_lifecycle.py::test_authority_replay",
+    "enforcement_state": "written-only",
+    "owner": "backend lead",
+    "wrong_behavior_assertion": "Crash after decision commit duplicates or loses projection",
+    "nearest_control": "Replay yields one event and matching readbacks",
+    "current_rejection_evidence": null,
+    "tasks": {
+      "evaluator": "T025",
+      "implementation": "T026",
+      "verification": "T027"
+    },
+    "detail_ledger": "obligations.json"
+  },
+  {
+    "obligation_id": "AI-010",
+    "requirement_id": "NFR-002",
+    "evaluator": "tests/integration/test_ai_upgrade_accessibility.py::test_review_flow",
+    "enforcement_state": "written-only",
+    "owner": "frontend lead",
+    "wrong_behavior_assertion": "Null score displays0 or keyboard cannot complete review",
+    "nearest_control": "Valid zero is0; unknown says unscored; keyboard and390px control",
+    "current_rejection_evidence": null,
+    "tasks": {
+      "evaluator": "T028",
+      "implementation": "T029",
+      "verification": "T030"
+    },
+    "detail_ledger": "obligations.json"
+  },
+  {
+    "obligation_id": "AI-011",
+    "requirement_id": "FR-006",
+    "evaluator": "tests/integration/test_ai_upgrade_retrieval.py::test_packet_scope",
+    "enforcement_state": "written-only",
+    "owner": "content/AI lead",
+    "wrong_behavior_assertion": "Foreign/withdrawn/unsent source cited or relevant paraphrase missing",
+    "nearest_control": "Equivalent authorized query finds supported passage; absent source explicit",
+    "current_rejection_evidence": null,
+    "tasks": {
+      "evaluator": "T031",
+      "implementation": "T032",
+      "verification": "T033"
+    },
+    "detail_ledger": "obligations.json"
+  },
+  {
+    "obligation_id": "AI-012",
+    "requirement_id": "FR-007",
+    "evaluator": "tests/integration/test_ai_upgrade_lessons.py::test_candidate_lifecycle",
+    "enforcement_state": "written-only",
+    "owner": "AI/application lead",
+    "wrong_behavior_assertion": "Model changes locked time/equipment or unrelated section during regeneration",
+    "nearest_control": "Novel feasible candidate survives; unchanged section hash preserved",
+    "current_rejection_evidence": null,
+    "tasks": {
+      "evaluator": "T034",
+      "implementation": "T035",
+      "verification": "T036"
+    },
+    "detail_ledger": "obligations.json"
+  },
+  {
+    "obligation_id": "AI-013",
+    "requirement_id": "FR-008",
+    "evaluator": "tests/integration/test_ai_upgrade_variants.py::test_rubric_variant",
+    "enforcement_state": "written-only",
+    "owner": "assessment/content lead",
+    "wrong_behavior_assertion": "Generic criterion masquerades as reviewed semantic rubric or key leaks",
+    "nearest_control": "Teacher-reviewed criteria and equivalent objective survive publication",
+    "current_rejection_evidence": null,
+    "tasks": {
+      "evaluator": "T037",
+      "implementation": "T038",
+      "verification": "T039"
+    },
+    "detail_ledger": "obligations.json"
+  },
+  {
+    "obligation_id": "AI-014",
+    "requirement_id": "FR-009",
+    "evaluator": "tests/integration/test_ai_upgrade_learning_loop.py::test_followup",
+    "enforcement_state": "written-only",
+    "owner": "education/application lead",
+    "wrong_behavior_assertion": "Repeated model hypotheses create a confirmed deficiency without new evidence",
+    "nearest_control": "Unknown, observed, recovered and corroborated controls remain distinct",
+    "current_rejection_evidence": null,
+    "tasks": {
+      "evaluator": "T040",
+      "implementation": "T041",
+      "verification": "T042"
+    },
+    "detail_ledger": "obligations.json"
+  },
+  {
+    "obligation_id": "AI-015",
+    "requirement_id": "FR-010",
+    "evaluator": "tests/integration/test_ai_upgrade_reports.py::test_narrative_lineage",
+    "enforcement_state": "written-only",
+    "owner": "application lead",
+    "wrong_behavior_assertion": "Fluent sentence invents a fact or stale denominator",
+    "nearest_control": "Every factual sentence maps to current approved claim; suggestion labeled",
+    "current_rejection_evidence": null,
+    "tasks": {
+      "evaluator": "T043",
+      "implementation": "T044",
+      "verification": "T045"
+    },
+    "detail_ledger": "obligations.json"
+  },
+  {
+    "obligation_id": "AI-016",
+    "requirement_id": "NFR-003",
+    "evaluator": "tests/integration/test_ai_upgrade_evaluation.py::test_cost_latency",
+    "enforcement_state": "written-only",
+    "owner": "operations/eval lead",
+    "wrong_behavior_assertion": "Fast successful subset hides failed attempts or provider repair cost",
+    "nearest_control": "1000-attempt workload includes every terminal outcome",
+    "current_rejection_evidence": null,
+    "tasks": {
+      "evaluator": "T046",
+      "implementation": "T047",
+      "verification": "T048"
+    },
+    "detail_ledger": "obligations.json"
+  },
+  {
+    "obligation_id": "AI-017",
+    "requirement_id": "NFR-001",
+    "evaluator": "tests/integration/test_ai_upgrade_scope.py::test_all_consumers",
+    "enforcement_state": "written-only",
+    "owner": "operations lead",
+    "wrong_behavior_assertion": "Queued/cache/export/connector path exposes foreign or revoked data",
+    "nearest_control": "Authorized same-tenant workflow survives with reconciled connector readback",
+    "current_rejection_evidence": null,
+    "tasks": {
+      "evaluator": "T049",
+      "implementation": "T050",
+      "verification": "T051"
+    },
+    "detail_ledger": "obligations.json"
+  },
+  {
+    "obligation_id": "AI-018",
+    "requirement_id": "FR-012",
+    "evaluator": "tests/integration/test_ai_upgrade_release.py::test_qualification",
+    "enforcement_state": "written-only",
+    "owner": "release lead",
+    "wrong_behavior_assertion": "Incomplete/mock/stale evidence enables serving or rollback destroys history",
+    "nearest_control": "Qualified exact local manifest remains local; explicit authorized pilot scope only",
+    "current_rejection_evidence": null,
+    "tasks": {
+      "evaluator": "T052",
+      "implementation": "T053",
+      "verification": "T054"
+    },
+    "detail_ledger": "obligations.json"
+  }
+]

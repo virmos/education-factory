@@ -1,0 +1,79 @@
+{
+  "schema": "reasonix-human-scenario/v1",
+  "id": "fr011-camera-kafka-suppression",
+  "feature": "audit-employee-update",
+  "requirements": [
+    "FR-011",
+    "ER-05"
+  ],
+  "journey": "kafka-quarantine-journey",
+  "risk": "api-contract-required",
+  "given": {
+    "fixture": "audit-employee.fixture",
+    "facts": {
+      "identity_mode": "logical aliases mapped to run-owned actual IDs",
+      "client_id": 901,
+      "branch_id": 9101,
+      "group_id": 101,
+      "sibling_group_id": 102,
+      "foreign_branch_id": 9102,
+      "foreign_client_id": 902,
+      "subject_employee_id": 91001,
+      "control_employee_id": 91002,
+      "base_title": "Kỹ sư phần mềm",
+      "audit_title": "Chuyên viên vận hành",
+      "base_department_code": "TECH01",
+      "audit_department_code": "OPS01"
+    }
+  },
+  "when": [
+    "Attach run-correlated dispatch and terminal sink observers to the required Audit create/update/upload actions, including alternate dispatch forms, v2 workers and retries; run a qualified HRE positive control."
+  ],
+  "then": [
+    {
+      "id": "OB-FR011",
+      "requirement_ids": [
+        "FR-011"
+      ],
+      "outcome": "Zero run-correlated operational camera messages across all dispatch paths through the bounded worker-drain observation interval; no embedding/photo/operational rows change for the HRE subject."
+    },
+    {
+      "id": "OB-FR011-probe",
+      "requirement_ids": [
+        "ER-05"
+      ],
+      "outcome": "The qualified HRE fixture emits its pinned event type/count to an isolated sink, proving observations are live. A disabled producer/probe or no-op Audit mutation cannot pass."
+    },
+    {
+      "id": "OB-FR011-background-bypass",
+      "requirement_ids": [
+        "FR-011"
+      ],
+      "outcome": "Periodic camera checkpoint, webhook decorators, partner incremental roster and warm/cold features caches exclude audit-only identity and Audit mutation events. HRE active/deleted incremental controls remain valid; guards precede cache hits."
+    }
+  ],
+  "forbid": [
+    {
+      "outcome": "Success/row existence/HTTP status/probe silence without the exact changed values, scoped identity, independent consumer results and unchanged controls."
+    },
+    {
+      "outcome": "Emitting Kafka message to camera location topic during audit mutation"
+    }
+  ],
+  "control": {
+    "fixture": "audit-employee.control",
+    "assert": {
+      "qualified_hre_event": "pinned payload-specific event count and type, not a blanket count of one"
+    }
+  },
+  "evidence": {
+    "require": [
+      "api-response",
+      "database-row",
+      "worker-terminal-observation",
+      "side-effect-observation"
+    ]
+  },
+  "status": "active",
+  "review_required": true
+}

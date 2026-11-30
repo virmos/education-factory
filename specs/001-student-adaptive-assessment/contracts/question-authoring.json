@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "QuestionAuthoringAPI",
+  "description": "API contracts for teacher authoring of open-ended non-MCQ questions and analytic rubrics",
+  "definitions": {
+    "RubricCriterion": {
+      "type": "object",
+      "required": ["id", "name", "max_points", "description", "benchmark_exemplars"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^crit_[a-zA-Z0-9_-]+$" },
+        "name": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "max_points": { "type": "number", "minimum": 0.5, "maximum": 50.0 },
+        "description": { "type": "string", "minLength": 5, "maxLength": 1000 },
+        "benchmark_exemplars": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        }
+      }
+    },
+    "MisconceptionIndicator": {
+      "type": "object",
+      "required": ["code", "name", "deduction_guideline"],
+      "properties": {
+        "code": { "type": "string", "pattern": "^[A-Z0-9_]+$" },
+        "name": { "type": "string", "minLength": 3, "maxLength": 100 },
+        "deduction_guideline": { "type": "string", "maxLength": 500 }
+      }
+    },
+    "CreateQuestionRequest": {
+      "type": "object",
+      "required": ["concept_id", "title", "prompt", "expected_outcome", "difficulty_level", "rubric"],
+      "properties": {
+        "concept_id": { "type": "string", "minLength": 3 },
+        "title": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "prompt": { "type": "string", "minLength": 10, "maxLength": 10000 },
+        "expected_outcome": { "type": "string", "minLength": 5 },
+        "difficulty_level": { "type": "string", "enum": ["FOUNDATIONAL", "STANDARD", "ADVANCED"] },
+        "rubric": {
+          "type": "object",
+          "required": ["criteria"],
+          "properties": {
+            "criteria": {
+              "type": "array",
+              "items": { "$ref": "#/definitions/RubricCriterion" },
+              "minItems": 1
+            },
+            "misconceptions": {
+              "type": "array",
+              "items": { "$ref": "#/definitions/MisconceptionIndicator" }
+            }
+          }
+        }
+      }
+    },
+    "QuestionResponse": {
+      "type": "object",
+      "required": ["id", "concept_id", "title", "prompt", "difficulty_level", "rubric_version", "status", "created_at"],
+      "properties": {
+        "id": { "type": "string", "format": "uuid" },
+        "concept_id": { "type": "string" },
+        "title": { "type": "string" },
+        "prompt": { "type": "string" },
+        "difficulty_level": { "type": "string" },
+        "rubric_version": { "type": "integer" },
+        "total_max_score": { "type": "number" },
+        "status": { "type": "string", "enum": ["DRAFT", "ACTIVE", "ARCHIVED"] },
+        "created_at": { "type": "string", "format": "date-time" }
+      }
+    }
+  }
+}

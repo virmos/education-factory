@@ -1,0 +1,28 @@
+{
+  "version": "mvc-v1",
+  "synthetic": true,
+  "content_review_status": "INTERNAL_DRAFT; no real teacher signoff",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "scenario_clock": "2026-09-05T08:00:00+07:00",
+  "assessment_observed_at": "2026-09-03T08:00:00+07:00",
+  "expected": {
+    "supplied": 164,
+    "valid_before_correction": 163,
+    "invalid": 1,
+    "eligible_cells": 168,
+    "missing": 4,
+    "q3_difficulty": 11,
+    "q3_observed": 42,
+    "q1_difficulty": 3,
+    "q1_observed": 42,
+    "intersection": 2,
+    "union": 12,
+    "q4_observed": 38,
+    "other_class_observed": 0
+  },
+  "files": {
+    "content.json": "70c3364d8e93a00e1b8c7cfcf4639b951cd871b7de82fb39f6edd3abc544fe9d",
+    "results-valid.csv": "34efc330092c9d4412b45fbbe272e6fd748e891937f08238380779c277c7d0df",
+    "results-invalid.csv": "e24aad982dd7b9f46676929e38c784d8c68a0e9ca80c1c3967e816ee043ff343"
+  }
+}

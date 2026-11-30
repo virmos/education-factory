@@ -1,0 +1,191 @@
+{
+  "schema_version": "scoring-quality-gates-design-v1",
+  "readiness": "Draft",
+  "normative_contract": "contracts/interfaces.md",
+  "serving_authorized": false,
+  "gates": [
+    {
+      "id": "G0",
+      "scope": "authoring",
+      "owner": "Spec author",
+      "prerequisites": [],
+      "obligations": [],
+      "command": [
+        ".venv/bin/python",
+        "specs/004-scoring-competitiveness/tools/validate_pack.py",
+        "--self-test"
+      ],
+      "acceptance": "Complete source and task references, valid schema examples, invalid schema/ledger controls rejected; structure only, no runtime evidence.",
+      "evidence_state": "AUTHORING_ONLY",
+      "failure_response": "Correct artifacts before implementation handoff."
+    },
+    {
+      "id": "G1",
+      "scope": "offline_integrity",
+      "owner": "Harness maintainer",
+      "prerequisites": [],
+      "obligations": [
+        "O01",
+        "O02",
+        "O03",
+        "O04",
+        "O05",
+        "O06",
+        "O07",
+        "O08"
+      ],
+      "command": [
+        ".venv/bin/python",
+        "scripts/verify_scoring_contracts.py",
+        "--gate",
+        "G1",
+        "--output",
+        "evidence/scoring-v2-implementation/G1.json"
+      ],
+      "acceptance": "O01\u2013O08 all correct and corrupt real CLI controls; frozen R6 thresholds and strict all-path/slice comparisons; no stale results.",
+      "evidence_state": "PLANNED_NOT_EXECUTED",
+      "failure_response": "Reject or block this scope; preserve failed receipt; do not skip or enable serving."
+    },
+    {
+      "id": "G2",
+      "scope": "artifact",
+      "owner": "ML artifact maintainer",
+      "prerequisites": [
+        "G1"
+      ],
+      "obligations": [
+        "O09",
+        "O10"
+      ],
+      "command": [
+        ".venv/bin/python",
+        "scripts/verify_scoring_contracts.py",
+        "--gate",
+        "G2",
+        "--output",
+        "evidence/scoring-v2-implementation/G2.json"
+      ],
+      "acceptance": "Complete artifact/config contract, calibration key test and deterministic reload; old receipt retained.",
+      "evidence_state": "PLANNED_NOT_EXECUTED",
+      "failure_response": "Reject or block this scope; preserve failed receipt; do not skip or enable serving."
+    },
+    {
+      "id": "G3",
+      "scope": "algorithm",
+      "owner": "Scoring engineer",
+      "prerequisites": [
+        "G1",
+        "G2"
+      ],
+      "obligations": [
+        "O11",
+        "O12",
+        "O13",
+        "O14",
+        "O15"
+      ],
+      "command": [
+        ".venv/bin/python",
+        "scripts/verify_scoring_contracts.py",
+        "--gate",
+        "G3",
+        "--output",
+        "evidence/scoring-v2-implementation/G3.json"
+      ],
+      "acceptance": "Criterion independence and partial ticks; exact evidence; both known integration failures resolved; unchanged R6 floors.",
+      "evidence_state": "PLANNED_NOT_EXECUTED",
+      "failure_response": "Reject or block this scope; preserve failed receipt; do not skip or enable serving."
+    },
+    {
+      "id": "G4",
+      "scope": "competitiveness",
+      "owner": "Evaluation lead",
+      "prerequisites": [
+        "G1",
+        "G2",
+        "G3"
+      ],
+      "obligations": [
+        "O16",
+        "O17",
+        "O18",
+        "O19",
+        "O20",
+        "O21",
+        "O22"
+      ],
+      "command": [
+        ".venv/bin/python",
+        "scripts/verify_scoring_contracts.py",
+        "--gate",
+        "G4",
+        "--output",
+        "evidence/scoring-v2-implementation/G4.json"
+      ],
+      "acceptance": "Locked paired protocol, provenance, authentic reviewers where claimed, model/policy ablations, full cost accounting; insufficient evidence is INCONCLUSIVE. Sole confirmatory claim is CT-21 partial-credit improvement; overall/efficiency results remain secondary diagnostics.",
+      "evidence_state": "PLANNED_NOT_EXECUTED",
+      "failure_response": "Reject or block this scope; preserve failed receipt; do not skip or enable serving."
+    },
+    {
+      "id": "G5",
+      "scope": "application",
+      "owner": "Application maintainer",
+      "prerequisites": [
+        "G1",
+        "G2",
+        "G3"
+      ],
+      "obligations": [
+        "O23",
+        "O24",
+        "O25",
+        "O26",
+        "O27",
+        "O28",
+        "O29",
+        "O30",
+        "O31",
+        "O32",
+        "O33"
+      ],
+      "command": [
+        ".venv/bin/python",
+        "scripts/verify_scoring_contracts.py",
+        "--gate",
+        "G5",
+        "--output",
+        "evidence/scoring-v2-implementation/G5.json"
+      ],
+      "acceptance": "Real API/scoring-worker/teacher-browser/projection/consumer and parsed applicable exports; authority and identity controls; full persisted artifact identity.",
+      "evidence_state": "PLANNED_NOT_EXECUTED",
+      "failure_response": "Reject or block this scope; preserve failed receipt; do not skip or enable serving."
+    },
+    {
+      "id": "G6",
+      "scope": "serving_eligibility",
+      "owner": "Release owner",
+      "prerequisites": [
+        "G4",
+        "G5"
+      ],
+      "obligations": [
+        "O34",
+        "O35",
+        "O36"
+      ],
+      "command": [
+        ".venv/bin/python",
+        "scripts/verify_scoring_contracts.py",
+        "--gate",
+        "G6",
+        "--output",
+        "evidence/scoring-v2-implementation/G6.json"
+      ],
+      "acceptance": "All selected children plus authentic evidence, named owner, authorized destination, monitor and real rollback; eligibility never changes flags.",
+      "evidence_state": "PLANNED_NOT_EXECUTED",
+      "failure_response": "Reject or block this scope; preserve failed receipt; do not skip or enable serving."
+    }
+  ],
+  "primary_confirmatory_claim": "partial_credit_improvement",
+  "required_scenario_inventory": "scenario-variants.json"
+}

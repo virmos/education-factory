@@ -1,0 +1,98 @@
+{
+  "schema": "reasonix-human-scenario/v1",
+  "id": "fr014-group-switch-isolation",
+  "feature": "audit-employee-update",
+  "requirements": [
+    "FR-014",
+    "ER-02",
+    "ER-07"
+  ],
+  "journey": "group-switch-isolation-journey",
+  "risk": "browser-required",
+  "given": {
+    "fixture": "audit-employee.fixture",
+    "facts": {
+      "identity_mode": "logical aliases mapped to run-owned actual IDs",
+      "client_id": 901,
+      "branch_id": 9101,
+      "group_id": 101,
+      "sibling_group_id": 102,
+      "foreign_branch_id": 9102,
+      "foreign_client_id": 902,
+      "subject_employee_id": 91001,
+      "control_employee_id": 91002,
+      "base_title": "Kỹ sư phần mềm",
+      "audit_title": "Chuyên viên vận hành",
+      "base_department_code": "TECH01",
+      "audit_department_code": "OPS01"
+    }
+  },
+  "when": [
+    "Use a branch administrator browser for activation and a separate single-purpose Audit browser for employee operations; do not grant Audit evaluator-group administration.",
+    "Switch via actual group control 101→102→101 with shared An, unequal member sets and delayed group-101 response after selecting 102; test reads and exports plus historical cutoff variants.",
+    "Switch during paused synchronous mutation and separately accepted worker job; verify 409 rollback versus captured-group completion and notification."
+  ],
+  "then": [
+    {
+      "id": "OB-FR014",
+      "requirement_ids": [
+        "FR-014"
+      ],
+      "outcome": "Group 101 shows Chuyên viên vận hành, group 102 shows Kiểm soát viên and reactivated 101 restores Chuyên viên vận hành; Bình without override falls back. Stored overrides and memberships remain partitioned."
+    },
+    {
+      "id": "OB-FR014-stale",
+      "requirement_ids": [
+        "ER-02"
+      ],
+      "outcome": "Late group-101 responses cannot overwrite group-102 list/detail/form/cache. D07 synchronous mutation crossing a group switch returns 409 and commits zero writes; an accepted asynchronous job completes only into captured group 101, with a non-blocking deactivation notification, never into group 102."
+    },
+    {
+      "id": "OB-FR014-history",
+      "requirement_ids": [
+        "ER-07"
+      ],
+      "outcome": "D03 Audit resignation changes override status only and retains membership/history. Separately HRE soft-deletion follows existing current exclusion and historical eligibility just before/at/after exclusive deletion cutoff. Audit resignation must not set HRE deleted_at or erase another group or operational history."
+    },
+    {
+      "id": "OB-FR014-generation",
+      "requirement_ids": [
+        "FR-014"
+      ],
+      "outcome": "A-to-B-to-A invalidates a stale synchronous mutation with 409 audit_context_changed using activation generation. Delayed response cannot populate another group/employee; captured jobs remain in original authorized group."
+    },
+    {
+      "id": "OB-FR014-actor-handoff",
+      "requirement_ids": [
+        "FR-014"
+      ],
+      "outcome": "Authorized administrator activation invalidates Audit browser preconditions even without a refresh; Audit actor remains denied evaluator-group administration while valid employee actions still work."
+    }
+  ],
+  "forbid": [
+    {
+      "outcome": "Success/row existence/HTTP status/probe silence without the exact changed values, scoped identity, independent consumer results and unchanged controls."
+    },
+    {
+      "outcome": "Leaking Group 101 overrides into Group 102 or deleting Group 101 overrides on group deactivation"
+    }
+  ],
+  "control": {
+    "fixture": "audit-employee.control",
+    "assert": {
+      "hre_title": "Kỹ sư phần mềm",
+      "branch_9102": "snapshot unchanged"
+    }
+  },
+  "evidence": {
+    "require": [
+      "screenshot",
+      "browser-network",
+      "browser-console",
+      "api-response",
+      "database-row"
+    ]
+  },
+  "status": "active",
+  "review_required": true
+}

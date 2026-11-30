@@ -1,0 +1,40 @@
+{
+  "records": [
+    {
+      "requirement": "A1",
+      "status": "PLANNED",
+      "limitations": "No acceptance evidence collected",
+      "supersedes": null
+    },
+    {
+      "requirement": "A2",
+      "status": "PLANNED",
+      "limitations": "No acceptance evidence collected",
+      "supersedes": null
+    },
+    {
+      "requirement": "A3",
+      "status": "PLANNED",
+      "limitations": "No acceptance evidence collected",
+      "supersedes": null
+    },
+    {
+      "requirement": "A4",
+      "status": "PLANNED",
+      "limitations": "No acceptance evidence collected",
+      "supersedes": null
+    },
+    {
+      "requirement": "A5",
+      "status": "PLANNED",
+      "limitations": "No acceptance evidence collected",
+      "supersedes": null
+    },
+    {
+      "requirement": "A6",
+      "status": "PLANNED",
+      "limitations": "No acceptance evidence collected",
+      "supersedes": null
+    }
+  ]
+}

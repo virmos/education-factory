@@ -1,0 +1,18 @@
+{
+  "schema": "reasonix-human-consumer/v1",
+  "id": "hre-department-sync-quarantine",
+  "feature": "audit-employee-update",
+  "name": "hre-department-sync-quarantine",
+  "surface": "calculation",
+  "actor": "system isolation supervisor",
+  "purpose": "Ensure HRE shift reassignment and department sync are never triggered by Audit department mutations",
+  "depends_on": [
+    "employee-update-api"
+  ],
+  "checkpoints": [
+    "sync_employee_department_change not called during audit update",
+    "HRE Assignment records untouched",
+    "D02 positive HRA cascade to new department default at start_date or today closing old assignment at D-1 is mandatory."
+  ],
+  "status": "draft"
+}

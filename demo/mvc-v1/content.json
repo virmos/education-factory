@@ -1,0 +1,469 @@
+{
+  "id": "mvc-content-draft-v1",
+  "status": "INTERNAL_DRAFT",
+  "rights": "Original synthetic examples authored for development; no external curriculum review claimed",
+  "reviewers": [],
+  "concepts": [
+    {
+      "id": "volume",
+      "title": "Đổi đơn vị thể tích",
+      "description": "Chuyển đổi cm³, mL và L theo hệ số đã cho.",
+      "source": "original internal draft; not an official curriculum code"
+    },
+    {
+      "id": "ratio",
+      "title": "Quan hệ tỉ lệ",
+      "description": "Duy trì tỉ lệ giữa hai đại lượng.",
+      "source": "original internal draft; not an official curriculum code"
+    },
+    {
+      "id": "chemistry",
+      "title": "Đọc hệ số phương trình",
+      "description": "Đọc hệ số từ phương trình hoá học đã cung cấp.",
+      "source": "original internal draft; not an official curriculum code"
+    },
+    {
+      "id": "steps",
+      "title": "Trình bày bước tính",
+      "description": "Ghi rõ đại lượng, phép tính và đơn vị trong từng bước.",
+      "source": "original internal draft; not an official curriculum code"
+    },
+    {
+      "id": "fractions",
+      "title": "Phép tính phân số",
+      "description": "Thực hiện phép tính phân số trong bài toán.",
+      "source": "original internal draft; not an official curriculum code"
+    },
+    {
+      "id": "decimal",
+      "title": "Phép tính số thập phân",
+      "description": "Nhân chia số thập phân với lũy thừa mười.",
+      "source": "original internal draft; not an official curriculum code"
+    },
+    {
+      "id": "units",
+      "title": "Đại lượng và đơn vị",
+      "description": "Phân biệt giá trị đại lượng và đơn vị đo.",
+      "source": "original internal draft; not an official curriculum code"
+    },
+    {
+      "id": "calculation",
+      "title": "Tính theo phương trình",
+      "description": "Dùng hệ số và dữ kiện được cung cấp để lập phép tính.",
+      "source": "original internal draft; not an official curriculum code"
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-decimal-volume",
+      "prerequisite": "decimal",
+      "dependent": "volume",
+      "rationale": "Draft relationship applies when the selected task requires decimal while working on volume. Requires teacher review.",
+      "reviewers": []
+    },
+    {
+      "id": "edge-units-volume",
+      "prerequisite": "units",
+      "dependent": "volume",
+      "rationale": "Draft relationship applies when the selected task requires units while working on volume. Requires teacher review.",
+      "reviewers": []
+    },
+    {
+      "id": "edge-fractions-ratio",
+      "prerequisite": "fractions",
+      "dependent": "ratio",
+      "rationale": "Draft relationship applies when the selected task requires fractions while working on ratio. Requires teacher review.",
+      "reviewers": []
+    },
+    {
+      "id": "edge-decimal-ratio",
+      "prerequisite": "decimal",
+      "dependent": "ratio",
+      "rationale": "Draft relationship applies when the selected task requires decimal while working on ratio. Requires teacher review.",
+      "reviewers": []
+    },
+    {
+      "id": "edge-ratio-calculation",
+      "prerequisite": "ratio",
+      "dependent": "calculation",
+      "rationale": "Draft relationship applies when the selected task requires ratio while working on calculation. Requires teacher review.",
+      "reviewers": []
+    },
+    {
+      "id": "edge-chemistry-calculation",
+      "prerequisite": "chemistry",
+      "dependent": "calculation",
+      "rationale": "Draft relationship applies when the selected task requires chemistry while working on calculation. Requires teacher review.",
+      "reviewers": []
+    },
+    {
+      "id": "edge-volume-calculation",
+      "prerequisite": "volume",
+      "dependent": "calculation",
+      "rationale": "Draft relationship applies when the selected task requires volume while working on calculation. Requires teacher review.",
+      "reviewers": []
+    },
+    {
+      "id": "edge-steps-calculation",
+      "prerequisite": "steps",
+      "dependent": "calculation",
+      "rationale": "Draft relationship applies when the selected task requires steps while working on calculation. Requires teacher review.",
+      "reviewers": []
+    },
+    {
+      "id": "edge-units-steps",
+      "prerequisite": "units",
+      "dependent": "steps",
+      "rationale": "Draft relationship applies when the selected task requires units while working on steps. Requires teacher review.",
+      "reviewers": []
+    },
+    {
+      "id": "edge-decimal-steps",
+      "prerequisite": "decimal",
+      "dependent": "steps",
+      "rationale": "Draft relationship applies when the selected task requires decimal while working on steps. Requires teacher review.",
+      "reviewers": []
+    }
+  ],
+  "templates": [
+    {
+      "id": "volume-check-v1",
+      "version": "mvc-content-draft-v1",
+      "kind": "check",
+      "concept_id": "volume",
+      "purpose": "INTERNAL_DRAFT_PENDING_TWO_REVIEWERS",
+      "rights": "ORIGINAL_INTERNAL_DRAFT",
+      "reviewers": [],
+      "estimated_minutes": 5,
+      "worked_example": null,
+      "items": [
+        {
+          "id": "v1",
+          "prompt": "Một chai có 250 cm³ dung dịch. Viết thể tích theo lít. Cho biết 1 L = 1000 cm³.",
+          "answer_key": "0,25 L vì 250 ÷ 1000 = 0,25.",
+          "criterion": "volume",
+          "task_family": "volume-basic",
+          "rubric_version": "volume-v1"
+        },
+        {
+          "id": "v2",
+          "prompt": "Một cốc có 600 mL nước. Viết thể tích theo lít. Cho biết 1 L = 1000 mL.",
+          "answer_key": "0,6 L vì 600 ÷ 1000 = 0,6.",
+          "criterion": "volume",
+          "task_family": "volume-basic",
+          "rubric_version": "volume-v1"
+        }
+      ],
+      "follow_up": {
+        "id": "v3",
+        "prompt": "Đổi 750 cm³ sang lít. Cho biết 1 L = 1000 cm³.",
+        "answer_key": "0,75 L.",
+        "criterion": "volume",
+        "task_family": "volume-basic",
+        "rubric_version": "volume-v1"
+      }
+    },
+    {
+      "id": "volume-practice-v1",
+      "version": "mvc-content-draft-v1",
+      "kind": "practice",
+      "concept_id": "volume",
+      "purpose": "INTERNAL_DRAFT_PENDING_TWO_REVIEWERS",
+      "rights": "ORIGINAL_INTERNAL_DRAFT",
+      "reviewers": [],
+      "estimated_minutes": 5,
+      "worked_example": "Đổi 400 cm³ sang lít: 400 ÷ 1000 = 0,4 L. Chia số đo cho 1000 và ghi đơn vị L.",
+      "items": [
+        {
+          "id": "v1",
+          "prompt": "Một chai có 250 cm³ dung dịch. Viết thể tích theo lít. Cho biết 1 L = 1000 cm³.",
+          "answer_key": "0,25 L vì 250 ÷ 1000 = 0,25.",
+          "criterion": "volume",
+          "task_family": "volume-basic",
+          "rubric_version": "volume-v1"
+        },
+        {
+          "id": "v2",
+          "prompt": "Một cốc có 600 mL nước. Viết thể tích theo lít. Cho biết 1 L = 1000 mL.",
+          "answer_key": "0,6 L vì 600 ÷ 1000 = 0,6.",
+          "criterion": "volume",
+          "task_family": "volume-basic",
+          "rubric_version": "volume-v1"
+        }
+      ],
+      "follow_up": {
+        "id": "v3",
+        "prompt": "Đổi 750 cm³ sang lít. Cho biết 1 L = 1000 cm³.",
+        "answer_key": "0,75 L.",
+        "criterion": "volume",
+        "task_family": "volume-basic",
+        "rubric_version": "volume-v1"
+      }
+    },
+    {
+      "id": "ratio-check-v1",
+      "version": "mvc-content-draft-v1",
+      "kind": "check",
+      "concept_id": "ratio",
+      "purpose": "INTERNAL_DRAFT_PENDING_TWO_REVIEWERS",
+      "rights": "ORIGINAL_INTERNAL_DRAFT",
+      "reviewers": [],
+      "estimated_minutes": 5,
+      "worked_example": null,
+      "items": [
+        {
+          "id": "r1",
+          "prompt": "Một mẫu dùng 2 phần A và 3 phần B. Khi dùng 4 phần A, cần mấy phần B để giữ nguyên tỉ lệ?",
+          "answer_key": "6 phần B; cả hai lượng cùng nhân 2.",
+          "criterion": "ratio",
+          "task_family": "ratio-basic",
+          "rubric_version": "ratio-v1"
+        },
+        {
+          "id": "r2",
+          "prompt": "Một mẫu dùng 3 phần A và 5 phần B. Khi dùng 6 phần A, cần mấy phần B?",
+          "answer_key": "10 phần B; cả hai lượng cùng nhân 2.",
+          "criterion": "ratio",
+          "task_family": "ratio-basic",
+          "rubric_version": "ratio-v1"
+        }
+      ],
+      "follow_up": {
+        "id": "r3",
+        "prompt": "Mẫu dùng 2 phần A và 5 phần B. Với 6 phần A, cần mấy phần B để giữ tỉ lệ?",
+        "answer_key": "15 phần B.",
+        "criterion": "ratio",
+        "task_family": "ratio-basic",
+        "rubric_version": "ratio-v1"
+      }
+    },
+    {
+      "id": "ratio-practice-v1",
+      "version": "mvc-content-draft-v1",
+      "kind": "practice",
+      "concept_id": "ratio",
+      "purpose": "INTERNAL_DRAFT_PENDING_TWO_REVIEWERS",
+      "rights": "ORIGINAL_INTERNAL_DRAFT",
+      "reviewers": [],
+      "estimated_minutes": 5,
+      "worked_example": "Mẫu có tỉ lệ A:B = 2:3. Nếu A tăng từ 2 lên 6 phần (nhân 3), B tăng từ 3 lên 9 phần (nhân 3).",
+      "items": [
+        {
+          "id": "r1",
+          "prompt": "Một mẫu dùng 2 phần A và 3 phần B. Khi dùng 4 phần A, cần mấy phần B để giữ nguyên tỉ lệ?",
+          "answer_key": "6 phần B; cả hai lượng cùng nhân 2.",
+          "criterion": "ratio",
+          "task_family": "ratio-basic",
+          "rubric_version": "ratio-v1"
+        },
+        {
+          "id": "r2",
+          "prompt": "Một mẫu dùng 3 phần A và 5 phần B. Khi dùng 6 phần A, cần mấy phần B?",
+          "answer_key": "10 phần B; cả hai lượng cùng nhân 2.",
+          "criterion": "ratio",
+          "task_family": "ratio-basic",
+          "rubric_version": "ratio-v1"
+        }
+      ],
+      "follow_up": {
+        "id": "r3",
+        "prompt": "Mẫu dùng 2 phần A và 5 phần B. Với 6 phần A, cần mấy phần B để giữ tỉ lệ?",
+        "answer_key": "15 phần B.",
+        "criterion": "ratio",
+        "task_family": "ratio-basic",
+        "rubric_version": "ratio-v1"
+      }
+    },
+    {
+      "id": "chemistry-check-v1",
+      "version": "mvc-content-draft-v1",
+      "kind": "check",
+      "concept_id": "chemistry",
+      "purpose": "INTERNAL_DRAFT_PENDING_TWO_REVIEWERS",
+      "rights": "ORIGINAL_INTERNAL_DRAFT",
+      "reviewers": [],
+      "estimated_minutes": 5,
+      "worked_example": null,
+      "items": [
+        {
+          "id": "c1",
+          "prompt": "Cho 2H₂ + O₂ → 2H₂O. Theo hệ số phương trình, 2 mol H₂ phản ứng vừa đủ với bao nhiêu mol O₂?",
+          "answer_key": "1 mol O₂, theo hệ số 2:1.",
+          "criterion": "chemistry",
+          "task_family": "coefficient-reading",
+          "rubric_version": "chemistry-v1"
+        },
+        {
+          "id": "c2",
+          "prompt": "Cho N₂ + 3H₂ → 2NH₃. Theo hệ số phương trình, 1 mol N₂ phản ứng vừa đủ với bao nhiêu mol H₂?",
+          "answer_key": "3 mol H₂, theo hệ số 1:3.",
+          "criterion": "chemistry",
+          "task_family": "coefficient-reading",
+          "rubric_version": "chemistry-v1"
+        }
+      ],
+      "follow_up": {
+        "id": "c3",
+        "prompt": "Cho 2CO + O₂ → 2CO₂. Theo hệ số, 2 mol CO phản ứng vừa đủ với bao nhiêu mol O₂?",
+        "answer_key": "1 mol O₂.",
+        "criterion": "chemistry",
+        "task_family": "coefficient-reading",
+        "rubric_version": "chemistry-v1"
+      }
+    },
+    {
+      "id": "chemistry-practice-v1",
+      "version": "mvc-content-draft-v1",
+      "kind": "practice",
+      "concept_id": "chemistry",
+      "purpose": "INTERNAL_DRAFT_PENDING_TWO_REVIEWERS",
+      "rights": "ORIGINAL_INTERNAL_DRAFT",
+      "reviewers": [],
+      "estimated_minutes": 5,
+      "worked_example": "Cho 2H₂ + O₂ → 2H₂O. Hệ số chỉ tỉ lệ mol 2:1:2. Với 4 mol H₂ phản ứng vừa đủ, cần 2 mol O₂.",
+      "items": [
+        {
+          "id": "c1",
+          "prompt": "Cho 2H₂ + O₂ → 2H₂O. Theo hệ số phương trình, 2 mol H₂ phản ứng vừa đủ với bao nhiêu mol O₂?",
+          "answer_key": "1 mol O₂, theo hệ số 2:1.",
+          "criterion": "chemistry",
+          "task_family": "coefficient-reading",
+          "rubric_version": "chemistry-v1"
+        },
+        {
+          "id": "c2",
+          "prompt": "Cho N₂ + 3H₂ → 2NH₃. Theo hệ số phương trình, 1 mol N₂ phản ứng vừa đủ với bao nhiêu mol H₂?",
+          "answer_key": "3 mol H₂, theo hệ số 1:3.",
+          "criterion": "chemistry",
+          "task_family": "coefficient-reading",
+          "rubric_version": "chemistry-v1"
+        }
+      ],
+      "follow_up": {
+        "id": "c3",
+        "prompt": "Cho 2CO + O₂ → 2CO₂. Theo hệ số, 2 mol CO phản ứng vừa đủ với bao nhiêu mol O₂?",
+        "answer_key": "1 mol O₂.",
+        "criterion": "chemistry",
+        "task_family": "coefficient-reading",
+        "rubric_version": "chemistry-v1"
+      }
+    }
+  ],
+  "assessment": {
+    "id": "mvc-assessment-v1",
+    "questions": [
+      {
+        "id": "q1",
+        "criterion_id": "chemistry",
+        "concept_id": "chemistry",
+        "task_family": "chemistry-assessment-basic",
+        "rubric_version": "chemistry-v1",
+        "allowed_units": [
+          "",
+          "cm3",
+          "cm³",
+          "mL",
+          "L"
+        ],
+        "outcomes": {
+          "UNDERSTOOD": {
+            "direction": "UNDERSTANDS",
+            "assertion_code": "demonstrated"
+          },
+          "DIFFICULTY": {
+            "direction": "DIFFICULTY",
+            "assertion_code": "not_demonstrated"
+          },
+          "NEEDS_REVIEW": {
+            "direction": "NEUTRAL",
+            "assertion_code": "not_observed"
+          }
+        }
+      },
+      {
+        "id": "q2",
+        "criterion_id": "ratio",
+        "concept_id": "ratio",
+        "task_family": "ratio-assessment-basic",
+        "rubric_version": "ratio-v1",
+        "allowed_units": [
+          "",
+          "cm3",
+          "cm³",
+          "mL",
+          "L"
+        ],
+        "outcomes": {
+          "UNDERSTOOD": {
+            "direction": "UNDERSTANDS",
+            "assertion_code": "demonstrated"
+          },
+          "DIFFICULTY": {
+            "direction": "DIFFICULTY",
+            "assertion_code": "not_demonstrated"
+          },
+          "NEEDS_REVIEW": {
+            "direction": "NEUTRAL",
+            "assertion_code": "not_observed"
+          }
+        }
+      },
+      {
+        "id": "q3",
+        "criterion_id": "volume",
+        "concept_id": "volume",
+        "task_family": "volume-assessment-basic",
+        "rubric_version": "volume-v1",
+        "allowed_units": [
+          "",
+          "cm3",
+          "cm³",
+          "mL",
+          "L"
+        ],
+        "outcomes": {
+          "UNDERSTOOD": {
+            "direction": "UNDERSTANDS",
+            "assertion_code": "demonstrated"
+          },
+          "DIFFICULTY": {
+            "direction": "DIFFICULTY",
+            "assertion_code": "not_demonstrated"
+          },
+          "NEEDS_REVIEW": {
+            "direction": "NEUTRAL",
+            "assertion_code": "not_observed"
+          }
+        }
+      },
+      {
+        "id": "q4",
+        "criterion_id": "steps",
+        "concept_id": "steps",
+        "task_family": "steps-assessment-basic",
+        "rubric_version": "steps-v1",
+        "allowed_units": [
+          "",
+          "cm3",
+          "cm³",
+          "mL",
+          "L"
+        ],
+        "outcomes": {
+          "UNDERSTOOD": {
+            "direction": "UNDERSTANDS",
+            "assertion_code": "demonstrated"
+          },
+          "DIFFICULTY": {
+            "direction": "DIFFICULTY",
+            "assertion_code": "not_demonstrated"
+          },
+          "NEEDS_REVIEW": {
+            "direction": "NEUTRAL",
+            "assertion_code": "not_observed"
+          }
+        }
+      }
+    ]
+  }
+}

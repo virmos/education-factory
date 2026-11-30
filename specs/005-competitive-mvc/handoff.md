@@ -1,0 +1,31 @@
+> **Active remediation planning overlay (2026-09-14):** Current next work is [remediation/plan.md](remediation/plan.md) and [remediation/tasks.md](remediation/tasks.md). Prior implementation/checklist history is retained, but previous LOCAL acceptance is insufficient for renewed readiness until [the reopening map](remediation/reopen-map.json) and real-boundary requalification are completed. This planning update makes no product fix or runtime qualification claim.
+
+# Competitive MVC planning handoff
+
+The requested planning package is under this directory. Start with plan.md for phases/targets, tasks.md for execution, competitive-coverage.json for CP01–CP17 coverage, obligations.json for 34 E/I/V chains and scenario-variants.json for independent children. AI agent research produced competitor-research.md, consumer-research.md and ai-verification.md. Their review findings are tracked in review-resolution.md.
+
+Next implementation is W0: preserve baseline, implement typed AI evidence and independent panel preparation, then reproduce/fix O21 invalid-status admission and O22 artificial workload/sampling/nonfinite gaps. Do not infer their fix from this document. Continue source/assessment bridges and feature004 O23–O36 alongside explicit parity additions. No runtime receipt or completed checkbox is created here.
+
+External teacher/reviewer/vendor/deployment data is not invented. The local preparation children of CM26 can be AI_VERIFIED after real execution while CM28–CM33 remain externally blocked. LOCAL excludes comparator trials; COMPETITIVE and SCHOOL add their own requirements. CM34.school_rejection_control only tests rejection using synthetic missing evidence.
+
+Freeze one release manifest before integrated testing; no concurrent source edits during receipt generation. School acceptance remains existing A1–A6. Planned code/runner paths are proposals; current code inventory is in consumer research. No product, database or serving configuration changed during this planning delivery.
+
+## 2026-09-13 local implementation status (run `codex-competitive-mvc-impl-20260913`)
+
+Foundation T001–T003 are complete: `evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/startup.json`, the actor/scope/claim policy plus locked `contracts/fixture-manifest.json`, and the fail-closed `scripts/verify_competitive_mvc.py` dispatcher. The dispatcher classifies children through per-test JUnit XML, so a missing, absent or skipped child is `BLOCKED` (exit 4), never a pass, and refuses to overwrite an existing run.
+
+W0 chains CM01 (T004–T006), CM02 (T007–T009), CM03 (T010–T012) and CM26 (T079–T081) are implemented, executed and receipt-bound. 26 parametrized child cases pass at `tests/integration/test_competitive_mvc.py`; the parent receipts `CM01.json`, `CM02.json`, `CM03.json`, `CM26.json` are `ACCEPTED` with every child `AI_VERIFIED` and schema-valid against `contracts/ai-claim.schema.json`. An independent verifier re-ran the suite, recomputed every artifact hash and mutation-tested each fix (all required fail-first mutations were caught); the two dispatcher defects it found (skipped-test fail-open, schema-invalid receipts) were repaired and are covered by the dispatcher `--self-test` negative controls. `tests/integration/test_scoring_evaluation.py` still passes 26/26.
+
+CM02 repairs `scripts/compare_scoring_candidates.py::partial_improvement` to reject a non-`ELIGIBLE`/missing status and non-finite or reversed intervals with `IMPROVEMENT_POLICY_INVALID`. CM03 extends `scripts/benchmark_scoring_runtime.py::performance_budget` with finite-latency rejection, a two-attempt floor, optional warm-sample and frozen load-manifest reconciliation. CM01 adds `src/khtn/governance/ai_evidence.py`; CM26 adds `scripts/run_ai_review_panel.py`.
+
+Remaining CM04–CM24, CM25, CM27–CM34 (T013–T078, T082–T108) are unimplemented and unchecked. All AI receipts are `LOCAL_SYNTHETIC`, `authentic_qualified=false`, `serving_authorized=false`, `superiority_claim=false`. No comparator, school, vendor, legal, security or teacher evidence exists; CM25/CM28–CM33 remain `BLOCKED_EXTERNAL`. Local readiness is not claimed because mandatory children are missing.
+
+## 2026-09-13 full local implementation handoff (run `codex-competitive-mvc-impl-20260913`)
+
+All 108 tasks are checked and all 34 obligations have executed `LOCAL_SYNTHETIC` receipts. `scripts/verify_competitive_mvc.py --scope LOCAL` returns `ACCEPTED` (27/27 local obligations evidenced); `--scope SCHOOL` returns `BLOCKED` with 27 local accepted and 7 external obligations (`CM25`, `CM28`–`CM33`) reported `BLOCKED_EXTERNAL`. Scope-separated verdicts and the release manifest are in `evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/final.json`.
+
+The dispatch harness is fail-closed: per-child JUnit XML means a missing, absent or skipped child is `BLOCKED` (exit 4); it refuses overwrite; COMPETITIVE/SCHOOL scope cannot mark an external obligation accepted. All receipts stay `authentic_qualified=false`, `serving_authorized=false`, `superiority_claim=false`.
+
+Independent verifiers ran mutation tests across every obligation and found real defects that were then fixed: CM11 cross-actor idempotency replay (now scoped by student plus migration `033_submission_actor_idempotency.sql`), CM16 legacy empty-snapshot concept recategorization (fixed with a `COALESCE` fallback so existing W5 controls pass while explicit snapshots stay pinned), and the dispatcher's skipped-test/schema-invalid findings. Regression at completion: `tests/unit` 384 passed; `tests/integration` 509 passed (one CM16 regression found and fixed). `feature_list.json` now carries `feature005_routes` and `docs/general_harness/harness.md` documents the dispatcher.
+
+Known local limitations carried honestly: CM12 is a deterministic paper emulator without persisted worker scoring; CM15/CM08/CM17 additions are domain functions not yet wired to routes/workers; CM23 exercises `web/workspace.mjs` while receipts bind `web/workspace.js`; receipts bind implementation paths and the dispatch harness, not the case modules. These are limitations, not falsifications. CM25 and CM28–CM33 remain `BLOCKED_EXTERNAL`; no authentic, vendor, school, legal, security, teacher or superiority claim is made.

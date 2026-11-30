@@ -1,0 +1,18 @@
+{
+  "schema": "reasonix-human-consumer/v1",
+  "id": "employee-update-api",
+  "feature": "audit-employee-update",
+  "name": "employee-update-api",
+  "surface": "api",
+  "actor": "authorized HRA auditor",
+  "purpose": "Intercept employee mutation, persist to HraEmployeeOverride, preserve base Employee row",
+  "depends_on": [],
+  "checkpoints": [
+    "HraEmployeeOverride created or updated with new field values",
+    "Base Employee row in branch_management_employee remains untouched",
+    "Audit readback shows updated values; HRE readback shows original values",
+    "D03 Audit delete sets only override.status=Đã nghỉ việc; D05 reset nulls selected fields.",
+    "D01 code is immutable for shared employees in Audit; D07 crossing group switch rejects 409 without writes."
+  ],
+  "status": "draft"
+}

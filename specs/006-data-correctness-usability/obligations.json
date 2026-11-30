@@ -1,0 +1,1190 @@
+{
+  "schema_version": "data-correctness-usability-plan-v1",
+  "scope": "implemented_local_synthetic",
+  "readiness": "AI_ENGINEERING_READY_LOCAL_SYNTHETIC",
+  "obligations": [
+    {
+      "id": "Q01",
+      "story": "US1",
+      "wave": "W0",
+      "source_clauses": [
+        "FR-001",
+        "FR-014"
+      ],
+      "title": "Truthful status overlay",
+      "status": "AI_VERIFIED",
+      "owner": "quality/backend engineer",
+      "dependencies": [],
+      "implementation_paths": [
+        "scripts/qualify_competitive_mvc.py"
+      ],
+      "evaluator_task": "T004",
+      "implementation_task": "T005",
+      "verification_task": "T006",
+      "evaluator_selector": "tests/integration/test_data_correctness_usability.py::test_status_overlay",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_data_correctness_usability.py::test_status_overlay"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_data_correctness_usability.py",
+        "--obligation",
+        "Q01",
+        "--run-id",
+        "UNIQUE_RUN_ID"
+      ],
+      "command_state": "RUNNABLE",
+      "profile": "CLI",
+      "scenario": "Historical accepted subset plus blocked parent renders both statuses; 34 audited CM entries and 27 LOCAL selections",
+      "wrong_behavior": "Check all tasks and report whole system ready",
+      "nearest_control": "Fully verified selected local scope can qualify",
+      "failure_response": "Keep affected obligation unqualified; retain failing artifact, repair and rerun exact scenario plus nearest control.",
+      "verification_evidence": [
+        "evidence/data-correctness-usability/final-006-r2/Q01.json"
+      ],
+      "required_children": [
+        "Q01.subset_parent",
+        "Q01.historical_overlay",
+        "Q01.scope_selection",
+        "Q01.valid_complete"
+      ]
+    },
+    {
+      "id": "Q02",
+      "story": "US1",
+      "wave": "W0",
+      "source_clauses": [
+        "FR-002",
+        "ER-004"
+      ],
+      "title": "Strict boundary and final-consumer validation",
+      "status": "AI_VERIFIED",
+      "owner": "quality/backend engineer",
+      "dependencies": [
+        "Q01"
+      ],
+      "implementation_paths": [
+        "scripts/competitive_evidence.py",
+        "scripts/qualify_competitive_mvc.py",
+        "scripts/rehearse_competitive_remediation.py"
+      ],
+      "evaluator_task": "T007",
+      "implementation_task": "T008",
+      "verification_task": "T009",
+      "evaluator_selector": "tests/integration/test_data_correctness_usability.py::test_evidence_consumption",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_data_correctness_usability.py::test_evidence_consumption"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_data_correctness_usability.py",
+        "--obligation",
+        "Q02",
+        "--run-id",
+        "UNIQUE_RUN_ID"
+      ],
+      "command_state": "RUNNABLE",
+      "profile": "CLI+SUBPROCESS+BROWSER",
+      "scenario": "Reject label-only browser trace, manifest bypass, empty ALL profile, minimal forged receipts, changed hashes and sibling artifacts with exact reasons",
+      "wrong_behavior": "Trust boundary.ok or filename instead of validated bytes and correlation",
+      "nearest_control": "Complete native child-specific run qualifies",
+      "failure_response": "Keep affected obligation unqualified; retain failing artifact, repair and rerun exact scenario plus nearest control.",
+      "verification_evidence": [
+        "evidence/data-correctness-usability/final-006-r2/Q02.json"
+      ],
+      "required_children": [
+        "Q02.label_only",
+        "Q02.manifest_bypass",
+        "Q02.empty_all",
+        "Q02.unknown_profile",
+        "Q02.forged_receipts",
+        "Q02.missing_child",
+        "Q02.skipped_child",
+        "Q02.failed_child",
+        "Q02.stale_hash",
+        "Q02.wrong_nonce",
+        "Q02.sibling_artifact",
+        "Q02.native_valid"
+      ]
+    },
+    {
+      "id": "Q03",
+      "story": "US1",
+      "wave": "W0",
+      "source_clauses": [
+        "FR-003",
+        "ER-005"
+      ],
+      "title": "Dataset and exposure inventory",
+      "status": "AI_VERIFIED",
+      "owner": "data/ML engineer",
+      "dependencies": [
+        "Q01"
+      ],
+      "implementation_paths": [
+        "ml/data_custody.py",
+        "ml/training_admission.py",
+        "scripts/build_scoring_evaluation.py"
+      ],
+      "evaluator_task": "T010",
+      "implementation_task": "T011",
+      "verification_task": "T012",
+      "evaluator_selector": "tests/integration/test_data_correctness_usability.py::test_dataset_inventory",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_data_correctness_usability.py::test_dataset_inventory"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_data_correctness_usability.py",
+        "--obligation",
+        "Q03",
+        "--run-id",
+        "UNIQUE_RUN_ID"
+      ],
+      "command_state": "RUNNABLE",
+      "profile": "CLI",
+      "scenario": "All rows account for origin, purpose, family, hash and exposure; V5-derived test remains exposed after rename/resplit",
+      "wrong_behavior": "Rename exposed holdout and admit as fresh",
+      "nearest_control": "New untouched family can seal after valid admission",
+      "failure_response": "Keep affected obligation unqualified; retain failing artifact, repair and rerun exact scenario plus nearest control.",
+      "verification_evidence": [
+        "evidence/data-correctness-usability/final-006-r2/Q03.json"
+      ],
+      "required_children": [
+        "Q03.origin_purpose",
+        "Q03.family_leak",
+        "Q03.exposed_resplit",
+        "Q03.missing_metadata",
+        "Q03.new_family_seal"
+      ]
+    },
+    {
+      "id": "Q04",
+      "story": "US1",
+      "wave": "W1",
+      "source_clauses": [
+        "FR-004",
+        "ER-002"
+      ],
+      "title": "Blind label workflow",
+      "status": "AI_VERIFIED",
+      "owner": "data/ML engineer",
+      "dependencies": [
+        "Q03"
+      ],
+      "implementation_paths": [
+        "src/khtn/api/data_reviews.py (new)",
+        "src/khtn/application/data_reviews.py (new)",
+        "web/data_reviews.js (new)"
+      ],
+      "evaluator_task": "T013",
+      "implementation_task": "T014",
+      "verification_task": "T015",
+      "evaluator_selector": "tests/integration/test_data_correctness_usability.py::test_blind_label_roundtrip",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_data_correctness_usability.py::test_blind_label_roundtrip"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_data_correctness_usability.py",
+        "--obligation",
+        "Q04",
+        "--run-id",
+        "UNIQUE_RUN_ID"
+      ],
+      "command_state": "RUNNABLE",
+      "profile": "API_DB+BROWSER",
+      "scenario": "Two distinct eligible synthetic reviewers commit without seeing suggestions or each other; adjudication retains raw votes; revoked/author-alias denied",
+      "wrong_behavior": "Reveal model labels before blind commit or trust caller-appointed identity",
+      "nearest_control": "Authorized independent fixture reviews and resumes successfully",
+      "failure_response": "Keep affected obligation unqualified; retain failing artifact, repair and rerun exact scenario plus nearest control.",
+      "verification_evidence": [
+        "evidence/data-correctness-usability/final-006-r2/Q04.json"
+      ],
+      "required_children": [
+        "Q04.blind_two_reviewers",
+        "Q04.model_suggestion_hidden",
+        "Q04.other_vote_hidden",
+        "Q04.autosave_resume",
+        "Q04.author_alias",
+        "Q04.revoked_reviewer",
+        "Q04.adjudicate_retains_votes"
+      ]
+    },
+    {
+      "id": "Q05",
+      "story": "US1",
+      "wave": "W1",
+      "source_clauses": [
+        "FR-005",
+        "FR-006"
+      ],
+      "title": "Coverage and independent scoring oracles",
+      "status": "AI_VERIFIED",
+      "owner": "data/ML engineer",
+      "dependencies": [
+        "Q03"
+      ],
+      "implementation_paths": [
+        "tests/fixtures/scoring/ (new original fixtures)",
+        "scripts/build_scoring_evaluation.py"
+      ],
+      "evaluator_task": "T016",
+      "implementation_task": "T017",
+      "verification_task": "T018",
+      "evaluator_selector": "tests/integration/test_data_correctness_usability.py::test_coverage_oracles",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_data_correctness_usability.py::test_coverage_oracles"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_data_correctness_usability.py",
+        "--obligation",
+        "Q05",
+        "--run-id",
+        "UNIQUE_RUN_ID"
+      ],
+      "command_state": "RUNNABLE",
+      "profile": "CLI+API_DB",
+      "scenario": "Applicable critical concept/type/tick/ambiguity cells have independent families and wrong/control pairs; missing numeric slice blocks scoped quality claim",
+      "wrong_behavior": "Count 6000 templated rows as comprehensive coverage",
+      "nearest_control": "Adequate declared scoped dataset produces complete report",
+      "failure_response": "Keep affected obligation unqualified; retain failing artifact, repair and rerun exact scenario plus nearest control.",
+      "verification_evidence": [
+        "evidence/data-correctness-usability/final-006-r2/Q05.json"
+      ],
+      "required_children": [
+        "Q05.numeric_units",
+        "Q05.symbolic_equivalence",
+        "Q05.partial_credit",
+        "Q05.negation_hedging",
+        "Q05.mixed_clauses",
+        "Q05.prompt_injection",
+        "Q05.unicode_latex",
+        "Q05.missing_slice",
+        "Q05.nearest_valid_pairs"
+      ]
+    },
+    {
+      "id": "Q06",
+      "story": "US1",
+      "wave": "W1",
+      "source_clauses": [
+        "FR-005",
+        "FR-013"
+      ],
+      "title": "Agreement and partial-credit evaluation",
+      "status": "AI_VERIFIED",
+      "owner": "data/ML engineer",
+      "dependencies": [
+        "Q04",
+        "Q05"
+      ],
+      "implementation_paths": [
+        "scripts/build_scoring_evaluation.py",
+        "ml/ordinal_calibration.py"
+      ],
+      "evaluator_task": "T019",
+      "implementation_task": "T020",
+      "verification_task": "T021",
+      "evaluator_selector": "tests/integration/test_data_correctness_usability.py::test_label_agreement",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_data_correctness_usability.py::test_label_agreement"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_data_correctness_usability.py",
+        "--obligation",
+        "Q06",
+        "--run-id",
+        "UNIQUE_RUN_ID"
+      ],
+      "command_state": "RUNNABLE",
+      "profile": "CLI",
+      "scenario": "Initial votes yield exact and weighted agreement, normalized error and denominators before adjudication; sparse cases report insufficient precision; constant identical votes give exact agreement=1 and normalized disagreement=0, while chance-adjusted agreement is undefined if its denominator is zero",
+      "wrong_behavior": "Compute agreement only after adjudication or against generated gold and call independent",
+      "nearest_control": "Independent nonconstant fixture gives manually computed metrics",
+      "failure_response": "Keep affected obligation unqualified; retain failing artifact, repair and rerun exact scenario plus nearest control.",
+      "verification_evidence": [
+        "evidence/data-correctness-usability/final-006-r2/Q06.json"
+      ],
+      "required_children": [
+        "Q06.exact_agreement",
+        "Q06.weighted_agreement",
+        "Q06.normalized_error",
+        "Q06.pre_adjudication",
+        "Q06.sparse_undefined",
+        "Q06.independent_control"
+      ]
+    },
+    {
+      "id": "Q07",
+      "story": "US2",
+      "wave": "W1",
+      "source_clauses": [
+        "FR-008"
+      ],
+      "title": "Independent scan corpus and safe extraction",
+      "status": "AI_VERIFIED",
+      "owner": "quality/backend engineer",
+      "dependencies": [
+        "Q05"
+      ],
+      "implementation_paths": [
+        "src/khtn/application/paper_assessments.py",
+        "tests/fixtures/paper/ (new)"
+      ],
+      "evaluator_task": "T022",
+      "implementation_task": "T023",
+      "verification_task": "T024",
+      "evaluator_selector": "tests/integration/test_data_correctness_usability.py::test_scan_robustness",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_data_correctness_usability.py::test_scan_robustness"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_data_correctness_usability.py",
+        "--obligation",
+        "Q07",
+        "--run-id",
+        "UNIQUE_RUN_ID"
+      ],
+      "command_state": "RUNNABLE",
+      "profile": "API_DB+WORKER",
+      "scenario": "Independent original template and transformed scans retain exact learner/page/item choices or NEEDS_REVIEW; no confidently wrong unsupported scan",
+      "wrong_behavior": "Generate gold with production bubble_center and silently accept shifted marks",
+      "nearest_control": "Clean independently specified supported scan succeeds",
+      "failure_response": "Keep affected obligation unqualified; retain failing artifact, repair and rerun exact scenario plus nearest control.",
+      "verification_evidence": [
+        "evidence/data-correctness-usability/final-006-r2/Q07.json"
+      ],
+      "required_children": [
+        "Q07.independent_clean",
+        "Q07.rotation",
+        "Q07.translation",
+        "Q07.scale_crop",
+        "Q07.contrast_erasure",
+        "Q07.double_blank",
+        "Q07.missing_duplicate_page",
+        "Q07.unsupported_format",
+        "Q07.identity_mapping"
+      ]
+    },
+    {
+      "id": "Q08",
+      "story": "US2",
+      "wave": "W2",
+      "source_clauses": [
+        "FR-006",
+        "FR-011"
+      ],
+      "title": "Exact scoring across dispatch paths",
+      "status": "AI_VERIFIED",
+      "owner": "quality/backend engineer",
+      "dependencies": [
+        "Q05"
+      ],
+      "implementation_paths": [
+        "src/khtn/application/assessment_scoring.py",
+        "src/khtn/domain/scoring_validator.py",
+        "ml/scoring_model.py"
+      ],
+      "evaluator_task": "T025",
+      "implementation_task": "T026",
+      "verification_task": "T027",
+      "evaluator_selector": "tests/integration/test_data_correctness_usability.py::test_scoring_paths",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_data_correctness_usability.py::test_scoring_paths"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_data_correctness_usability.py",
+        "--obligation",
+        "Q08",
+        "--run-id",
+        "UNIQUE_RUN_ID"
+      ],
+      "command_state": "RUNNABLE",
+      "profile": "API_DB+WORKER",
+      "scenario": "Criteria maxima [2,3], awards [1.5,2] yield 3.5/5; invalid spans/nonfinite/out-of-range output rejected; uncertain cases review",
+      "wrong_behavior": "Award points from irrelevant evidence or round inconsistent totals",
+      "nearest_control": "Valid exact evidence and finite correct output completes",
+      "failure_response": "Keep affected obligation unqualified; retain failing artifact, repair and rerun exact scenario plus nearest control.",
+      "verification_evidence": [
+        "evidence/data-correctness-usability/final-006-r2/Q08.json"
+      ],
+      "required_children": [
+        "Q08.deterministic",
+        "Q08.local_semantic",
+        "Q08.provider_fixture",
+        "Q08.nonfinite_bounds",
+        "Q08.evidence_spans",
+        "Q08.uncertain_review",
+        "Q08.scale20_quarter",
+        "Q08.scale100",
+        "Q08.ties_lower",
+        "Q08.valid_control"
+      ]
+    },
+    {
+      "id": "Q09",
+      "story": "US2",
+      "wave": "W2",
+      "source_clauses": [
+        "FR-007",
+        "FR-011",
+        "ER-003"
+      ],
+      "title": "Correction and retraction parity",
+      "status": "AI_VERIFIED",
+      "owner": "quality/backend engineer",
+      "dependencies": [
+        "Q08"
+      ],
+      "implementation_paths": [
+        "src/khtn/domain/evaluation_review.py",
+        "src/khtn/domain/aggregate_snapshot.py",
+        "src/khtn/application/exports.py"
+      ],
+      "evaluator_task": "T028",
+      "implementation_task": "T029",
+      "verification_task": "T030",
+      "evaluator_selector": "tests/integration/test_data_correctness_usability.py::test_revision_parity",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_data_correctness_usability.py::test_revision_parity"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_data_correctness_usability.py",
+        "--obligation",
+        "Q09",
+        "--run-id",
+        "UNIQUE_RUN_ID"
+      ],
+      "command_state": "RUNNABLE",
+      "profile": "API_DB+WORKER+BROWSER+DOWNLOAD",
+      "scenario": "Correct [1.5,2] to [1.5,2.5], all effective consumers 4/5; retract excludes current aggregate and stales old files; control learner unchanged",
+      "wrong_behavior": "Use latest rubric/live concept instead of pinned revision or retain stale export",
+      "nearest_control": "Unchanged approved row retains values and authorized download",
+      "failure_response": "Keep affected obligation unqualified; retain failing artifact, repair and rerun exact scenario plus nearest control.",
+      "verification_evidence": [
+        "evidence/data-correctness-usability/final-006-r2/Q09.json"
+      ],
+      "required_children": [
+        "Q09.teacher_correction",
+        "Q09.learner_readback",
+        "Q09.aggregate",
+        "Q09.csv",
+        "Q09.xlsx",
+        "Q09.pdf",
+        "Q09.docx",
+        "Q09.retraction",
+        "Q09.legacy_empty_snapshot",
+        "Q09.unchanged_control"
+      ]
+    },
+    {
+      "id": "Q10",
+      "story": "US2",
+      "wave": "W2",
+      "source_clauses": [
+        "FR-007",
+        "ER-001"
+      ],
+      "title": "Submission and worker failure schedules",
+      "status": "AI_VERIFIED",
+      "owner": "quality/backend engineer",
+      "dependencies": [
+        "Q08"
+      ],
+      "implementation_paths": [
+        "src/khtn/domain/student_submissions.py",
+        "src/khtn/worker.py",
+        "src/khtn/persistence/jobs.py"
+      ],
+      "evaluator_task": "T031",
+      "implementation_task": "T032",
+      "verification_task": "T033",
+      "evaluator_selector": "tests/integration/test_data_correctness_usability.py::test_failure_schedules",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_data_correctness_usability.py::test_failure_schedules"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_data_correctness_usability.py",
+        "--obligation",
+        "Q10",
+        "--run-id",
+        "UNIQUE_RUN_ID"
+      ],
+      "command_state": "RUNNABLE",
+      "profile": "API_DB+WORKER+BROWSER",
+      "scenario": "Lost commit response, duplicate retry, process crash and expired lease yield one final submission/evaluation and stable ID",
+      "wrong_behavior": "Retry creates duplicate or old lease publishes",
+      "nearest_control": "Distinct legitimate request and current lease complete",
+      "failure_response": "Keep affected obligation unqualified; retain failing artifact, repair and rerun exact scenario plus nearest control.",
+      "verification_evidence": [
+        "evidence/data-correctness-usability/final-006-r2/Q10.json"
+      ],
+      "required_children": [
+        "Q10.lost_response_retry",
+        "Q10.duplicate_changed_body",
+        "Q10.crash_before_commit",
+        "Q10.expired_lease",
+        "Q10.provider_failure",
+        "Q10.distinct_control"
+      ]
+    },
+    {
+      "id": "Q11",
+      "story": "US3",
+      "wave": "W2",
+      "source_clauses": [
+        "FR-010",
+        "ER-003"
+      ],
+      "title": "Review count, filter and paging completeness",
+      "status": "AI_VERIFIED",
+      "owner": "frontend/backend engineer",
+      "dependencies": [
+        "Q02"
+      ],
+      "implementation_paths": [
+        "src/khtn/domain/evaluation_review.py",
+        "src/khtn/api/evaluations.py",
+        "web/teacher_review.js"
+      ],
+      "evaluator_task": "T034",
+      "implementation_task": "T035",
+      "verification_task": "T036",
+      "evaluator_selector": "tests/integration/test_data_correctness_usability.py::test_review_pagination",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_data_correctness_usability.py::test_review_pagination"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_data_correctness_usability.py",
+        "--obligation",
+        "Q11",
+        "--run-id",
+        "UNIQUE_RUN_ID"
+      ],
+      "command_state": "RUNNABLE",
+      "profile": "API_DB+BROWSER",
+      "scenario": "101 stable matching rows give total101 and pages50/50/1 with all IDs exactly once; filter and class reset; empty not error",
+      "wrong_behavior": "Return total=len(page) or only first page accessible",
+      "nearest_control": "Single-page class and valid empty class render accurately",
+      "failure_response": "Keep affected obligation unqualified; retain failing artifact, repair and rerun exact scenario plus nearest control.",
+      "verification_evidence": [
+        "evidence/data-correctness-usability/final-006-r2/Q11.json"
+      ],
+      "required_children": [
+        "Q11.pages_50_50_1",
+        "Q11.total_filter",
+        "Q11.stable_ties",
+        "Q11.class_reset",
+        "Q11.post_mutation",
+        "Q11.concurrent_page_policy",
+        "Q11.empty_control"
+      ]
+    },
+    {
+      "id": "Q12",
+      "story": "US3",
+      "wave": "W3",
+      "source_clauses": [
+        "FR-008",
+        "FR-009"
+      ],
+      "title": "Paper upload and correction journey",
+      "status": "AI_VERIFIED",
+      "owner": "frontend/backend engineer",
+      "dependencies": [
+        "Q07",
+        "Q09",
+        "Q10"
+      ],
+      "implementation_paths": [
+        "web/paper_review.html (new)",
+        "web/paper_review.js (new)",
+        "src/khtn/main.py",
+        "src/khtn/api/paper_imports.py"
+      ],
+      "evaluator_task": "T037",
+      "implementation_task": "T038",
+      "verification_task": "T039",
+      "evaluator_selector": "tests/integration/test_data_correctness_usability.py::test_paper_journey",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_data_correctness_usability.py::test_paper_journey"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_data_correctness_usability.py",
+        "--obligation",
+        "Q12",
+        "--run-id",
+        "UNIQUE_RUN_ID"
+      ],
+      "command_state": "RUNNABLE",
+      "profile": "API_DB+WORKER+BROWSER",
+      "scenario": "Teacher uploads, sees raw crop, resolves learner/transcription, confirms revision, submits and sees scored result; unsupported/oversize clear recovery",
+      "wrong_behavior": "API works but no discoverable controls or unchecked uncertainty submitted",
+      "nearest_control": "Clean import and authorized correction reach ordinary review",
+      "failure_response": "Keep affected obligation unqualified; retain failing artifact, repair and rerun exact scenario plus nearest control.",
+      "verification_evidence": [
+        "evidence/data-correctness-usability/final-006-r2/Q12.json"
+      ],
+      "required_children": [
+        "Q12.upload_crop",
+        "Q12.resolve_learner",
+        "Q12.correct_confirm_submit",
+        "Q12.revision_conflict",
+        "Q12.unsupported_oversize",
+        "Q12.retry_recovery",
+        "Q12.scored_readback"
+      ]
+    },
+    {
+      "id": "Q13",
+      "story": "US3",
+      "wave": "W3",
+      "source_clauses": [
+        "FR-009"
+      ],
+      "title": "Blueprint publication journey",
+      "status": "AI_VERIFIED",
+      "owner": "frontend/backend engineer",
+      "dependencies": [
+        "Q08"
+      ],
+      "implementation_paths": [
+        "web/question_studio.js",
+        "src/khtn/application/assessment_blueprints.py"
+      ],
+      "evaluator_task": "T040",
+      "implementation_task": "T041",
+      "verification_task": "T042",
+      "evaluator_selector": "tests/integration/test_data_correctness_usability.py::test_blueprint_journey",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_data_correctness_usability.py::test_blueprint_journey"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_data_correctness_usability.py",
+        "--obligation",
+        "Q13",
+        "--run-id",
+        "UNIQUE_RUN_ID"
+      ],
+      "command_state": "RUNNABLE",
+      "profile": "API_DB+BROWSER",
+      "scenario": "5/5/10 preview and published assignment have exactly20 pinned unique item identities; shortfall blocks; clone preserves original",
+      "wrong_behavior": "Fill shortfall by duplicate items or preview differs from published assignment",
+      "nearest_control": "Complete valid blueprint publishes and learner reads it",
+      "failure_response": "Keep affected obligation unqualified; retain failing artifact, repair and rerun exact scenario plus nearest control.",
+      "verification_evidence": [
+        "evidence/data-correctness-usability/final-006-r2/Q13.json"
+      ],
+      "required_children": [
+        "Q13.mix_5_5_10",
+        "Q13.shortfall",
+        "Q13.no_duplicates",
+        "Q13.pinned_versions",
+        "Q13.clone_control",
+        "Q13.ordinary_student_read"
+      ]
+    },
+    {
+      "id": "Q14",
+      "story": "US3",
+      "wave": "W3",
+      "source_clauses": [
+        "FR-009",
+        "ER-002"
+      ],
+      "title": "Variant preview to learner assignment",
+      "status": "AI_VERIFIED",
+      "owner": "frontend/backend engineer",
+      "dependencies": [
+        "Q13"
+      ],
+      "implementation_paths": [
+        "web/question_studio.js",
+        "web/student_exam.js",
+        "src/khtn/application/assessment_variants.py"
+      ],
+      "evaluator_task": "T043",
+      "implementation_task": "T044",
+      "verification_task": "T045",
+      "evaluator_selector": "tests/integration/test_data_correctness_usability.py::test_variant_journey",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_data_correctness_usability.py::test_variant_journey"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_data_correctness_usability.py",
+        "--obligation",
+        "Q14",
+        "--run-id",
+        "UNIQUE_RUN_ID"
+      ],
+      "command_state": "RUNNABLE",
+      "profile": "API_DB+BROWSER",
+      "scenario": "Preview content/accommodations exactly match selected learner assignment; reset visible; foreign learner denied",
+      "wrong_behavior": "Deliver standard text despite variant preview or retain reset accommodation",
+      "nearest_control": "Authorized member receives correct content",
+      "failure_response": "Keep affected obligation unqualified; retain failing artifact, repair and rerun exact scenario plus nearest control.",
+      "verification_evidence": [
+        "evidence/data-correctness-usability/final-006-r2/Q14.json"
+      ],
+      "required_children": [
+        "Q14.preview_delivery",
+        "Q14.membership",
+        "Q14.reset_accommodation",
+        "Q14.class_switch",
+        "Q14.own_student_control"
+      ]
+    },
+    {
+      "id": "Q15",
+      "story": "US3",
+      "wave": "W3",
+      "source_clauses": [
+        "FR-009",
+        "FR-011"
+      ],
+      "title": "Feedback create/poll/download journey",
+      "status": "AI_VERIFIED",
+      "owner": "frontend/backend engineer",
+      "dependencies": [
+        "Q09",
+        "Q12",
+        "Q14"
+      ],
+      "implementation_paths": [
+        "web/teacher_review.js",
+        "web/reporting.js",
+        "src/khtn/api/exports.py",
+        "src/khtn/application/exports.py"
+      ],
+      "evaluator_task": "T046",
+      "implementation_task": "T047",
+      "verification_task": "T048",
+      "evaluator_selector": "tests/integration/test_data_correctness_usability.py::test_feedback_journey",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_data_correctness_usability.py::test_feedback_journey"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_data_correctness_usability.py",
+        "--obligation",
+        "Q15",
+        "--run-id",
+        "UNIQUE_RUN_ID"
+      ],
+      "command_state": "RUNNABLE",
+      "profile": "API_DB+WORKER+BROWSER+DOWNLOAD+INDEPENDENT_PARSE+RENDER",
+      "scenario": "Preview inclusion/exclusion, actual worker, four downloaded formats with exact current rows, Vietnamese text and literal-safe formulas; no learner key leaks",
+      "wrong_behavior": "Valid file signature but wrong/missing visible content or stale rows",
+      "nearest_control": "Authorized current bundle opens and independent parse matches",
+      "failure_response": "Keep affected obligation unqualified; retain failing artifact, repair and rerun exact scenario plus nearest control.",
+      "verification_evidence": [
+        "evidence/data-correctness-usability/final-006-r2/Q15.json"
+      ],
+      "required_children": [
+        "Q15.inclusion_exclusion",
+        "Q15.worker_poll",
+        "Q15.csv_formula",
+        "Q15.xlsx_literal",
+        "Q15.pdf_visible_render",
+        "Q15.docx_visible_render",
+        "Q15.stale_race",
+        "Q15.teacher_key_denial",
+        "Q15.current_control"
+      ]
+    },
+    {
+      "id": "Q16",
+      "story": "US3",
+      "wave": "W3",
+      "source_clauses": [
+        "FR-012",
+        "ER-003"
+      ],
+      "title": "Recovery and accessibility",
+      "status": "AI_VERIFIED",
+      "owner": "frontend/backend engineer",
+      "dependencies": [
+        "Q04",
+        "Q11",
+        "Q12",
+        "Q13",
+        "Q14",
+        "Q15"
+      ],
+      "implementation_paths": [
+        "web/assessment.js",
+        "web/teacher_review.js",
+        "web/student_exam.js",
+        "scripts/rehearse_accessibility.py"
+      ],
+      "evaluator_task": "T049",
+      "implementation_task": "T050",
+      "verification_task": "T051",
+      "evaluator_selector": "tests/integration/test_data_correctness_usability.py::test_accessible_recovery",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_data_correctness_usability.py::test_accessible_recovery"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_data_correctness_usability.py",
+        "--obligation",
+        "Q16",
+        "--run-id",
+        "UNIQUE_RUN_ID"
+      ],
+      "command_state": "RUNNABLE",
+      "profile": "BROWSER",
+      "scenario": "J1-J5 keyboard complete;390px no page overflow;200percent zoom; save/retry/conflict/empty states legible; human protocol separate",
+      "wrong_behavior": "Screenshot-only check misses disabled dead end or unannounced failure",
+      "nearest_control": "Healthy journey and recovered draft remain usable",
+      "failure_response": "Keep affected obligation unqualified; retain failing artifact, repair and rerun exact scenario plus nearest control.",
+      "verification_evidence": [
+        "evidence/data-correctness-usability/final-006-r2/Q16.json"
+      ],
+      "required_children": [
+        "Q16.J1_keyboard",
+        "Q16.J2_keyboard",
+        "Q16.J3_keyboard",
+        "Q16.J4_keyboard",
+        "Q16.J5_keyboard",
+        "Q16.viewport390",
+        "Q16.zoom200",
+        "Q16.draft_recovery",
+        "Q16.error_empty_conflict",
+        "Q16.human_protocol_scope"
+      ]
+    },
+    {
+      "id": "Q17",
+      "story": "US2",
+      "wave": "W2",
+      "source_clauses": [
+        "ER-002",
+        "FR-011"
+      ],
+      "title": "Authority and context transitions",
+      "status": "AI_VERIFIED",
+      "owner": "frontend/backend engineer",
+      "dependencies": [
+        "Q09",
+        "Q11"
+      ],
+      "implementation_paths": [
+        "src/khtn/api/evaluations.py",
+        "src/khtn/api/exports.py",
+        "web/teacher_review.js",
+        "web/student_exam.js"
+      ],
+      "evaluator_task": "T052",
+      "implementation_task": "T053",
+      "verification_task": "T054",
+      "evaluator_selector": "tests/integration/test_data_correctness_usability.py::test_context_authority",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_data_correctness_usability.py::test_context_authority"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_data_correctness_usability.py",
+        "--obligation",
+        "Q17",
+        "--run-id",
+        "UNIQUE_RUN_ID"
+      ],
+      "command_state": "RUNNABLE",
+      "profile": "API_DB+WORKER+BROWSER",
+      "scenario": "Revoked/foreign actor next read/mutation/download denied403 under route policy; delayed prior-class response discarded; no cross-actor draft",
+      "wrong_behavior": "Only hide button but allow API or late response to expose old class",
+      "nearest_control": "Still-authorized class and own draft work",
+      "failure_response": "Keep affected obligation unqualified; retain failing artifact, repair and rerun exact scenario plus nearest control.",
+      "verification_evidence": [
+        "evidence/data-correctness-usability/final-006-r2/Q17.json"
+      ],
+      "required_children": [
+        "Q17.foreign_read",
+        "Q17.foreign_mutation",
+        "Q17.foreign_download",
+        "Q17.revoke_inflight",
+        "Q17.delayed_class_response",
+        "Q17.cross_actor_draft",
+        "Q17.authorized_control"
+      ]
+    },
+    {
+      "id": "Q18",
+      "story": "US4",
+      "wave": "W4",
+      "source_clauses": [
+        "FR-013",
+        "ER-004"
+      ],
+      "title": "Prospective comparison and promotion gate",
+      "status": "AI_VERIFIED",
+      "owner": "data/ML engineer",
+      "dependencies": [
+        "Q03",
+        "Q06",
+        "Q08"
+      ],
+      "implementation_paths": [
+        "scripts/compare_scoring_candidates.py",
+        "scripts/freeze_scoring_candidate.py",
+        "scripts/build_scoring_evaluation.py"
+      ],
+      "evaluator_task": "T055",
+      "implementation_task": "T056",
+      "verification_task": "T057",
+      "evaluator_selector": "tests/integration/test_data_correctness_usability.py::test_prospective_comparison",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_data_correctness_usability.py::test_prospective_comparison"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_data_correctness_usability.py",
+        "--obligation",
+        "Q18",
+        "--run-id",
+        "UNIQUE_RUN_ID"
+      ],
+      "command_state": "RUNNABLE",
+      "profile": "CLI+WORKER",
+      "scenario": "Frozen paired cases include all attempts and independent-family intervals; consumed/changed data or sparse slices cannot produce qualification",
+      "wrong_behavior": "Retune after test exposure or drop failed attempts to improve metrics",
+      "nearest_control": "Eligible sufficiently sized governed synthetic mechanics fixture executes; authentic claim remains separate",
+      "failure_response": "Keep affected obligation unqualified; retain failing artifact, repair and rerun exact scenario plus nearest control.",
+      "verification_evidence": [
+        "evidence/data-correctness-usability/final-006-r2/Q18.json"
+      ],
+      "required_children": [
+        "Q18.frozen_pairs",
+        "Q18.all_attempts",
+        "Q18.family_intervals",
+        "Q18.consumed_holdout",
+        "Q18.source_drift",
+        "Q18.sparse_inconclusive",
+        "Q18.eligible_control"
+      ]
+    },
+    {
+      "id": "Q19",
+      "story": "US1",
+      "wave": "W4",
+      "source_clauses": [
+        "FR-014"
+      ],
+      "title": "Actionable CI and mapped checks",
+      "status": "AI_VERIFIED",
+      "owner": "quality/backend engineer",
+      "dependencies": [
+        "Q02",
+        "Q05",
+        "Q10",
+        "Q17"
+      ],
+      "implementation_paths": [
+        "feature_list.json",
+        "docs/general_harness/harness.md",
+        "tests/ (inventory)"
+      ],
+      "evaluator_task": "T058",
+      "implementation_task": "T059",
+      "verification_task": "T060",
+      "evaluator_selector": "tests/integration/test_data_correctness_usability.py::test_gate_routing",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_data_correctness_usability.py::test_gate_routing"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_data_correctness_usability.py",
+        "--obligation",
+        "Q19",
+        "--run-id",
+        "UNIQUE_RUN_ID"
+      ],
+      "command_state": "RUNNABLE",
+      "profile": "CLI+SUBPROCESS",
+      "scenario": "Every applicable critical obligation routes exact evaluator with owner/failure response; missing/quarantined critical proof blocks release",
+      "wrong_behavior": "Silently skip absent child or rerun flaky failure into pass",
+      "nearest_control": "Complete deterministic selected route inventory executes",
+      "failure_response": "Keep affected obligation unqualified; retain failing artifact, repair and rerun exact scenario plus nearest control.",
+      "verification_evidence": [
+        "evidence/data-correctness-usability/final-006-r2/Q19.json"
+      ],
+      "required_children": [
+        "Q19.route_inventory",
+        "Q19.missing_selector",
+        "Q19.quarantined_critical",
+        "Q19.first_failure_retained",
+        "Q19.owner_response",
+        "Q19.complete_control"
+      ]
+    },
+    {
+      "id": "Q20",
+      "story": "US4",
+      "wave": "W4",
+      "source_clauses": [
+        "FR-001",
+        "FR-002",
+        "FR-013",
+        "FR-014"
+      ],
+      "title": "Frozen inherited and workflow qualification",
+      "status": "AI_VERIFIED",
+      "owner": "quality/backend engineer",
+      "dependencies": [
+        "Q15",
+        "Q16",
+        "Q17",
+        "Q18",
+        "Q19",
+        "Q21"
+      ],
+      "implementation_paths": [
+        "scripts/qualify_competitive_mvc.py",
+        "feature_list.json",
+        "docs/implementation/ (status overlay)"
+      ],
+      "evaluator_task": "T061",
+      "implementation_task": "T062",
+      "verification_task": "T063",
+      "evaluator_selector": "tests/integration/test_data_correctness_usability.py::test_frozen_qualification",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_data_correctness_usability.py::test_frozen_qualification"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_data_correctness_usability.py",
+        "--obligation",
+        "Q20",
+        "--run-id",
+        "UNIQUE_RUN_ID"
+      ],
+      "command_state": "RUNNABLE",
+      "profile": "ALL_DECLARED_PROFILES",
+      "scenario": "Audit E/O/CM/RM and run selected mapped checks with current manifests; all LOCAL obligations required; external scopes remain explicit",
+      "wrong_behavior": "Declare global readiness from16RM receipts or omit outstanding parent",
+      "nearest_control": "Complete native local scope qualifies without granting external authority",
+      "failure_response": "Keep affected obligation unqualified; retain failing artifact, repair and rerun exact scenario plus nearest control.",
+      "verification_evidence": [
+        "evidence/data-correctness-usability/final-006-r2/Q20.json"
+      ],
+      "required_children": [
+        "Q20.E_O_CM_RM_audit",
+        "Q20.all_Q_children",
+        "Q20.native_local_complete",
+        "Q20.missing_parent",
+        "Q20.scope_separation",
+        "Q20.manifest_drift",
+        "Q20.external_remains_blocked"
+      ]
+    },
+    {
+      "id": "Q21",
+      "story": "US1",
+      "wave": "W1",
+      "source_clauses": [
+        "ER-005",
+        "FR-003",
+        "FR-004"
+      ],
+      "title": "Withdrawal, retention and label revisions",
+      "status": "AI_VERIFIED",
+      "owner": "data/ML engineer",
+      "dependencies": [
+        "Q03",
+        "Q04"
+      ],
+      "implementation_paths": [
+        "ml/data_custody.py",
+        "ml/training_admission.py",
+        "src/khtn/application/data_reviews.py (new)"
+      ],
+      "evaluator_task": "T064",
+      "implementation_task": "T065",
+      "verification_task": "T066",
+      "evaluator_selector": "tests/integration/test_data_correctness_usability.py::test_label_withdrawal",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_data_correctness_usability.py::test_label_withdrawal"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_data_correctness_usability.py",
+        "--obligation",
+        "Q21",
+        "--run-id",
+        "UNIQUE_RUN_ID"
+      ],
+      "command_state": "RUNNABLE",
+      "profile": "CLI+API_DB+BROWSER",
+      "scenario": "Withdraw source or correct label; future build admission and review eligibility invalidated; historical manifest retained with scope-safe minimization; also invalidate dependent calibration/checkpoint/evaluation/qualification manifests and reject publication if withdrawal occurs after admission",
+      "wrong_behavior": "Continue training from withdrawn source or overwrite sealed gold",
+      "nearest_control": "Unchanged eligible source remains admissible",
+      "failure_response": "Keep affected obligation unqualified; retain failing artifact, repair and rerun exact scenario plus nearest control.",
+      "verification_evidence": [
+        "evidence/data-correctness-usability/final-006-r2/Q21.json"
+      ],
+      "required_children": [
+        "Q21.withdraw_future_admission",
+        "Q21.label_correction",
+        "Q21.derived_model_calibration",
+        "Q21.evaluation_qualification",
+        "Q21.inflight_withdraw_publish",
+        "Q21.minimized_history",
+        "Q21.unchanged_source"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2416 @@
+{
+  "schema_version": 1,
+  "status": "DESIGN_ONLY",
+  "obligations": [
+    {
+      "id": "O01",
+      "sources": [
+        "FR-001"
+      ],
+      "consumer": "C02",
+      "implementation_task": "T016",
+      "evaluator_task": "T013",
+      "verification_task": "T023",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_lesson_api.py::test_generation_produces_revision_and_projection"
+      ],
+      "oracle": "Authorized solution/version selected then202→one45-minute draft; catalog choice equals frozen request",
+      "nearest_control": "Other authorized concept remains selectable",
+      "wrong_implementation": "Use stale/default concept instead of selected ID",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O02",
+      "sources": [
+        "FR-002",
+        "EC-002",
+        "D-003"
+      ],
+      "consumer": "C02",
+      "implementation_task": "T006",
+      "evaluator_task": "T005",
+      "verification_task": "T023",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/unit/test_lesson_contracts.py::test_extra_fields_forbidden"
+      ],
+      "oracle": "Actual ML draft and expired review give409; remove required source gives422 and0 jobs",
+      "nearest_control": "Reviewed complete synthetic fixture admitted only locally",
+      "wrong_implementation": "Treat concept existence as approval",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O03",
+      "sources": [
+        "FR-002",
+        "EC-002",
+        "ER-001"
+      ],
+      "consumer": "C02",
+      "implementation_task": "T006",
+      "evaluator_task": "T005",
+      "verification_task": "T023",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/unit/test_lesson_contracts.py::test_extra_fields_forbidden"
+      ],
+      "oracle": "Remove one expected prerequisite/outcome/claim rejects admission; explicit reviewed empty list valid",
+      "nearest_control": "Concept declared to have no prerequisites",
+      "wrong_implementation": "Infer completeness from nonempty rows",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O04",
+      "sources": [
+        "FR-002",
+        "NFR-008"
+      ],
+      "consumer": "C03",
+      "implementation_task": "T017",
+      "evaluator_task": "T005",
+      "verification_task": "T037",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/unit/test_lesson_contracts.py::test_content_hash_is_stable_and_normalized"
+      ],
+      "oracle": "Unsupported fact/unbalanced equation/wrong unit/incorrect answer rejected; no READY",
+      "nearest_control": "Balanced reviewed expression with correct unit",
+      "wrong_implementation": "Accept provider citation label without matching claim",
+      "owner": "implementing maintainer + independent subject/educator reviewers",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O05",
+      "sources": [
+        "FR-003"
+      ],
+      "consumer": "C03",
+      "implementation_task": "T009",
+      "evaluator_task": "T008",
+      "verification_task": "T023",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/unit/test_lesson_pedagogy.py::test_five_e_stage_coverage_required"
+      ],
+      "oracle": "Five in-class stages retained in order5/12/10/10/8 and application annex",
+      "nearest_control": "Valid six-activity sample",
+      "wrong_implementation": "Collapse Explore/Explain into one stage",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O06",
+      "sources": [
+        "FR-003",
+        "FR-004"
+      ],
+      "consumer": "C04",
+      "implementation_task": "T009",
+      "evaluator_task": "T008",
+      "verification_task": "T026",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/unit/test_lesson_pedagogy.py::test_valid_ninety_minute_gagne_candidate"
+      ],
+      "oracle": "All9 Gagne events and ordered POE steps; missing event/step rejects",
+      "nearest_control": "Gagne events sharing an activity valid",
+      "wrong_implementation": "Treat POE as renamed Direct Instruction",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O07",
+      "sources": [
+        "FR-004"
+      ],
+      "consumer": "C03",
+      "implementation_task": "T009",
+      "evaluator_task": "T008",
+      "verification_task": "T037",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/unit/test_lesson_pedagogy.py::test_each_activity_requires_three_tiers"
+      ],
+      "oracle": "Require meaningful visual/verbal link, worked solution/fading/transfer and unaided recall before feedback across lesson",
+      "nearest_control": "Applicable documented omission on individual activity",
+      "wrong_implementation": "Accept decorative image or prefilled answer as retrieval",
+      "owner": "implementing maintainer + independent subject/educator reviewers",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O08",
+      "sources": [
+        "FR-007",
+        "EC-003"
+      ],
+      "consumer": "C03",
+      "implementation_task": "T009",
+      "evaluator_task": "T008",
+      "verification_task": "T023",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/unit/test_lesson_pedagogy.py::test_each_activity_requires_three_tiers"
+      ],
+      "oracle": "Exactly tiers1/2/3 each; Tier1 hints; Tier3 extension; lesson covers4 demands",
+      "nearest_control": "Correct15 in-class+3 outside cards",
+      "wrong_implementation": "Duplicate Tier2 counted as Tier3",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O09",
+      "sources": [
+        "FR-005",
+        "EC-001"
+      ],
+      "consumer": "C04",
+      "implementation_task": "T012",
+      "evaluator_task": "T011",
+      "verification_task": "T026",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/unit/test_lesson_pedagogy.py::test_time_total_must_match"
+      ],
+      "oracle": "45 total;90 split45/45; reject44/46 or44/46 split",
+      "nearest_control": "Separate outside estimate10 excluded",
+      "wrong_implementation": "Sum all activities including homework",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O10",
+      "sources": [
+        "FR-006"
+      ],
+      "consumer": "C03",
+      "implementation_task": "T009",
+      "evaluator_task": "T008",
+      "verification_task": "T023",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/unit/test_lesson_pedagogy.py::test_group_partition_must_equal_class_size"
+      ],
+      "oracle": "32→8x4;30→6x4+2x3; n5→3+2; all roles covered",
+      "nearest_control": "n1 solo and n2 pair",
+      "wrong_implementation": "Round groups down and lose learners",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O11",
+      "sources": [
+        "FR-006"
+      ],
+      "consumer": "C04",
+      "implementation_task": "T009",
+      "evaluator_task": "T008",
+      "verification_task": "T026",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/unit/test_lesson_pedagogy.py::test_rebalance_locked_activity"
+      ],
+      "oracle": "PER_GROUP quantities multiply only group count; unavailable item needs admitted alternative; overhead<duration",
+      "nearest_control": "Whole-class item counted once",
+      "wrong_implementation": "Restore cleared apparatus after unrelated edit",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O12",
+      "sources": [
+        "FR-008",
+        "D-004"
+      ],
+      "consumer": "C08",
+      "implementation_task": "T028",
+      "evaluator_task": "T027",
+      "verification_task": "T033",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_lesson_export.py::test_docx_export_roundtrip"
+      ],
+      "oracle": "Four body groups,a/b/c/d and18 tier cards; application outside45 total",
+      "nearest_control": "All five stages retained",
+      "wrong_implementation": "Assume five stages equal five official body groups",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O13",
+      "sources": [
+        "FR-009"
+      ],
+      "consumer": "C04",
+      "implementation_task": "T012",
+      "evaluator_task": "T011",
+      "verification_task": "T026",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_lesson_editing.py::test_edit_rebalances_and_increments_revision"
+      ],
+      "oracle": "Save/reopen5/15/9/9/7; impossible locked minima422 with unchanged revision",
+      "nearest_control": "No lock valid preview",
+      "wrong_implementation": "Rebalance client-only and persist invalid sum",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O14",
+      "sources": [
+        "FR-009"
+      ],
+      "consumer": "C04",
+      "implementation_task": "T020",
+      "evaluator_task": "T020",
+      "verification_task": "T026",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_lesson_editing.py::test_noop_edit_keeps_revision"
+      ],
+      "oracle": "Keyboard reorder persisted IDs; invalid prerequisite order422; POE whole block replacement",
+      "nearest_control": "Unrelated activity unchanged",
+      "wrong_implementation": "Shallow merge keeps stale Direct Instruction fields",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O15",
+      "sources": [
+        "FR-010",
+        "D-001"
+      ],
+      "consumer": "C05",
+      "implementation_task": "T015",
+      "evaluator_task": "T013",
+      "verification_task": "T023",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_lesson_api.py::test_submit_and_independent_review"
+      ],
+      "oracle": "Independent reviewer approves exact revision/hash/all5 checks; self-review403; reject requires reason",
+      "nearest_control": "Assigned reviewer succeeds",
+      "wrong_implementation": "Role alone grants access to every class",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O16",
+      "sources": [
+        "FR-010",
+        "FR-012",
+        "D-001"
+      ],
+      "consumer": "C05",
+      "implementation_task": "T010",
+      "evaluator_task": "T013",
+      "verification_task": "T026",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_lesson_api.py::test_submit_and_independent_review"
+      ],
+      "oracle": "Edit approved revision appends draft; prior decision/hash unchanged; rejected resubmit creates next revision",
+      "nearest_control": "No-op save does not increment",
+      "wrong_implementation": "Carry approval onto material edit",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O17",
+      "sources": [
+        "FR-012",
+        "EC-004",
+        "NFR-004"
+      ],
+      "consumer": "C03",
+      "implementation_task": "T016",
+      "evaluator_task": "T013",
+      "verification_task": "T023",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_lesson_api.py::test_foreign_tenant_and_non_reviewer_denied"
+      ],
+      "oracle": "Read/clone/revision/history foreign,unknown and ungranted same-school IDs403; own control200/201",
+      "nearest_control": "Own same-class clone creates new draft",
+      "wrong_implementation": "Filter tenant only, omit owner/class",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O18",
+      "sources": [
+        "EC-004",
+        "NFR-004"
+      ],
+      "consumer": "C06",
+      "implementation_task": "T016",
+      "evaluator_task": "T013",
+      "verification_task": "T034",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_lesson_worker.py::test_revoked_membership_blocks_worker"
+      ],
+      "oracle": "Poll/cancel/retry each deny foreign/unknown job403 before expiry lookup",
+      "nearest_control": "Own live job200",
+      "wrong_implementation": "Opaque job ID used as authorization",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O19",
+      "sources": [
+        "EC-004",
+        "NFR-004"
+      ],
+      "consumer": "C07",
+      "implementation_task": "T028",
+      "evaluator_task": "T027",
+      "verification_task": "T033",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_lesson_export.py::test_expired_export_returns_410"
+      ],
+      "oracle": "Every file read checks session,class,owner/reviewer and source; foreign403",
+      "nearest_control": "Authorized artifact200 with correct hash",
+      "wrong_implementation": "Serve bytes using unscoped token/path",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O20",
+      "sources": [
+        "FR-011",
+        "NFR-004"
+      ],
+      "consumer": "C01",
+      "implementation_task": "T022",
+      "evaluator_task": "T021",
+      "verification_task": "T023",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_lesson_worker.py::test_deadline_produces_terminal_failure"
+      ],
+      "oracle": "Late A8 response cannot replace A9 or logged-out UI; original job still exists",
+      "nearest_control": "New A9 response displays",
+      "wrong_implementation": "Apply every resolved promise to current UI",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O21",
+      "sources": [
+        "FR-013",
+        "ER-002",
+        "TL-01"
+      ],
+      "consumer": "C06",
+      "implementation_task": "T015",
+      "evaluator_task": "T014",
+      "verification_task": "T034",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_lesson_api.py::test_idempotent_create_replays_receipt"
+      ],
+      "oracle": "Lost202 response replay returns same IDs; changed payload409; total1job/plan",
+      "nearest_control": "New key creates separate intent within cap",
+      "wrong_implementation": "Enqueue before durable idempotency write",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O22",
+      "sources": [
+        "ER-004",
+        "D-002",
+        "TL-01"
+      ],
+      "consumer": "C06",
+      "implementation_task": "T015",
+      "evaluator_task": "T014",
+      "verification_task": "T034",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_lesson_worker.py::test_worker_publishes_single_revision"
+      ],
+      "oracle": "Rollback injection before commit leaves0 shell/job/audit-success; committed request survives API restart",
+      "nearest_control": "Successful transaction has all records",
+      "wrong_implementation": "Use in-memory dispatch callback",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O23",
+      "sources": [
+        "ER-003",
+        "TL-02",
+        "EC-005"
+      ],
+      "consumer": "C06",
+      "implementation_task": "T018",
+      "evaluator_task": "T014",
+      "verification_task": "T034",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_lesson_worker.py::test_worker_publishes_single_revision"
+      ],
+      "oracle": "Process crash after publication→1 revision and READY after restart",
+      "nearest_control": "Crash before commit permits safe retry",
+      "wrong_implementation": "Commit revision separately from job receipt",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O24",
+      "sources": [
+        "ER-003",
+        "TL-02",
+        "EC-005"
+      ],
+      "consumer": "C06",
+      "implementation_task": "T018",
+      "evaluator_task": "T014",
+      "verification_task": "T034",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_lesson_worker.py::test_revoked_membership_blocks_worker"
+      ],
+      "oracle": "At120s lease reassignment old worker409 LEASE_LOST; new worker publishes once",
+      "nearest_control": "Valid unexpired lease commits",
+      "wrong_implementation": "Check token without lease expiration",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O25",
+      "sources": [
+        "ER-001",
+        "TL-03"
+      ],
+      "consumer": "C06",
+      "implementation_task": "T017",
+      "evaluator_task": "T014",
+      "verification_task": "T034",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_lesson_api.py::test_idempotent_create_replays_receipt"
+      ],
+      "oracle": "Change unrelated content/model settings after acceptance; original input/hash unchanged; revoke selected source blocks publish",
+      "nearest_control": "New version alone leaves old valid packet usable",
+      "wrong_implementation": "Reread current model defaults on retry",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O26",
+      "sources": [
+        "TL-04",
+        "ER-001",
+        "NFR-004"
+      ],
+      "consumer": "C06",
+      "implementation_task": "T018",
+      "evaluator_task": "T014",
+      "verification_task": "T034",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_lesson_worker.py::test_revoked_membership_blocks_worker"
+      ],
+      "oracle": "Revoke author/class/purpose mid-call→no revision and BLOCKED; authorized control still completes",
+      "nearest_control": "Independent valid grant",
+      "wrong_implementation": "Authorize only at enqueue",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O27",
+      "sources": [
+        "FR-013",
+        "EC-005",
+        "TL-05"
+      ],
+      "consumer": "C06",
+      "implementation_task": "T018",
+      "evaluator_task": "T014",
+      "verification_task": "T034",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_lesson_worker.py::test_deadline_produces_terminal_failure"
+      ],
+      "oracle": "Cancel committed first→CANCELLED/no output; READY committed first→cancel409; late response cannot revive",
+      "nearest_control": "Repeat same cancel receipt idempotent",
+      "wrong_implementation": "Blind update terminal job",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O28",
+      "sources": [
+        "FR-013",
+        "NFR-005",
+        "EC-005",
+        "TL-05"
+      ],
+      "consumer": "C06",
+      "implementation_task": "T018",
+      "evaluator_task": "T014",
+      "verification_task": "T034",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_lesson_worker.py::test_deadline_produces_terminal_failure"
+      ],
+      "oracle": "At300s QUEUED/RUNNING/RETRY→FAILED timeout; attempts never>5",
+      "nearest_control": "299s valid result commits",
+      "wrong_implementation": "Reset absolute deadline each retry",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O29",
+      "sources": [
+        "ER-002",
+        "TL-05"
+      ],
+      "consumer": "C06",
+      "implementation_task": "T018",
+      "evaluator_task": "T014",
+      "verification_task": "T034",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_lesson_export.py::test_expired_export_returns_410"
+      ],
+      "oracle": "At72h authorized job410; new explicit retry retains original record and checks source; stale replay cannot bypass revoke",
+      "nearest_control": "Before expiry returns200",
+      "wrong_implementation": "Delete idempotency receipt and create duplicate",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O30",
+      "sources": [
+        "FR-014",
+        "NFR-006",
+        "TL-06"
+      ],
+      "consumer": "C07",
+      "implementation_task": "T028",
+      "evaluator_task": "T027",
+      "verification_task": "T033",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_lesson_export.py::test_docx_export_roundtrip"
+      ],
+      "oracle": "Revision3 queued then4 saved→parsed file still3; UI historical label",
+      "nearest_control": "Current4 preview remains4",
+      "wrong_implementation": "Render current revision at execution time",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O31",
+      "sources": [
+        "FR-014",
+        "NFR-006"
+      ],
+      "consumer": "C08",
+      "implementation_task": "T028",
+      "evaluator_task": "T027",
+      "verification_task": "T033",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_lesson_export.py::test_docx_export_roundtrip"
+      ],
+      "oracle": "Parse DOCX XML headings/cells/IDs/18tiers/45total/Unicode/units/source/watermark exactly",
+      "nearest_control": "Long text fixture retained across pages",
+      "wrong_implementation": "Drop content when splitting tables",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O32",
+      "sources": [
+        "FR-014",
+        "NFR-006"
+      ],
+      "consumer": "C08",
+      "implementation_task": "T028",
+      "evaluator_task": "T027",
+      "verification_task": "T033",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_lesson_export.py::test_docx_export_roundtrip"
+      ],
+      "oracle": "Parse PDF same expected cells/text/math as DOCX; raster no clipping across10 boundary files",
+      "nearest_control": "90-minute multipage fixture",
+      "wrong_implementation": "Return HTML with .pdf extension",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O33",
+      "sources": [
+        "FR-015"
+      ],
+      "consumer": "C10",
+      "implementation_task": "T031",
+      "evaluator_task": "T030",
+      "verification_task": "T033",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_lesson_assessment_links.py::test_candidates_and_link_roundtrip"
+      ],
+      "oracle": "Picker→link→001 pinned authoring read identical question/rubric/hash; scoring/mastery writes0",
+      "nearest_control": "Active same-concept own question",
+      "wrong_implementation": "FK rubric ID alone allows another question",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O34",
+      "sources": [
+        "FR-015"
+      ],
+      "consumer": "C10",
+      "implementation_task": "T031",
+      "evaluator_task": "T030",
+      "verification_task": "T033",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_lesson_assessment_links.py::test_link_rejects_foreign_concept"
+      ],
+      "oracle": "Without023 capability409; foreign/archived/wrong concept denied; no forged snapshot",
+      "nearest_control": "Installed001 active permitted",
+      "wrong_implementation": "Accept arbitrary question UUID as valid link",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O35",
+      "sources": [
+        "FR-015",
+        "FR-009"
+      ],
+      "consumer": "C10",
+      "implementation_task": "T032",
+      "evaluator_task": "T030",
+      "verification_task": "T033",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_lesson_assessment_links.py::test_clear_removes_links_on_next_revision"
+      ],
+      "oracle": "Clear next revision links; history retains old hash;001 prompt edit does not rewrite snapshot",
+      "nearest_control": "Unrelated notes edit preserves links",
+      "wrong_implementation": "Resolve current rubric on historical export",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O36",
+      "sources": [
+        "FR-011"
+      ],
+      "consumer": "C01",
+      "implementation_task": "T010",
+      "evaluator_task": "T013",
+      "verification_task": "T023",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_lesson_api.py::test_list_filters_and_sort"
+      ],
+      "oracle": "Renamed title matches; old title not; literal percent/underscore; blank query valid",
+      "nearest_control": "Unchanged title control",
+      "wrong_implementation": "Search base title instead of effective revision",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O37",
+      "sources": [
+        "FR-011"
+      ],
+      "consumer": "C01",
+      "implementation_task": "T010",
+      "evaluator_task": "T013",
+      "verification_task": "T023",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_lesson_api.py::test_list_filters_and_sort"
+      ],
+      "oracle": "Each concept/status/duration/class filter selects exact ID set; change resets offset",
+      "nearest_control": "Other authorized matching row",
+      "wrong_implementation": "Filter after page LIMIT",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O38",
+      "sources": [
+        "FR-011"
+      ],
+      "consumer": "C01",
+      "implementation_task": "T010",
+      "evaluator_task": "T013",
+      "verification_task": "T023",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_lesson_api.py::test_list_filters_and_sort"
+      ],
+      "oracle": "Title asc/desc and updated asc/desc exact order, UUID ties",
+      "nearest_control": "Equal title different UUID",
+      "wrong_implementation": "Use nondeterministic tie order",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O39",
+      "sources": [
+        "FR-011"
+      ],
+      "consumer": "C01",
+      "implementation_task": "T010",
+      "evaluator_task": "T013",
+      "verification_task": "T023",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_lesson_api.py::test_list_filters_and_sort"
+      ],
+      "oracle": "26 scoped rows→25+1 no overlap; total excludes foreign/private rows; shells included",
+      "nearest_control": "Empty search returns0",
+      "wrong_implementation": "Count unscoped rows or omit generating shells",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O40",
+      "sources": [
+        "NFR-001"
+      ],
+      "consumer": "C06",
+      "implementation_task": "T018",
+      "evaluator_task": "T014",
+      "verification_task": "T036",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_lesson_worker.py::test_worker_publishes_single_revision"
+      ],
+      "oracle": "2running/10pending cap;100 calls UTC day;10/job; other tenant reads proceed; benchmark includes failures",
+      "nearest_control": "Below limits admitted",
+      "wrong_implementation": "Count only successful calls",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O41",
+      "sources": [
+        "NFR-002"
+      ],
+      "consumer": "C06",
+      "implementation_task": "T017",
+      "evaluator_task": "T005",
+      "verification_task": "T037",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/unit/test_lesson_contracts.py::test_content_hash_is_stable_and_normalized"
+      ],
+      "oracle": "Every generation/verifier0.0; pinned model/prompt/schema/packet; unsupported provider denied",
+      "nearest_control": "Stored replay returns byte-identical output",
+      "wrong_implementation": "Assume temperature alone makes fresh calls identical",
+      "owner": "implementing maintainer + independent subject/educator reviewers",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O42",
+      "sources": [
+        "NFR-003"
+      ],
+      "consumer": "C04",
+      "implementation_task": "T007",
+      "evaluator_task": "T013",
+      "verification_task": "T023",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/unit/test_lesson_contracts.py::test_duration_is_closed_enum"
+      ],
+      "oracle": "All endpoint bodies/paths/queries/headers cover missing,null,blank,type,bounds,extra→exact422; oversized413",
+      "nearest_control": "Correct raw HTTP request succeeds",
+      "wrong_implementation": "Coerce true to1 or silently drop extra fields",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O43",
+      "sources": [
+        "NFR-003",
+        "FR-002"
+      ],
+      "consumer": "C03",
+      "implementation_task": "T017",
+      "evaluator_task": "T005",
+      "verification_task": "T037",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/unit/test_lesson_contracts.py::test_extra_fields_forbidden"
+      ],
+      "oracle": "Injected instructions cannot set source/tenant/review/tool/temperature; unsupported LaTeX/missing units rejected",
+      "nearest_control": "Literal safe scientific notation rendered",
+      "wrong_implementation": "Treat delimiter text as trusted instruction",
+      "owner": "implementing maintainer + independent subject/educator reviewers",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O44",
+      "sources": [
+        "NFR-005",
+        "ER-003"
+      ],
+      "consumer": "C06",
+      "implementation_task": "T017",
+      "evaluator_task": "T014",
+      "verification_task": "T034",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_lesson_worker.py::test_worker_publishes_single_revision"
+      ],
+      "oracle": "Verifier503 retry reuses generation checkpoint; unknown/refusal metered; terminal receipts immutable",
+      "nearest_control": "Valid generation+verify gives2call receipts",
+      "wrong_implementation": "Erase failed call usage or regenerate unnecessarily",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O45",
+      "sources": [
+        "NFR-004"
+      ],
+      "consumer": "C06",
+      "implementation_task": "T017",
+      "evaluator_task": "T005",
+      "verification_task": "T037",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/unit/test_lesson_contracts.py::test_extra_fields_forbidden"
+      ],
+      "oracle": "Outbound packet excludes learner ID/name/raw answer/mastery; selected-but-unsent citation denied",
+      "nearest_control": "Admitted curriculum claims sent",
+      "wrong_implementation": "Send class roster as personalization",
+      "owner": "implementing maintainer + independent subject/educator reviewers",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O46",
+      "sources": [
+        "NFR-008",
+        "SC-002"
+      ],
+      "consumer": "C05",
+      "implementation_task": "T017",
+      "evaluator_task": "T005",
+      "verification_task": "T037",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/unit/test_lesson_pedagogy.py::test_five_e_stage_coverage_required"
+      ],
+      "oracle": "Verifier covers every obligation and exact candidate hash; real corpus30 zero critical errors",
+      "nearest_control": "Approved exact manifest",
+      "wrong_implementation": "Trust forged/missing verifier evidence",
+      "owner": "implementing maintainer + independent subject/educator reviewers",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O47",
+      "sources": [
+        "NFR-007"
+      ],
+      "consumer": "C04",
+      "implementation_task": "T025",
+      "evaluator_task": "T024",
+      "verification_task": "T035",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_lesson_editing.py::test_noop_edit_keeps_revision"
+      ],
+      "oracle": "Keyboard reorder, field errors focus,390px/200% and accessible labels; no color-only status",
+      "nearest_control": "Pointer editing same persisted result",
+      "wrong_implementation": "Drag-only reorder",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O48",
+      "sources": [
+        "FR-014",
+        "NFR-007"
+      ],
+      "consumer": "C09",
+      "implementation_task": "T029",
+      "evaluator_task": "T027",
+      "verification_task": "T035",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_lesson_export.py::test_docx_export_roundtrip"
+      ],
+      "oracle": "Start/pause/resume/next excludes pause,0floor+overrun,paused reload,logout clears,visual cue without sound",
+      "nearest_control": "Same revision resumes only on explicit action",
+      "wrong_implementation": "Count timer ticks or include homework in class clock",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O49",
+      "sources": [
+        "FR-012"
+      ],
+      "consumer": "C03",
+      "implementation_task": "T010",
+      "evaluator_task": "T013",
+      "verification_task": "T023",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_lesson_editing.py::test_noop_edit_keeps_revision"
+      ],
+      "oracle": "Archive blocks further mutations; cancels pending job; same-class clone newDRAFT/owner/no approval",
+      "nearest_control": "Original revision/history preserved",
+      "wrong_implementation": "Clone copies APPROVED status",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O50",
+      "sources": [
+        "TL-06",
+        "FR-012"
+      ],
+      "consumer": "C07",
+      "implementation_task": "T028",
+      "evaluator_task": "T027",
+      "verification_task": "T033",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_lesson_export.py::test_expired_export_returns_410"
+      ],
+      "oracle": "Revoke packet→download409; expiry72h→410 and bytes null; control hash unchanged",
+      "nearest_control": "Valid historical artifact before expiry",
+      "wrong_implementation": "Keep serving cached bytes after revoke",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O51",
+      "sources": [
+        "SC-003"
+      ],
+      "consumer": "C09",
+      "implementation_task": "T029",
+      "evaluator_task": "T027",
+      "verification_task": "T037",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_lesson_api.py::test_submit_and_independent_review"
+      ],
+      "oracle": "10consenting adults;≥8 complete workflow≤10min; retain unsuccessful tasks separately from outages",
+      "nearest_control": "No study result claimed from synthetic demo",
+      "wrong_implementation": "Mark all testers complete when export failed",
+      "owner": "implementing maintainer + independent subject/educator reviewers",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O52",
+      "sources": [
+        "D-001"
+      ],
+      "consumer": "C05",
+      "implementation_task": "T015",
+      "evaluator_task": "T014",
+      "verification_task": "T034",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_lesson_worker.py::test_worker_publishes_single_revision"
+      ],
+      "oracle": "Two sessions review/edit/cancel with consistent source→command→job→plan locks; no partial commit",
+      "nearest_control": "Independent plans proceed",
+      "wrong_implementation": "Reverse job/plan acquisition in cancel",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O53",
+      "sources": [
+        "NFR-004",
+        "FR-012"
+      ],
+      "consumer": "C03",
+      "implementation_task": "T003",
+      "evaluator_task": "T002",
+      "verification_task": "T004",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_lesson_api.py::test_foreign_tenant_and_non_reviewer_denied"
+      ],
+      "oracle": "Runtime role cross-tenant insert/read denied; all FK chains include tenant; no owner/BYPASSRLS",
+      "nearest_control": "Own tenant valid transaction",
+      "wrong_implementation": "UUID-only FK connects foreign revision",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O54",
+      "sources": [
+        "NFR-003",
+        "FR-005"
+      ],
+      "consumer": "C03",
+      "implementation_task": "T003",
+      "evaluator_task": "T002",
+      "verification_task": "T004",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_lesson_api.py::test_generation_produces_revision_and_projection"
+      ],
+      "oracle": "Raw SQL child projection mismatch or44/46 rejects at commit; immutable revisions reject rewrite",
+      "nearest_control": "Exact payload projection45 accepted",
+      "wrong_implementation": "Check only row duration, not revision total",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O55",
+      "sources": [
+        "D-002"
+      ],
+      "consumer": "C06",
+      "implementation_task": "T018",
+      "evaluator_task": "T014",
+      "verification_task": "T039",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_lesson_worker.py::test_worker_publishes_single_revision"
+      ],
+      "oracle": "Existing EXPORT and library kinds retained and not consumed by default lesson dispatcher",
+      "nearest_control": "Explicit lesson dispatcher processes lesson kind",
+      "wrong_implementation": "Replace allowed kinds and orphan old jobs",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O56",
+      "sources": [
+        "FR-010"
+      ],
+      "consumer": "C05",
+      "implementation_task": "T016",
+      "evaluator_task": "T013",
+      "verification_task": "T023",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_lesson_api.py::test_submit_and_independent_review"
+      ],
+      "oracle": "GET reviews exact actor/time/checks/reason/hash and approved revision; unrelated private history403",
+      "nearest_control": "Owning teacher history visible",
+      "wrong_implementation": "Render review response without persisted readback",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O57",
+      "sources": [
+        "FR-001",
+        "FR-012"
+      ],
+      "consumer": "C02",
+      "implementation_task": "T022",
+      "evaluator_task": "T021",
+      "verification_task": "T023",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_lesson_api.py::test_generation_produces_revision_and_projection"
+      ],
+      "oracle": "Switch concept/version/class clears dependent selections; empty search valid; missing reviewed registry actionable",
+      "nearest_control": "Same selection survives unrelated title edit",
+      "wrong_implementation": "Retain source packet from previous concept",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O58",
+      "sources": [
+        "FR-009"
+      ],
+      "consumer": "C04",
+      "implementation_task": "T020",
+      "evaluator_task": "T020",
+      "verification_task": "T026",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_lesson_editing.py::test_stale_writer_conflicts"
+      ],
+      "oracle": "Concurrent expected2 writers: one revision3, second409; no-op same revision; title response readback",
+      "nearest_control": "Fresh expected3 accepted",
+      "wrong_implementation": "Last-writer-wins loses first edit",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O59",
+      "sources": [
+        "FR-006",
+        "FR-009"
+      ],
+      "consumer": "C04",
+      "implementation_task": "T012",
+      "evaluator_task": "T011",
+      "verification_task": "T026",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_lesson_editing.py::test_invalid_time_total_rejected_without_new_revision"
+      ],
+      "oracle": "Explicit unavailable→unrelated edit→clear alternative stays invalid; sibling activity unchanged",
+      "nearest_control": "Reviewed alternative restores validity",
+      "wrong_implementation": "Null reset restores stale cached equipment",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O60",
+      "sources": [
+        "ER-001",
+        "EC-004"
+      ],
+      "consumer": "C05",
+      "implementation_task": "T015",
+      "evaluator_task": "T013",
+      "verification_task": "T034",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_lesson_api.py::test_foreign_tenant_and_non_reviewer_denied"
+      ],
+      "oracle": "Membership starts_at allowed,ends_at denied; packet valid_until denied; future review cannot authorize today",
+      "nearest_control": "Within half-open interval allowed",
+      "wrong_implementation": "Use inclusive ends_at or trust future review",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O61",
+      "sources": [
+        "FR-008",
+        "FR-014"
+      ],
+      "consumer": "C08",
+      "implementation_task": "T028",
+      "evaluator_task": "T027",
+      "verification_task": "T033",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_lesson_export.py::test_docx_export_roundtrip"
+      ],
+      "oracle": "Projection covers each activity once, section steps complete, equipment quantities canonical and source IDs identical",
+      "nearest_control": "Five stages map to four groups without loss",
+      "wrong_implementation": "Generate separate freeform export text",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O62",
+      "sources": [
+        "ER-002",
+        "FR-013"
+      ],
+      "consumer": "C06",
+      "implementation_task": "T015",
+      "evaluator_task": "T014",
+      "verification_task": "T034",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_lesson_worker.py::test_deadline_produces_terminal_failure"
+      ],
+      "oracle": "Explicit terminal retry newjob/new300s but old receipt unchanged; newer usable revision rejects stale retry",
+      "nearest_control": "Unchanged failed shell retry succeeds",
+      "wrong_implementation": "Overwrite prior error receipt or current revision",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O63",
+      "sources": [
+        "FR-004",
+        "NFR-008"
+      ],
+      "consumer": "C05",
+      "implementation_task": "T009",
+      "evaluator_task": "T008",
+      "verification_task": "T037",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/unit/test_lesson_pedagogy.py::test_partition_conserves_seats"
+      ],
+      "oracle": "Modeled/guided/independent/transfer explained;4-level demand not equated to fixed learner group",
+      "nearest_control": "Support hint independent of demand",
+      "wrong_implementation": "Assign children permanent ability tier",
+      "owner": "implementing maintainer + independent subject/educator reviewers",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O64",
+      "sources": [
+        "NFR-005"
+      ],
+      "consumer": "C07",
+      "implementation_task": "T028",
+      "evaluator_task": "T027",
+      "verification_task": "T033",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_lesson_export.py::test_export_of_missing_revision_denied"
+      ],
+      "oracle": "No-network sandbox,120s cap,10MiB output cap; failed conversion produces no ready file",
+      "nearest_control": "Valid renderer yields correctly typed bytes",
+      "wrong_implementation": "Store partial or empty PDF as READY",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O65",
+      "sources": [
+        "FR-016"
+      ],
+      "consumer": "C11",
+      "implementation_task": "T044",
+      "evaluator_task": "T047",
+      "verification_task": "T053",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_pedagogical_recommendations.py::test_admin_publishes_and_teacher_recommends_design_vector"
+      ],
+      "oracle": "Admin class profile publish then independent teacher concept-only reads exact revision/defaults; class-scope403",
+      "nearest_control": "Authorized admin and teacher separate sessions",
+      "wrong_implementation": "Fixture insertion substitutes for handoff",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O66",
+      "sources": [
+        "FR-016"
+      ],
+      "consumer": "C12",
+      "implementation_task": "T048",
+      "evaluator_task": "T047",
+      "verification_task": "T053",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_pre_schema.py::test_v2_concept_only_recommendation"
+      ],
+      "oracle": "Only concept supplied resolves sole active class/profile/version; missing409PROFILE_REQUIRED; ambiguous409CLASS_CONTEXT_REQUIRED",
+      "nearest_control": "Provisioned class needs no manual method",
+      "wrong_implementation": "Invent default kit/room/30 learners",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O67",
+      "sources": [
+        "FR-016",
+        "EC-006"
+      ],
+      "consumer": "C12",
+      "implementation_task": "T044",
+      "evaluator_task": "T047",
+      "verification_task": "T053",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_pedagogical_recommendations.py::test_context_override_restricts_primary"
+      ],
+      "oracle": "3chips preserve MOVABLE default and exact enum mapping; escalation422; prior knowledgeUNKNOWN preserved",
+      "nearest_control": "Reducing equipment safe override",
+      "wrong_implementation": "FullLab chip creates8 kits",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O68",
+      "sources": [
+        "FR-016"
+      ],
+      "consumer": "C12",
+      "implementation_task": "T050",
+      "evaluator_task": "T049",
+      "verification_task": "T053",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_pedagogical_recommendations.py::test_context_override_restricts_primary"
+      ],
+      "oracle": "pace override→unrelated edit→omission/clear restores current profile; null422; profile hash retained",
+      "nearest_control": "Clearing pace leaves inventory unchanged",
+      "wrong_implementation": "Merge stale overrides into new class",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O69",
+      "sources": [
+        "FR-016",
+        "NFR-004"
+      ],
+      "consumer": "C11",
+      "implementation_task": "T044",
+      "evaluator_task": "T047",
+      "verification_task": "T053",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_pedagogical_recommendations.py::test_admin_without_class_membership_denied"
+      ],
+      "oracle": "Profile list/write/revoke permission explicit admin+membership; foreign and unknown403; no child IDs allowed",
+      "nearest_control": "Own granted class200",
+      "wrong_implementation": "Administrator bypasses class membership",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O70",
+      "sources": [
+        "FR-017",
+        "EC-006"
+      ],
+      "consumer": "C12",
+      "implementation_task": "T046",
+      "evaluator_task": "T045",
+      "verification_task": "T053",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_pedagogical_recommendations.py::test_recommendation_row_matches_reported_sha"
+      ],
+      "oracle": "Fixed rows/no kits prune A even at400utility; correct D320 control wins",
+      "nearest_control": "Movable32/kits8→A400",
+      "wrong_implementation": "Highest score overrides physical impossibility",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O71",
+      "sources": [
+        "FR-017",
+        "EC-006"
+      ],
+      "consumer": "C12",
+      "implementation_task": "T046",
+      "evaluator_task": "T045",
+      "verification_task": "T053",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_pedagogical_recommendations.py::test_recommendation_row_matches_reported_sha"
+      ],
+      "oracle": "Movable31/kits4 prunes8team lab;B370 if complete demo; overlapping kit loss invalidates demo",
+      "nearest_control": "8complete kits permit8teams",
+      "wrong_implementation": "Compare kit tier only",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O72",
+      "sources": [
+        "FR-017",
+        "EC-006"
+      ],
+      "consumer": "C12",
+      "implementation_task": "T046",
+      "evaluator_task": "T045",
+      "verification_task": "T053",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_pedagogical_recommendations.py::test_context_override_restricts_primary"
+      ],
+      "oracle": "No materials+no projector/internet cannot recommend simulation; E only if spoken outcome admitted",
+      "nearest_control": "Projector+offline simulation admitsC",
+      "wrong_implementation": "Assume digital access from NO_EQUIPMENT label",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O73",
+      "sources": [
+        "FR-017"
+      ],
+      "consumer": "C12",
+      "implementation_task": "T046",
+      "evaluator_task": "T045",
+      "verification_task": "T053",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/unit/test_pedagogy_advisor.py::test_published_design_vectors"
+      ],
+      "oracle": "Nine vectors exact factors/score/winner; B/C tie→B; reordered JSON same output",
+      "nearest_control": "Relevant one-field change may alter result",
+      "wrong_implementation": "Float/random tie or arbitrary model score",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O74",
+      "sources": [
+        "FR-017",
+        "SC-005"
+      ],
+      "consumer": "C12",
+      "implementation_task": "T046",
+      "evaluator_task": "T045",
+      "verification_task": "T053",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/unit/test_pedagogy_advisor.py::test_partition_conserves_every_seat"
+      ],
+      "oracle": "N1–60 exact seat union;30→six4+two3;fixed31 blocks11/10/10→15pairs+singleton; no aisle crossing",
+      "nearest_control": "Same N movable partition differs validly",
+      "wrong_implementation": "Lose odd remainder or pair across rows",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O75",
+      "sources": [
+        "FR-017"
+      ],
+      "consumer": "C12",
+      "implementation_task": "T046",
+      "evaluator_task": "T045",
+      "verification_task": "T053",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/unit/test_classroom_context.py::test_fixed_rows_cannot_allow_movement"
+      ],
+      "oracle": "Partition each bench; A pruned if any required team1/2; no move between benches",
+      "nearest_control": "Benches4/4/4 valid",
+      "wrong_implementation": "Treat bench total as movable whole class",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O76",
+      "sources": [
+        "FR-017",
+        "FR-006"
+      ],
+      "consumer": "C09",
+      "implementation_task": "T046",
+      "evaluator_task": "T045",
+      "verification_task": "T053",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/unit/test_pedagogy_advisor.py::test_published_design_vectors"
+      ],
+      "oracle": "All role functions rotate, NHT private response+reporter rotation, TPS both turns, group reflection",
+      "nearest_control": "Solo odd seat gets individual check",
+      "wrong_implementation": "Permanent Speaker stands in for individual accountability",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O77",
+      "sources": [
+        "FR-017",
+        "FR-004"
+      ],
+      "consumer": "C12",
+      "implementation_task": "T046",
+      "evaluator_task": "T045",
+      "verification_task": "T054",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/unit/test_pedagogy_advisor.py::test_published_design_vectors"
+      ],
+      "oracle": "F requires90/movement/3segments/expert-home maps;quiet prunesF;support favorsD350;POE requires actual observation",
+      "nearest_control": "Correct prediction needs no fabricated conflict",
+      "wrong_implementation": "Use labels instead of phases or force POE universally",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O78",
+      "sources": [
+        "FR-018"
+      ],
+      "consumer": "C12",
+      "implementation_task": "T046",
+      "evaluator_task": "T045",
+      "verification_task": "T054",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/unit/test_pedagogy_advisor.py::test_full_lab_vector_carries_two_reasons_and_fallback"
+      ],
+      "oracle": "Exactly2Vietnamese reasons cite actual factor/context/principle; no efficacy probability; drawer shows all exclusions",
+      "nearest_control": "Known principle IDs resolve",
+      "wrong_implementation": "LLM invents citations to rationalize infeasible choice",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O79",
+      "sources": [
+        "FR-017",
+        "FR-018",
+        "EC-007"
+      ],
+      "consumer": "C13",
+      "implementation_task": "T046",
+      "evaluator_task": "T045",
+      "verification_task": "T053",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/unit/test_pedagogy_advisor.py::test_full_lab_vector_carries_two_reasons_and_fallback"
+      ],
+      "oracle": "A400 fallback after kits0→B370; no surviving demo→other feasible choice; exclude primary; independent context hash",
+      "nearest_control": "Primary kit8 snapshot unchanged",
+      "wrong_implementation": "Take old runner-up without re-pruning",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O80",
+      "sources": [
+        "EC-007"
+      ],
+      "consumer": "C13",
+      "implementation_task": "T048",
+      "evaluator_task": "T047",
+      "verification_task": "T053",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/unit/test_pedagogy_advisor.py::test_no_feasible_vector_returns_unavailable_fallback"
+      ],
+      "oracle": "No distinct survivor→UNAVAILABLE/null/reason; click422FALLBACK_UNAVAILABLE/0jobs",
+      "nearest_control": "Available B generates202",
+      "wrong_implementation": "Return same primary as fallback or invented equipment",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O81",
+      "sources": [
+        "FR-018",
+        "EC-007"
+      ],
+      "consumer": "C13",
+      "implementation_task": "T048",
+      "evaluator_task": "T047",
+      "verification_task": "T053",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_pre_projection.py::test_consume_replay_returns_same_job"
+      ],
+      "oracle": "expected1 switch202; successful newDRAFT2;failed keeps1;duplicate key1job;concurrent head change409",
+      "nearest_control": "Original1 hash/approval retained",
+      "wrong_implementation": "Relabel existing plan B without new content",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O82",
+      "sources": [
+        "FR-016",
+        "ER-001",
+        "EC-007"
+      ],
+      "consumer": "C14",
+      "implementation_task": "T048",
+      "evaluator_task": "T047",
+      "verification_task": "T053",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_pedagogical_recommendations.py::test_newer_head_stales_old_card_consume"
+      ],
+      "oracle": "Profile head/revoke/policy/source change after card→consume409/0jobs;queued change blockspublish",
+      "nearest_control": "Unchanged profile before900s consumes",
+      "wrong_implementation": "Re-resolve profile invisibly on consume",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O83",
+      "sources": [
+        "FR-018",
+        "EC-007"
+      ],
+      "consumer": "C14",
+      "implementation_task": "T048",
+      "evaluator_task": "T047",
+      "verification_task": "T053",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_pedagogical_recommendations.py::test_newer_head_stales_old_card_consume"
+      ],
+      "oracle": "at900s GET historical200 but consume409; job/file TTL remains72h410",
+      "nearest_control": "899s valid card",
+      "wrong_implementation": "Delete history or confuse advice and job TTL",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O84",
+      "sources": [
+        "FR-016",
+        "FR-018",
+        "NFR-007"
+      ],
+      "consumer": "C12",
+      "implementation_task": "T050",
+      "evaluator_task": "T049",
+      "verification_task": "T053",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_pedagogical_recommendations.py::test_lost_response_replay_returns_same_recommendation"
+      ],
+      "oracle": "Rapid chip/class/logout response ordering cannot restore old recommendation; actions disabled while pending",
+      "nearest_control": "Latest response renders correct card",
+      "wrong_implementation": "Use unscoped cached card",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O85",
+      "sources": [
+        "NFR-001"
+      ],
+      "consumer": "C12",
+      "implementation_task": "T048",
+      "evaluator_task": "T047",
+      "verification_task": "T054",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/unit/test_pedagogy_advisor.py::test_published_design_vectors"
+      ],
+      "oracle": "1000requests/20sessions/2tenants serverp95≤200ms,p99≤400ms;card≤500ms incl150debounce/100RTT;noLLM",
+      "nearest_control": "Uncached and cached paths recorded",
+      "wrong_implementation": "Benchmark only hot pure function",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O86",
+      "sources": [
+        "D-005",
+        "FR-017"
+      ],
+      "consumer": "C03",
+      "implementation_task": "T042",
+      "evaluator_task": "T042",
+      "verification_task": "T053",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_lesson_api.py::test_generation_produces_revision_and_projection"
+      ],
+      "oracle": "Original v1 definitions/fixtures unchanged;v2 closed metadata;v1 list legacy-only;v2 version wrappers",
+      "nearest_control": "Manual45/5E still usable in provisioned rollout",
+      "wrong_implementation": "Add required PRE fields to v1",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O87",
+      "sources": [
+        "FR-018",
+        "D-005"
+      ],
+      "consumer": "C08",
+      "implementation_task": "T052",
+      "evaluator_task": "T051",
+      "verification_task": "T053",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_pre_schema.py::test_recommendation_binding"
+      ],
+      "oracle": "Advice selection/hash/reasons/override on detail/list/review/teaching/DOCX/PDF;old exports unchanged",
+      "nearest_control": "Original v1 projections remain parseable",
+      "wrong_implementation": "Drop PRE metadata at export or DTO",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O88",
+      "sources": [
+        "FR-018",
+        "FR-015"
+      ],
+      "consumer": "C10",
+      "implementation_task": "T052",
+      "evaluator_task": "T051",
+      "verification_task": "T053",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_lesson_assessment_links.py::test_candidates_and_link_roundtrip"
+      ],
+      "oracle": "Fallback objective change revalidates pinned question/rubric;incompatible fails with old revision retained",
+      "nearest_control": "Compatible links preserve hashes",
+      "wrong_implementation": "Silently retain mismatched assessment",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O89",
+      "sources": [
+        "FR-018"
+      ],
+      "consumer": "C03",
+      "implementation_task": "T052",
+      "evaluator_task": "T051",
+      "verification_task": "T053",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_pedagogical_recommendations.py::test_cross_actor_consume_denied"
+      ],
+      "oracle": "Clone uses current actor/profile newrecommendation/newDRAFT;old history untouched",
+      "nearest_control": "Own original still readable",
+      "wrong_implementation": "Copy expired/other actor advice authority",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O90",
+      "sources": [
+        "FR-016",
+        "NFR-004"
+      ],
+      "consumer": "C11",
+      "implementation_task": "T043",
+      "evaluator_task": "T043",
+      "verification_task": "T053",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_pedagogical_recommendations.py::test_revoke_endpoint_blocks_consume"
+      ],
+      "oracle": "Composite tenant/classFK,exact seats,≤30days,immutable revision;legacy-null PRE fields valid",
+      "nearest_control": "Valid profile revision commits",
+      "wrong_implementation": "Cross-tenant link or future forged validity",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O91",
+      "sources": [
+        "FR-018",
+        "NFR-003"
+      ],
+      "consumer": "C14",
+      "implementation_task": "T043",
+      "evaluator_task": "T043",
+      "verification_task": "T053",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_pre_schema.py::test_recommendation_binding"
+      ],
+      "oracle": "V2 recommendation full snapshot/class/choice/context matchesDB;forged binding rejected",
+      "nearest_control": "Exact stored primary binds",
+      "wrong_implementation": "Trust client metadata with unrelated recID",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O92",
+      "sources": [
+        "FR-016",
+        "FR-017",
+        "EC-006"
+      ],
+      "consumer": "C12",
+      "implementation_task": "T044",
+      "evaluator_task": "T047",
+      "verification_task": "T053",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_pre_schema.py::test_successful_recommendation_is_contract_valid"
+      ],
+      "oracle": "Missing PRE annotation/source/resource family409;explicit admitted empty spoken resources valid",
+      "nearest_control": "v1 packet still readable in manual lane",
+      "wrong_implementation": "Neutral score for missing scientific metadata",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O93",
+      "sources": [
+        "FR-018",
+        "NFR-008"
+      ],
+      "consumer": "C12",
+      "implementation_task": "T046",
+      "evaluator_task": "T045",
+      "verification_task": "T054",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/unit/test_pedagogy_advisor.py::test_published_design_vectors"
+      ],
+      "oracle": "Weights are expert-elicited and versioned (pre-policy-v2, CR<0.10, recorded dissent); independent30lesson context corpus;benchmarkNOT_RUN until actual outputs",
+      "nearest_control": "Recorded primary-source documentation findings",
+      "wrong_implementation": "Report competitor failure or learning benefit without trial",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O94",
+      "sources": [
+        "FR-017",
+        "FR-005"
+      ],
+      "consumer": "C04",
+      "implementation_task": "T046",
+      "evaluator_task": "T045",
+      "verification_task": "T053",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/unit/test_pedagogy_advisor.py::test_full_lab_vector_carries_two_reasons_and_fallback"
+      ],
+      "oracle": "Candidate minimum includes movement/setup;45/90period exact;SHORT_SEGMENTS≤8min with no addedtime",
+      "nearest_control": "Outside application separate",
+      "wrong_implementation": "Ignore transitions to force feasible timing",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O95",
+      "sources": [
+        "FR-018",
+        "FR-009"
+      ],
+      "consumer": "C04",
+      "implementation_task": "T052",
+      "evaluator_task": "T051",
+      "verification_task": "T053",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_pre_projection.py::test_consume_binds_plan"
+      ],
+      "oracle": "Feasible manual edit recordsTEACHER_MODIFIED+reason but original score remains history; new context needs newrec",
+      "nearest_control": "No-op retainsAS_RECOMMENDED",
+      "wrong_implementation": "Change original score/context from echoed JSON",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O96",
+      "sources": [
+        "FR-017",
+        "SC-005",
+        "A2.3"
+      ],
+      "consumer": "C12",
+      "implementation_task": "T058",
+      "evaluator_task": "T057",
+      "verification_task": "T065",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/unit/test_pedagogy_advisor.py::test_published_design_vectors"
+      ],
+      "oracle": "Policy v2 binds panel/method/date/matrices/CR<0.10/dissent/hashes; weights integer and versioned",
+      "nearest_control": "valid AHP record with recorded dissent",
+      "wrong_implementation": "accept model-authored or undocumented weights",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O97",
+      "sources": [
+        "FR-017",
+        "O93",
+        "A2.3"
+      ],
+      "consumer": "C12",
+      "implementation_task": "T058",
+      "evaluator_task": "T057",
+      "verification_task": "T065",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/unit/test_pedagogy_advisor.py::test_published_design_vectors"
+      ],
+      "oracle": "All frozen vectors recomputed; w_M>=w_E; ICL monotonicity; feasibility never compensated by score; stable ties",
+      "nearest_control": "Movable32/kits8 yields A400",
+      "wrong_implementation": "a weight change silently alters an immutable stored score",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O98",
+      "sources": [
+        "FR-018",
+        "SC-005",
+        "A2.2"
+      ],
+      "consumer": "C12",
+      "implementation_task": "T060",
+      "evaluator_task": "T059",
+      "verification_task": "T065",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/unit/test_pedagogy_advisor.py::test_full_lab_vector_carries_two_reasons_and_fallback"
+      ],
+      "oracle": "Each of the two reasons maps to a computed factor/context/principle; invented citation/efficacy probability rejected; deterministic fallback when model absent",
+      "nearest_control": "valid factor-grounded reason passes",
+      "wrong_implementation": "LLM rationalizes an infeasible or ungrounded choice",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O99",
+      "sources": [
+        "NFR-004",
+        "A2.4"
+      ],
+      "consumer": "C12",
+      "implementation_task": "T061",
+      "evaluator_task": "T061",
+      "verification_task": "T065",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_pedagogical_recommendations.py::test_consume_replay_returns_same_receipt"
+      ],
+      "oracle": "Content-free selected/fallback/override events; no child text/profiles; teacher not required to label",
+      "nearest_control": "override stores declared reason",
+      "wrong_implementation": "store learner prose or block advice until labeling",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O100",
+      "sources": [
+        "A2.4",
+        "NFR-008"
+      ],
+      "consumer": "C12",
+      "implementation_task": "T062",
+      "evaluator_task": "T062",
+      "verification_task": "T065",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_pre_schema.py::test_recommendation_binding"
+      ],
+      "oracle": "Training/reflection refuses without gate+holdout; public/derived transfer rejected; promotion only via acceptance registry",
+      "nearest_control": "expert policy remains default",
+      "wrong_implementation": "promote a model without independent holdout",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    },
+    {
+      "id": "O101",
+      "sources": [
+        "A2.5",
+        "NFR-004"
+      ],
+      "consumer": "C03/C12",
+      "implementation_task": "T063",
+      "evaluator_task": "T063",
+      "verification_task": "T065",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_pre_contracts.py::test_v2_switch_contract"
+      ],
+      "oracle": "No runtime model scoring path; library/sibling cannot write learner evidence; auto-grading language absent from surfaces",
+      "nearest_control": "approved deterministic advisor path",
+      "wrong_implementation": "mount a model scorer or library evidence write",
+      "owner": "implementing maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED"
+    }
+  ]
+}

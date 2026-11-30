@@ -1,0 +1,79 @@
+{
+  "schema": "reasonix-human-scenario/v1",
+  "id": "fr001-context-detection",
+  "feature": "audit-employee-update",
+  "requirements": [
+    "FR-001",
+    "ER-01"
+  ],
+  "journey": "audit-employee-update-isolation",
+  "risk": "api-contract-required",
+  "given": {
+    "fixture": "audit-employee.fixture",
+    "facts": {
+      "identity_mode": "logical aliases mapped to run-owned actual IDs",
+      "client_id": 901,
+      "branch_id": 9101,
+      "group_id": 101,
+      "sibling_group_id": 102,
+      "foreign_branch_id": 9102,
+      "foreign_client_id": 902,
+      "subject_employee_id": 91001,
+      "control_employee_id": 91002,
+      "base_title": "Kỹ sư phần mềm",
+      "audit_title": "Chuyên viên vận hành",
+      "base_department_code": "TECH01",
+      "audit_department_code": "OPS01"
+    }
+  },
+  "when": [
+    "Exercise HRA, HRE, denied, canonical/legacy, dual-role and superuser actors on real v1/v2 employee routes; classify execution context under approved D09.",
+    "Attempt conflicting role assignment, pre-existing dual-role mutation and superuser missing/explicit context."
+  ],
+  "then": [
+    {
+      "id": "OB-FR001",
+      "requirement_ids": [
+        "FR-001"
+      ],
+      "outcome": "Authorized Audit writes only the selected group override; authorized HRE writes only the operational profile. Denied actors produce no mutation. An allowed action must succeed, not merely return a denial."
+    },
+    {
+      "id": "OB-FR001-scope",
+      "requirement_ids": [
+        "ER-01"
+      ],
+      "outcome": "A granted branch differing from actor default attributes is honored where policy allows; forged branch/group/source/is_audit_only fields cannot broaden authority or switch execution mode."
+    },
+    {
+      "id": "OB-FR001-roles",
+      "requirement_ids": [
+        "ER-01"
+      ],
+      "outcome": "D09: assigning GROUP_HRA with GROUP_HRE/GROUP_HRM rejects atomically and preserves prior roles; a pre-existing dual-role actor cannot mutate in either mode. Superuser mutation without explicit authorized context rejects without writes; separate explicit HRA/HRE controls mutate only their context."
+    }
+  ],
+  "forbid": [
+    {
+      "outcome": "Success/row existence/HTTP status/probe silence without the exact changed values, scoped identity, independent consumer results and unchanged controls."
+    },
+    {
+      "outcome": "HRE user mistakenly routed to HRA override path or HRA user treated as HRE operational user"
+    }
+  ],
+  "control": {
+    "fixture": "audit-employee.control",
+    "assert": {
+      "same_subject_hre_title": "Kỹ sư phần mềm",
+      "unrelated_employee_id": 91002
+    }
+  },
+  "evidence": {
+    "require": [
+      "api-response",
+      "database-row"
+    ]
+  },
+  "status": "active",
+  "review_required": true
+}

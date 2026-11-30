@@ -1,0 +1,292 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aitimelog.vn/schemas/spec-lint-manifest-v1.json",
+  "title": "spec-lint manifest",
+  "description": "Supplemental per-spec declarations for the machine specification linter (schema spec-lint-manifest/v1). References existing ledgers; it does not duplicate ledger contents.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema"],
+  "properties": {
+    "schema": {
+      "const": "spec-lint-manifest/v1"
+    },
+    "artifacts": {
+      "type": "object",
+      "description": "Artifact key to spec-relative path. Keys follow the engine defaults (spec, plan, tasks, acceptance_contract, enforcement_ledger, source_clause_ledger, ...).",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "canonicalFeature": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Location of the external canonical feature contract."
+    },
+    "changedRequirementIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^(?:FR|NFR|ER|D)-[0-9]{1,4}$"
+      },
+      "uniqueItems": true,
+      "description": "Scopes requirement coverage only before the ready stage. Ignored at ready/admission, where full parity is always evaluated. Empty or absent means all requirements."
+    },
+    "changeTypes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true,
+      "description": "Change categories consumed by the engine (for example field) that gate mandatory artifact families."
+    },
+    "consumers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "required": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "instances": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/consumerInstance"
+          }
+        }
+      }
+    },
+    "fields": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/field"
+      }
+    },
+    "fieldExclusions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/reviewedExclusion"
+      },
+      "description": "Reviewed reasons this pack legitimately declares no field contracts for a data surface."
+    },
+    "exclusions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Reviewed exclusion notes surfaced in the report."
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Known gaps surfaced in the report."
+    },
+    "failureLenses": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/failureLens"
+      }
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "decisions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(?:AL|D)-[A-Z0-9-]{2,}$"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "sourceConservation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "clauseIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "digests": {
+          "type": "object",
+          "description": "Repo-relative path to expected sha256 digest of the conserved source.",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "placeholders": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["artifact", "pattern"],
+        "properties": {
+          "artifact": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pattern": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "reviewedExclusion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "reason", "reviewer"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reviewer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reviewRef": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expires": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "consumerInstance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["entrypoint", "writer", "artifact", "independent"],
+      "properties": {
+        "entrypoint": {
+          "type": "string",
+          "minLength": 1
+        },
+        "writer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "artifact": {
+          "type": "string",
+          "minLength": 1
+        },
+        "independent": {
+          "type": "boolean"
+        },
+        "reviewedExclusion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reviewRef": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "representations"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "representations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/representation"
+          }
+        }
+      }
+    },
+    "representation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "type", "units", "mutability", "postBack"],
+      "properties": {
+        "kind": {
+          "enum": ["stored", "displayed", "imported"]
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "units": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mutability": {
+          "enum": ["read-only", "read-only-display", "read-write", "append-only"]
+        },
+        "postBack": {
+          "type": "boolean"
+        },
+        "errorOracle": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "failureLens": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "applicable", "rationale", "reviewer", "obligations"],
+      "properties": {
+        "id": {
+          "enum": ["transport", "temporal", "cascade", "query", "async"]
+        },
+        "applicable": {
+          "type": "boolean"
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reviewer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reviewRef": {
+          "type": "string",
+          "minLength": 1
+        },
+        "obligations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      }
+    }
+  }
+}

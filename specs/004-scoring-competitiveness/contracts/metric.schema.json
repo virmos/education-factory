@@ -1,0 +1,78 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "numerator": {
+      "type": "number",
+      "minimum": 0
+    },
+    "denominator": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "value": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "unit": {
+      "enum": [
+        "rate",
+        "ticks",
+        "normalized_error",
+        "count"
+      ]
+    },
+    "unavailable_reason": {
+      "enum": [
+        null,
+        "ZERO_DENOMINATOR"
+      ]
+    }
+  },
+  "required": [
+    "name",
+    "numerator",
+    "denominator",
+    "value",
+    "unit",
+    "unavailable_reason"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "denominator": {
+            "const": 0
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "type": "null"
+          },
+          "unavailable_reason": {
+            "const": "ZERO_DENOMINATOR"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "value": {
+            "type": "number"
+          },
+          "unavailable_reason": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ]
+}

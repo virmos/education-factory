@@ -1,0 +1,31 @@
+{
+  "scope": "DOCUMENT_STRUCTURE_AND_MANUAL_SPECIFICATION_REVIEW_ONLY",
+  "status": "STRUCTURE_VALID",
+  "checked_at": "2026-09-11T16:18:15.243921+00:00",
+  "original_obligations": 49,
+  "supplemental_obligations": 29,
+  "supplemental_handoff_ids": 87,
+  "new_document_local_links_checked": 12,
+  "readiness": "Draft",
+  "runtime_issues_resolved": 0,
+  "product_tests_executed": 0,
+  "data_acquisition_or_generation_executed": false,
+  "classification_agents_executed": false,
+  "training_executed": false,
+  "external_actions_executed": false,
+  "review_notes": [
+    "All requested waves, Axis-7, scoring plateau, A1-A6 and three data programs mapped.",
+    "Future classifier and blind validator are distinct; agent agreement cannot replace human review.",
+    "1200 at60/20/20 gives240 test;2500 is only the arithmetic floor for500 test, not statistical sufficiency.",
+    "Original validate_plan.py covers49 original rows and local file links; supplemental structure checked separately.",
+    "Spec Kit prerequisite/context scripts absent; manual agent-context.md updated."
+  ],
+  "artifact_sha256": {
+    "spec.md": "bde1a187ff2b0c4b7d4ecbe284d3e4f4240503e4eb8ce114c22aa176830aa820",
+    "plan.md": "b34da79f46b741fc464a290b5d5c9efef5a151aba1cff9baea7136380caa8b28",
+    "resolution-plan.md": "1ccf83470b8ad308214fb9b30030b33e6486d398f913809ecde1c69f8a009ef5",
+    "data-program.md": "7af20fb1400dc98997a644009f833d8897553c5233afbcccd8ed81e7d88d0fc7",
+    "contracts/resolution-contracts.md": "d83c1f966e28234a68250da294fcb08bcd514b581bd8d7d2e9a24550eea18f8a",
+    "resolution-obligations.json": "09a4444c1f603db2c42b435583c15c1af4dd55a7f6d938f77b5488e6713bee1a"
+  }
+}

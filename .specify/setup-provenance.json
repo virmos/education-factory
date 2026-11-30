@@ -1,0 +1,13 @@
+{
+  "upstream": "https://github.com/github/spec-kit",
+  "tag": "v1.0.0",
+  "commit": "bca679051abb80d6cf0cd909f2539a28a10eb7eb",
+  "installation": "minimal core templates and reviewed bash prerequisites/setup-plan; staged in isolated directory, not CLI init",
+  "agent_prompt_files_modified": false,
+  "extensions_installed": false,
+  "script_sha256": {
+    "check-prerequisites.sh": "42cdbe2d61203d0a3306b317c9a6563be25706a9504fbc9c0ea0e2048ee8cb86",
+    "common.sh": "de9a49210b1a136e4e7b2bc0c16010a773bace22ef6fa19419b6bc652d50bc3c",
+    "setup-plan.sh": "061cec0c6d71f8f88008b4d3d7f5bbc2bfbdb85d734d9e73fc5f07a3c60c88a6"
+  }
+}

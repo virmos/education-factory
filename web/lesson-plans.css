@@ -1,0 +1,11 @@
+.activity-card { border-left: 4px solid var(--accent); padding-left: 12px; margin: 12px 0; }
+.tier { margin-left: 14px; font-size: 13px; color: var(--muted); }
+.timer { font-size: 28px; font-weight: 700; }
+.status-pill { font-size: 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border: 1px solid var(--border, #ccd);
+        border-radius: 12px; font-size: 12px; }
+.chip button { font-size: 11px; }
+.plan-b { border-top: 1px solid var(--border, #ccd); margin-top: 8px; padding-top: 8px; }
+.plan-b button[disabled] { opacity: 0.6; cursor: not-allowed; }
+#review label { display: inline-flex; gap: 6px; margin-right: 12px; }

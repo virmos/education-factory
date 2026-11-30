@@ -1,0 +1,4624 @@
+{
+  "schema_version": "cv5512-v2",
+  "plan_id": "10000000-0000-4000-8000-000000000001",
+  "revision": 1,
+  "content_sha256": "59de2115ca622fd65fdbcdba00fb5253cf29f9b00baa9dbe22c08803c31acba5",
+  "review_state_at_request": "DRAFT",
+  "watermark": "BẢN NHÁP",
+  "header": {
+    "school": "Trường hư cấu A",
+    "department": "KHTN",
+    "teacher": "Giáo viên hư cấu",
+    "lesson_title": "Dung dịch — fixture cấu trúc",
+    "subject": "KHTN",
+    "class_label": "8A",
+    "period_count": 1
+  },
+  "objectives": {
+    "knowledge": [
+      "Mục tiêu minh họa; chưa được thẩm định."
+    ],
+    "competencies": [
+      "Mục tiêu minh họa; chưa được thẩm định."
+    ],
+    "qualities": [
+      "Mục tiêu minh họa; chưa được thẩm định."
+    ]
+  },
+  "equipment_and_materials": [
+    "Phiếu bài tập hư cấu."
+  ],
+  "teaching_process": [
+    {
+      "section": "OPENING",
+      "title": "Mở đầu",
+      "activity_ids": [
+        "00000000-0000-4000-8000-000000000001"
+      ],
+      "objective": [
+        "Mục tiêu minh họa; chưa được thẩm định."
+      ],
+      "content": [
+        "Bài tập cấu trúc minh họa; chưa phải nội dung khoa học được duyệt."
+      ],
+      "expected_product": [
+        "Phiếu giải thích có bằng chứng."
+      ],
+      "implementation": [
+        {
+          "step": "ASSIGN",
+          "text": "Thực hiện các nhiệm vụ trong hoạt động đã chọn."
+        },
+        {
+          "step": "EXECUTE",
+          "text": "Thực hiện các nhiệm vụ trong hoạt động đã chọn."
+        },
+        {
+          "step": "REPORT",
+          "text": "Thực hiện các nhiệm vụ trong hoạt động đã chọn."
+        },
+        {
+          "step": "CONCLUDE",
+          "text": "Thực hiện các nhiệm vụ trong hoạt động đã chọn."
+        }
+      ]
+    },
+    {
+      "section": "NEW_KNOWLEDGE",
+      "title": "Hình thành kiến thức mới",
+      "activity_ids": [
+        "00000000-0000-4000-8000-000000000002",
+        "00000000-0000-4000-8000-000000000003"
+      ],
+      "objective": [
+        "Mục tiêu minh họa; chưa được thẩm định."
+      ],
+      "content": [
+        "Bài tập cấu trúc minh họa; chưa phải nội dung khoa học được duyệt.",
+        "Bài tập cấu trúc minh họa; chưa phải nội dung khoa học được duyệt."
+      ],
+      "expected_product": [
+        "Phiếu giải thích có bằng chứng.",
+        "Phiếu giải thích có bằng chứng."
+      ],
+      "implementation": [
+        {
+          "step": "ASSIGN",
+          "text": "Thực hiện các nhiệm vụ trong hoạt động đã chọn."
+        },
+        {
+          "step": "EXECUTE",
+          "text": "Thực hiện các nhiệm vụ trong hoạt động đã chọn."
+        },
+        {
+          "step": "REPORT",
+          "text": "Thực hiện các nhiệm vụ trong hoạt động đã chọn."
+        },
+        {
+          "step": "CONCLUDE",
+          "text": "Thực hiện các nhiệm vụ trong hoạt động đã chọn."
+        }
+      ]
+    },
+    {
+      "section": "PRACTICE",
+      "title": "Luyện tập",
+      "activity_ids": [
+        "00000000-0000-4000-8000-000000000004",
+        "00000000-0000-4000-8000-000000000005"
+      ],
+      "objective": [
+        "Mục tiêu minh họa; chưa được thẩm định."
+      ],
+      "content": [
+        "Bài tập cấu trúc minh họa; chưa phải nội dung khoa học được duyệt.",
+        "Bài tập cấu trúc minh họa; chưa phải nội dung khoa học được duyệt."
+      ],
+      "expected_product": [
+        "Phiếu giải thích có bằng chứng.",
+        "Phiếu giải thích có bằng chứng."
+      ],
+      "implementation": [
+        {
+          "step": "ASSIGN",
+          "text": "Thực hiện các nhiệm vụ trong hoạt động đã chọn."
+        },
+        {
+          "step": "EXECUTE",
+          "text": "Thực hiện các nhiệm vụ trong hoạt động đã chọn."
+        },
+        {
+          "step": "REPORT",
+          "text": "Thực hiện các nhiệm vụ trong hoạt động đã chọn."
+        },
+        {
+          "step": "CONCLUDE",
+          "text": "Thực hiện các nhiệm vụ trong hoạt động đã chọn."
+        }
+      ]
+    },
+    {
+      "section": "APPLICATION",
+      "title": "Vận dụng",
+      "activity_ids": [
+        "00000000-0000-4000-8000-000000000006"
+      ],
+      "objective": [
+        "Mục tiêu minh họa; chưa được thẩm định."
+      ],
+      "content": [
+        "Bài tập cấu trúc minh họa; chưa phải nội dung khoa học được duyệt."
+      ],
+      "expected_product": [
+        "Phiếu giải thích có bằng chứng."
+      ],
+      "implementation": [
+        {
+          "step": "ASSIGN",
+          "text": "Thực hiện các nhiệm vụ trong hoạt động đã chọn."
+        },
+        {
+          "step": "EXECUTE",
+          "text": "Thực hiện các nhiệm vụ trong hoạt động đã chọn."
+        },
+        {
+          "step": "REPORT",
+          "text": "Thực hiện các nhiệm vụ trong hoạt động đã chọn."
+        },
+        {
+          "step": "CONCLUDE",
+          "text": "Thực hiện các nhiệm vụ trong hoạt động đã chọn."
+        }
+      ]
+    }
+  ],
+  "in_class_minutes": 45,
+  "outside_class_minutes": 10,
+  "execution_activities": [
+    {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "order": 1,
+      "title": "Hoạt động 1 — Dung dịch",
+      "concept_id": "solution",
+      "objective_ids": [
+        "obj1"
+      ],
+      "claim_refs": [
+        {
+          "claim_id": "claim-solution",
+          "source_id": "synthetic-source",
+          "locator": "fixture:1",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "cv5512_section": "OPENING",
+      "setting": "IN_CLASS",
+      "period": 1,
+      "duration_minutes": 5,
+      "duration_locked": false,
+      "depends_on": [],
+      "content": "Bài tập cấu trúc minh họa; chưa phải nội dung khoa học được duyệt.",
+      "expected_product": "Phiếu giải thích có bằng chứng.",
+      "pedagogy": {
+        "pattern": "INQUIRY",
+        "stages": [
+          "ENGAGE"
+        ],
+        "scaffold": "GUIDED",
+        "rationale": "Mục đích minh họa cấu trúc học tập.",
+        "steps": [
+          {
+            "kind": "ASSIGN",
+            "teacher_action": "Giao nhiệm vụ và hỗ trợ theo yêu cầu.",
+            "student_action": "Thực hiện nhiệm vụ minh họa.",
+            "expected_evidence": "Phiếu phản hồi."
+          },
+          {
+            "kind": "EXECUTE",
+            "teacher_action": "Giao nhiệm vụ và hỗ trợ theo yêu cầu.",
+            "student_action": "Thực hiện nhiệm vụ minh họa.",
+            "expected_evidence": "Phiếu phản hồi."
+          },
+          {
+            "kind": "REPORT",
+            "teacher_action": "Giao nhiệm vụ và hỗ trợ theo yêu cầu.",
+            "student_action": "Thực hiện nhiệm vụ minh họa.",
+            "expected_evidence": "Phiếu phản hồi."
+          },
+          {
+            "kind": "CONCLUDE",
+            "teacher_action": "Giao nhiệm vụ và hỗ trợ theo yêu cầu.",
+            "student_action": "Thực hiện nhiệm vụ minh họa.",
+            "expected_evidence": "Phiếu phản hồi."
+          }
+        ],
+        "cognitive_load": "Chia nhiệm vụ thành từng bước.",
+        "dual_coding": null,
+        "worked_example": null,
+        "retrieval": null,
+        "omission_rationale": "Fixture kiểm tra cấu trúc; không dùng làm bài học được duyệt."
+      },
+      "logistics": {
+        "mode": "SOLO",
+        "group_sizes": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "roles": [],
+        "equipment": [],
+        "setup_minutes": 0,
+        "transition_minutes": 0,
+        "cleanup_minutes": 0,
+        "visual_cue": "Hiển thị thẻ chuyển hoạt động.",
+        "audible_cue": "",
+        "safety_instructions": "Không tiến hành thí nghiệm từ fixture này."
+      },
+      "tiers": [
+        {
+          "tier": 1,
+          "demand": "REMEMBER",
+          "prompt": "Nhiệm vụ minh họa mức 1.",
+          "hints": [
+            "Đọc gợi ý nguồn."
+          ],
+          "expected_evidence": "Giải thích theo yêu cầu.",
+          "claim_ids": [
+            "claim-solution"
+          ]
+        },
+        {
+          "tier": 2,
+          "demand": "UNDERSTAND",
+          "prompt": "Nhiệm vụ minh họa mức 2.",
+          "hints": [],
+          "expected_evidence": "Giải thích theo yêu cầu.",
+          "claim_ids": [
+            "claim-solution"
+          ]
+        },
+        {
+          "tier": 3,
+          "demand": "APPLY",
+          "prompt": "Nhiệm vụ minh họa mức 3.",
+          "hints": [],
+          "expected_evidence": "Giải thích theo yêu cầu.",
+          "claim_ids": [
+            "claim-solution"
+          ]
+        }
+      ],
+      "recommendation_binding": {
+        "recommendation_id": "50000000-0000-4000-8000-000000000001",
+        "candidate_id": "A",
+        "policy_version": "pre-policy-v1",
+        "context_sha256": "fa1fbcf5f43254e5bf890528768768767eacc741df68e32af8678740753d22ca",
+        "structure": "SOLO_RETRIEVAL",
+        "reason_codes": [
+          "PEDAGOGICAL_FIT",
+          "FEASIBLE_CONTEXT"
+        ],
+        "individual_accountability": "Mỗi em chuẩn bị câu trả lời riêng."
+      }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "order": 2,
+      "title": "Hoạt động 2 — Dung dịch",
+      "concept_id": "solution",
+      "objective_ids": [
+        "obj1"
+      ],
+      "claim_refs": [
+        {
+          "claim_id": "claim-solution",
+          "source_id": "synthetic-source",
+          "locator": "fixture:1",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "cv5512_section": "NEW_KNOWLEDGE",
+      "setting": "IN_CLASS",
+      "period": 1,
+      "duration_minutes": 12,
+      "duration_locked": false,
+      "depends_on": [],
+      "content": "Bài tập cấu trúc minh họa; chưa phải nội dung khoa học được duyệt.",
+      "expected_product": "Phiếu giải thích có bằng chứng.",
+      "pedagogy": {
+        "pattern": "INQUIRY",
+        "stages": [
+          "EXPLORE"
+        ],
+        "scaffold": "GUIDED",
+        "rationale": "Mục đích minh họa cấu trúc học tập.",
+        "steps": [
+          {
+            "kind": "ASSIGN",
+            "teacher_action": "Giao nhiệm vụ và hỗ trợ theo yêu cầu.",
+            "student_action": "Thực hiện nhiệm vụ minh họa.",
+            "expected_evidence": "Phiếu phản hồi."
+          },
+          {
+            "kind": "EXECUTE",
+            "teacher_action": "Giao nhiệm vụ và hỗ trợ theo yêu cầu.",
+            "student_action": "Thực hiện nhiệm vụ minh họa.",
+            "expected_evidence": "Phiếu phản hồi."
+          },
+          {
+            "kind": "REPORT",
+            "teacher_action": "Giao nhiệm vụ và hỗ trợ theo yêu cầu.",
+            "student_action": "Thực hiện nhiệm vụ minh họa.",
+            "expected_evidence": "Phiếu phản hồi."
+          },
+          {
+            "kind": "CONCLUDE",
+            "teacher_action": "Giao nhiệm vụ và hỗ trợ theo yêu cầu.",
+            "student_action": "Thực hiện nhiệm vụ minh họa.",
+            "expected_evidence": "Phiếu phản hồi."
+          }
+        ],
+        "cognitive_load": "Chia nhiệm vụ thành từng bước.",
+        "dual_coding": null,
+        "worked_example": null,
+        "retrieval": null,
+        "omission_rationale": "Fixture kiểm tra cấu trúc; không dùng làm bài học được duyệt."
+      },
+      "logistics": {
+        "mode": "TEAMS",
+        "group_sizes": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "roles": [
+          {
+            "role": "LEADER",
+            "duty": "Thực hiện chức năng được phân công."
+          },
+          {
+            "role": "SCRIBE",
+            "duty": "Thực hiện chức năng được phân công."
+          },
+          {
+            "role": "TECHNICIAN",
+            "duty": "Thực hiện chức năng được phân công."
+          },
+          {
+            "role": "SPEAKER",
+            "duty": "Thực hiện chức năng được phân công."
+          }
+        ],
+        "equipment": [],
+        "setup_minutes": 0,
+        "transition_minutes": 0,
+        "cleanup_minutes": 0,
+        "visual_cue": "Hiển thị thẻ chuyển hoạt động.",
+        "audible_cue": "",
+        "safety_instructions": "Không tiến hành thí nghiệm từ fixture này."
+      },
+      "tiers": [
+        {
+          "tier": 1,
+          "demand": "REMEMBER",
+          "prompt": "Nhiệm vụ minh họa mức 1.",
+          "hints": [
+            "Đọc gợi ý nguồn."
+          ],
+          "expected_evidence": "Giải thích theo yêu cầu.",
+          "claim_ids": [
+            "claim-solution"
+          ]
+        },
+        {
+          "tier": 2,
+          "demand": "UNDERSTAND",
+          "prompt": "Nhiệm vụ minh họa mức 2.",
+          "hints": [],
+          "expected_evidence": "Giải thích theo yêu cầu.",
+          "claim_ids": [
+            "claim-solution"
+          ]
+        },
+        {
+          "tier": 3,
+          "demand": "APPLY",
+          "prompt": "Nhiệm vụ minh họa mức 3.",
+          "hints": [],
+          "expected_evidence": "Giải thích theo yêu cầu.",
+          "claim_ids": [
+            "claim-solution"
+          ]
+        }
+      ],
+      "recommendation_binding": {
+        "recommendation_id": "50000000-0000-4000-8000-000000000001",
+        "candidate_id": "A",
+        "policy_version": "pre-policy-v1",
+        "context_sha256": "fa1fbcf5f43254e5bf890528768768767eacc741df68e32af8678740753d22ca",
+        "structure": "NUMBERED_HEADS_TOGETHER",
+        "reason_codes": [
+          "PEDAGOGICAL_FIT",
+          "FEASIBLE_CONTEXT"
+        ],
+        "individual_accountability": "Mỗi em chuẩn bị câu trả lời riêng."
+      }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000003",
+      "order": 3,
+      "title": "Hoạt động 3 — Dung dịch",
+      "concept_id": "solution",
+      "objective_ids": [
+        "obj1"
+      ],
+      "claim_refs": [
+        {
+          "claim_id": "claim-solution",
+          "source_id": "synthetic-source",
+          "locator": "fixture:1",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "cv5512_section": "NEW_KNOWLEDGE",
+      "setting": "IN_CLASS",
+      "period": 1,
+      "duration_minutes": 10,
+      "duration_locked": false,
+      "depends_on": [],
+      "content": "Bài tập cấu trúc minh họa; chưa phải nội dung khoa học được duyệt.",
+      "expected_product": "Phiếu giải thích có bằng chứng.",
+      "pedagogy": {
+        "pattern": "INQUIRY",
+        "stages": [
+          "EXPLAIN"
+        ],
+        "scaffold": "MODELED",
+        "rationale": "Mục đích minh họa cấu trúc học tập.",
+        "steps": [
+          {
+            "kind": "ASSIGN",
+            "teacher_action": "Giao nhiệm vụ và hỗ trợ theo yêu cầu.",
+            "student_action": "Thực hiện nhiệm vụ minh họa.",
+            "expected_evidence": "Phiếu phản hồi."
+          },
+          {
+            "kind": "EXECUTE",
+            "teacher_action": "Giao nhiệm vụ và hỗ trợ theo yêu cầu.",
+            "student_action": "Thực hiện nhiệm vụ minh họa.",
+            "expected_evidence": "Phiếu phản hồi."
+          },
+          {
+            "kind": "REPORT",
+            "teacher_action": "Giao nhiệm vụ và hỗ trợ theo yêu cầu.",
+            "student_action": "Thực hiện nhiệm vụ minh họa.",
+            "expected_evidence": "Phiếu phản hồi."
+          },
+          {
+            "kind": "CONCLUDE",
+            "teacher_action": "Giao nhiệm vụ và hỗ trợ theo yêu cầu.",
+            "student_action": "Thực hiện nhiệm vụ minh họa.",
+            "expected_evidence": "Phiếu phản hồi."
+          }
+        ],
+        "cognitive_load": "Chia nhiệm vụ thành từng bước.",
+        "dual_coding": null,
+        "worked_example": null,
+        "retrieval": null,
+        "omission_rationale": "Fixture kiểm tra cấu trúc; không dùng làm bài học được duyệt."
+      },
+      "logistics": {
+        "mode": "SOLO",
+        "group_sizes": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "roles": [],
+        "equipment": [],
+        "setup_minutes": 0,
+        "transition_minutes": 0,
+        "cleanup_minutes": 0,
+        "visual_cue": "Hiển thị thẻ chuyển hoạt động.",
+        "audible_cue": "",
+        "safety_instructions": "Không tiến hành thí nghiệm từ fixture này."
+      },
+      "tiers": [
+        {
+          "tier": 1,
+          "demand": "REMEMBER",
+          "prompt": "Nhiệm vụ minh họa mức 1.",
+          "hints": [
+            "Đọc gợi ý nguồn."
+          ],
+          "expected_evidence": "Giải thích theo yêu cầu.",
+          "claim_ids": [
+            "claim-solution"
+          ]
+        },
+        {
+          "tier": 2,
+          "demand": "UNDERSTAND",
+          "prompt": "Nhiệm vụ minh họa mức 2.",
+          "hints": [],
+          "expected_evidence": "Giải thích theo yêu cầu.",
+          "claim_ids": [
+            "claim-solution"
+          ]
+        },
+        {
+          "tier": 3,
+          "demand": "APPLY",
+          "prompt": "Nhiệm vụ minh họa mức 3.",
+          "hints": [],
+          "expected_evidence": "Giải thích theo yêu cầu.",
+          "claim_ids": [
+            "claim-solution"
+          ]
+        }
+      ],
+      "recommendation_binding": {
+        "recommendation_id": "50000000-0000-4000-8000-000000000001",
+        "candidate_id": "A",
+        "policy_version": "pre-policy-v1",
+        "context_sha256": "fa1fbcf5f43254e5bf890528768768767eacc741df68e32af8678740753d22ca",
+        "structure": "SOLO_RETRIEVAL",
+        "reason_codes": [
+          "PEDAGOGICAL_FIT",
+          "FEASIBLE_CONTEXT"
+        ],
+        "individual_accountability": "Mỗi em chuẩn bị câu trả lời riêng."
+      }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000004",
+      "order": 4,
+      "title": "Hoạt động 4 — Dung dịch",
+      "concept_id": "solution",
+      "objective_ids": [
+        "obj1"
+      ],
+      "claim_refs": [
+        {
+          "claim_id": "claim-solution",
+          "source_id": "synthetic-source",
+          "locator": "fixture:1",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "cv5512_section": "PRACTICE",
+      "setting": "IN_CLASS",
+      "period": 1,
+      "duration_minutes": 10,
+      "duration_locked": false,
+      "depends_on": [],
+      "content": "Bài tập cấu trúc minh họa; chưa phải nội dung khoa học được duyệt.",
+      "expected_product": "Phiếu giải thích có bằng chứng.",
+      "pedagogy": {
+        "pattern": "INQUIRY",
+        "stages": [
+          "ELABORATE"
+        ],
+        "scaffold": "INDEPENDENT",
+        "rationale": "Mục đích minh họa cấu trúc học tập.",
+        "steps": [
+          {
+            "kind": "ASSIGN",
+            "teacher_action": "Giao nhiệm vụ và hỗ trợ theo yêu cầu.",
+            "student_action": "Thực hiện nhiệm vụ minh họa.",
+            "expected_evidence": "Phiếu phản hồi."
+          },
+          {
+            "kind": "EXECUTE",
+            "teacher_action": "Giao nhiệm vụ và hỗ trợ theo yêu cầu.",
+            "student_action": "Thực hiện nhiệm vụ minh họa.",
+            "expected_evidence": "Phiếu phản hồi."
+          },
+          {
+            "kind": "REPORT",
+            "teacher_action": "Giao nhiệm vụ và hỗ trợ theo yêu cầu.",
+            "student_action": "Thực hiện nhiệm vụ minh họa.",
+            "expected_evidence": "Phiếu phản hồi."
+          },
+          {
+            "kind": "CONCLUDE",
+            "teacher_action": "Giao nhiệm vụ và hỗ trợ theo yêu cầu.",
+            "student_action": "Thực hiện nhiệm vụ minh họa.",
+            "expected_evidence": "Phiếu phản hồi."
+          }
+        ],
+        "cognitive_load": "Chia nhiệm vụ thành từng bước.",
+        "dual_coding": null,
+        "worked_example": null,
+        "retrieval": null,
+        "omission_rationale": "Fixture kiểm tra cấu trúc; không dùng làm bài học được duyệt."
+      },
+      "logistics": {
+        "mode": "SOLO",
+        "group_sizes": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "roles": [],
+        "equipment": [],
+        "setup_minutes": 0,
+        "transition_minutes": 0,
+        "cleanup_minutes": 0,
+        "visual_cue": "Hiển thị thẻ chuyển hoạt động.",
+        "audible_cue": "",
+        "safety_instructions": "Không tiến hành thí nghiệm từ fixture này."
+      },
+      "tiers": [
+        {
+          "tier": 1,
+          "demand": "REMEMBER",
+          "prompt": "Nhiệm vụ minh họa mức 1.",
+          "hints": [
+            "Đọc gợi ý nguồn."
+          ],
+          "expected_evidence": "Giải thích theo yêu cầu.",
+          "claim_ids": [
+            "claim-solution"
+          ]
+        },
+        {
+          "tier": 2,
+          "demand": "UNDERSTAND",
+          "prompt": "Nhiệm vụ minh họa mức 2.",
+          "hints": [],
+          "expected_evidence": "Giải thích theo yêu cầu.",
+          "claim_ids": [
+            "claim-solution"
+          ]
+        },
+        {
+          "tier": 3,
+          "demand": "ANALYZE_CREATE",
+          "prompt": "Nhiệm vụ minh họa mức 3.",
+          "hints": [],
+          "expected_evidence": "Giải thích theo yêu cầu.",
+          "claim_ids": [
+            "claim-solution"
+          ]
+        }
+      ],
+      "recommendation_binding": {
+        "recommendation_id": "50000000-0000-4000-8000-000000000001",
+        "candidate_id": "A",
+        "policy_version": "pre-policy-v1",
+        "context_sha256": "fa1fbcf5f43254e5bf890528768768767eacc741df68e32af8678740753d22ca",
+        "structure": "SOLO_RETRIEVAL",
+        "reason_codes": [
+          "PEDAGOGICAL_FIT",
+          "FEASIBLE_CONTEXT"
+        ],
+        "individual_accountability": "Mỗi em chuẩn bị câu trả lời riêng."
+      }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000005",
+      "order": 5,
+      "title": "Hoạt động 5 — Dung dịch",
+      "concept_id": "solution",
+      "objective_ids": [
+        "obj1"
+      ],
+      "claim_refs": [
+        {
+          "claim_id": "claim-solution",
+          "source_id": "synthetic-source",
+          "locator": "fixture:1",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "cv5512_section": "PRACTICE",
+      "setting": "IN_CLASS",
+      "period": 1,
+      "duration_minutes": 8,
+      "duration_locked": false,
+      "depends_on": [],
+      "content": "Bài tập cấu trúc minh họa; chưa phải nội dung khoa học được duyệt.",
+      "expected_product": "Phiếu giải thích có bằng chứng.",
+      "pedagogy": {
+        "pattern": "RETRIEVAL",
+        "stages": [
+          "EVALUATE"
+        ],
+        "scaffold": "INDEPENDENT",
+        "rationale": "Mục đích minh họa cấu trúc học tập.",
+        "steps": [
+          {
+            "kind": "ASSIGN",
+            "teacher_action": "Giao nhiệm vụ và hỗ trợ theo yêu cầu.",
+            "student_action": "Thực hiện nhiệm vụ minh họa.",
+            "expected_evidence": "Phiếu phản hồi."
+          },
+          {
+            "kind": "EXECUTE",
+            "teacher_action": "Giao nhiệm vụ và hỗ trợ theo yêu cầu.",
+            "student_action": "Thực hiện nhiệm vụ minh họa.",
+            "expected_evidence": "Phiếu phản hồi."
+          },
+          {
+            "kind": "REPORT",
+            "teacher_action": "Giao nhiệm vụ và hỗ trợ theo yêu cầu.",
+            "student_action": "Thực hiện nhiệm vụ minh họa.",
+            "expected_evidence": "Phiếu phản hồi."
+          },
+          {
+            "kind": "CONCLUDE",
+            "teacher_action": "Giao nhiệm vụ và hỗ trợ theo yêu cầu.",
+            "student_action": "Thực hiện nhiệm vụ minh họa.",
+            "expected_evidence": "Phiếu phản hồi."
+          }
+        ],
+        "cognitive_load": "Chia nhiệm vụ thành từng bước.",
+        "dual_coding": null,
+        "worked_example": null,
+        "retrieval": {
+          "unaided_prompt": "Nhớ lại các thành phần của dung dịch.",
+          "feedback_after_attempt": "Đối chiếu với phiếu nguồn sau khi trả lời."
+        },
+        "omission_rationale": "Fixture kiểm tra cấu trúc; không dùng làm bài học được duyệt."
+      },
+      "logistics": {
+        "mode": "SOLO",
+        "group_sizes": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "roles": [],
+        "equipment": [],
+        "setup_minutes": 0,
+        "transition_minutes": 0,
+        "cleanup_minutes": 0,
+        "visual_cue": "Hiển thị thẻ chuyển hoạt động.",
+        "audible_cue": "",
+        "safety_instructions": "Không tiến hành thí nghiệm từ fixture này."
+      },
+      "tiers": [
+        {
+          "tier": 1,
+          "demand": "REMEMBER",
+          "prompt": "Nhiệm vụ minh họa mức 1.",
+          "hints": [
+            "Đọc gợi ý nguồn."
+          ],
+          "expected_evidence": "Giải thích theo yêu cầu.",
+          "claim_ids": [
+            "claim-solution"
+          ]
+        },
+        {
+          "tier": 2,
+          "demand": "UNDERSTAND",
+          "prompt": "Nhiệm vụ minh họa mức 2.",
+          "hints": [],
+          "expected_evidence": "Giải thích theo yêu cầu.",
+          "claim_ids": [
+            "claim-solution"
+          ]
+        },
+        {
+          "tier": 3,
+          "demand": "ANALYZE_CREATE",
+          "prompt": "Nhiệm vụ minh họa mức 3.",
+          "hints": [],
+          "expected_evidence": "Giải thích theo yêu cầu.",
+          "claim_ids": [
+            "claim-solution"
+          ]
+        }
+      ],
+      "recommendation_binding": {
+        "recommendation_id": "50000000-0000-4000-8000-000000000001",
+        "candidate_id": "A",
+        "policy_version": "pre-policy-v1",
+        "context_sha256": "fa1fbcf5f43254e5bf890528768768767eacc741df68e32af8678740753d22ca",
+        "structure": "SOLO_RETRIEVAL",
+        "reason_codes": [
+          "PEDAGOGICAL_FIT",
+          "FEASIBLE_CONTEXT"
+        ],
+        "individual_accountability": "Mỗi em chuẩn bị câu trả lời riêng."
+      }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000006",
+      "order": 6,
+      "title": "Hoạt động 6 — Dung dịch",
+      "concept_id": "solution",
+      "objective_ids": [
+        "obj1"
+      ],
+      "claim_refs": [
+        {
+          "claim_id": "claim-solution",
+          "source_id": "synthetic-source",
+          "locator": "fixture:1",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "cv5512_section": "APPLICATION",
+      "setting": "OUTSIDE_CLASS",
+      "period": null,
+      "duration_minutes": 10,
+      "duration_locked": false,
+      "depends_on": [],
+      "content": "Bài tập cấu trúc minh họa; chưa phải nội dung khoa học được duyệt.",
+      "expected_product": "Phiếu giải thích có bằng chứng.",
+      "pedagogy": {
+        "pattern": "TRANSFER",
+        "stages": [
+          "ELABORATE"
+        ],
+        "scaffold": "TRANSFER",
+        "rationale": "Mục đích minh họa cấu trúc học tập.",
+        "steps": [
+          {
+            "kind": "ASSIGN",
+            "teacher_action": "Giao nhiệm vụ và hỗ trợ theo yêu cầu.",
+            "student_action": "Thực hiện nhiệm vụ minh họa.",
+            "expected_evidence": "Phiếu phản hồi."
+          },
+          {
+            "kind": "EXECUTE",
+            "teacher_action": "Giao nhiệm vụ và hỗ trợ theo yêu cầu.",
+            "student_action": "Thực hiện nhiệm vụ minh họa.",
+            "expected_evidence": "Phiếu phản hồi."
+          },
+          {
+            "kind": "REPORT",
+            "teacher_action": "Giao nhiệm vụ và hỗ trợ theo yêu cầu.",
+            "student_action": "Thực hiện nhiệm vụ minh họa.",
+            "expected_evidence": "Phiếu phản hồi."
+          },
+          {
+            "kind": "CONCLUDE",
+            "teacher_action": "Giao nhiệm vụ và hỗ trợ theo yêu cầu.",
+            "student_action": "Thực hiện nhiệm vụ minh họa.",
+            "expected_evidence": "Phiếu phản hồi."
+          }
+        ],
+        "cognitive_load": "Chia nhiệm vụ thành từng bước.",
+        "dual_coding": null,
+        "worked_example": null,
+        "retrieval": null,
+        "omission_rationale": "Fixture kiểm tra cấu trúc; không dùng làm bài học được duyệt."
+      },
+      "logistics": {
+        "mode": "SOLO",
+        "group_sizes": [
+          1
+        ],
+        "roles": [],
+        "equipment": [],
+        "setup_minutes": 0,
+        "transition_minutes": 0,
+        "cleanup_minutes": 0,
+        "visual_cue": "Hiển thị thẻ chuyển hoạt động.",
+        "audible_cue": "",
+        "safety_instructions": "Không tiến hành thí nghiệm từ fixture này."
+      },
+      "tiers": [
+        {
+          "tier": 1,
+          "demand": "REMEMBER",
+          "prompt": "Nhiệm vụ minh họa mức 1.",
+          "hints": [
+            "Đọc gợi ý nguồn."
+          ],
+          "expected_evidence": "Giải thích theo yêu cầu.",
+          "claim_ids": [
+            "claim-solution"
+          ]
+        },
+        {
+          "tier": 2,
+          "demand": "UNDERSTAND",
+          "prompt": "Nhiệm vụ minh họa mức 2.",
+          "hints": [],
+          "expected_evidence": "Giải thích theo yêu cầu.",
+          "claim_ids": [
+            "claim-solution"
+          ]
+        },
+        {
+          "tier": 3,
+          "demand": "ANALYZE_CREATE",
+          "prompt": "Nhiệm vụ minh họa mức 3.",
+          "hints": [],
+          "expected_evidence": "Giải thích theo yêu cầu.",
+          "claim_ids": [
+            "claim-solution"
+          ]
+        }
+      ],
+      "recommendation_binding": {
+        "recommendation_id": "50000000-0000-4000-8000-000000000001",
+        "candidate_id": "A",
+        "policy_version": "pre-policy-v1",
+        "context_sha256": "fa1fbcf5f43254e5bf890528768768767eacc741df68e32af8678740753d22ca",
+        "structure": "SOLO_RETRIEVAL",
+        "reason_codes": [
+          "PEDAGOGICAL_FIT",
+          "FEASIBLE_CONTEXT"
+        ],
+        "individual_accountability": "Mỗi em chuẩn bị câu trả lời riêng."
+      }
+    }
+  ],
+  "source_refs": [
+    {
+      "claim_id": "claim-solution",
+      "source_id": "synthetic-source",
+      "locator": "fixture:1",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ],
+  "recommendation_metadata": {
+    "schema_version": "pre-selection-v1",
+    "selection": {
+      "recommendation_id": "50000000-0000-4000-8000-000000000001",
+      "recommendation_sha256": "c3e51d3064609ea68ffbd97af6626ea6f21168a30370efc5e801f4d9076f6613",
+      "choice": "PRIMARY"
+    },
+    "candidate_id": "A",
+    "strategy": "FIVE_E_LAB_POE",
+    "policy_version": "pre-policy-v1",
+    "policy_sha256": "7a7481a51087079717de4a6f07851bc6defffdf74e11c428d8c8438d5aeae279",
+    "context": {
+      "profile_id": "20000000-0000-4000-8000-000000000001",
+      "profile_revision": 1,
+      "profile_context_sha256": "fa1fbcf5f43254e5bf890528768768767eacc741df68e32af8678740753d22ca",
+      "context_sha256": "fa1fbcf5f43254e5bf890528768768767eacc741df68e32af8678740753d22ca",
+      "context": {
+        "class_size": 32,
+        "duration_minutes": 45,
+        "room_layout": "MOVABLE_DESKS",
+        "seat_blocks": [
+          32
+        ],
+        "movement_allowed": true,
+        "equipment_tier": "FULL_LAB_KITS",
+        "inventory": [
+          {
+            "resource_id": "student-kit",
+            "count": 8,
+            "unit": "kit",
+            "verified_at": "2026-09-09T00:00:00Z"
+          },
+          {
+            "resource_id": "demo-kit",
+            "count": 1,
+            "unit": "kit",
+            "verified_at": "2026-09-09T00:00:00Z"
+          }
+        ],
+        "projector": true,
+        "board": true,
+        "internet": false,
+        "offline_simulation": true,
+        "printed_sources": true,
+        "pace": "STANDARD",
+        "learner_variance": "HOMOGENEOUS",
+        "prior_knowledge": "UNKNOWN",
+        "attention": "STANDARD",
+        "noise": "STANDARD"
+      },
+      "overrides": {},
+      "field_sources": [
+        {
+          "field": "class_size",
+          "origin": "VERIFIED_CLASS_PROFILE",
+          "source_revision": 1
+        },
+        {
+          "field": "duration_minutes",
+          "origin": "VERIFIED_CLASS_PROFILE",
+          "source_revision": 1
+        },
+        {
+          "field": "room_layout",
+          "origin": "VERIFIED_CLASS_PROFILE",
+          "source_revision": 1
+        },
+        {
+          "field": "seat_blocks",
+          "origin": "VERIFIED_CLASS_PROFILE",
+          "source_revision": 1
+        },
+        {
+          "field": "movement_allowed",
+          "origin": "VERIFIED_CLASS_PROFILE",
+          "source_revision": 1
+        },
+        {
+          "field": "equipment_tier",
+          "origin": "VERIFIED_CLASS_PROFILE",
+          "source_revision": 1
+        },
+        {
+          "field": "inventory",
+          "origin": "VERIFIED_CLASS_PROFILE",
+          "source_revision": 1
+        },
+        {
+          "field": "projector",
+          "origin": "VERIFIED_CLASS_PROFILE",
+          "source_revision": 1
+        },
+        {
+          "field": "board",
+          "origin": "VERIFIED_CLASS_PROFILE",
+          "source_revision": 1
+        },
+        {
+          "field": "internet",
+          "origin": "VERIFIED_CLASS_PROFILE",
+          "source_revision": 1
+        },
+        {
+          "field": "offline_simulation",
+          "origin": "VERIFIED_CLASS_PROFILE",
+          "source_revision": 1
+        },
+        {
+          "field": "printed_sources",
+          "origin": "VERIFIED_CLASS_PROFILE",
+          "source_revision": 1
+        },
+        {
+          "field": "pace",
+          "origin": "VERIFIED_CLASS_PROFILE",
+          "source_revision": 1
+        },
+        {
+          "field": "learner_variance",
+          "origin": "VERIFIED_CLASS_PROFILE",
+          "source_revision": 1
+        },
+        {
+          "field": "prior_knowledge",
+          "origin": "VERIFIED_CLASS_PROFILE",
+          "source_revision": 1
+        },
+        {
+          "field": "attention",
+          "origin": "VERIFIED_CLASS_PROFILE",
+          "source_revision": 1
+        },
+        {
+          "field": "noise",
+          "origin": "VERIFIED_CLASS_PROFILE",
+          "source_revision": 1
+        }
+      ]
+    },
+    "score": 400,
+    "reasons": [
+      {
+        "code": "PEDAGOGICAL_FIT",
+        "text_vi": "Dự đoán–quan sát–giải thích giúp đối chiếu ngộ nhận thực nghiệm mức HIGH với bằng chứng đã duyệt.",
+        "principle_ids": [
+          "CONCEPTUAL_CHANGE_1982"
+        ],
+        "context_fields": [
+          "knowledge_domain",
+          "misconception_severity",
+          "pace",
+          "cognitive_load_index"
+        ]
+      },
+      {
+        "code": "FEASIBLE_CONTEXT",
+        "text_vi": "8 nhóm/phần cá nhân bao phủ 32 em trong bố trí MOVABLE_DESKS; 8/8 student-kit; 3 phút chuyển bước đã nằm trong 45 phút.",
+        "principle_ids": [
+          "COOPERATIVE_ACCOUNTABILITY"
+        ],
+        "context_fields": [
+          "room_layout",
+          "class_size",
+          "inventory",
+          "duration_minutes"
+        ]
+      }
+    ],
+    "recommendation_record": {
+      "schema_version": "pedagogical-recommendation-v1",
+      "id": "50000000-0000-4000-8000-000000000001",
+      "class_id": "30000000-0000-4000-8000-000000000001",
+      "actor_id": "60000000-0000-4000-8000-000000000001",
+      "concept_id": "solution",
+      "curriculum_version": "synthetic-lesson-pre-v1",
+      "packet_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "annotation_sha256": "169fa59c0ed392c93d48f3c753facc6dbc2c3a20f5a46d02e7abae50a939c718",
+      "policy_version": "pre-policy-v1",
+      "policy_sha256": "7a7481a51087079717de4a6f07851bc6defffdf74e11c428d8c8438d5aeae279",
+      "weights": {
+        "misconception_resolution": 35,
+        "cognitive_load_fit": 30,
+        "time_feasibility": 20,
+        "active_engagement": 15
+      },
+      "resolved_context": {
+        "profile_id": "20000000-0000-4000-8000-000000000001",
+        "profile_revision": 1,
+        "profile_context_sha256": "fa1fbcf5f43254e5bf890528768768767eacc741df68e32af8678740753d22ca",
+        "context_sha256": "fa1fbcf5f43254e5bf890528768768767eacc741df68e32af8678740753d22ca",
+        "context": {
+          "class_size": 32,
+          "duration_minutes": 45,
+          "room_layout": "MOVABLE_DESKS",
+          "seat_blocks": [
+            32
+          ],
+          "movement_allowed": true,
+          "equipment_tier": "FULL_LAB_KITS",
+          "inventory": [
+            {
+              "resource_id": "student-kit",
+              "count": 8,
+              "unit": "kit",
+              "verified_at": "2026-09-09T00:00:00Z"
+            },
+            {
+              "resource_id": "demo-kit",
+              "count": 1,
+              "unit": "kit",
+              "verified_at": "2026-09-09T00:00:00Z"
+            }
+          ],
+          "projector": true,
+          "board": true,
+          "internet": false,
+          "offline_simulation": true,
+          "printed_sources": true,
+          "pace": "STANDARD",
+          "learner_variance": "HOMOGENEOUS",
+          "prior_knowledge": "UNKNOWN",
+          "attention": "STANDARD",
+          "noise": "STANDARD"
+        },
+        "overrides": {},
+        "field_sources": [
+          {
+            "field": "class_size",
+            "origin": "VERIFIED_CLASS_PROFILE",
+            "source_revision": 1
+          },
+          {
+            "field": "duration_minutes",
+            "origin": "VERIFIED_CLASS_PROFILE",
+            "source_revision": 1
+          },
+          {
+            "field": "room_layout",
+            "origin": "VERIFIED_CLASS_PROFILE",
+            "source_revision": 1
+          },
+          {
+            "field": "seat_blocks",
+            "origin": "VERIFIED_CLASS_PROFILE",
+            "source_revision": 1
+          },
+          {
+            "field": "movement_allowed",
+            "origin": "VERIFIED_CLASS_PROFILE",
+            "source_revision": 1
+          },
+          {
+            "field": "equipment_tier",
+            "origin": "VERIFIED_CLASS_PROFILE",
+            "source_revision": 1
+          },
+          {
+            "field": "inventory",
+            "origin": "VERIFIED_CLASS_PROFILE",
+            "source_revision": 1
+          },
+          {
+            "field": "projector",
+            "origin": "VERIFIED_CLASS_PROFILE",
+            "source_revision": 1
+          },
+          {
+            "field": "board",
+            "origin": "VERIFIED_CLASS_PROFILE",
+            "source_revision": 1
+          },
+          {
+            "field": "internet",
+            "origin": "VERIFIED_CLASS_PROFILE",
+            "source_revision": 1
+          },
+          {
+            "field": "offline_simulation",
+            "origin": "VERIFIED_CLASS_PROFILE",
+            "source_revision": 1
+          },
+          {
+            "field": "printed_sources",
+            "origin": "VERIFIED_CLASS_PROFILE",
+            "source_revision": 1
+          },
+          {
+            "field": "pace",
+            "origin": "VERIFIED_CLASS_PROFILE",
+            "source_revision": 1
+          },
+          {
+            "field": "learner_variance",
+            "origin": "VERIFIED_CLASS_PROFILE",
+            "source_revision": 1
+          },
+          {
+            "field": "prior_knowledge",
+            "origin": "VERIFIED_CLASS_PROFILE",
+            "source_revision": 1
+          },
+          {
+            "field": "attention",
+            "origin": "VERIFIED_CLASS_PROFILE",
+            "source_revision": 1
+          },
+          {
+            "field": "noise",
+            "origin": "VERIFIED_CLASS_PROFILE",
+            "source_revision": 1
+          }
+        ]
+      },
+      "primary": {
+        "candidate_id": "A",
+        "strategy": "FIVE_E_LAB_POE",
+        "framework": "FIVE_E",
+        "activity_patterns": [
+          "POE",
+          "RETRIEVAL"
+        ],
+        "factors": {
+          "misconception_resolution": 4,
+          "cognitive_load_fit": 4,
+          "time_feasibility": 4,
+          "active_engagement": 4
+        },
+        "score": 400,
+        "minimum_minutes": 35,
+        "period_totals": [
+          45
+        ],
+        "required_resources": [
+          {
+            "resource_id": "student-kit",
+            "required_count": 8,
+            "available_count": 8
+          }
+        ],
+        "grouping": {
+          "mode": "TEAMS",
+          "structure": "NUMBERED_HEADS_TOGETHER",
+          "layout": "MOVABLE_TEAMS",
+          "groups": [
+            {
+              "id": "g1",
+              "seats": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "roles": [
+                {
+                  "seat": 1,
+                  "functions": [
+                    "LEADER"
+                  ]
+                },
+                {
+                  "seat": 2,
+                  "functions": [
+                    "SCRIBE"
+                  ]
+                },
+                {
+                  "seat": 3,
+                  "functions": [
+                    "TECHNICIAN"
+                  ]
+                },
+                {
+                  "seat": 4,
+                  "functions": [
+                    "SPEAKER"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "g2",
+              "seats": [
+                5,
+                6,
+                7,
+                8
+              ],
+              "roles": [
+                {
+                  "seat": 5,
+                  "functions": [
+                    "LEADER"
+                  ]
+                },
+                {
+                  "seat": 6,
+                  "functions": [
+                    "SCRIBE"
+                  ]
+                },
+                {
+                  "seat": 7,
+                  "functions": [
+                    "TECHNICIAN"
+                  ]
+                },
+                {
+                  "seat": 8,
+                  "functions": [
+                    "SPEAKER"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "g3",
+              "seats": [
+                9,
+                10,
+                11,
+                12
+              ],
+              "roles": [
+                {
+                  "seat": 9,
+                  "functions": [
+                    "LEADER"
+                  ]
+                },
+                {
+                  "seat": 10,
+                  "functions": [
+                    "SCRIBE"
+                  ]
+                },
+                {
+                  "seat": 11,
+                  "functions": [
+                    "TECHNICIAN"
+                  ]
+                },
+                {
+                  "seat": 12,
+                  "functions": [
+                    "SPEAKER"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "g4",
+              "seats": [
+                13,
+                14,
+                15,
+                16
+              ],
+              "roles": [
+                {
+                  "seat": 13,
+                  "functions": [
+                    "LEADER"
+                  ]
+                },
+                {
+                  "seat": 14,
+                  "functions": [
+                    "SCRIBE"
+                  ]
+                },
+                {
+                  "seat": 15,
+                  "functions": [
+                    "TECHNICIAN"
+                  ]
+                },
+                {
+                  "seat": 16,
+                  "functions": [
+                    "SPEAKER"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "g5",
+              "seats": [
+                17,
+                18,
+                19,
+                20
+              ],
+              "roles": [
+                {
+                  "seat": 17,
+                  "functions": [
+                    "LEADER"
+                  ]
+                },
+                {
+                  "seat": 18,
+                  "functions": [
+                    "SCRIBE"
+                  ]
+                },
+                {
+                  "seat": 19,
+                  "functions": [
+                    "TECHNICIAN"
+                  ]
+                },
+                {
+                  "seat": 20,
+                  "functions": [
+                    "SPEAKER"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "g6",
+              "seats": [
+                21,
+                22,
+                23,
+                24
+              ],
+              "roles": [
+                {
+                  "seat": 21,
+                  "functions": [
+                    "LEADER"
+                  ]
+                },
+                {
+                  "seat": 22,
+                  "functions": [
+                    "SCRIBE"
+                  ]
+                },
+                {
+                  "seat": 23,
+                  "functions": [
+                    "TECHNICIAN"
+                  ]
+                },
+                {
+                  "seat": 24,
+                  "functions": [
+                    "SPEAKER"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "g7",
+              "seats": [
+                25,
+                26,
+                27,
+                28
+              ],
+              "roles": [
+                {
+                  "seat": 25,
+                  "functions": [
+                    "LEADER"
+                  ]
+                },
+                {
+                  "seat": 26,
+                  "functions": [
+                    "SCRIBE"
+                  ]
+                },
+                {
+                  "seat": 27,
+                  "functions": [
+                    "TECHNICIAN"
+                  ]
+                },
+                {
+                  "seat": 28,
+                  "functions": [
+                    "SPEAKER"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "g8",
+              "seats": [
+                29,
+                30,
+                31,
+                32
+              ],
+              "roles": [
+                {
+                  "seat": 29,
+                  "functions": [
+                    "LEADER"
+                  ]
+                },
+                {
+                  "seat": 30,
+                  "functions": [
+                    "SCRIBE"
+                  ]
+                },
+                {
+                  "seat": 31,
+                  "functions": [
+                    "TECHNICIAN"
+                  ]
+                },
+                {
+                  "seat": 32,
+                  "functions": [
+                    "SPEAKER"
+                  ]
+                }
+              ]
+            }
+          ],
+          "expert_groups": [],
+          "individual_accountability": "Mỗi em chuẩn bị câu trả lời riêng và nộp phiếu cuối hoạt động.",
+          "shared_goal": "Giải thích có bằng chứng và kiểm tra cách hiểu của nhóm.",
+          "turn_protocol": "Luân phiên lượt theo số chỗ; phản hồi cá nhân trước khi chia sẻ.",
+          "reflection_prompt": "Điều gì giúp nhóm hiểu rõ hơn?",
+          "visual_cue": "Hiển thị thẻ chuyển bước.",
+          "audible_cue": "Tín hiệu ngắn, tùy chọn.",
+          "transition_minutes": 3
+        },
+        "reasons": [
+          {
+            "code": "PEDAGOGICAL_FIT",
+            "text_vi": "Dự đoán–quan sát–giải thích giúp đối chiếu ngộ nhận thực nghiệm mức HIGH với bằng chứng đã duyệt.",
+            "principle_ids": [
+              "CONCEPTUAL_CHANGE_1982"
+            ],
+            "context_fields": [
+              "knowledge_domain",
+              "misconception_severity",
+              "pace",
+              "cognitive_load_index"
+            ]
+          },
+          {
+            "code": "FEASIBLE_CONTEXT",
+            "text_vi": "8 nhóm/phần cá nhân bao phủ 32 em trong bố trí MOVABLE_DESKS; 8/8 student-kit; 3 phút chuyển bước đã nằm trong 45 phút.",
+            "principle_ids": [
+              "COOPERATIVE_ACCOUNTABILITY"
+            ],
+            "context_fields": [
+              "room_layout",
+              "class_size",
+              "inventory",
+              "duration_minutes"
+            ]
+          }
+        ]
+      },
+      "ranked_candidates": [
+        {
+          "candidate_id": "A",
+          "strategy": "FIVE_E_LAB_POE",
+          "framework": "FIVE_E",
+          "activity_patterns": [
+            "POE",
+            "RETRIEVAL"
+          ],
+          "factors": {
+            "misconception_resolution": 4,
+            "cognitive_load_fit": 4,
+            "time_feasibility": 4,
+            "active_engagement": 4
+          },
+          "score": 400,
+          "minimum_minutes": 35,
+          "period_totals": [
+            45
+          ],
+          "required_resources": [
+            {
+              "resource_id": "student-kit",
+              "required_count": 8,
+              "available_count": 8
+            }
+          ],
+          "grouping": {
+            "mode": "TEAMS",
+            "structure": "NUMBERED_HEADS_TOGETHER",
+            "layout": "MOVABLE_TEAMS",
+            "groups": [
+              {
+                "id": "g1",
+                "seats": [
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "roles": [
+                  {
+                    "seat": 1,
+                    "functions": [
+                      "LEADER"
+                    ]
+                  },
+                  {
+                    "seat": 2,
+                    "functions": [
+                      "SCRIBE"
+                    ]
+                  },
+                  {
+                    "seat": 3,
+                    "functions": [
+                      "TECHNICIAN"
+                    ]
+                  },
+                  {
+                    "seat": 4,
+                    "functions": [
+                      "SPEAKER"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g2",
+                "seats": [
+                  5,
+                  6,
+                  7,
+                  8
+                ],
+                "roles": [
+                  {
+                    "seat": 5,
+                    "functions": [
+                      "LEADER"
+                    ]
+                  },
+                  {
+                    "seat": 6,
+                    "functions": [
+                      "SCRIBE"
+                    ]
+                  },
+                  {
+                    "seat": 7,
+                    "functions": [
+                      "TECHNICIAN"
+                    ]
+                  },
+                  {
+                    "seat": 8,
+                    "functions": [
+                      "SPEAKER"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g3",
+                "seats": [
+                  9,
+                  10,
+                  11,
+                  12
+                ],
+                "roles": [
+                  {
+                    "seat": 9,
+                    "functions": [
+                      "LEADER"
+                    ]
+                  },
+                  {
+                    "seat": 10,
+                    "functions": [
+                      "SCRIBE"
+                    ]
+                  },
+                  {
+                    "seat": 11,
+                    "functions": [
+                      "TECHNICIAN"
+                    ]
+                  },
+                  {
+                    "seat": 12,
+                    "functions": [
+                      "SPEAKER"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g4",
+                "seats": [
+                  13,
+                  14,
+                  15,
+                  16
+                ],
+                "roles": [
+                  {
+                    "seat": 13,
+                    "functions": [
+                      "LEADER"
+                    ]
+                  },
+                  {
+                    "seat": 14,
+                    "functions": [
+                      "SCRIBE"
+                    ]
+                  },
+                  {
+                    "seat": 15,
+                    "functions": [
+                      "TECHNICIAN"
+                    ]
+                  },
+                  {
+                    "seat": 16,
+                    "functions": [
+                      "SPEAKER"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g5",
+                "seats": [
+                  17,
+                  18,
+                  19,
+                  20
+                ],
+                "roles": [
+                  {
+                    "seat": 17,
+                    "functions": [
+                      "LEADER"
+                    ]
+                  },
+                  {
+                    "seat": 18,
+                    "functions": [
+                      "SCRIBE"
+                    ]
+                  },
+                  {
+                    "seat": 19,
+                    "functions": [
+                      "TECHNICIAN"
+                    ]
+                  },
+                  {
+                    "seat": 20,
+                    "functions": [
+                      "SPEAKER"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g6",
+                "seats": [
+                  21,
+                  22,
+                  23,
+                  24
+                ],
+                "roles": [
+                  {
+                    "seat": 21,
+                    "functions": [
+                      "LEADER"
+                    ]
+                  },
+                  {
+                    "seat": 22,
+                    "functions": [
+                      "SCRIBE"
+                    ]
+                  },
+                  {
+                    "seat": 23,
+                    "functions": [
+                      "TECHNICIAN"
+                    ]
+                  },
+                  {
+                    "seat": 24,
+                    "functions": [
+                      "SPEAKER"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g7",
+                "seats": [
+                  25,
+                  26,
+                  27,
+                  28
+                ],
+                "roles": [
+                  {
+                    "seat": 25,
+                    "functions": [
+                      "LEADER"
+                    ]
+                  },
+                  {
+                    "seat": 26,
+                    "functions": [
+                      "SCRIBE"
+                    ]
+                  },
+                  {
+                    "seat": 27,
+                    "functions": [
+                      "TECHNICIAN"
+                    ]
+                  },
+                  {
+                    "seat": 28,
+                    "functions": [
+                      "SPEAKER"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g8",
+                "seats": [
+                  29,
+                  30,
+                  31,
+                  32
+                ],
+                "roles": [
+                  {
+                    "seat": 29,
+                    "functions": [
+                      "LEADER"
+                    ]
+                  },
+                  {
+                    "seat": 30,
+                    "functions": [
+                      "SCRIBE"
+                    ]
+                  },
+                  {
+                    "seat": 31,
+                    "functions": [
+                      "TECHNICIAN"
+                    ]
+                  },
+                  {
+                    "seat": 32,
+                    "functions": [
+                      "SPEAKER"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "expert_groups": [],
+            "individual_accountability": "Mỗi em chuẩn bị câu trả lời riêng và nộp phiếu cuối hoạt động.",
+            "shared_goal": "Giải thích có bằng chứng và kiểm tra cách hiểu của nhóm.",
+            "turn_protocol": "Luân phiên lượt theo số chỗ; phản hồi cá nhân trước khi chia sẻ.",
+            "reflection_prompt": "Điều gì giúp nhóm hiểu rõ hơn?",
+            "visual_cue": "Hiển thị thẻ chuyển bước.",
+            "audible_cue": "Tín hiệu ngắn, tùy chọn.",
+            "transition_minutes": 3
+          },
+          "reasons": [
+            {
+              "code": "PEDAGOGICAL_FIT",
+              "text_vi": "Dự đoán–quan sát–giải thích giúp đối chiếu ngộ nhận thực nghiệm mức HIGH với bằng chứng đã duyệt.",
+              "principle_ids": [
+                "CONCEPTUAL_CHANGE_1982"
+              ],
+              "context_fields": [
+                "knowledge_domain",
+                "misconception_severity",
+                "pace",
+                "cognitive_load_index"
+              ]
+            },
+            {
+              "code": "FEASIBLE_CONTEXT",
+              "text_vi": "8 nhóm/phần cá nhân bao phủ 32 em trong bố trí MOVABLE_DESKS; 8/8 student-kit; 3 phút chuyển bước đã nằm trong 45 phút.",
+              "principle_ids": [
+                "COOPERATIVE_ACCOUNTABILITY"
+              ],
+              "context_fields": [
+                "room_layout",
+                "class_size",
+                "inventory",
+                "duration_minutes"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_id": "B",
+          "strategy": "FIVE_E_DEMO_POE",
+          "framework": "FIVE_E",
+          "activity_patterns": [
+            "POE",
+            "RETRIEVAL"
+          ],
+          "factors": {
+            "misconception_resolution": 4,
+            "cognitive_load_fit": 4,
+            "time_feasibility": 4,
+            "active_engagement": 2
+          },
+          "score": 370,
+          "minimum_minutes": 30,
+          "period_totals": [
+            45
+          ],
+          "required_resources": [
+            {
+              "resource_id": "demo-kit",
+              "required_count": 1,
+              "available_count": 1
+            }
+          ],
+          "grouping": {
+            "mode": "THINK_PAIR_SHARE",
+            "structure": "THINK_PAIR_SHARE",
+            "layout": "NEIGHBOR_PAIRS",
+            "groups": [
+              {
+                "id": "g1",
+                "seats": [
+                  1,
+                  2
+                ],
+                "roles": [
+                  {
+                    "seat": 1,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 2,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g2",
+                "seats": [
+                  3,
+                  4
+                ],
+                "roles": [
+                  {
+                    "seat": 3,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 4,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g3",
+                "seats": [
+                  5,
+                  6
+                ],
+                "roles": [
+                  {
+                    "seat": 5,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 6,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g4",
+                "seats": [
+                  7,
+                  8
+                ],
+                "roles": [
+                  {
+                    "seat": 7,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 8,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g5",
+                "seats": [
+                  9,
+                  10
+                ],
+                "roles": [
+                  {
+                    "seat": 9,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 10,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g6",
+                "seats": [
+                  11,
+                  12
+                ],
+                "roles": [
+                  {
+                    "seat": 11,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 12,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g7",
+                "seats": [
+                  13,
+                  14
+                ],
+                "roles": [
+                  {
+                    "seat": 13,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 14,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g8",
+                "seats": [
+                  15,
+                  16
+                ],
+                "roles": [
+                  {
+                    "seat": 15,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 16,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g9",
+                "seats": [
+                  17,
+                  18
+                ],
+                "roles": [
+                  {
+                    "seat": 17,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 18,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g10",
+                "seats": [
+                  19,
+                  20
+                ],
+                "roles": [
+                  {
+                    "seat": 19,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 20,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g11",
+                "seats": [
+                  21,
+                  22
+                ],
+                "roles": [
+                  {
+                    "seat": 21,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 22,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g12",
+                "seats": [
+                  23,
+                  24
+                ],
+                "roles": [
+                  {
+                    "seat": 23,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 24,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g13",
+                "seats": [
+                  25,
+                  26
+                ],
+                "roles": [
+                  {
+                    "seat": 25,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 26,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g14",
+                "seats": [
+                  27,
+                  28
+                ],
+                "roles": [
+                  {
+                    "seat": 27,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 28,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g15",
+                "seats": [
+                  29,
+                  30
+                ],
+                "roles": [
+                  {
+                    "seat": 29,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 30,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g16",
+                "seats": [
+                  31,
+                  32
+                ],
+                "roles": [
+                  {
+                    "seat": 31,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 32,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "expert_groups": [],
+            "individual_accountability": "Mỗi em chuẩn bị câu trả lời riêng và nộp phiếu cuối hoạt động.",
+            "shared_goal": "Giải thích có bằng chứng và kiểm tra cách hiểu của nhóm.",
+            "turn_protocol": "Luân phiên lượt theo số chỗ; phản hồi cá nhân trước khi chia sẻ.",
+            "reflection_prompt": "Điều gì giúp nhóm hiểu rõ hơn?",
+            "visual_cue": "Hiển thị thẻ chuyển bước.",
+            "audible_cue": "Tín hiệu ngắn, tùy chọn.",
+            "transition_minutes": 2
+          },
+          "reasons": [
+            {
+              "code": "PEDAGOGICAL_FIT",
+              "text_vi": "Dự đoán–quan sát–giải thích giúp đối chiếu ngộ nhận thực nghiệm mức HIGH với bằng chứng đã duyệt.",
+              "principle_ids": [
+                "CONCEPTUAL_CHANGE_1982"
+              ],
+              "context_fields": [
+                "knowledge_domain",
+                "misconception_severity",
+                "pace",
+                "cognitive_load_index"
+              ]
+            },
+            {
+              "code": "FEASIBLE_CONTEXT",
+              "text_vi": "16 nhóm/phần cá nhân bao phủ 32 em trong bố trí MOVABLE_DESKS; 1/1 demo-kit; 2 phút chuyển bước đã nằm trong 45 phút.",
+              "principle_ids": [
+                "COOPERATIVE_ACCOUNTABILITY"
+              ],
+              "context_fields": [
+                "room_layout",
+                "class_size",
+                "inventory",
+                "duration_minutes"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_id": "C",
+          "strategy": "FIVE_E_SIM_POE",
+          "framework": "FIVE_E",
+          "activity_patterns": [
+            "POE",
+            "RETRIEVAL"
+          ],
+          "factors": {
+            "misconception_resolution": 4,
+            "cognitive_load_fit": 4,
+            "time_feasibility": 4,
+            "active_engagement": 2
+          },
+          "score": 370,
+          "minimum_minutes": 30,
+          "period_totals": [
+            45
+          ],
+          "required_resources": [],
+          "grouping": {
+            "mode": "THINK_PAIR_SHARE",
+            "structure": "THINK_PAIR_SHARE",
+            "layout": "NEIGHBOR_PAIRS",
+            "groups": [
+              {
+                "id": "g1",
+                "seats": [
+                  1,
+                  2
+                ],
+                "roles": [
+                  {
+                    "seat": 1,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 2,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g2",
+                "seats": [
+                  3,
+                  4
+                ],
+                "roles": [
+                  {
+                    "seat": 3,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 4,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g3",
+                "seats": [
+                  5,
+                  6
+                ],
+                "roles": [
+                  {
+                    "seat": 5,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 6,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g4",
+                "seats": [
+                  7,
+                  8
+                ],
+                "roles": [
+                  {
+                    "seat": 7,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 8,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g5",
+                "seats": [
+                  9,
+                  10
+                ],
+                "roles": [
+                  {
+                    "seat": 9,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 10,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g6",
+                "seats": [
+                  11,
+                  12
+                ],
+                "roles": [
+                  {
+                    "seat": 11,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 12,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g7",
+                "seats": [
+                  13,
+                  14
+                ],
+                "roles": [
+                  {
+                    "seat": 13,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 14,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g8",
+                "seats": [
+                  15,
+                  16
+                ],
+                "roles": [
+                  {
+                    "seat": 15,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 16,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g9",
+                "seats": [
+                  17,
+                  18
+                ],
+                "roles": [
+                  {
+                    "seat": 17,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 18,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g10",
+                "seats": [
+                  19,
+                  20
+                ],
+                "roles": [
+                  {
+                    "seat": 19,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 20,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g11",
+                "seats": [
+                  21,
+                  22
+                ],
+                "roles": [
+                  {
+                    "seat": 21,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 22,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g12",
+                "seats": [
+                  23,
+                  24
+                ],
+                "roles": [
+                  {
+                    "seat": 23,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 24,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g13",
+                "seats": [
+                  25,
+                  26
+                ],
+                "roles": [
+                  {
+                    "seat": 25,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 26,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g14",
+                "seats": [
+                  27,
+                  28
+                ],
+                "roles": [
+                  {
+                    "seat": 27,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 28,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g15",
+                "seats": [
+                  29,
+                  30
+                ],
+                "roles": [
+                  {
+                    "seat": 29,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 30,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g16",
+                "seats": [
+                  31,
+                  32
+                ],
+                "roles": [
+                  {
+                    "seat": 31,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 32,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "expert_groups": [],
+            "individual_accountability": "Mỗi em chuẩn bị câu trả lời riêng và nộp phiếu cuối hoạt động.",
+            "shared_goal": "Giải thích có bằng chứng và kiểm tra cách hiểu của nhóm.",
+            "turn_protocol": "Luân phiên lượt theo số chỗ; phản hồi cá nhân trước khi chia sẻ.",
+            "reflection_prompt": "Điều gì giúp nhóm hiểu rõ hơn?",
+            "visual_cue": "Hiển thị thẻ chuyển bước.",
+            "audible_cue": "Tín hiệu ngắn, tùy chọn.",
+            "transition_minutes": 2
+          },
+          "reasons": [
+            {
+              "code": "PEDAGOGICAL_FIT",
+              "text_vi": "Dự đoán–quan sát–giải thích giúp đối chiếu ngộ nhận thực nghiệm mức HIGH với bằng chứng đã duyệt.",
+              "principle_ids": [
+                "CONCEPTUAL_CHANGE_1982"
+              ],
+              "context_fields": [
+                "knowledge_domain",
+                "misconception_severity",
+                "pace",
+                "cognitive_load_index"
+              ]
+            },
+            {
+              "code": "FEASIBLE_CONTEXT",
+              "text_vi": "16 nhóm/phần cá nhân bao phủ 32 em trong bố trí MOVABLE_DESKS; không cần bộ dụng cụ bổ sung; 2 phút chuyển bước đã nằm trong 45 phút.",
+              "principle_ids": [
+                "COOPERATIVE_ACCOUNTABILITY"
+              ],
+              "context_fields": [
+                "room_layout",
+                "class_size",
+                "inventory",
+                "duration_minutes"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_id": "D",
+          "strategy": "GUIDED_WORKED_DUAL",
+          "framework": "GAGNE",
+          "activity_patterns": [
+            "GUIDED_PRACTICE",
+            "RETRIEVAL"
+          ],
+          "factors": {
+            "misconception_resolution": 3,
+            "cognitive_load_fit": 3,
+            "time_feasibility": 4,
+            "active_engagement": 3
+          },
+          "score": 320,
+          "minimum_minutes": 25,
+          "period_totals": [
+            45
+          ],
+          "required_resources": [],
+          "grouping": {
+            "mode": "THINK_PAIR_SHARE",
+            "structure": "THINK_PAIR_SHARE",
+            "layout": "NEIGHBOR_PAIRS",
+            "groups": [
+              {
+                "id": "g1",
+                "seats": [
+                  1,
+                  2
+                ],
+                "roles": [
+                  {
+                    "seat": 1,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 2,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g2",
+                "seats": [
+                  3,
+                  4
+                ],
+                "roles": [
+                  {
+                    "seat": 3,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 4,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g3",
+                "seats": [
+                  5,
+                  6
+                ],
+                "roles": [
+                  {
+                    "seat": 5,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 6,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g4",
+                "seats": [
+                  7,
+                  8
+                ],
+                "roles": [
+                  {
+                    "seat": 7,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 8,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g5",
+                "seats": [
+                  9,
+                  10
+                ],
+                "roles": [
+                  {
+                    "seat": 9,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 10,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g6",
+                "seats": [
+                  11,
+                  12
+                ],
+                "roles": [
+                  {
+                    "seat": 11,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 12,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g7",
+                "seats": [
+                  13,
+                  14
+                ],
+                "roles": [
+                  {
+                    "seat": 13,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 14,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g8",
+                "seats": [
+                  15,
+                  16
+                ],
+                "roles": [
+                  {
+                    "seat": 15,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 16,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g9",
+                "seats": [
+                  17,
+                  18
+                ],
+                "roles": [
+                  {
+                    "seat": 17,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 18,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g10",
+                "seats": [
+                  19,
+                  20
+                ],
+                "roles": [
+                  {
+                    "seat": 19,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 20,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g11",
+                "seats": [
+                  21,
+                  22
+                ],
+                "roles": [
+                  {
+                    "seat": 21,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 22,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g12",
+                "seats": [
+                  23,
+                  24
+                ],
+                "roles": [
+                  {
+                    "seat": 23,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 24,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g13",
+                "seats": [
+                  25,
+                  26
+                ],
+                "roles": [
+                  {
+                    "seat": 25,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 26,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g14",
+                "seats": [
+                  27,
+                  28
+                ],
+                "roles": [
+                  {
+                    "seat": 27,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 28,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g15",
+                "seats": [
+                  29,
+                  30
+                ],
+                "roles": [
+                  {
+                    "seat": 29,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 30,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g16",
+                "seats": [
+                  31,
+                  32
+                ],
+                "roles": [
+                  {
+                    "seat": 31,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 32,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "expert_groups": [],
+            "individual_accountability": "Mỗi em chuẩn bị câu trả lời riêng và nộp phiếu cuối hoạt động.",
+            "shared_goal": "Giải thích có bằng chứng và kiểm tra cách hiểu của nhóm.",
+            "turn_protocol": "Luân phiên lượt theo số chỗ; phản hồi cá nhân trước khi chia sẻ.",
+            "reflection_prompt": "Điều gì giúp nhóm hiểu rõ hơn?",
+            "visual_cue": "Hiển thị thẻ chuyển bước.",
+            "audible_cue": "Tín hiệu ngắn, tùy chọn.",
+            "transition_minutes": 2
+          },
+          "reasons": [
+            {
+              "code": "PEDAGOGICAL_FIT",
+              "text_vi": "Ví dụ có hướng dẫn cùng biểu diễn bằng lời và hình hỗ trợ xử lý từng bước; mức hỗ trợ STANDARD, tải nội dung 3/5.",
+              "principle_ids": [
+                "DUAL_CODING_1991",
+                "CLT_2019"
+              ],
+              "context_fields": [
+                "knowledge_domain",
+                "misconception_severity",
+                "pace",
+                "cognitive_load_index"
+              ]
+            },
+            {
+              "code": "FEASIBLE_CONTEXT",
+              "text_vi": "16 nhóm/phần cá nhân bao phủ 32 em trong bố trí MOVABLE_DESKS; không cần bộ dụng cụ bổ sung; 2 phút chuyển bước đã nằm trong 45 phút.",
+              "principle_ids": [
+                "COOPERATIVE_ACCOUNTABILITY"
+              ],
+              "context_fields": [
+                "room_layout",
+                "class_size",
+                "inventory",
+                "duration_minutes"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_id": "E",
+          "strategy": "EXPLICIT_RETRIEVAL",
+          "framework": "GAGNE",
+          "activity_patterns": [
+            "DIRECT_INSTRUCTION",
+            "RETRIEVAL"
+          ],
+          "factors": {
+            "misconception_resolution": 2,
+            "cognitive_load_fit": 3,
+            "time_feasibility": 4,
+            "active_engagement": 3
+          },
+          "score": 285,
+          "minimum_minutes": 24,
+          "period_totals": [
+            45
+          ],
+          "required_resources": [],
+          "grouping": {
+            "mode": "SOLO",
+            "structure": "SOLO_RETRIEVAL",
+            "layout": "INDIVIDUAL",
+            "groups": [
+              {
+                "id": "g1",
+                "seats": [
+                  1
+                ],
+                "roles": [
+                  {
+                    "seat": 1,
+                    "functions": [
+                      "LEADER",
+                      "SCRIBE",
+                      "TECHNICIAN",
+                      "SPEAKER"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g2",
+                "seats": [
+                  2
+                ],
+                "roles": [
+                  {
+                    "seat": 2,
+                    "functions": [
+                      "LEADER",
+                      "SCRIBE",
+                      "TECHNICIAN",
+                      "SPEAKER"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g3",
+                "seats": [
+                  3
+                ],
+                "roles": [
+                  {
+                    "seat": 3,
+                    "functions": [
+                      "LEADER",
+                      "SCRIBE",
+                      "TECHNICIAN",
+                      "SPEAKER"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g4",
+                "seats": [
+                  4
+                ],
+                "roles": [
+                  {
+                    "seat": 4,
+                    "functions": [
+                      "LEADER",
+                      "SCRIBE",
+                      "TECHNICIAN",
+                      "SPEAKER"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g5",
+                "seats": [
+                  5
+                ],
+                "roles": [
+                  {
+                    "seat": 5,
+                    "functions": [
+                      "LEADER",
+                      "SCRIBE",
+                      "TECHNICIAN",
+                      "SPEAKER"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g6",
+                "seats": [
+                  6
+                ],
+                "roles": [
+                  {
+                    "seat": 6,
+                    "functions": [
+                      "LEADER",
+                      "SCRIBE",
+                      "TECHNICIAN",
+                      "SPEAKER"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g7",
+                "seats": [
+                  7
+                ],
+                "roles": [
+                  {
+                    "seat": 7,
+                    "functions": [
+                      "LEADER",
+                      "SCRIBE",
+                      "TECHNICIAN",
+                      "SPEAKER"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g8",
+                "seats": [
+                  8
+                ],
+                "roles": [
+                  {
+                    "seat": 8,
+                    "functions": [
+                      "LEADER",
+                      "SCRIBE",
+                      "TECHNICIAN",
+                      "SPEAKER"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g9",
+                "seats": [
+                  9
+                ],
+                "roles": [
+                  {
+                    "seat": 9,
+                    "functions": [
+                      "LEADER",
+                      "SCRIBE",
+                      "TECHNICIAN",
+                      "SPEAKER"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g10",
+                "seats": [
+                  10
+                ],
+                "roles": [
+                  {
+                    "seat": 10,
+                    "functions": [
+                      "LEADER",
+                      "SCRIBE",
+                      "TECHNICIAN",
+                      "SPEAKER"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g11",
+                "seats": [
+                  11
+                ],
+                "roles": [
+                  {
+                    "seat": 11,
+                    "functions": [
+                      "LEADER",
+                      "SCRIBE",
+                      "TECHNICIAN",
+                      "SPEAKER"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g12",
+                "seats": [
+                  12
+                ],
+                "roles": [
+                  {
+                    "seat": 12,
+                    "functions": [
+                      "LEADER",
+                      "SCRIBE",
+                      "TECHNICIAN",
+                      "SPEAKER"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g13",
+                "seats": [
+                  13
+                ],
+                "roles": [
+                  {
+                    "seat": 13,
+                    "functions": [
+                      "LEADER",
+                      "SCRIBE",
+                      "TECHNICIAN",
+                      "SPEAKER"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g14",
+                "seats": [
+                  14
+                ],
+                "roles": [
+                  {
+                    "seat": 14,
+                    "functions": [
+                      "LEADER",
+                      "SCRIBE",
+                      "TECHNICIAN",
+                      "SPEAKER"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g15",
+                "seats": [
+                  15
+                ],
+                "roles": [
+                  {
+                    "seat": 15,
+                    "functions": [
+                      "LEADER",
+                      "SCRIBE",
+                      "TECHNICIAN",
+                      "SPEAKER"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g16",
+                "seats": [
+                  16
+                ],
+                "roles": [
+                  {
+                    "seat": 16,
+                    "functions": [
+                      "LEADER",
+                      "SCRIBE",
+                      "TECHNICIAN",
+                      "SPEAKER"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g17",
+                "seats": [
+                  17
+                ],
+                "roles": [
+                  {
+                    "seat": 17,
+                    "functions": [
+                      "LEADER",
+                      "SCRIBE",
+                      "TECHNICIAN",
+                      "SPEAKER"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g18",
+                "seats": [
+                  18
+                ],
+                "roles": [
+                  {
+                    "seat": 18,
+                    "functions": [
+                      "LEADER",
+                      "SCRIBE",
+                      "TECHNICIAN",
+                      "SPEAKER"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g19",
+                "seats": [
+                  19
+                ],
+                "roles": [
+                  {
+                    "seat": 19,
+                    "functions": [
+                      "LEADER",
+                      "SCRIBE",
+                      "TECHNICIAN",
+                      "SPEAKER"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g20",
+                "seats": [
+                  20
+                ],
+                "roles": [
+                  {
+                    "seat": 20,
+                    "functions": [
+                      "LEADER",
+                      "SCRIBE",
+                      "TECHNICIAN",
+                      "SPEAKER"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g21",
+                "seats": [
+                  21
+                ],
+                "roles": [
+                  {
+                    "seat": 21,
+                    "functions": [
+                      "LEADER",
+                      "SCRIBE",
+                      "TECHNICIAN",
+                      "SPEAKER"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g22",
+                "seats": [
+                  22
+                ],
+                "roles": [
+                  {
+                    "seat": 22,
+                    "functions": [
+                      "LEADER",
+                      "SCRIBE",
+                      "TECHNICIAN",
+                      "SPEAKER"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g23",
+                "seats": [
+                  23
+                ],
+                "roles": [
+                  {
+                    "seat": 23,
+                    "functions": [
+                      "LEADER",
+                      "SCRIBE",
+                      "TECHNICIAN",
+                      "SPEAKER"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g24",
+                "seats": [
+                  24
+                ],
+                "roles": [
+                  {
+                    "seat": 24,
+                    "functions": [
+                      "LEADER",
+                      "SCRIBE",
+                      "TECHNICIAN",
+                      "SPEAKER"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g25",
+                "seats": [
+                  25
+                ],
+                "roles": [
+                  {
+                    "seat": 25,
+                    "functions": [
+                      "LEADER",
+                      "SCRIBE",
+                      "TECHNICIAN",
+                      "SPEAKER"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g26",
+                "seats": [
+                  26
+                ],
+                "roles": [
+                  {
+                    "seat": 26,
+                    "functions": [
+                      "LEADER",
+                      "SCRIBE",
+                      "TECHNICIAN",
+                      "SPEAKER"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g27",
+                "seats": [
+                  27
+                ],
+                "roles": [
+                  {
+                    "seat": 27,
+                    "functions": [
+                      "LEADER",
+                      "SCRIBE",
+                      "TECHNICIAN",
+                      "SPEAKER"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g28",
+                "seats": [
+                  28
+                ],
+                "roles": [
+                  {
+                    "seat": 28,
+                    "functions": [
+                      "LEADER",
+                      "SCRIBE",
+                      "TECHNICIAN",
+                      "SPEAKER"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g29",
+                "seats": [
+                  29
+                ],
+                "roles": [
+                  {
+                    "seat": 29,
+                    "functions": [
+                      "LEADER",
+                      "SCRIBE",
+                      "TECHNICIAN",
+                      "SPEAKER"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g30",
+                "seats": [
+                  30
+                ],
+                "roles": [
+                  {
+                    "seat": 30,
+                    "functions": [
+                      "LEADER",
+                      "SCRIBE",
+                      "TECHNICIAN",
+                      "SPEAKER"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g31",
+                "seats": [
+                  31
+                ],
+                "roles": [
+                  {
+                    "seat": 31,
+                    "functions": [
+                      "LEADER",
+                      "SCRIBE",
+                      "TECHNICIAN",
+                      "SPEAKER"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g32",
+                "seats": [
+                  32
+                ],
+                "roles": [
+                  {
+                    "seat": 32,
+                    "functions": [
+                      "LEADER",
+                      "SCRIBE",
+                      "TECHNICIAN",
+                      "SPEAKER"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "expert_groups": [],
+            "individual_accountability": "Mỗi em chuẩn bị câu trả lời riêng và nộp phiếu cuối hoạt động.",
+            "shared_goal": "Giải thích có bằng chứng và kiểm tra cách hiểu của nhóm.",
+            "turn_protocol": "Luân phiên lượt theo số chỗ; phản hồi cá nhân trước khi chia sẻ.",
+            "reflection_prompt": "Điều gì giúp nhóm hiểu rõ hơn?",
+            "visual_cue": "Hiển thị thẻ chuyển bước.",
+            "audible_cue": "Tín hiệu ngắn, tùy chọn.",
+            "transition_minutes": 1
+          },
+          "reasons": [
+            {
+              "code": "PEDAGOGICAL_FIT",
+              "text_vi": "Mỗi em tự nhớ lại và giải thích sau hướng dẫn rõ ràng; không cần thêm thiết bị trình chiếu.",
+              "principle_ids": [
+                "CLT_2019"
+              ],
+              "context_fields": [
+                "knowledge_domain",
+                "misconception_severity",
+                "pace",
+                "cognitive_load_index"
+              ]
+            },
+            {
+              "code": "FEASIBLE_CONTEXT",
+              "text_vi": "32 nhóm/phần cá nhân bao phủ 32 em trong bố trí MOVABLE_DESKS; không cần bộ dụng cụ bổ sung; 1 phút chuyển bước đã nằm trong 45 phút.",
+              "principle_ids": [
+                "CLT_2019"
+              ],
+              "context_fields": [
+                "room_layout",
+                "class_size",
+                "inventory",
+                "duration_minutes"
+              ]
+            }
+          ]
+        }
+      ],
+      "pruned": [
+        {
+          "candidate_id": "F",
+          "reason_codes": [
+            "TIME_MINIMUM"
+          ],
+          "context_fields": [
+            "duration_minutes"
+          ]
+        }
+      ],
+      "fallback": {
+        "status": "AVAILABLE",
+        "trigger": "STUDENT_KITS_UNAVAILABLE",
+        "removed_resource_ids": [
+          "student-kit"
+        ],
+        "resolved_context": {
+          "profile_id": "20000000-0000-4000-8000-000000000001",
+          "profile_revision": 1,
+          "profile_context_sha256": "fa1fbcf5f43254e5bf890528768768767eacc741df68e32af8678740753d22ca",
+          "context_sha256": "0a5805501ec593301bdd989a305f600f64262a218c19782a1937b393dbc9fb10",
+          "context": {
+            "class_size": 32,
+            "duration_minutes": 45,
+            "room_layout": "MOVABLE_DESKS",
+            "seat_blocks": [
+              32
+            ],
+            "movement_allowed": true,
+            "equipment_tier": "TEACHER_DEMO_ONLY",
+            "inventory": [
+              {
+                "resource_id": "student-kit",
+                "count": 0,
+                "unit": "kit",
+                "verified_at": "2026-09-09T00:00:00Z"
+              },
+              {
+                "resource_id": "demo-kit",
+                "count": 1,
+                "unit": "kit",
+                "verified_at": "2026-09-09T00:00:00Z"
+              }
+            ],
+            "projector": true,
+            "board": true,
+            "internet": false,
+            "offline_simulation": true,
+            "printed_sources": true,
+            "pace": "STANDARD",
+            "learner_variance": "HOMOGENEOUS",
+            "prior_knowledge": "UNKNOWN",
+            "attention": "STANDARD",
+            "noise": "STANDARD"
+          },
+          "overrides": {},
+          "field_sources": [
+            {
+              "field": "class_size",
+              "origin": "VERIFIED_CLASS_PROFILE",
+              "source_revision": 1
+            },
+            {
+              "field": "duration_minutes",
+              "origin": "VERIFIED_CLASS_PROFILE",
+              "source_revision": 1
+            },
+            {
+              "field": "room_layout",
+              "origin": "VERIFIED_CLASS_PROFILE",
+              "source_revision": 1
+            },
+            {
+              "field": "seat_blocks",
+              "origin": "VERIFIED_CLASS_PROFILE",
+              "source_revision": 1
+            },
+            {
+              "field": "movement_allowed",
+              "origin": "VERIFIED_CLASS_PROFILE",
+              "source_revision": 1
+            },
+            {
+              "field": "equipment_tier",
+              "origin": "FALLBACK_DELTA",
+              "source_revision": 1
+            },
+            {
+              "field": "inventory",
+              "origin": "FALLBACK_DELTA",
+              "source_revision": 1
+            },
+            {
+              "field": "projector",
+              "origin": "VERIFIED_CLASS_PROFILE",
+              "source_revision": 1
+            },
+            {
+              "field": "board",
+              "origin": "VERIFIED_CLASS_PROFILE",
+              "source_revision": 1
+            },
+            {
+              "field": "internet",
+              "origin": "VERIFIED_CLASS_PROFILE",
+              "source_revision": 1
+            },
+            {
+              "field": "offline_simulation",
+              "origin": "VERIFIED_CLASS_PROFILE",
+              "source_revision": 1
+            },
+            {
+              "field": "printed_sources",
+              "origin": "VERIFIED_CLASS_PROFILE",
+              "source_revision": 1
+            },
+            {
+              "field": "pace",
+              "origin": "VERIFIED_CLASS_PROFILE",
+              "source_revision": 1
+            },
+            {
+              "field": "learner_variance",
+              "origin": "VERIFIED_CLASS_PROFILE",
+              "source_revision": 1
+            },
+            {
+              "field": "prior_knowledge",
+              "origin": "VERIFIED_CLASS_PROFILE",
+              "source_revision": 1
+            },
+            {
+              "field": "attention",
+              "origin": "VERIFIED_CLASS_PROFILE",
+              "source_revision": 1
+            },
+            {
+              "field": "noise",
+              "origin": "VERIFIED_CLASS_PROFILE",
+              "source_revision": 1
+            }
+          ]
+        },
+        "candidate": {
+          "candidate_id": "B",
+          "strategy": "FIVE_E_DEMO_POE",
+          "framework": "FIVE_E",
+          "activity_patterns": [
+            "POE",
+            "RETRIEVAL"
+          ],
+          "factors": {
+            "misconception_resolution": 4,
+            "cognitive_load_fit": 4,
+            "time_feasibility": 4,
+            "active_engagement": 2
+          },
+          "score": 370,
+          "minimum_minutes": 30,
+          "period_totals": [
+            45
+          ],
+          "required_resources": [
+            {
+              "resource_id": "demo-kit",
+              "required_count": 1,
+              "available_count": 1
+            }
+          ],
+          "grouping": {
+            "mode": "THINK_PAIR_SHARE",
+            "structure": "THINK_PAIR_SHARE",
+            "layout": "NEIGHBOR_PAIRS",
+            "groups": [
+              {
+                "id": "g1",
+                "seats": [
+                  1,
+                  2
+                ],
+                "roles": [
+                  {
+                    "seat": 1,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 2,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g2",
+                "seats": [
+                  3,
+                  4
+                ],
+                "roles": [
+                  {
+                    "seat": 3,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 4,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g3",
+                "seats": [
+                  5,
+                  6
+                ],
+                "roles": [
+                  {
+                    "seat": 5,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 6,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g4",
+                "seats": [
+                  7,
+                  8
+                ],
+                "roles": [
+                  {
+                    "seat": 7,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 8,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g5",
+                "seats": [
+                  9,
+                  10
+                ],
+                "roles": [
+                  {
+                    "seat": 9,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 10,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g6",
+                "seats": [
+                  11,
+                  12
+                ],
+                "roles": [
+                  {
+                    "seat": 11,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 12,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g7",
+                "seats": [
+                  13,
+                  14
+                ],
+                "roles": [
+                  {
+                    "seat": 13,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 14,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g8",
+                "seats": [
+                  15,
+                  16
+                ],
+                "roles": [
+                  {
+                    "seat": 15,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 16,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g9",
+                "seats": [
+                  17,
+                  18
+                ],
+                "roles": [
+                  {
+                    "seat": 17,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 18,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g10",
+                "seats": [
+                  19,
+                  20
+                ],
+                "roles": [
+                  {
+                    "seat": 19,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 20,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g11",
+                "seats": [
+                  21,
+                  22
+                ],
+                "roles": [
+                  {
+                    "seat": 21,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 22,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g12",
+                "seats": [
+                  23,
+                  24
+                ],
+                "roles": [
+                  {
+                    "seat": 23,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 24,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g13",
+                "seats": [
+                  25,
+                  26
+                ],
+                "roles": [
+                  {
+                    "seat": 25,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 26,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g14",
+                "seats": [
+                  27,
+                  28
+                ],
+                "roles": [
+                  {
+                    "seat": 27,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 28,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g15",
+                "seats": [
+                  29,
+                  30
+                ],
+                "roles": [
+                  {
+                    "seat": 29,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 30,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g16",
+                "seats": [
+                  31,
+                  32
+                ],
+                "roles": [
+                  {
+                    "seat": 31,
+                    "functions": [
+                      "LEADER",
+                      "SPEAKER"
+                    ]
+                  },
+                  {
+                    "seat": 32,
+                    "functions": [
+                      "SCRIBE",
+                      "TECHNICIAN"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "expert_groups": [],
+            "individual_accountability": "Mỗi em chuẩn bị câu trả lời riêng và nộp phiếu cuối hoạt động.",
+            "shared_goal": "Giải thích có bằng chứng và kiểm tra cách hiểu của nhóm.",
+            "turn_protocol": "Luân phiên lượt theo số chỗ; phản hồi cá nhân trước khi chia sẻ.",
+            "reflection_prompt": "Điều gì giúp nhóm hiểu rõ hơn?",
+            "visual_cue": "Hiển thị thẻ chuyển bước.",
+            "audible_cue": "Tín hiệu ngắn, tùy chọn.",
+            "transition_minutes": 2
+          },
+          "reasons": [
+            {
+              "code": "PEDAGOGICAL_FIT",
+              "text_vi": "Dự đoán–quan sát–giải thích giúp đối chiếu ngộ nhận thực nghiệm mức HIGH với bằng chứng đã duyệt.",
+              "principle_ids": [
+                "CONCEPTUAL_CHANGE_1982"
+              ],
+              "context_fields": [
+                "knowledge_domain",
+                "misconception_severity",
+                "pace",
+                "cognitive_load_index"
+              ]
+            },
+            {
+              "code": "FEASIBLE_CONTEXT",
+              "text_vi": "16 nhóm/phần cá nhân bao phủ 32 em trong bố trí MOVABLE_DESKS; 1/1 demo-kit; 2 phút chuyển bước đã nằm trong 45 phút.",
+              "principle_ids": [
+                "COOPERATIVE_ACCOUNTABILITY"
+              ],
+              "context_fields": [
+                "room_layout",
+                "class_size",
+                "inventory",
+                "duration_minutes"
+              ]
+            }
+          ]
+        },
+        "pruned": [
+          {
+            "candidate_id": "A",
+            "reason_codes": [
+              "EXCLUDED_PRIMARY",
+              "RESOURCE_SHORTAGE",
+              "STUDENT_KITS_DISABLED"
+            ],
+            "context_fields": [
+              "equipment_tier",
+              "inventory.student-kit",
+              "primary.candidate_id"
+            ]
+          },
+          {
+            "candidate_id": "F",
+            "reason_codes": [
+              "TIME_MINIMUM"
+            ],
+            "context_fields": [
+              "duration_minutes"
+            ]
+          }
+        ],
+        "unavailable_reason": null
+      },
+      "created_at": "2026-09-09T01:00:00Z",
+      "expires_at": "2026-09-09T01:15:00Z",
+      "recommendation_sha256": "c3e51d3064609ea68ffbd97af6626ea6f21168a30370efc5e801f4d9076f6613"
+    },
+    "selection_status": "AS_RECOMMENDED",
+    "override_reason": ""
+  }
+}

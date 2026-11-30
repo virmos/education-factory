@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "status": "PENDING_INPUT",
+  "purpose": "Freeze the authorized comparative study and paired teacher-time evaluation before recruitment.",
+  "owners": {
+    "independent_evaluation_lead": null,
+    "school_sponsor": null,
+    "curriculum_reviewers": [],
+    "data_custodian": null,
+    "quality_reviewer": null
+  },
+  "protocol": {
+    "reference": null,
+    "version": null,
+    "frozen_at": null,
+    "primary_learning_outcome": null,
+    "delayed_assessment_days": null,
+    "usual_practice_comparator": null,
+    "allocation_unit": null,
+    "sample_or_cluster_plan": null,
+    "smallest_meaningful_effect": null,
+    "power_parameters": null,
+    "primary_time_savings_criterion": null,
+    "quality_noninferiority_rule": null
+  },
+  "authorization_references": [],
+  "collection": {
+    "cohort_reference": null,
+    "consent_or_notice_reference": null,
+    "deidentified_dataset_reference": null,
+    "sealed_test_custodian_reference": null
+  },
+  "notes": [
+    "Synthetic fixtures and descriptive analyzer output cannot close A2 or A6.",
+    "Do not recruit or collect real learner/teacher records from this template."
+  ]
+}

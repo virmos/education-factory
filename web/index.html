@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="vi">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minh chứng · Không gian lớp học</title><link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/workspace.css">
+  <script type="module" src="/workspace.js"></script>
+</head>
+<body>
+  <div class="mvc-shell">
+    <aside class="mvc-sidebar"><a class="mvc-brand" href="/">◈ <span>Minh chứng<small>KHTN · Không gian giáo viên</small></span></a>
+      <nav aria-label="Điều hướng chính"><button id="nav-class" class="nav-item active">◎ Lớp học</button>
+        <a href="#assessment-overview">◈ <span>Bức tranh lớp học</span></a>
+        <a href="#curriculum-workspace">☷ <span>Khung năng lực KHTN</span></a>
+        <a href="#imports-workspace">↓ <span>Nhập bài đã chấm</span></a>
+        <a href="#roster-workspace">◉ <span>Hồ sơ &amp; kiểm tra</span></a>
+        <a href="#reporting-workspace">▤ <span>Nhận xét học sinh</span></a>
+        <a href="#team-workspace">⇄ <span>Phối hợp giáo viên</span></a>
+        <a href="/library.html">▤ <span>Thư viện giảng dạy</span></a>
+        <a href="/question_studio.html">＋ <span>Xưởng câu hỏi tự luận</span></a>
+        <a href="/lesson-plans.html">✎ <span>Giáo án KHTN</span></a>
+        <a href="/teacher_review.html">✓ <span>Duyệt điểm tự luận</span></a>
+        <a href="/instructional_planner.html">▤ <span>Kế hoạch giảng dạy</span></a>
+        <a href="/student_exam.html">✎ <span>Bài làm học sinh</span></a>
+      </nav>
+      <a id="algorithm-lab-link" href="/algorithm-lab.html" hidden>◈ Khám phá cách AI hoạt động ↗</a>
+    </aside>
+    <main id="main" class="mvc-main">
+      <header class="mvc-top"><span id="school-label">Trợ lý minh chứng KHTN</span><div class="mvc-top-actions"><button id="presentation-toggle" class="secondary-button" type="button" aria-pressed="false" hidden>Chế độ trình bày</button><button id="logout" class="secondary-button" hidden>Đăng xuất</button></div></header>
+      <div id="presentation-banner" class="presentation-banner" hidden role="status"><span class="presentation-banner-dot" aria-hidden="true"></span><strong>Chế độ trình bày</strong><span>Theo dõi tình hình lớp, bài làm của học sinh và kế hoạch hỗ trợ tiếp theo.</span></div>
+      <div id="status" role="status" aria-live="polite"></div>
+      <section id="login-panel" class="panel mvc-panel" hidden>
+        <span class="section-kicker">KHÔNG GIAN GIÁO VIÊN</span><h1>Đăng nhập</h1>
+        <p id="login-description"></p><form id="login-form"><label for="account">Tài khoản giáo viên</label>
+          <select id="account" aria-label="Tài khoản hư cấu" required></select><button class="primary-button" type="submit" aria-label="Mở phiên thử nghiệm">Đăng nhập</button></form>
+        <a id="oidc-login" class="primary-button" href="/api/v1/auth/login" hidden>Đăng nhập với tài khoản nhà trường</a>
+      </section>
+      <section id="workspace" hidden>
+        <div class="view-header"><div><span class="section-kicker">XEM BÀI LÀM → KIỂM TRA THÊM → VIẾT NHẬN XÉT</span><h1>Không gian lớp học</h1><p id="workspace-description"></p></div><div class="overview-class-picker"><label for="class-select">Lớp được phân công</label><select id="class-select"></select></div></div>
+        <section id="assessment-overview" aria-label="Bức tranh lớp học" aria-busy="true"></section>
+        <section class="mvc-journey" aria-labelledby="journey-title">
+          <span class="section-kicker">CHUẨN BỊ CHO TIẾT HỌC TIẾP THEO</span>
+          <h2 id="journey-title">Từ bài làm đến bước dạy tiếp theo</h2>
+          <p>Mọi nhận định đều đối chiếu từ bài làm thực tế theo <a href="#curriculum-workspace"><strong>8 tiêu chí trong Khung ma trận năng lực KHTN</strong></a>. Giáo viên chủ động lựa chọn nội dung cần kiểm tra và duyệt nhận xét trước khi xuất báo cáo.</p>
+          <nav aria-label="Các bước làm việc" class="mvc-journey-steps">
+            <a href="#imports-workspace"><span>01 · NHẬP</span><strong>Kiểm tra bài đã chấm</strong><small>Xem lỗi và xác nhận trước khi lưu</small></a>
+            <a href="#instruction-workspace"><span>02 · ĐỐI CHIẾU</span><strong>Tìm nhóm cần hỗ trợ</strong><small>Xem thống kê và bài làm thực tế</small></a>
+            <a href="#roster-workspace"><span>03 · KIỂM TRA LẠI</span><strong>Mở hồ sơ học sinh</strong><small>Chọn kiểm tra, ghi kết quả và luyện tập</small></a>
+            <a href="#reporting-workspace"><span>04 · NHẬN XÉT</span><strong>Duyệt nhận xét học sinh</strong><small>Đối chiếu từng nhận xét với bài làm trước khi xuất</small></a>
+            <a href="#team-workspace"><span>05 · PHỐI HỢP</span><strong>Theo dõi phân công</strong><small>Nhận phản hồi từ giáo viên được giao</small></a>
+          </nav>
+        </section>
+        <section id="roster-workspace" class="panel mvc-panel"><div class="mvc-toolbar"><div><span class="section-kicker">BÀI LÀM VÀ TIẾN BỘ CỦA TỪNG EM</span><h2>Học sinh cần hỗ trợ</h2></div>
+          <div class="field"><label for="search">Tìm học sinh theo tên hoặc mã</label><input id="search" type="search" maxlength="80" autocomplete="off"></div></div>
+          <p id="roster-summary" role="status"></p><div class="mvc-table-scroll"><table class="mvc-table"><thead><tr><th scope="col">Học sinh</th><th scope="col">Mã</th><th scope="col">Hồ sơ</th></tr></thead><tbody id="roster"></tbody></table></div>
+          <div class="mvc-pagination"><button id="previous" class="secondary-button">Trang trước</button><span id="page-count"></span><button id="next" class="secondary-button">Trang sau</button></div>
+        </section>
+        <section id="evaluation-workspace" class="panel mvc-panel" aria-labelledby="evaluation-title"><details><summary>Thông tin vận hành dành cho người quản trị</summary><div class="mvc-toolbar"><div><h2 id="evaluation-title">Thông tin vận hành dành cho người quản trị</h2><p>Thống kê thao tác trong ứng dụng. Chưa dùng để kết luận giáo viên tiết kiệm thời gian.</p></div><button id="evaluation-refresh" class="secondary-button">Tải chỉ số phiên</button></div><div id="evaluation-metrics" role="status"><p>Chưa tải chỉ số phiên.</p></div></details></section>
+      </section>
+    </main>
+  </div>
+  <dialog id="student-dialog" aria-labelledby="student-title"><div class="mvc-dialog-head"><h2 id="student-title">Hồ sơ học sinh</h2><button id="close-dialog" class="secondary-button" aria-label="Đóng hồ sơ">Đóng</button></div><div id="student-detail"></div></dialog>
+</body></html>

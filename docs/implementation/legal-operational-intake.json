@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "status": "PENDING_INPUT",
+  "purpose": "Counsel/school review intake for the defined deployment, purposes and cohort; not legal advice or approval.",
+  "local_ai_preparation": {
+    "prepared_by": "AI",
+    "claim_scope": "LOCAL_SYNTHETIC",
+    "applicability_register": "source-referenced-draft",
+    "signed": false,
+    "approved": false,
+    "authentic_qualified": false,
+    "serving_authorized": false,
+    "external_verdict": "BLOCKED_EXTERNAL"
+  },
+  "external_acceptance": {
+    "verdict": "BLOCKED_EXTERNAL",
+    "reason": "AUTHENTIC_EXTERNAL_EVIDENCE_REQUIRED",
+    "required_inputs": [
+      "current_authorization"
+    ],
+    "authentic_qualified": false,
+    "serving_authorized": false
+  },
+  "scope": {
+    "deployment": null,
+    "region": null,
+    "cohort": null,
+    "purposes": [],
+    "recipients": [],
+    "model_and_content_versions": []
+  },
+  "owners": {
+    "qualified_privacy_legal_adviser": null,
+    "school_data_owner": null,
+    "product_owner": null,
+    "school_sponsor": null
+  },
+  "applicability_questions": [
+    "controller/processor roles and school agreement",
+    "lawful basis, notice/consent and child-data safeguards where applicable",
+    "AI classification and any conformity or other duties",
+    "content/training rights for each source and generated example",
+    "vendor/subprocessor, transfer, hosting and recipient review",
+    "retention, correction, deletion, objection/withdrawal and incident process",
+    "official-record boundary and signing/submission authority"
+  ],
+  "document_references": [],
+  "operational_tests": [],
+  "authorization": {
+    "reference": null,
+    "effective_at": null,
+    "expires_at": null,
+    "revocation_reference": null
+  },
+  "notes": [
+    "Public availability of a textbook is not recorded as a model-training license.",
+    "No real learner processing or study recruitment is authorized until applicable review is complete."
+  ]
+}

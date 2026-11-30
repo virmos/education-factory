@@ -1,0 +1,16 @@
+# Governance and build paths need the owner's review before merge.
+# This is the remote half of the factory gate: tools/factory_gate.py refuses to
+# land a governance change without --human-approved, and this file makes the
+# same rule enforceable on GitHub, where a local UID cannot bypass it.
+
+*               @virmos
+
+/.github/       @virmos
+/CODEOWNERS     @virmos
+/tools/         @virmos
+/tests/         @virmos
+/.specify/      @virmos
+/pyproject.toml @virmos
+/uv.lock        @virmos
+/package.json   @virmos
+/eslint.config.mjs @virmos

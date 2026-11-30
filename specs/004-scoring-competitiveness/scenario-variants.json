@@ -1,0 +1,159 @@
+{
+  "scope": "normative independent cases for compound lifecycle/monitor/unit obligations",
+  "variants": [
+    {
+      "id": "O26.correction",
+      "obligation": "O26",
+      "evaluator_task": "T079",
+      "implementation_task": "T080",
+      "verification_task": "T081",
+      "selector": "tests/integration/test_scoring_runtime.py::test_correction_replay[correction]",
+      "oracle": "New revision changes approved ticks; old revision unchanged; duplicate replay emits zero new event",
+      "nearest_control": "Other learner hash unchanged",
+      "evidence": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "O26.retraction",
+      "obligation": "O26",
+      "evaluator_task": "T079",
+      "implementation_task": "T080",
+      "verification_task": "T081",
+      "selector": "tests/integration/test_scoring_runtime.py::test_correction_replay[retraction]",
+      "oracle": "Retraction appends event; real projection removes eligible mastery/aggregate contribution and browser reload displays retracted state",
+      "nearest_control": "Approved unrelated learner contribution retained",
+      "evidence": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "O26.stale_revision",
+      "obligation": "O26",
+      "evaluator_task": "T079",
+      "implementation_task": "T080",
+      "verification_task": "T081",
+      "selector": "tests/integration/test_scoring_runtime.py::test_correction_replay[stale_revision]",
+      "oracle": "Correction/retraction stale expected revision rejects 409 EVIDENCE_REVISION_STALE without new event",
+      "nearest_control": "Current revision mutation succeeds",
+      "evidence": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "O26.projection_crash",
+      "obligation": "O26",
+      "evaluator_task": "T079",
+      "implementation_task": "T080",
+      "verification_task": "T081",
+      "selector": "tests/integration/test_scoring_runtime.py::test_correction_replay[projection_crash]",
+      "oracle": "Separate projection worker interruption after authority commit recovers to exact target watermark in 120s fixture deadline",
+      "nearest_control": "Uninterrupted projection has identical final IDs/ticks",
+      "evidence": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "O35.authority",
+      "obligation": "O35",
+      "evaluator_task": "T106",
+      "implementation_task": "T107",
+      "verification_task": "T108",
+      "selector": "tests/integration/test_scoring_release.py::test_monitor_and_rollback[authority]",
+      "oracle": "One unauthorized authority event stops model dispatch immediately",
+      "nearest_control": "Zero events does not stop",
+      "evidence": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "O35.failure_rate",
+      "obligation": "O35",
+      "evaluator_task": "T106",
+      "implementation_task": "T107",
+      "verification_task": "T108",
+      "selector": "tests/integration/test_scoring_release.py::test_monitor_and_rollback[failure_rate]",
+      "oracle": "2/100 failed attempts in each of two windows pauses dispatch",
+      "nearest_control": "1/100 in each does not pause",
+      "evidence": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "O35.latency",
+      "obligation": "O35",
+      "evaluator_task": "T106",
+      "implementation_task": "T107",
+      "verification_task": "T108",
+      "selector": "tests/integration/test_scoring_release.py::test_monitor_and_rollback[latency]",
+      "oracle": "p95 strictly above twice locked SLO in two 100-attempt windows pauses",
+      "nearest_control": "At exactly twice SLO does not pause",
+      "evidence": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "O35.false_award",
+      "obligation": "O35",
+      "evaluator_task": "T106",
+      "implementation_task": "T107",
+      "verification_task": "T108",
+      "selector": "tests/integration/test_scoring_release.py::test_monitor_and_rollback[false_award]",
+      "oracle": "11/200 adjudicated zero-credit criteria awarded triggers suspension",
+      "nearest_control": "10/200 does not suspend",
+      "evidence": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "O35.abstention_drift",
+      "obligation": "O35",
+      "evaluator_task": "T106",
+      "implementation_task": "T107",
+      "verification_task": "T108",
+      "selector": "tests/integration/test_scoring_release.py::test_monitor_and_rollback[abstention_drift]",
+      "oracle": "Drift above 10 percentage points with 200 matched responses alerts owner",
+      "nearest_control": "Exactly 10 points does not alert",
+      "evidence": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "O35.insufficient_data",
+      "obligation": "O35",
+      "evaluator_task": "T106",
+      "implementation_task": "T107",
+      "verification_task": "T108",
+      "selector": "tests/integration/test_scoring_release.py::test_monitor_and_rollback[insufficient_data]",
+      "oracle": "Window below 100 attempts or adjudication/cohort below 200 yields INSUFFICIENT_DATA",
+      "nearest_control": "Enough samples enables rule evaluation",
+      "evidence": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "O35.rollback",
+      "obligation": "O35",
+      "evaluator_task": "T106",
+      "implementation_task": "T107",
+      "verification_task": "T108",
+      "selector": "tests/integration/test_scoring_release.py::test_monitor_and_rollback[rollback]",
+      "oracle": "Real process reads restored prior full artifact or manual dispatch with no model authority",
+      "nearest_control": "No incident preserves original qualified artifact",
+      "evidence": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "O30.scale100",
+      "obligation": "O30",
+      "evaluator_task": "T091",
+      "implementation_task": "T092",
+      "verification_task": "T093",
+      "selector": "tests/integration/test_scoring_runtime.py::test_authoritative_tick_agreement[scale100]",
+      "oracle": "At scale 100, confirmed 50+100 ticks maps to total_score=1.5 and exact event ticks",
+      "nearest_control": "Matching total accepted",
+      "evidence": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "O30.scale20",
+      "obligation": "O30",
+      "evaluator_task": "T091",
+      "implementation_task": "T092",
+      "verification_task": "T093",
+      "selector": "tests/integration/test_scoring_runtime.py::test_authoritative_tick_agreement[scale20]",
+      "oracle": "At scale 20, confirmed 10+20 ticks maps to total_score=1.5 through API/event/projection",
+      "nearest_control": "Mixed scale rejects before writes",
+      "evidence": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "O30.total_divergence",
+      "obligation": "O30",
+      "evaluator_task": "T091",
+      "implementation_task": "T092",
+      "verification_task": "T093",
+      "selector": "tests/integration/test_scoring_runtime.py::test_authoritative_tick_agreement[total_divergence]",
+      "oracle": "Submitted 2.0 points with criteria totaling 1.5 rejects 422 REVIEW_VALUE",
+      "nearest_control": "1.5 with same criteria commits once",
+      "evidence": "PLANNED_NOT_EXECUTED"
+    }
+  ]
+}

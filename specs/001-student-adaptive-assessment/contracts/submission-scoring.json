@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SubmissionScoringAPI",
+  "description": "API schemas for draft saving, answer submission, automated semantic evaluation, and teacher review",
+  "definitions": {
+    "DraftSaveRequest": {
+      "type": "object",
+      "required": ["question_id", "draft_text"],
+      "properties": {
+        "question_id": { "type": "string", "format": "uuid" },
+        "draft_text": { "type": "string", "maxLength": 20000 }
+      }
+    },
+    "FinalSubmissionRequest": {
+      "type": "object",
+      "required": ["question_id", "answer_text", "idempotency_key"],
+      "properties": {
+        "question_id": { "type": "string", "format": "uuid" },
+        "answer_text": { "type": "string", "minLength": 2, "maxLength": 20000 },
+        "idempotency_key": { "type": "string", "maxLength": 128 }
+      }
+    },
+    "EvaluationCriterionResult": {
+      "type": "object",
+      "required": ["criterion_id", "awarded_points", "max_points", "reasoning", "evidence_quote"],
+      "properties": {
+        "criterion_id": { "type": "string" },
+        "awarded_points": { "type": "number", "minimum": 0.0 },
+        "max_points": { "type": "number", "minimum": 0.1 },
+        "reasoning": { "type": "string" },
+        "evidence_quote": { "type": "string" }
+      }
+    },
+    "EvaluationResponse": {
+      "type": "object",
+      "required": ["id", "submission_id", "total_score", "max_score", "criteria_scores", "feedback_text", "confidence_score", "state"],
+      "properties": {
+        "id": { "type": "string", "format": "uuid" },
+        "submission_id": { "type": "string", "format": "uuid" },
+        "total_score": { "type": "number", "minimum": 0.0 },
+        "max_score": { "type": "number", "minimum": 0.1 },
+        "criteria_scores": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/EvaluationCriterionResult" }
+        },
+        "detected_misconceptions": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "feedback_text": { "type": "string" },
+        "confidence_score": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "state": { "type": "string", "enum": ["PENDING_REVIEW", "AUTO_VERIFIED", "TEACHER_APPROVED", "FLAGGED"] },
+        "teacher_notes": { "type": "string" }
+      }
+    },
+    "TeacherOverrideRequest": {
+      "type": "object",
+      "required": ["override_total_score", "reason"],
+      "properties": {
+        "override_total_score": { "type": "number", "minimum": 0.0 },
+        "criteria_overrides": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["criterion_id", "awarded_points"],
+            "properties": {
+              "criterion_id": { "type": "string" },
+              "awarded_points": { "type": "number" }
+            }
+          }
+        },
+        "updated_feedback": { "type": "string" },
+        "reason": { "type": "string", "minLength": 5, "maxLength": 500 }
+      }
+    }
+  }
+}

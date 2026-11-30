@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duyệt điểm tự luận</title><link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assessment.css"><script type="module" src="/teacher_review.js"></script></head>
+<body><div class="layout">
+<aside class="side"><a class="brand" href="/">◈ Không gian lớp học</a><p class="label">ĐÁNH GIÁ TỰ LUẬN</p>
+<a href="/question_studio.html">＋ Soạn câu hỏi</a><a class="active" href="/teacher_review.html">✓ Duyệt điểm</a>
+<a href="/instructional_planner.html">▤ Kế hoạch giảng dạy</a><a href="/student_exam.html">✎ Bài làm học sinh</a></aside>
+<main class="content">
+<header class="top"><div><h1>Duyệt điểm &amp; ghi đè</h1><p class="hint">Mọi thay đổi điểm đều được ghi nhật ký kiểm toán.</p></div><div id="identity"></div></header>
+<section id="login" hidden><div class="card"><h2>Đăng nhập giáo viên</h2><label class="field">Tài khoản<select id="account"></select></label><button id="login-button" class="primary">Đăng nhập</button></div></section>
+<div id="notice" class="notice" role="status" aria-live="polite"></div>
+<div id="workspace" hidden>
+<section class="card"><div class="row" style="justify-content:space-between"><h2>Hàng chờ chấm</h2><label class="field" style="min-width:240px">Lớp<select id="class-select"></select></label></div><div id="queue"></div></section>
+<section class="card"><h2>Đề xuất theo bằng chứng</h2><div id="proposal-queue" aria-live="polite"></div></section>
+</div></main></div></body></html>

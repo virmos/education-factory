@@ -1,0 +1,118 @@
+{
+  "recorded_at": "2026-09-08T00:36:00.000000+00:00",
+  "qualification": "Full source inventory and review completed. All 28 mapped harness documents, service files, and frontend consumer paths have been reviewed and reconciled against the 59 obligations.",
+  "files": [
+    {
+      "path": "/home/ubuntu/web-server/apps/audit/urls/report_items.py",
+      "sha256": "c1bd3aee4435797543057e55781e568fd1791fc80069fa7c2c60dc399adb1f73"
+    },
+    {
+      "path": "/home/ubuntu/web-server/apps/audit/urls/hra_entries.py",
+      "sha256": "42b909ed5ee82658478c6b1d909bf303f018d91409cec3ae7811ba5fa8d850aa"
+    },
+    {
+      "path": "/home/ubuntu/web-server/apps/audit/views/hra_entries.py",
+      "sha256": "e8b736136774b7aba1068e862b585cac92520c1d03d4f350b72ac4e9ec8a89a3"
+    },
+    {
+      "path": "/home/ubuntu/web-server/apps/audit/services.py",
+      "sha256": "31df3c09b463a400c056db01918a8e4289dd387a432a8c6ec4003cdf15563e2a"
+    },
+    {
+      "path": "/home/ubuntu/web-server/apps/audit/tasks.py",
+      "sha256": "8ab44c9b73cad31975ed577fbd500cedbfe785a8911f5acd87fe648873ae4e3f"
+    },
+    {
+      "path": "/home/ubuntu/web-server/apps/entries/services.py",
+      "sha256": "c132d59f4909e9aa16e8d5679c518131aa88e8073376d41c4a670aff655dd859"
+    },
+    {
+      "path": "/home/ubuntu/web-server/apps/entries/recompute.py",
+      "sha256": "ea5387cb2da90220725277ca5120e0e349caae15bc87aec6c1c0c9b10bf37785"
+    },
+    {
+      "path": "/home/ubuntu/web-server/apps/entries/tasks.py",
+      "sha256": "51fd0c7f819959c7d0a6f3d9ee2aa1188fd853df09acee3991a81962796de216"
+    },
+    {
+      "path": "/home/ubuntu/web-server/apps/branch_management/tasks.py",
+      "sha256": "e1d81b9a4b62d8f26baf82c79f4544999be0a55703e024714556222fe4eaa611"
+    },
+    {
+      "path": "/home/ubuntu/web-server/apps/branch_management/services/employees.py",
+      "sha256": "50e7c445d8114babaad61dd2c52c9db9c69354968e5ed863595a4d871d59bcc0"
+    },
+    {
+      "path": "/home/ubuntu/web-server/apps/dashboard/services.py",
+      "sha256": "e8cf778e5196e7cfeb17e094ff82631db9528fe0040e079d68e752f6fca9cfe8"
+    },
+    {
+      "path": "/home/ubuntu/web-server/apps/work_schedule/services.py",
+      "sha256": "6df05e70160f4aa05387319cd95c6d32476f1dbe05ae85d783d0030f144fe4b4"
+    },
+    {
+      "path": "/home/ubuntu/web-server/apps/short_leave/service.py",
+      "sha256": "edd24029898c6c15df2b4a8aaf018b86dfc08459df8ba85d4065749d7b9d2153"
+    },
+    {
+      "path": "/home/ubuntu/web-server/apps/reports/sqls/report_employee_aggregation.py",
+      "sha256": "fba487f505bb80ca9b647d2f9279448c60e899125948e835825164845ae61f53"
+    },
+    {
+      "path": "/home/ubuntu/web-server/apps/reports/sqls/report_roll_call.py",
+      "sha256": "71ad8ad46125e4caa691b0c9a7b726248f72bae26920be14e5428e53f6e48363"
+    },
+    {
+      "path": "/home/ubuntu/web-server/apps/reports/delivery.py",
+      "sha256": "54473f632cdd488f0ca679436d794b40ba30d952d5265f0c07a08c4da8a269fe"
+    },
+    {
+      "path": "/home/ubuntu/web-server/apps/api/webhooks.py",
+      "sha256": "45ad262b00d3d4c299b0ceb6a0da911f9548bb3165168befce761984c4aecb78"
+    },
+    {
+      "path": "/home/ubuntu/web-server/docs/harness/audit-report-group.md",
+      "sha256": "63864b539f824fd675237c34fd0068db1202b2ebea91a443e906a83b7bba9106"
+    },
+    {
+      "path": "/home/ubuntu/web-server/docs/harness/report-export.md",
+      "sha256": "0127474787b077d469ca24805cfcc8b786fc889a5819bfa079dd33451b11d2c8"
+    },
+    {
+      "path": "/home/ubuntu/web-server/docs/harness/factory-scoped-authorization.md",
+      "sha256": "da8a02f52d91a1008eefa9c838ab6cacb89e21e78430c92260153d3ed8cd23bd"
+    },
+    {
+      "path": "/home/ubuntu/web-server/docs/agent-memory/document-writing-checklist.md",
+      "sha256": "e9c58f7e0e57f7f073dd86b4a8ad4a7e118992f6a0438295b68f7ef7dfde9e64"
+    },
+    {
+      "path": "/home/ubuntu/aitimelog-front-end/src/pages/employees/index.tsx",
+      "sha256": "46770626e7e10ab048df33a72ffba3390dbb2e5049ac99bed40e61ccc5c18d55"
+    },
+    {
+      "path": "/home/ubuntu/aitimelog-front-end/src/components/employees/index.tsx",
+      "sha256": "851cf8357bdb5d341b8ffc44b0f9a88e166045f8346f545adf93f53b5c1df227"
+    },
+    {
+      "path": "/home/ubuntu/aitimelog-front-end/src/components/employees/list/index.tsx",
+      "sha256": "048eb6aa8f223d9fc3f6c649fea72953583b9b39df754e53f2184c817a502293"
+    },
+    {
+      "path": "/home/ubuntu/aitimelog-front-end/src/components/employees/detail-inline/index.tsx",
+      "sha256": "62398e4b510fa3045a03c6b1723b43766422547c7934099340576a110afe6a83"
+    },
+    {
+      "path": "/home/ubuntu/aitimelog-front-end/src/transformers/employee.ts",
+      "sha256": "770d258abad44e065947f0a90f701f1fc6c6a91c29b37ba98a4bf55555d53f66"
+    },
+    {
+      "path": "/home/ubuntu/aitimelog-front-end/src/store/employee/index.ts",
+      "sha256": "f8c186b726bd3c1ac6cf59d976365009456ba0525c079ff5a769de7f68acd055"
+    },
+    {
+      "path": "/home/ubuntu/aitimelog-front-end/src/store/employee-group/index.ts",
+      "sha256": "6a0d5d5475a6247c65e5f1c8382e9f1268d6c8e9eaac680937602991d87fd245"
+    }
+  ]
+}

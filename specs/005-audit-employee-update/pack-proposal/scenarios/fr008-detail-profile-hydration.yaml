@@ -1,0 +1,74 @@
+{
+  "schema": "reasonix-human-scenario/v1",
+  "id": "fr008-detail-profile-hydration",
+  "feature": "audit-employee-update",
+  "requirements": [
+    "FR-008",
+    "ER-01"
+  ],
+  "journey": "audit-employee-update-isolation",
+  "risk": "browser-required",
+  "given": {
+    "fixture": "audit-employee.fixture",
+    "facts": {
+      "identity_mode": "logical aliases mapped to run-owned actual IDs",
+      "client_id": 901,
+      "branch_id": 9101,
+      "group_id": 101,
+      "sibling_group_id": 102,
+      "foreign_branch_id": 9102,
+      "foreign_client_id": 902,
+      "subject_employee_id": 91001,
+      "control_employee_id": 91002,
+      "base_title": "Kỹ sư phần mềm",
+      "audit_title": "Chuyên viên vận hành",
+      "base_department_code": "TECH01",
+      "audit_department_code": "OPS01"
+    }
+  },
+  "when": [
+    "Open the real employee detail/edit screen after Audit save; leave/reopen, cancel/reopen, and read the same employee as HRE."
+  ],
+  "then": [
+    {
+      "id": "OB-FR008",
+      "requirement_ids": [
+        "FR-008"
+      ],
+      "outcome": "Rendered Audit title is Chuyên viên vận hành and department name is Phòng Vận hành (ID 502); HRE renders Kỹ sư phần mềm/department 501. Network response uses the pinned envelope and same subject ID."
+    },
+    {
+      "id": "OB-FR008-member",
+      "requirement_ids": [
+        "ER-01"
+      ],
+      "outcome": "A same-branch nonmember cannot be read via direct ID as a fallback HRE profile. Allowed member control still renders valid content; no sample/error page can satisfy a route pass."
+    }
+  ],
+  "forbid": [
+    {
+      "outcome": "Success/row existence/HTTP status/probe silence without the exact changed values, scoped identity, independent consumer results and unchanged controls."
+    },
+    {
+      "outcome": "Returning un-hydrated base HRE values when an override exists for the active group"
+    }
+  ],
+  "control": {
+    "fixture": "audit-employee.control",
+    "assert": {
+      "same_subject_hre_title": "Kỹ sư phần mềm",
+      "nonmember": "fixture nonmember ID"
+    }
+  },
+  "evidence": {
+    "require": [
+      "screenshot",
+      "browser-network",
+      "browser-console",
+      "api-response",
+      "database-row"
+    ]
+  },
+  "status": "active",
+  "review_required": true
+}

@@ -1,0 +1,167 @@
+[
+  {
+    "case_id": "CASE-EMP-01",
+    "description": "Cập nhật chức vụ, bộ phận, loại hợp đồng và ngày gia nhập ở tài khoản Audit",
+    "employee": {
+      "id": 91001,
+      "code": "NV001",
+      "name": "Nguyễn Văn An",
+      "branch_id": 9101,
+      "department_id": 501,
+      "department_name": "Phòng Kỹ thuật",
+      "title": "Kỹ sư phần mềm",
+      "contract_type": "Có thời hạn",
+      "start_date": "2024-01-15",
+      "is_audit_only": false,
+      "department_code": "TECH01"
+    },
+    "audit_mutation_payload": {
+      "title": "Chuyên viên vận hành",
+      "department_id": 502,
+      "contract_type": "Vô thời hạn",
+      "start_date": "2024-06-01"
+    },
+    "expected_audit_readback": {
+      "id": 91001,
+      "code": "NV001",
+      "name": "Nguyễn Văn An",
+      "department_id": 502,
+      "title": "Chuyên viên vận hành",
+      "contract_type": "Vô thời hạn",
+      "start_date": "2024-06-01",
+      "is_audit_override": true
+    },
+    "expected_hre_readback": {
+      "id": 91001,
+      "code": "NV001",
+      "name": "Nguyễn Văn An",
+      "department_id": 501,
+      "title": "Kỹ sư phần mềm",
+      "contract_type": "Có thời hạn",
+      "start_date": "2024-01-15"
+    },
+    "expected_kafka_messages_emitted": 0,
+    "expected_hre_recompute_scheduled": false,
+    "expected_audit_workbook": {
+      "sheet": "Danh sách CBNV",
+      "header_row": 3,
+      "C": "NV001",
+      "G": "Chuyên viên vận hành",
+      "I": "OPS01",
+      "D": "01/06/2024"
+    },
+    "expected_hre_workbook": {
+      "sheet": "Danh sách CBNV",
+      "header_row": 3,
+      "C": "NV001",
+      "G": "Kỹ sư phần mềm",
+      "I": "TECH01",
+      "D": "15/01/2024"
+    }
+  },
+  {
+    "case_id": "CASE-EMP-02",
+    "description": "Thêm mới nhân viên hoàn toàn từ tài khoản Audit (Audit-Only Employee)",
+    "branch_id": 9101,
+    "group_id": 101,
+    "audit_create_payload": {
+      "name": "Lê Văn Cường",
+      "code": "NV003",
+      "department_id": 501,
+      "title": "Nhân viên kiểm toán mẫu",
+      "contract_type": "Thử việc",
+      "start_date": "2026-09-01",
+      "gender": "M"
+    },
+    "expected_audit_list_presence": true,
+    "expected_hre_list_presence": false,
+    "expected_hre_detail_http_status": 404,
+    "expected_audit_only_flag": true,
+    "expected_kafka_messages_emitted": 0
+  },
+  {
+    "case_id": "CASE-EMP-03",
+    "description": "Ghi đè từng phần (Partial Override): sửa tên nhưng giữ nguyên bộ phận và ngày sinh",
+    "employee": {
+      "id": 91002,
+      "code": "NV002",
+      "name": "Trần Thị Bình",
+      "branch_id": 9101,
+      "department_id": 503,
+      "title": "Công nhân may",
+      "birth_date": "1998-10-20"
+    },
+    "audit_mutation_payload": {
+      "name": "Trần Thị Kim Bình"
+    },
+    "expected_audit_readback": {
+      "id": 91002,
+      "name": "Trần Thị Kim Bình",
+      "code": "NV002",
+      "department_id": 503,
+      "title": "Công nhân may",
+      "birth_date": "1998-10-20",
+      "is_audit_override": true
+    },
+    "expected_hre_readback": {
+      "id": 91002,
+      "name": "Trần Thị Bình",
+      "department_id": 503,
+      "title": "Công nhân may"
+    }
+  },
+  {
+    "case_id": "CASE-EMP-04",
+    "description": "Chuyển đổi nhóm đánh giá (Group Switch Isolation)",
+    "employee_id": 91001,
+    "group_101_override": {
+      "title": "Chuyên viên vận hành"
+    },
+    "group_102_override": null,
+    "active_group": 102,
+    "expected_audit_readback_when_group_102_active": {
+      "title": "Kỹ sư phần mềm"
+    },
+    "expected_audit_readback_when_group_101_reactivated": {
+      "title": "Chuyên viên vận hành"
+    }
+  },
+  {
+    "case_id": "CASE-EMP-05",
+    "description": "Sequential preserve/reset/false/zero; logical fixture IDs are run-owned aliases",
+    "employee_id": 91001,
+    "base": {
+      "title": "Kỹ sư phần mềm",
+      "using_insurance": true,
+      "seniority": 7
+    },
+    "existing_override": {
+      "title": "Chuyên viên vận hành",
+      "using_insurance": false,
+      "seniority": 0
+    },
+    "steps": [
+      {
+        "payload": {
+          "name": "Nguyễn Văn An Audit"
+        },
+        "expected": {
+          "title": "Chuyên viên vận hành",
+          "using_insurance": false,
+          "seniority": 0
+        }
+      },
+      {
+        "payload": {
+          "title": null
+        },
+        "expected": {
+          "title": "Kỹ sư phần mềm",
+          "using_insurance": false,
+          "seniority": 0
+        }
+      }
+    ],
+    "validation": "seniority write support is a planned serializer extension; not currently executable"
+  }
+]

@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duyệt nhãn mù</title><link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assessment.css"><script type="module" src="/data_reviews.js"></script></head>
+<body><div class="layout">
+<aside class="side"><a class="brand" href="/">◈ Không gian lớp học</a><p class="label">DUYỆT NHÃN DỮ LIỆU</p>
+<a href="/question_studio.html">＋ Soạn câu hỏi</a><a href="/teacher_review.html">✓ Duyệt điểm</a>
+<a class="active" href="/data_reviews.html">◐ Duyệt nhãn mù</a></aside>
+<main class="content">
+<header class="top"><div><h1>Duyệt nhãn mù</h1><p class="hint">Nhãn gợi ý và phiếu của người khác chỉ hiện sau khi cả hai cam kết.</p></div><div id="identity"></div></header>
+<section id="login" hidden><div class="card"><h2>Đăng nhập người duyệt</h2><label class="field">Tài khoản<select id="account"></select></label><button id="login-button" class="primary">Đăng nhập</button></div></section>
+<div id="notice" class="notice" role="status" aria-live="polite"></div>
+<div id="status" class="notice" role="status" aria-live="polite"></div>
+<div id="workspace" hidden>
+<section class="card"><div class="row" style="justify-content:space-between"><h2>Đợt duyệt nhãn</h2><label class="field" style="min-width:240px">Đợt<select id="round-select"></select></label></div><div id="items"></div></section>
+</div></main></div></body></html>

@@ -1,0 +1,2236 @@
+{
+  "schema_version": 1,
+  "id": "khtn8-source-register-v1",
+  "created_at_utc": "2026-09-05T15:05:00+00:00",
+  "purpose": "Rights-aware curriculum topic evidence and provenance for a synthetic Vietnamese Grade 8 KHTN ranker development corpus.",
+  "rights_policy": "Only page text with an explicit reuse basis enters the local source-derived experiment. Public availability alone is not a license. NC sources and sources with unresolved reuse terms are reference-only/excluded.",
+  "authoritative_curriculum_reference": {
+    "id": "moet-ctgdpt-2018-2021-consolidated",
+    "publisher": "Bộ Giáo dục và Đào tạo Việt Nam",
+    "title": "Văn bản hợp nhất chương trình giáo dục phổ thông môn Khoa học tự nhiên",
+    "url": "https://moet.gov.vn/content/vanban/Lists/VBPQ/Attachments/1453/vbhn-322018-202021-ttbgddt-trinh-ky-xt.pdf",
+    "retrieval_status": "SEARCH_RESULT_REFERENCED_DIRECT_FETCH_REDIRECTED_404",
+    "training_eligible": false,
+    "use": "Reference-only topic/strand map; official source must be re-fetched and archived before any accepted curriculum claim."
+  },
+  "raw_bundles": [
+    {
+      "path": ".local/source-cache/20260905/wikimedia-vi-pages-extended.json",
+      "sha256": "bba8af6d047fc8f8d1dd5d703fd21cdf8deabfd4575cac7dc5d90b3920ceb2bc",
+      "bytes": 1180640,
+      "retrieved_at_utc": "2026-09-05T15:05:00+00:00",
+      "qc": {
+        "requested_pages": 47,
+        "included_nonempty_revisions": 46,
+        "excluded_missing_or_empty": 1
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "wikimedia-vi-page-5632",
+      "publisher": "Wikimedia Foundation / Vietnamese Wikipedia",
+      "title": "Acid",
+      "url": "https://vi.wikipedia.org/wiki/Acid",
+      "retrieved_at_utc": "2026-09-05T15:05:00+00:00",
+      "license": "CC BY-SA 4.0 (page text; verify page history before reuse)",
+      "license_url": "https://meta.wikimedia.org/wiki/Terms_of_use/Creative_Commons_4.0/FAQ/en",
+      "ai_reuse_guidance_url": "https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/",
+      "revision": {
+        "pageid": 5632,
+        "revid": 74533121,
+        "timestamp": "2025-11-28T14:42:16Z",
+        "api_sha1": "2aa34a9923017e0a6d0bab230bb30187e771e2e2"
+      },
+      "revision_content_sha256": "aa9b7df1ec87d28b9f81c87c58a2db29daac9f70d66e8674223abee2db633505",
+      "raw_bundle": {
+        "path": ".local/source-cache/20260905/wikimedia-vi-pages-extended.json",
+        "sha256": "bba8af6d047fc8f8d1dd5d703fd21cdf8deabfd4575cac7dc5d90b3920ceb2bc"
+      },
+      "coverage": "topic evidence only; no copied exercise or learner record",
+      "training_eligible": true,
+      "redistribution": "PENDING_LEGAL_REVIEW_FOR_DATASET_AND_MODEL; preserve attribution and share-alike obligations"
+    },
+    {
+      "id": "wikimedia-vi-page-5630",
+      "publisher": "Wikimedia Foundation / Vietnamese Wikipedia",
+      "title": "Base (hóa học)",
+      "url": "https://vi.wikipedia.org/wiki/Base_(h%C3%B3a_h%E1%BB%8Dc)",
+      "retrieved_at_utc": "2026-09-05T15:05:00+00:00",
+      "license": "CC BY-SA 4.0 (page text; verify page history before reuse)",
+      "license_url": "https://meta.wikimedia.org/wiki/Terms_of_use/Creative_Commons_4.0/FAQ/en",
+      "ai_reuse_guidance_url": "https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/",
+      "revision": {
+        "pageid": 5630,
+        "revid": 75248936,
+        "timestamp": "2026-06-30T03:45:40Z",
+        "api_sha1": "7594ae819a35c6b38e3fd5cc81ca38b8a7b3cb4e"
+      },
+      "revision_content_sha256": "e94e80003557a4ec9d81235bf61d5c73d5dc32416b8a994ddccd9cb2321bb4b1",
+      "raw_bundle": {
+        "path": ".local/source-cache/20260905/wikimedia-vi-pages-extended.json",
+        "sha256": "bba8af6d047fc8f8d1dd5d703fd21cdf8deabfd4575cac7dc5d90b3920ceb2bc"
+      },
+      "coverage": "topic evidence only; no copied exercise or learner record",
+      "training_eligible": true,
+      "redistribution": "PENDING_LEGAL_REVIEW_FOR_DATASET_AND_MODEL; preserve attribution and share-alike obligations"
+    },
+    {
+      "id": "wikimedia-vi-page-15741",
+      "publisher": "Wikimedia Foundation / Vietnamese Wikipedia",
+      "title": "Công (vật lý học)",
+      "url": "https://vi.wikipedia.org/wiki/C%C3%B4ng_(v%E1%BA%ADt_l%C3%BD_h%E1%BB%8Dc)",
+      "retrieved_at_utc": "2026-09-05T15:05:00+00:00",
+      "license": "CC BY-SA 4.0 (page text; verify page history before reuse)",
+      "license_url": "https://meta.wikimedia.org/wiki/Terms_of_use/Creative_Commons_4.0/FAQ/en",
+      "ai_reuse_guidance_url": "https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/",
+      "revision": {
+        "pageid": 15741,
+        "revid": 74574503,
+        "timestamp": "2025-12-08T15:23:47Z",
+        "api_sha1": "f1e4eb046bf09e995022148c83b079d7ab7f6be9"
+      },
+      "revision_content_sha256": "60d572b44cb2ae502f4f9e193a355957188f9d389e9982386b1444ea88a9ccc6",
+      "raw_bundle": {
+        "path": ".local/source-cache/20260905/wikimedia-vi-pages-extended.json",
+        "sha256": "bba8af6d047fc8f8d1dd5d703fd21cdf8deabfd4575cac7dc5d90b3920ceb2bc"
+      },
+      "coverage": "topic evidence only; no copied exercise or learner record",
+      "training_eligible": true,
+      "redistribution": "PENDING_LEGAL_REVIEW_FOR_DATASET_AND_MODEL; preserve attribution and share-alike obligations"
+    },
+    {
+      "id": "wikimedia-vi-page-543948",
+      "publisher": "Wikimedia Foundation / Vietnamese Wikipedia",
+      "title": "Cơ quan (sinh học)",
+      "url": "https://vi.wikipedia.org/wiki/C%C6%A1_quan_(sinh_h%E1%BB%8Dc)",
+      "retrieved_at_utc": "2026-09-05T15:05:00+00:00",
+      "license": "CC BY-SA 4.0 (page text; verify page history before reuse)",
+      "license_url": "https://meta.wikimedia.org/wiki/Terms_of_use/Creative_Commons_4.0/FAQ/en",
+      "ai_reuse_guidance_url": "https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/",
+      "revision": {
+        "pageid": 543948,
+        "revid": 71242144,
+        "timestamp": "2024-03-25T07:07:26Z",
+        "api_sha1": "49a5e0704d77dac670b4524f2405abeb8a0f8693"
+      },
+      "revision_content_sha256": "a9ebb54223aaa648900dd2464dc79d068dbccbd4af1b57f837964f6a161fdb87",
+      "raw_bundle": {
+        "path": ".local/source-cache/20260905/wikimedia-vi-pages-extended.json",
+        "sha256": "bba8af6d047fc8f8d1dd5d703fd21cdf8deabfd4575cac7dc5d90b3920ceb2bc"
+      },
+      "coverage": "topic evidence only; no copied exercise or learner record",
+      "training_eligible": true,
+      "redistribution": "PENDING_LEGAL_REVIEW_FOR_DATASET_AND_MODEL; preserve attribution and share-alike obligations"
+    },
+    {
+      "id": "wikimedia-vi-page-183800",
+      "publisher": "Wikimedia Foundation / Vietnamese Wikipedia",
+      "title": "Dung dịch",
+      "url": "https://vi.wikipedia.org/wiki/Dung_d%E1%BB%8Bch",
+      "retrieved_at_utc": "2026-09-05T15:05:00+00:00",
+      "license": "CC BY-SA 4.0 (page text; verify page history before reuse)",
+      "license_url": "https://meta.wikimedia.org/wiki/Terms_of_use/Creative_Commons_4.0/FAQ/en",
+      "ai_reuse_guidance_url": "https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/",
+      "revision": {
+        "pageid": 183800,
+        "revid": 74218209,
+        "timestamp": "2025-10-07T05:55:51Z",
+        "api_sha1": "5f0514604b2df64475d14f04032eb8ea0f366cd6"
+      },
+      "revision_content_sha256": "1518c18dcd137c675af22db20f0eeac82a2c43aadda12c01243f9639343e6655",
+      "raw_bundle": {
+        "path": ".local/source-cache/20260905/wikimedia-vi-pages-extended.json",
+        "sha256": "bba8af6d047fc8f8d1dd5d703fd21cdf8deabfd4575cac7dc5d90b3920ceb2bc"
+      },
+      "coverage": "topic evidence only; no copied exercise or learner record",
+      "training_eligible": true,
+      "redistribution": "PENDING_LEGAL_REVIEW_FOR_DATASET_AND_MODEL; preserve attribution and share-alike obligations"
+    },
+    {
+      "id": "wikimedia-vi-page-7719",
+      "publisher": "Wikimedia Foundation / Vietnamese Wikipedia",
+      "title": "Dòng điện",
+      "url": "https://vi.wikipedia.org/wiki/D%C3%B2ng_%C4%91i%E1%BB%87n",
+      "retrieved_at_utc": "2026-09-05T15:05:00+00:00",
+      "license": "CC BY-SA 4.0 (page text; verify page history before reuse)",
+      "license_url": "https://meta.wikimedia.org/wiki/Terms_of_use/Creative_Commons_4.0/FAQ/en",
+      "ai_reuse_guidance_url": "https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/",
+      "revision": {
+        "pageid": 7719,
+        "revid": 74570046,
+        "timestamp": "2025-12-07T11:41:29Z",
+        "api_sha1": "b8c1d7f6bc401bc37dd836ce1c3cb730186f6eda"
+      },
+      "revision_content_sha256": "4c1c090eb4f02f180822d65cdebe4ffb3211380073742bb27d347cb22e90b1fe",
+      "raw_bundle": {
+        "path": ".local/source-cache/20260905/wikimedia-vi-pages-extended.json",
+        "sha256": "bba8af6d047fc8f8d1dd5d703fd21cdf8deabfd4575cac7dc5d90b3920ceb2bc"
+      },
+      "coverage": "topic evidence only; no copied exercise or learner record",
+      "training_eligible": true,
+      "redistribution": "PENDING_LEGAL_REVIEW_FOR_DATASET_AND_MODEL; preserve attribution and share-alike obligations"
+    },
+    {
+      "id": "wikimedia-vi-page-26547",
+      "publisher": "Wikimedia Foundation / Vietnamese Wikipedia",
+      "title": "Hiệu điện thế",
+      "url": "https://vi.wikipedia.org/wiki/Hi%E1%BB%87u_%C4%91i%E1%BB%87n_th%E1%BA%BF",
+      "retrieved_at_utc": "2026-09-05T15:05:00+00:00",
+      "license": "CC BY-SA 4.0 (page text; verify page history before reuse)",
+      "license_url": "https://meta.wikimedia.org/wiki/Terms_of_use/Creative_Commons_4.0/FAQ/en",
+      "ai_reuse_guidance_url": "https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/",
+      "revision": {
+        "pageid": 26547,
+        "revid": 74936342,
+        "timestamp": "2026-04-07T15:14:09Z",
+        "api_sha1": "fbb8b3e15201862dd8895e8cf66bcd82c786aeea"
+      },
+      "revision_content_sha256": "bb719f9c7c5e30f6d1ccc67f35883442c7462864fd57c79d48dc41f302f14ecf",
+      "raw_bundle": {
+        "path": ".local/source-cache/20260905/wikimedia-vi-pages-extended.json",
+        "sha256": "bba8af6d047fc8f8d1dd5d703fd21cdf8deabfd4575cac7dc5d90b3920ceb2bc"
+      },
+      "coverage": "topic evidence only; no copied exercise or learner record",
+      "training_eligible": true,
+      "redistribution": "PENDING_LEGAL_REVIEW_FOR_DATASET_AND_MODEL; preserve attribution and share-alike obligations"
+    },
+    {
+      "id": "wikimedia-vi-page-981",
+      "publisher": "Wikimedia Foundation / Vietnamese Wikipedia",
+      "title": "Hóa học",
+      "url": "https://vi.wikipedia.org/wiki/H%C3%B3a_h%E1%BB%8Dc",
+      "retrieved_at_utc": "2026-09-05T15:05:00+00:00",
+      "license": "CC BY-SA 4.0 (page text; verify page history before reuse)",
+      "license_url": "https://meta.wikimedia.org/wiki/Terms_of_use/Creative_Commons_4.0/FAQ/en",
+      "ai_reuse_guidance_url": "https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/",
+      "revision": {
+        "pageid": 981,
+        "revid": 75501504,
+        "timestamp": "2026-08-30T14:20:51Z",
+        "api_sha1": "486947c0f4a08f76b2dbb07ad7bcd05df3e0d49a"
+      },
+      "revision_content_sha256": "7e6f7aef097c88a9892b7b8f5cd69dae65bb725c471ad49344451f4d3e9a0439",
+      "raw_bundle": {
+        "path": ".local/source-cache/20260905/wikimedia-vi-pages-extended.json",
+        "sha256": "bba8af6d047fc8f8d1dd5d703fd21cdf8deabfd4575cac7dc5d90b3920ceb2bc"
+      },
+      "coverage": "topic evidence only; no copied exercise or learner record",
+      "training_eligible": true,
+      "redistribution": "PENDING_LEGAL_REVIEW_FOR_DATASET_AND_MODEL; preserve attribution and share-alike obligations"
+    },
+    {
+      "id": "wikimedia-vi-page-15010203",
+      "publisher": "Wikimedia Foundation / Vietnamese Wikipedia",
+      "title": "Hệ bài tiết",
+      "url": "https://vi.wikipedia.org/wiki/H%E1%BB%87_b%C3%A0i_ti%E1%BA%BFt",
+      "retrieved_at_utc": "2026-09-05T15:05:00+00:00",
+      "license": "CC BY-SA 4.0 (page text; verify page history before reuse)",
+      "license_url": "https://meta.wikimedia.org/wiki/Terms_of_use/Creative_Commons_4.0/FAQ/en",
+      "ai_reuse_guidance_url": "https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/",
+      "revision": {
+        "pageid": 15010203,
+        "revid": 71418669,
+        "timestamp": "2024-06-02T09:24:04Z",
+        "api_sha1": "81848e36bb9e4e6742a27983a9789d9bf2aa676c"
+      },
+      "revision_content_sha256": "d91e17b9762905887897581bdb76ccf1508a3139aa66de64c53590b128ef39a8",
+      "raw_bundle": {
+        "path": ".local/source-cache/20260905/wikimedia-vi-pages-extended.json",
+        "sha256": "bba8af6d047fc8f8d1dd5d703fd21cdf8deabfd4575cac7dc5d90b3920ceb2bc"
+      },
+      "coverage": "topic evidence only; no copied exercise or learner record",
+      "training_eligible": true,
+      "redistribution": "PENDING_LEGAL_REVIEW_FOR_DATASET_AND_MODEL; preserve attribution and share-alike obligations"
+    },
+    {
+      "id": "wikimedia-vi-page-375250",
+      "publisher": "Wikimedia Foundation / Vietnamese Wikipedia",
+      "title": "Hệ cơ quan",
+      "url": "https://vi.wikipedia.org/wiki/H%E1%BB%87_c%C6%A1_quan",
+      "retrieved_at_utc": "2026-09-05T15:05:00+00:00",
+      "license": "CC BY-SA 4.0 (page text; verify page history before reuse)",
+      "license_url": "https://meta.wikimedia.org/wiki/Terms_of_use/Creative_Commons_4.0/FAQ/en",
+      "ai_reuse_guidance_url": "https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/",
+      "revision": {
+        "pageid": 375250,
+        "revid": 71595572,
+        "timestamp": "2024-08-10T08:03:07Z",
+        "api_sha1": "7f90618cf44ab87b1b461243dc02675be8472b1f"
+      },
+      "revision_content_sha256": "943df580f00436846229a9713479aa9f061894ae36513362bf25f652654ad05b",
+      "raw_bundle": {
+        "path": ".local/source-cache/20260905/wikimedia-vi-pages-extended.json",
+        "sha256": "bba8af6d047fc8f8d1dd5d703fd21cdf8deabfd4575cac7dc5d90b3920ceb2bc"
+      },
+      "coverage": "topic evidence only; no copied exercise or learner record",
+      "training_eligible": true,
+      "redistribution": "PENDING_LEGAL_REVIEW_FOR_DATASET_AND_MODEL; preserve attribution and share-alike obligations"
+    },
+    {
+      "id": "wikimedia-vi-page-469956",
+      "publisher": "Wikimedia Foundation / Vietnamese Wikipedia",
+      "title": "Hệ hô hấp",
+      "url": "https://vi.wikipedia.org/wiki/H%E1%BB%87_h%C3%B4_h%E1%BA%A5p",
+      "retrieved_at_utc": "2026-09-05T15:05:00+00:00",
+      "license": "CC BY-SA 4.0 (page text; verify page history before reuse)",
+      "license_url": "https://meta.wikimedia.org/wiki/Terms_of_use/Creative_Commons_4.0/FAQ/en",
+      "ai_reuse_guidance_url": "https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/",
+      "revision": {
+        "pageid": 469956,
+        "revid": 75426865,
+        "timestamp": "2026-08-12T09:20:25Z",
+        "api_sha1": "467b84381b064c87b17501bb3f83e86b29e6515a"
+      },
+      "revision_content_sha256": "618799e3fce7ae205c5a448c6f8dfd52272ceec46e172dc34b3c025754a174e1",
+      "raw_bundle": {
+        "path": ".local/source-cache/20260905/wikimedia-vi-pages-extended.json",
+        "sha256": "bba8af6d047fc8f8d1dd5d703fd21cdf8deabfd4575cac7dc5d90b3920ceb2bc"
+      },
+      "coverage": "topic evidence only; no copied exercise or learner record",
+      "training_eligible": true,
+      "redistribution": "PENDING_LEGAL_REVIEW_FOR_DATASET_AND_MODEL; preserve attribution and share-alike obligations"
+    },
+    {
+      "id": "wikimedia-vi-page-42440",
+      "publisher": "Wikimedia Foundation / Vietnamese Wikipedia",
+      "title": "Hệ nội tiết",
+      "url": "https://vi.wikipedia.org/wiki/H%E1%BB%87_n%E1%BB%99i_ti%E1%BA%BFt",
+      "retrieved_at_utc": "2026-09-05T15:05:00+00:00",
+      "license": "CC BY-SA 4.0 (page text; verify page history before reuse)",
+      "license_url": "https://meta.wikimedia.org/wiki/Terms_of_use/Creative_Commons_4.0/FAQ/en",
+      "ai_reuse_guidance_url": "https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/",
+      "revision": {
+        "pageid": 42440,
+        "revid": 74621251,
+        "timestamp": "2025-12-25T16:54:46Z",
+        "api_sha1": "9d713d58bd4601da3cc3662b6e4442bf11db1257"
+      },
+      "revision_content_sha256": "8ed1c63ccafa8eda1c3cbb69bdb613ac66e04c09c6c0e6bda40e05e527b91e47",
+      "raw_bundle": {
+        "path": ".local/source-cache/20260905/wikimedia-vi-pages-extended.json",
+        "sha256": "bba8af6d047fc8f8d1dd5d703fd21cdf8deabfd4575cac7dc5d90b3920ceb2bc"
+      },
+      "coverage": "topic evidence only; no copied exercise or learner record",
+      "training_eligible": true,
+      "redistribution": "PENDING_LEGAL_REVIEW_FOR_DATASET_AND_MODEL; preserve attribution and share-alike obligations"
+    },
+    {
+      "id": "wikimedia-vi-page-16162",
+      "publisher": "Wikimedia Foundation / Vietnamese Wikipedia",
+      "title": "Hệ sinh thái",
+      "url": "https://vi.wikipedia.org/wiki/H%E1%BB%87_sinh_th%C3%A1i",
+      "retrieved_at_utc": "2026-09-05T15:05:00+00:00",
+      "license": "CC BY-SA 4.0 (page text; verify page history before reuse)",
+      "license_url": "https://meta.wikimedia.org/wiki/Terms_of_use/Creative_Commons_4.0/FAQ/en",
+      "ai_reuse_guidance_url": "https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/",
+      "revision": {
+        "pageid": 16162,
+        "revid": 75272270,
+        "timestamp": "2026-07-05T08:52:24Z",
+        "api_sha1": "376db96b646d9776287bc7aee65a9bbdaa739437"
+      },
+      "revision_content_sha256": "06f0506cc5ceecd6cd7335371c60d1595bb3bda8a9d702fd3ef8a4b101806a58",
+      "raw_bundle": {
+        "path": ".local/source-cache/20260905/wikimedia-vi-pages-extended.json",
+        "sha256": "bba8af6d047fc8f8d1dd5d703fd21cdf8deabfd4575cac7dc5d90b3920ceb2bc"
+      },
+      "coverage": "topic evidence only; no copied exercise or learner record",
+      "training_eligible": true,
+      "redistribution": "PENDING_LEGAL_REVIEW_FOR_DATASET_AND_MODEL; preserve attribution and share-alike obligations"
+    },
+    {
+      "id": "wikimedia-vi-page-206643",
+      "publisher": "Wikimedia Foundation / Vietnamese Wikipedia",
+      "title": "Hệ thần kinh",
+      "url": "https://vi.wikipedia.org/wiki/H%E1%BB%87_th%E1%BA%A7n_kinh",
+      "retrieved_at_utc": "2026-09-05T15:05:00+00:00",
+      "license": "CC BY-SA 4.0 (page text; verify page history before reuse)",
+      "license_url": "https://meta.wikimedia.org/wiki/Terms_of_use/Creative_Commons_4.0/FAQ/en",
+      "ai_reuse_guidance_url": "https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/",
+      "revision": {
+        "pageid": 206643,
+        "revid": 75156282,
+        "timestamp": "2026-06-05T23:44:45Z",
+        "api_sha1": "e94fd8b34adce749b10de5278427fb37995b4038"
+      },
+      "revision_content_sha256": "e2513d864acea0af27ec048d965c18e45c8ee4c693ffeb2cfee8fd8c8d0d8a1e",
+      "raw_bundle": {
+        "path": ".local/source-cache/20260905/wikimedia-vi-pages-extended.json",
+        "sha256": "bba8af6d047fc8f8d1dd5d703fd21cdf8deabfd4575cac7dc5d90b3920ceb2bc"
+      },
+      "coverage": "topic evidence only; no copied exercise or learner record",
+      "training_eligible": true,
+      "redistribution": "PENDING_LEGAL_REVIEW_FOR_DATASET_AND_MODEL; preserve attribution and share-alike obligations"
+    },
+    {
+      "id": "wikimedia-vi-page-34055",
+      "publisher": "Wikimedia Foundation / Vietnamese Wikipedia",
+      "title": "Hệ tiêu hóa người",
+      "url": "https://vi.wikipedia.org/wiki/H%E1%BB%87_ti%C3%AAu_h%C3%B3a_ng%C6%B0%E1%BB%9Di",
+      "retrieved_at_utc": "2026-09-05T15:05:00+00:00",
+      "license": "CC BY-SA 4.0 (page text; verify page history before reuse)",
+      "license_url": "https://meta.wikimedia.org/wiki/Terms_of_use/Creative_Commons_4.0/FAQ/en",
+      "ai_reuse_guidance_url": "https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/",
+      "revision": {
+        "pageid": 34055,
+        "revid": 75051996,
+        "timestamp": "2026-05-08T02:16:31Z",
+        "api_sha1": "3bc72ca02ec6845e657a424ae7024c4b686ca615"
+      },
+      "revision_content_sha256": "79ef6d9a49efb3b5b4e0699ff133efa10e81e436dca1d50fb3e4d52a88ec4258",
+      "raw_bundle": {
+        "path": ".local/source-cache/20260905/wikimedia-vi-pages-extended.json",
+        "sha256": "bba8af6d047fc8f8d1dd5d703fd21cdf8deabfd4575cac7dc5d90b3920ceb2bc"
+      },
+      "coverage": "topic evidence only; no copied exercise or learner record",
+      "training_eligible": true,
+      "redistribution": "PENDING_LEGAL_REVIEW_FOR_DATASET_AND_MODEL; preserve attribution and share-alike obligations"
+    },
+    {
+      "id": "wikimedia-vi-page-6291",
+      "publisher": "Wikimedia Foundation / Vietnamese Wikipedia",
+      "title": "Hệ tuần hoàn",
+      "url": "https://vi.wikipedia.org/wiki/H%E1%BB%87_tu%E1%BA%A7n_ho%C3%A0n",
+      "retrieved_at_utc": "2026-09-05T15:05:00+00:00",
+      "license": "CC BY-SA 4.0 (page text; verify page history before reuse)",
+      "license_url": "https://meta.wikimedia.org/wiki/Terms_of_use/Creative_Commons_4.0/FAQ/en",
+      "ai_reuse_guidance_url": "https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/",
+      "revision": {
+        "pageid": 6291,
+        "revid": 75399169,
+        "timestamp": "2026-08-05T00:04:09Z",
+        "api_sha1": "a09c389181cb7fed24d38e384656f24c78351766"
+      },
+      "revision_content_sha256": "4f3ab8f634f0799ae24a174671d51d040e0207d111d602a91408591758f6c4eb",
+      "raw_bundle": {
+        "path": ".local/source-cache/20260905/wikimedia-vi-pages-extended.json",
+        "sha256": "bba8af6d047fc8f8d1dd5d703fd21cdf8deabfd4575cac7dc5d90b3920ceb2bc"
+      },
+      "coverage": "topic evidence only; no copied exercise or learner record",
+      "training_eligible": true,
+      "redistribution": "PENDING_LEGAL_REVIEW_FOR_DATASET_AND_MODEL; preserve attribution and share-alike obligations"
+    },
+    {
+      "id": "wikimedia-vi-page-248255",
+      "publisher": "Wikimedia Foundation / Vietnamese Wikipedia",
+      "title": "Hệ vận động",
+      "url": "https://vi.wikipedia.org/wiki/H%E1%BB%87_v%E1%BA%ADn_%C4%91%E1%BB%99ng",
+      "retrieved_at_utc": "2026-09-05T15:05:00+00:00",
+      "license": "CC BY-SA 4.0 (page text; verify page history before reuse)",
+      "license_url": "https://meta.wikimedia.org/wiki/Terms_of_use/Creative_Commons_4.0/FAQ/en",
+      "ai_reuse_guidance_url": "https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/",
+      "revision": {
+        "pageid": 248255,
+        "revid": 71183983,
+        "timestamp": "2024-03-02T05:03:48Z",
+        "api_sha1": "ee8da6699d53d864c4e3f31689e208251c489edc"
+      },
+      "revision_content_sha256": "320b267a95cbbf9a22b472c7858e7d287a877fbadab472ac497a24d09e33ad4e",
+      "raw_bundle": {
+        "path": ".local/source-cache/20260905/wikimedia-vi-pages-extended.json",
+        "sha256": "bba8af6d047fc8f8d1dd5d703fd21cdf8deabfd4575cac7dc5d90b3920ceb2bc"
+      },
+      "coverage": "topic evidence only; no copied exercise or learner record",
+      "training_eligible": true,
+      "redistribution": "PENDING_LEGAL_REVIEW_FOR_DATASET_AND_MODEL; preserve attribution and share-alike obligations"
+    },
+    {
+      "id": "wikimedia-vi-page-100185",
+      "publisher": "Wikimedia Foundation / Vietnamese Wikipedia",
+      "title": "Khối lượng mol",
+      "url": "https://vi.wikipedia.org/wiki/Kh%E1%BB%91i_l%C6%B0%E1%BB%A3ng_mol",
+      "retrieved_at_utc": "2026-09-05T15:05:00+00:00",
+      "license": "CC BY-SA 4.0 (page text; verify page history before reuse)",
+      "license_url": "https://meta.wikimedia.org/wiki/Terms_of_use/Creative_Commons_4.0/FAQ/en",
+      "ai_reuse_guidance_url": "https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/",
+      "revision": {
+        "pageid": 100185,
+        "revid": 71915138,
+        "timestamp": "2024-11-04T13:28:13Z",
+        "api_sha1": "7a74f6f2c9bc10633eaae120f7819750670a4113"
+      },
+      "revision_content_sha256": "eb0d2463cc618403d3efac4d00cdc54dec6969bd0c6273a0d192e36bc659723a",
+      "raw_bundle": {
+        "path": ".local/source-cache/20260905/wikimedia-vi-pages-extended.json",
+        "sha256": "bba8af6d047fc8f8d1dd5d703fd21cdf8deabfd4575cac7dc5d90b3920ceb2bc"
+      },
+      "coverage": "topic evidence only; no copied exercise or learner record",
+      "training_eligible": true,
+      "redistribution": "PENDING_LEGAL_REVIEW_FOR_DATASET_AND_MODEL; preserve attribution and share-alike obligations"
+    },
+    {
+      "id": "wikimedia-vi-page-40619",
+      "publisher": "Wikimedia Foundation / Vietnamese Wikipedia",
+      "title": "Khối lượng riêng",
+      "url": "https://vi.wikipedia.org/wiki/Kh%E1%BB%91i_l%C6%B0%E1%BB%A3ng_ri%C3%AAng",
+      "retrieved_at_utc": "2026-09-05T15:05:00+00:00",
+      "license": "CC BY-SA 4.0 (page text; verify page history before reuse)",
+      "license_url": "https://meta.wikimedia.org/wiki/Terms_of_use/Creative_Commons_4.0/FAQ/en",
+      "ai_reuse_guidance_url": "https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/",
+      "revision": {
+        "pageid": 40619,
+        "revid": 70017733,
+        "timestamp": "2023-05-22T08:31:57Z",
+        "api_sha1": "361b9028c80a0fb049a3fa8864f3ecd92b752ddf"
+      },
+      "revision_content_sha256": "dd01bb912d18abda90dee43acc0e9eb417b0f918c9938d501620b9e7f0a25f71",
+      "raw_bundle": {
+        "path": ".local/source-cache/20260905/wikimedia-vi-pages-extended.json",
+        "sha256": "bba8af6d047fc8f8d1dd5d703fd21cdf8deabfd4575cac7dc5d90b3920ceb2bc"
+      },
+      "coverage": "topic evidence only; no copied exercise or learner record",
+      "training_eligible": true,
+      "redistribution": "PENDING_LEGAL_REVIEW_FOR_DATASET_AND_MODEL; preserve attribution and share-alike obligations"
+    },
+    {
+      "id": "wikimedia-vi-page-16374",
+      "publisher": "Wikimedia Foundation / Vietnamese Wikipedia",
+      "title": "Lực",
+      "url": "https://vi.wikipedia.org/wiki/L%E1%BB%B1c",
+      "retrieved_at_utc": "2026-09-05T15:05:00+00:00",
+      "license": "CC BY-SA 4.0 (page text; verify page history before reuse)",
+      "license_url": "https://meta.wikimedia.org/wiki/Terms_of_use/Creative_Commons_4.0/FAQ/en",
+      "ai_reuse_guidance_url": "https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/",
+      "revision": {
+        "pageid": 16374,
+        "revid": 75419752,
+        "timestamp": "2026-08-11T00:35:37Z",
+        "api_sha1": "f150989a2e2f26b839782fde5a017cb65fc6e92e"
+      },
+      "revision_content_sha256": "39d5725b03c2712c04b5395a11c9aac5f81d98a61646f3f39696ba647aa4d5b6",
+      "raw_bundle": {
+        "path": ".local/source-cache/20260905/wikimedia-vi-pages-extended.json",
+        "sha256": "bba8af6d047fc8f8d1dd5d703fd21cdf8deabfd4575cac7dc5d90b3920ceb2bc"
+      },
+      "coverage": "topic evidence only; no copied exercise or learner record",
+      "training_eligible": true,
+      "redistribution": "PENDING_LEGAL_REVIEW_FOR_DATASET_AND_MODEL; preserve attribution and share-alike obligations"
+    },
+    {
+      "id": "wikimedia-vi-page-75420",
+      "publisher": "Wikimedia Foundation / Vietnamese Wikipedia",
+      "title": "Mol",
+      "url": "https://vi.wikipedia.org/wiki/Mol",
+      "retrieved_at_utc": "2026-09-05T15:05:00+00:00",
+      "license": "CC BY-SA 4.0 (page text; verify page history before reuse)",
+      "license_url": "https://meta.wikimedia.org/wiki/Terms_of_use/Creative_Commons_4.0/FAQ/en",
+      "ai_reuse_guidance_url": "https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/",
+      "revision": {
+        "pageid": 75420,
+        "revid": 75496685,
+        "timestamp": "2026-08-29T07:10:55Z",
+        "api_sha1": "07b8641b10cf4fcd34dc25c84ae1154ce9c892d6"
+      },
+      "revision_content_sha256": "b0152a1e801859f45833446ba0f5a762f5c441beeffc8d5bb914141139a5eade",
+      "raw_bundle": {
+        "path": ".local/source-cache/20260905/wikimedia-vi-pages-extended.json",
+        "sha256": "bba8af6d047fc8f8d1dd5d703fd21cdf8deabfd4575cac7dc5d90b3920ceb2bc"
+      },
+      "coverage": "topic evidence only; no copied exercise or learner record",
+      "training_eligible": true,
+      "redistribution": "PENDING_LEGAL_REVIEW_FOR_DATASET_AND_MODEL; preserve attribution and share-alike obligations"
+    },
+    {
+      "id": "wikimedia-vi-page-12955",
+      "publisher": "Wikimedia Foundation / Vietnamese Wikipedia",
+      "title": "Muối (hóa học)",
+      "url": "https://vi.wikipedia.org/wiki/Mu%E1%BB%91i_(h%C3%B3a_h%E1%BB%8Dc)",
+      "retrieved_at_utc": "2026-09-05T15:05:00+00:00",
+      "license": "CC BY-SA 4.0 (page text; verify page history before reuse)",
+      "license_url": "https://meta.wikimedia.org/wiki/Terms_of_use/Creative_Commons_4.0/FAQ/en",
+      "ai_reuse_guidance_url": "https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/",
+      "revision": {
+        "pageid": 12955,
+        "revid": 75356218,
+        "timestamp": "2026-07-25T09:09:21Z",
+        "api_sha1": "790bc82622fa76b920c72886bf1e0b7b64061609"
+      },
+      "revision_content_sha256": "69a6d55b59c0387a0a3dd644eb1e66417c26a9b69a1dea58c2de0a60ea1b238b",
+      "raw_bundle": {
+        "path": ".local/source-cache/20260905/wikimedia-vi-pages-extended.json",
+        "sha256": "bba8af6d047fc8f8d1dd5d703fd21cdf8deabfd4575cac7dc5d90b3920ceb2bc"
+      },
+      "coverage": "topic evidence only; no copied exercise or learner record",
+      "training_eligible": true,
+      "redistribution": "PENDING_LEGAL_REVIEW_FOR_DATASET_AND_MODEL; preserve attribution and share-alike obligations"
+    },
+    {
+      "id": "wikimedia-vi-page-13598",
+      "publisher": "Wikimedia Foundation / Vietnamese Wikipedia",
+      "title": "Mô",
+      "url": "https://vi.wikipedia.org/wiki/M%C3%B4",
+      "retrieved_at_utc": "2026-09-05T15:05:00+00:00",
+      "license": "CC BY-SA 4.0 (page text; verify page history before reuse)",
+      "license_url": "https://meta.wikimedia.org/wiki/Terms_of_use/Creative_Commons_4.0/FAQ/en",
+      "ai_reuse_guidance_url": "https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/",
+      "revision": {
+        "pageid": 13598,
+        "revid": 73388665,
+        "timestamp": "2025-03-31T05:45:20Z",
+        "api_sha1": "05c1930a6cc1f97974c90457ccaffe8b24761584"
+      },
+      "revision_content_sha256": "ff1d769b7c822972d20d1c54449acb90f7b0cb54e125a9ab8141ea0fc2d2795d",
+      "raw_bundle": {
+        "path": ".local/source-cache/20260905/wikimedia-vi-pages-extended.json",
+        "sha256": "bba8af6d047fc8f8d1dd5d703fd21cdf8deabfd4575cac7dc5d90b3920ceb2bc"
+      },
+      "coverage": "topic evidence only; no copied exercise or learner record",
+      "training_eligible": true,
+      "redistribution": "PENDING_LEGAL_REVIEW_FOR_DATASET_AND_MODEL; preserve attribution and share-alike obligations"
+    },
+    {
+      "id": "wikimedia-vi-page-24380",
+      "publisher": "Wikimedia Foundation / Vietnamese Wikipedia",
+      "title": "Mô men lực",
+      "url": "https://vi.wikipedia.org/wiki/M%C3%B4_men_l%E1%BB%B1c",
+      "retrieved_at_utc": "2026-09-05T15:05:00+00:00",
+      "license": "CC BY-SA 4.0 (page text; verify page history before reuse)",
+      "license_url": "https://meta.wikimedia.org/wiki/Terms_of_use/Creative_Commons_4.0/FAQ/en",
+      "ai_reuse_guidance_url": "https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/",
+      "revision": {
+        "pageid": 24380,
+        "revid": 74537330,
+        "timestamp": "2025-11-29T16:13:32Z",
+        "api_sha1": "9ef87a15dfc06f9bb280ccd4448fee8dc5038123"
+      },
+      "revision_content_sha256": "4afab8ad2249ee34e0303dc92288a8b15a3543416d88f5f53475b6ff9bf2c7a2",
+      "raw_bundle": {
+        "path": ".local/source-cache/20260905/wikimedia-vi-pages-extended.json",
+        "sha256": "bba8af6d047fc8f8d1dd5d703fd21cdf8deabfd4575cac7dc5d90b3920ceb2bc"
+      },
+      "coverage": "topic evidence only; no copied exercise or learner record",
+      "training_eligible": true,
+      "redistribution": "PENDING_LEGAL_REVIEW_FOR_DATASET_AND_MODEL; preserve attribution and share-alike obligations"
+    },
+    {
+      "id": "wikimedia-vi-page-13055",
+      "publisher": "Wikimedia Foundation / Vietnamese Wikipedia",
+      "title": "Môi trường",
+      "url": "https://vi.wikipedia.org/wiki/M%C3%B4i_tr%C6%B0%E1%BB%9Dng",
+      "retrieved_at_utc": "2026-09-05T15:05:00+00:00",
+      "license": "CC BY-SA 4.0 (page text; verify page history before reuse)",
+      "license_url": "https://meta.wikimedia.org/wiki/Terms_of_use/Creative_Commons_4.0/FAQ/en",
+      "ai_reuse_guidance_url": "https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/",
+      "revision": {
+        "pageid": 13055,
+        "revid": 75090298,
+        "timestamp": "2026-05-18T17:33:30Z",
+        "api_sha1": "96ca341e70a0981f79db12e3453ec1058511e07a"
+      },
+      "revision_content_sha256": "3af1425e84415b7fd993bf9c4ffdc54b1e6f660866d645da7879c922b2c18d0f",
+      "raw_bundle": {
+        "path": ".local/source-cache/20260905/wikimedia-vi-pages-extended.json",
+        "sha256": "bba8af6d047fc8f8d1dd5d703fd21cdf8deabfd4575cac7dc5d90b3920ceb2bc"
+      },
+      "coverage": "topic evidence only; no copied exercise or learner record",
+      "training_eligible": true,
+      "redistribution": "PENDING_LEGAL_REVIEW_FOR_DATASET_AND_MODEL; preserve attribution and share-alike obligations"
+    },
+    {
+      "id": "wikimedia-vi-page-9816",
+      "publisher": "Wikimedia Foundation / Vietnamese Wikipedia",
+      "title": "Mạch điện",
+      "url": "https://vi.wikipedia.org/wiki/M%E1%BA%A1ch_%C4%91i%E1%BB%87n",
+      "retrieved_at_utc": "2026-09-05T15:05:00+00:00",
+      "license": "CC BY-SA 4.0 (page text; verify page history before reuse)",
+      "license_url": "https://meta.wikimedia.org/wiki/Terms_of_use/Creative_Commons_4.0/FAQ/en",
+      "ai_reuse_guidance_url": "https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/",
+      "revision": {
+        "pageid": 9816,
+        "revid": 74482514,
+        "timestamp": "2025-11-22T15:14:47Z",
+        "api_sha1": "645f60fc0516a553bf52cae6c33b5f9edb99442f"
+      },
+      "revision_content_sha256": "4b355b8c0d965e34e762833863f7c2092b0e3ab5a462debe002f2f9e5666b979",
+      "raw_bundle": {
+        "path": ".local/source-cache/20260905/wikimedia-vi-pages-extended.json",
+        "sha256": "bba8af6d047fc8f8d1dd5d703fd21cdf8deabfd4575cac7dc5d90b3920ceb2bc"
+      },
+      "coverage": "topic evidence only; no copied exercise or learner record",
+      "training_eligible": true,
+      "redistribution": "PENDING_LEGAL_REVIEW_FOR_DATASET_AND_MODEL; preserve attribution and share-alike obligations"
+    },
+    {
+      "id": "wikimedia-vi-page-2279",
+      "publisher": "Wikimedia Foundation / Vietnamese Wikipedia",
+      "title": "Nguyên tố hóa học",
+      "url": "https://vi.wikipedia.org/wiki/Nguy%C3%AAn_t%E1%BB%91_h%C3%B3a_h%E1%BB%8Dc",
+      "retrieved_at_utc": "2026-09-05T15:05:00+00:00",
+      "license": "CC BY-SA 4.0 (page text; verify page history before reuse)",
+      "license_url": "https://meta.wikimedia.org/wiki/Terms_of_use/Creative_Commons_4.0/FAQ/en",
+      "ai_reuse_guidance_url": "https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/",
+      "revision": {
+        "pageid": 2279,
+        "revid": 75421908,
+        "timestamp": "2026-08-11T08:51:46Z",
+        "api_sha1": "20fe64fe1fb0ad175e324e1a2265a71911c04fd4"
+      },
+      "revision_content_sha256": "22ce1f78a70425ec9f46bd464bb35db1631c096a6deae874b4980cb278307907",
+      "raw_bundle": {
+        "path": ".local/source-cache/20260905/wikimedia-vi-pages-extended.json",
+        "sha256": "bba8af6d047fc8f8d1dd5d703fd21cdf8deabfd4575cac7dc5d90b3920ceb2bc"
+      },
+      "coverage": "topic evidence only; no copied exercise or learner record",
+      "training_eligible": true,
+      "redistribution": "PENDING_LEGAL_REVIEW_FOR_DATASET_AND_MODEL; preserve attribution and share-alike obligations"
+    },
+    {
+      "id": "wikimedia-vi-page-25164",
+      "publisher": "Wikimedia Foundation / Vietnamese Wikipedia",
+      "title": "Nhiệt dung riêng",
+      "url": "https://vi.wikipedia.org/wiki/Nhi%E1%BB%87t_dung_ri%C3%AAng",
+      "retrieved_at_utc": "2026-09-05T15:05:00+00:00",
+      "license": "CC BY-SA 4.0 (page text; verify page history before reuse)",
+      "license_url": "https://meta.wikimedia.org/wiki/Terms_of_use/Creative_Commons_4.0/FAQ/en",
+      "ai_reuse_guidance_url": "https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/",
+      "revision": {
+        "pageid": 25164,
+        "revid": 75415037,
+        "timestamp": "2026-08-09T14:23:09Z",
+        "api_sha1": "46c604f34065cab6f4678c03218000aaf20977ac"
+      },
+      "revision_content_sha256": "f10d06eeb65c3312dfbe7177b96ea95513fab2375c66cfa7802cfa7dd1ed9f94",
+      "raw_bundle": {
+        "path": ".local/source-cache/20260905/wikimedia-vi-pages-extended.json",
+        "sha256": "bba8af6d047fc8f8d1dd5d703fd21cdf8deabfd4575cac7dc5d90b3920ceb2bc"
+      },
+      "coverage": "topic evidence only; no copied exercise or learner record",
+      "training_eligible": true,
+      "redistribution": "PENDING_LEGAL_REVIEW_FOR_DATASET_AND_MODEL; preserve attribution and share-alike obligations"
+    },
+    {
+      "id": "wikimedia-vi-page-54577",
+      "publisher": "Wikimedia Foundation / Vietnamese Wikipedia",
+      "title": "Nhiệt năng",
+      "url": "https://vi.wikipedia.org/wiki/Nhi%E1%BB%87t_n%C4%83ng",
+      "retrieved_at_utc": "2026-09-05T15:05:00+00:00",
+      "license": "CC BY-SA 4.0 (page text; verify page history before reuse)",
+      "license_url": "https://meta.wikimedia.org/wiki/Terms_of_use/Creative_Commons_4.0/FAQ/en",
+      "ai_reuse_guidance_url": "https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/",
+      "revision": {
+        "pageid": 54577,
+        "revid": 72785679,
+        "timestamp": "2025-03-23T08:29:52Z",
+        "api_sha1": "0c460f47d798a6a54186c6ba17be58d6e75a840f"
+      },
+      "revision_content_sha256": "9752068dfc279f77b8e20f4ad0d487435f2eeaeba8328940301830fc28c76c2d",
+      "raw_bundle": {
+        "path": ".local/source-cache/20260905/wikimedia-vi-pages-extended.json",
+        "sha256": "bba8af6d047fc8f8d1dd5d703fd21cdf8deabfd4575cac7dc5d90b3920ceb2bc"
+      },
+      "coverage": "topic evidence only; no copied exercise or learner record",
+      "training_eligible": true,
+      "redistribution": "PENDING_LEGAL_REVIEW_FOR_DATASET_AND_MODEL; preserve attribution and share-alike obligations"
+    },
+    {
+      "id": "wikimedia-vi-page-424134",
+      "publisher": "Wikimedia Foundation / Vietnamese Wikipedia",
+      "title": "Oxide",
+      "url": "https://vi.wikipedia.org/wiki/Oxide",
+      "retrieved_at_utc": "2026-09-05T15:05:00+00:00",
+      "license": "CC BY-SA 4.0 (page text; verify page history before reuse)",
+      "license_url": "https://meta.wikimedia.org/wiki/Terms_of_use/Creative_Commons_4.0/FAQ/en",
+      "ai_reuse_guidance_url": "https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/",
+      "revision": {
+        "pageid": 424134,
+        "revid": 75422641,
+        "timestamp": "2026-08-11T11:57:08Z",
+        "api_sha1": "c2e8ae9c85d109604046d0c95626480cd9150f84"
+      },
+      "revision_content_sha256": "6f6e1ac9205c0d79f028b73dde6afd83fb65edc1176c50d56100c1b96a96824b",
+      "raw_bundle": {
+        "path": ".local/source-cache/20260905/wikimedia-vi-pages-extended.json",
+        "sha256": "bba8af6d047fc8f8d1dd5d703fd21cdf8deabfd4575cac7dc5d90b3920ceb2bc"
+      },
+      "coverage": "topic evidence only; no copied exercise or learner record",
+      "training_eligible": true,
+      "redistribution": "PENDING_LEGAL_REVIEW_FOR_DATASET_AND_MODEL; preserve attribution and share-alike obligations"
+    },
+    {
+      "id": "wikimedia-vi-page-23842",
+      "publisher": "Wikimedia Foundation / Vietnamese Wikipedia",
+      "title": "PH",
+      "url": "https://vi.wikipedia.org/wiki/PH",
+      "retrieved_at_utc": "2026-09-05T15:05:00+00:00",
+      "license": "CC BY-SA 4.0 (page text; verify page history before reuse)",
+      "license_url": "https://meta.wikimedia.org/wiki/Terms_of_use/Creative_Commons_4.0/FAQ/en",
+      "ai_reuse_guidance_url": "https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/",
+      "revision": {
+        "pageid": 23842,
+        "revid": 75319459,
+        "timestamp": "2026-07-17T03:44:14Z",
+        "api_sha1": "949871d6697249035ee4da419f48becc64fb8664"
+      },
+      "revision_content_sha256": "4203e1048497b69c98af0c22c3f7c1cdaa2a2ab13e884009aa78fdb34f55a0c6",
+      "raw_bundle": {
+        "path": ".local/source-cache/20260905/wikimedia-vi-pages-extended.json",
+        "sha256": "bba8af6d047fc8f8d1dd5d703fd21cdf8deabfd4575cac7dc5d90b3920ceb2bc"
+      },
+      "coverage": "topic evidence only; no copied exercise or learner record",
+      "training_eligible": true,
+      "redistribution": "PENDING_LEGAL_REVIEW_FOR_DATASET_AND_MODEL; preserve attribution and share-alike obligations"
+    },
+    {
+      "id": "wikimedia-vi-page-99561",
+      "publisher": "Wikimedia Foundation / Vietnamese Wikipedia",
+      "title": "Phân bón",
+      "url": "https://vi.wikipedia.org/wiki/Ph%C3%A2n_b%C3%B3n",
+      "retrieved_at_utc": "2026-09-05T15:05:00+00:00",
+      "license": "CC BY-SA 4.0 (page text; verify page history before reuse)",
+      "license_url": "https://meta.wikimedia.org/wiki/Terms_of_use/Creative_Commons_4.0/FAQ/en",
+      "ai_reuse_guidance_url": "https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/",
+      "revision": {
+        "pageid": 99561,
+        "revid": 75428046,
+        "timestamp": "2026-08-12T13:23:17Z",
+        "api_sha1": "850ed1357762131a59464c21b6876de555d7b3b8"
+      },
+      "revision_content_sha256": "306f187c8bc9827fe3059c6de6ea67dd548853f680b55339397e49ebb23b150b",
+      "raw_bundle": {
+        "path": ".local/source-cache/20260905/wikimedia-vi-pages-extended.json",
+        "sha256": "bba8af6d047fc8f8d1dd5d703fd21cdf8deabfd4575cac7dc5d90b3920ceb2bc"
+      },
+      "coverage": "topic evidence only; no copied exercise or learner record",
+      "training_eligible": true,
+      "redistribution": "PENDING_LEGAL_REVIEW_FOR_DATASET_AND_MODEL; preserve attribution and share-alike obligations"
+    },
+    {
+      "id": "wikimedia-vi-page-567157",
+      "publisher": "Wikimedia Foundation / Vietnamese Wikipedia",
+      "title": "Phương trình hóa học",
+      "url": "https://vi.wikipedia.org/wiki/Ph%C6%B0%C6%A1ng_tr%C3%ACnh_h%C3%B3a_h%E1%BB%8Dc",
+      "retrieved_at_utc": "2026-09-05T15:05:00+00:00",
+      "license": "CC BY-SA 4.0 (page text; verify page history before reuse)",
+      "license_url": "https://meta.wikimedia.org/wiki/Terms_of_use/Creative_Commons_4.0/FAQ/en",
+      "ai_reuse_guidance_url": "https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/",
+      "revision": {
+        "pageid": 567157,
+        "revid": 73401880,
+        "timestamp": "2025-04-04T10:46:46Z",
+        "api_sha1": "11c2e99e5d9e4bc59844c09423e57892091988e1"
+      },
+      "revision_content_sha256": "8c9eb52d57d6f1784edf0adafb83a2d9ea5f66a9ea38460d54e0345388e0e8e7",
+      "raw_bundle": {
+        "path": ".local/source-cache/20260905/wikimedia-vi-pages-extended.json",
+        "sha256": "bba8af6d047fc8f8d1dd5d703fd21cdf8deabfd4575cac7dc5d90b3920ceb2bc"
+      },
+      "coverage": "topic evidence only; no copied exercise or learner record",
+      "training_eligible": true,
+      "redistribution": "PENDING_LEGAL_REVIEW_FOR_DATASET_AND_MODEL; preserve attribution and share-alike obligations"
+    },
+    {
+      "id": "wikimedia-vi-page-77061",
+      "publisher": "Wikimedia Foundation / Vietnamese Wikipedia",
+      "title": "Phản ứng hóa học",
+      "url": "https://vi.wikipedia.org/wiki/Ph%E1%BA%A3n_%E1%BB%A9ng_h%C3%B3a_h%E1%BB%8Dc",
+      "retrieved_at_utc": "2026-09-05T15:05:00+00:00",
+      "license": "CC BY-SA 4.0 (page text; verify page history before reuse)",
+      "license_url": "https://meta.wikimedia.org/wiki/Terms_of_use/Creative_Commons_4.0/FAQ/en",
+      "ai_reuse_guidance_url": "https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/",
+      "revision": {
+        "pageid": 77061,
+        "revid": 75263660,
+        "timestamp": "2026-07-03T08:40:27Z",
+        "api_sha1": "e4f11c2cd1c99fef012dc8456ad3622b5ae5e597"
+      },
+      "revision_content_sha256": "86baf983a4053ff601356ad870b4c73c32047005b36d776d9d90014ffb5d7704",
+      "raw_bundle": {
+        "path": ".local/source-cache/20260905/wikimedia-vi-pages-extended.json",
+        "sha256": "bba8af6d047fc8f8d1dd5d703fd21cdf8deabfd4575cac7dc5d90b3920ceb2bc"
+      },
+      "coverage": "topic evidence only; no copied exercise or learner record",
+      "training_eligible": true,
+      "redistribution": "PENDING_LEGAL_REVIEW_FOR_DATASET_AND_MODEL; preserve attribution and share-alike obligations"
+    },
+    {
+      "id": "wikimedia-vi-page-5941",
+      "publisher": "Wikimedia Foundation / Vietnamese Wikipedia",
+      "title": "Quần thể (sinh học)",
+      "url": "https://vi.wikipedia.org/wiki/Qu%E1%BA%A7n_th%E1%BB%83_(sinh_h%E1%BB%8Dc)",
+      "retrieved_at_utc": "2026-09-05T15:05:00+00:00",
+      "license": "CC BY-SA 4.0 (page text; verify page history before reuse)",
+      "license_url": "https://meta.wikimedia.org/wiki/Terms_of_use/Creative_Commons_4.0/FAQ/en",
+      "ai_reuse_guidance_url": "https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/",
+      "revision": {
+        "pageid": 5941,
+        "revid": 74369656,
+        "timestamp": "2025-11-11T09:02:17Z",
+        "api_sha1": "bc26de5600c845d9e130bbda6b5401a0bf69672b"
+      },
+      "revision_content_sha256": "a8c12a876c9e9eb37a2fdd1371e82846d41d86e12f1269f2a6a21be821ceec7b",
+      "raw_bundle": {
+        "path": ".local/source-cache/20260905/wikimedia-vi-pages-extended.json",
+        "sha256": "bba8af6d047fc8f8d1dd5d703fd21cdf8deabfd4575cac7dc5d90b3920ceb2bc"
+      },
+      "coverage": "topic evidence only; no copied exercise or learner record",
+      "training_eligible": true,
+      "redistribution": "PENDING_LEGAL_REVIEW_FOR_DATASET_AND_MODEL; preserve attribution and share-alike obligations"
+    },
+    {
+      "id": "wikimedia-vi-page-15036905",
+      "publisher": "Wikimedia Foundation / Vietnamese Wikipedia",
+      "title": "Quần xã sinh học",
+      "url": "https://vi.wikipedia.org/wiki/Qu%E1%BA%A7n_x%C3%A3_sinh_h%E1%BB%8Dc",
+      "retrieved_at_utc": "2026-09-05T15:05:00+00:00",
+      "license": "CC BY-SA 4.0 (page text; verify page history before reuse)",
+      "license_url": "https://meta.wikimedia.org/wiki/Terms_of_use/Creative_Commons_4.0/FAQ/en",
+      "ai_reuse_guidance_url": "https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/",
+      "revision": {
+        "pageid": 15036905,
+        "revid": 74732273,
+        "timestamp": "2026-02-04T03:38:28Z",
+        "api_sha1": "5210690d8dde76cb952aea2caf453c4acc863f2d"
+      },
+      "revision_content_sha256": "1bb9f3cf4edb35f2e1dca6f8825808fd3e67153b9d2c4159e5d6d222fcb0de90",
+      "raw_bundle": {
+        "path": ".local/source-cache/20260905/wikimedia-vi-pages-extended.json",
+        "sha256": "bba8af6d047fc8f8d1dd5d703fd21cdf8deabfd4575cac7dc5d90b3920ceb2bc"
+      },
+      "coverage": "topic evidence only; no copied exercise or learner record",
+      "training_eligible": true,
+      "redistribution": "PENDING_LEGAL_REVIEW_FOR_DATASET_AND_MODEL; preserve attribution and share-alike obligations"
+    },
+    {
+      "id": "wikimedia-vi-page-2011",
+      "publisher": "Wikimedia Foundation / Vietnamese Wikipedia",
+      "title": "Sinh học",
+      "url": "https://vi.wikipedia.org/wiki/Sinh_h%E1%BB%8Dc",
+      "retrieved_at_utc": "2026-09-05T15:05:00+00:00",
+      "license": "CC BY-SA 4.0 (page text; verify page history before reuse)",
+      "license_url": "https://meta.wikimedia.org/wiki/Terms_of_use/Creative_Commons_4.0/FAQ/en",
+      "ai_reuse_guidance_url": "https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/",
+      "revision": {
+        "pageid": 2011,
+        "revid": 75472987,
+        "timestamp": "2026-08-23T09:27:20Z",
+        "api_sha1": "0c6dd241b1fa4e4750722bc175c840553685f274"
+      },
+      "revision_content_sha256": "0cf1340d1592de4554bd149aab90b0dc8fe54e7f0fa21c9b4724b50d4209dfc1",
+      "raw_bundle": {
+        "path": ".local/source-cache/20260905/wikimedia-vi-pages-extended.json",
+        "sha256": "bba8af6d047fc8f8d1dd5d703fd21cdf8deabfd4575cac7dc5d90b3920ceb2bc"
+      },
+      "coverage": "topic evidence only; no copied exercise or learner record",
+      "training_eligible": true,
+      "redistribution": "PENDING_LEGAL_REVIEW_FOR_DATASET_AND_MODEL; preserve attribution and share-alike obligations"
+    },
+    {
+      "id": "wikimedia-vi-page-5710",
+      "publisher": "Wikimedia Foundation / Vietnamese Wikipedia",
+      "title": "Sinh vật",
+      "url": "https://vi.wikipedia.org/wiki/Sinh_v%E1%BA%ADt",
+      "retrieved_at_utc": "2026-09-05T15:05:00+00:00",
+      "license": "CC BY-SA 4.0 (page text; verify page history before reuse)",
+      "license_url": "https://meta.wikimedia.org/wiki/Terms_of_use/Creative_Commons_4.0/FAQ/en",
+      "ai_reuse_guidance_url": "https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/",
+      "revision": {
+        "pageid": 5710,
+        "revid": 75414799,
+        "timestamp": "2026-08-09T12:34:27Z",
+        "api_sha1": "a7ce37534cedeb1ec898472718af1fdbc8147072"
+      },
+      "revision_content_sha256": "eb3a7f036c2d63598a6dd3da4a1683ba90a9c4d0088c81db5c9075dc53eaaf5b",
+      "raw_bundle": {
+        "path": ".local/source-cache/20260905/wikimedia-vi-pages-extended.json",
+        "sha256": "bba8af6d047fc8f8d1dd5d703fd21cdf8deabfd4575cac7dc5d90b3920ceb2bc"
+      },
+      "coverage": "topic evidence only; no copied exercise or learner record",
+      "training_eligible": true,
+      "redistribution": "PENDING_LEGAL_REVIEW_FOR_DATASET_AND_MODEL; preserve attribution and share-alike obligations"
+    },
+    {
+      "id": "wikimedia-vi-page-124623",
+      "publisher": "Wikimedia Foundation / Vietnamese Wikipedia",
+      "title": "Trao đổi nhiệt",
+      "url": "https://vi.wikipedia.org/wiki/Trao_%C4%91%E1%BB%95i_nhi%E1%BB%87t",
+      "retrieved_at_utc": "2026-09-05T15:05:00+00:00",
+      "license": "CC BY-SA 4.0 (page text; verify page history before reuse)",
+      "license_url": "https://meta.wikimedia.org/wiki/Terms_of_use/Creative_Commons_4.0/FAQ/en",
+      "ai_reuse_guidance_url": "https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/",
+      "revision": {
+        "pageid": 124623,
+        "revid": 74915763,
+        "timestamp": "2026-04-02T07:51:28Z",
+        "api_sha1": "a2e28c949999e599ff054f8b535116f785773c2f"
+      },
+      "revision_content_sha256": "f1da549902af3f864d5bf9fa31568e605ba8b430a675422a7b9b00417836db4c",
+      "raw_bundle": {
+        "path": ".local/source-cache/20260905/wikimedia-vi-pages-extended.json",
+        "sha256": "bba8af6d047fc8f8d1dd5d703fd21cdf8deabfd4575cac7dc5d90b3920ceb2bc"
+      },
+      "coverage": "topic evidence only; no copied exercise or learner record",
+      "training_eligible": true,
+      "redistribution": "PENDING_LEGAL_REVIEW_FOR_DATASET_AND_MODEL; preserve attribution and share-alike obligations"
+    },
+    {
+      "id": "wikimedia-vi-page-2019",
+      "publisher": "Wikimedia Foundation / Vietnamese Wikipedia",
+      "title": "Tế bào",
+      "url": "https://vi.wikipedia.org/wiki/T%E1%BA%BF_b%C3%A0o",
+      "retrieved_at_utc": "2026-09-05T15:05:00+00:00",
+      "license": "CC BY-SA 4.0 (page text; verify page history before reuse)",
+      "license_url": "https://meta.wikimedia.org/wiki/Terms_of_use/Creative_Commons_4.0/FAQ/en",
+      "ai_reuse_guidance_url": "https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/",
+      "revision": {
+        "pageid": 2019,
+        "revid": 75424839,
+        "timestamp": "2026-08-12T02:48:58Z",
+        "api_sha1": "69661e54baf7ac01be0fc934914feb0185981989"
+      },
+      "revision_content_sha256": "7968b637fe3f18df0084b946b2b3d40d0c519dd67fa76fe99aed7c10b054d6d2",
+      "raw_bundle": {
+        "path": ".local/source-cache/20260905/wikimedia-vi-pages-extended.json",
+        "sha256": "bba8af6d047fc8f8d1dd5d703fd21cdf8deabfd4575cac7dc5d90b3920ceb2bc"
+      },
+      "coverage": "topic evidence only; no copied exercise or learner record",
+      "training_eligible": true,
+      "redistribution": "PENDING_LEGAL_REVIEW_FOR_DATASET_AND_MODEL; preserve attribution and share-alike obligations"
+    },
+    {
+      "id": "wikimedia-vi-page-1419",
+      "publisher": "Wikimedia Foundation / Vietnamese Wikipedia",
+      "title": "Vật lý học",
+      "url": "https://vi.wikipedia.org/wiki/V%E1%BA%ADt_l%C3%BD_h%E1%BB%8Dc",
+      "retrieved_at_utc": "2026-09-05T15:05:00+00:00",
+      "license": "CC BY-SA 4.0 (page text; verify page history before reuse)",
+      "license_url": "https://meta.wikimedia.org/wiki/Terms_of_use/Creative_Commons_4.0/FAQ/en",
+      "ai_reuse_guidance_url": "https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/",
+      "revision": {
+        "pageid": 1419,
+        "revid": 75439698,
+        "timestamp": "2026-08-15T11:14:05Z",
+        "api_sha1": "5a9992b9ff7c8427e9a14088a48e9e50b152a583"
+      },
+      "revision_content_sha256": "90b52e9fd571d528d9ea2db0adbc81b2e6a8201f717652bfe44e46fbb55f623d",
+      "raw_bundle": {
+        "path": ".local/source-cache/20260905/wikimedia-vi-pages-extended.json",
+        "sha256": "bba8af6d047fc8f8d1dd5d703fd21cdf8deabfd4575cac7dc5d90b3920ceb2bc"
+      },
+      "coverage": "topic evidence only; no copied exercise or learner record",
+      "training_eligible": true,
+      "redistribution": "PENDING_LEGAL_REVIEW_FOR_DATASET_AND_MODEL; preserve attribution and share-alike obligations"
+    },
+    {
+      "id": "wikimedia-vi-page-25583",
+      "publisher": "Wikimedia Foundation / Vietnamese Wikipedia",
+      "title": "Áp suất",
+      "url": "https://vi.wikipedia.org/wiki/%C3%81p_su%E1%BA%A5t",
+      "retrieved_at_utc": "2026-09-05T15:05:00+00:00",
+      "license": "CC BY-SA 4.0 (page text; verify page history before reuse)",
+      "license_url": "https://meta.wikimedia.org/wiki/Terms_of_use/Creative_Commons_4.0/FAQ/en",
+      "ai_reuse_guidance_url": "https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/",
+      "revision": {
+        "pageid": 25583,
+        "revid": 72165708,
+        "timestamp": "2025-02-14T00:57:52Z",
+        "api_sha1": "77fb7db1e1b8b42e60a2610f780917e0b2a18727"
+      },
+      "revision_content_sha256": "40417944efb6c9e2b2bd9dc47b8ce4738654464f140b3029f7082b0962b8a1d4",
+      "raw_bundle": {
+        "path": ".local/source-cache/20260905/wikimedia-vi-pages-extended.json",
+        "sha256": "bba8af6d047fc8f8d1dd5d703fd21cdf8deabfd4575cac7dc5d90b3920ceb2bc"
+      },
+      "coverage": "topic evidence only; no copied exercise or learner record",
+      "training_eligible": true,
+      "redistribution": "PENDING_LEGAL_REVIEW_FOR_DATASET_AND_MODEL; preserve attribution and share-alike obligations"
+    },
+    {
+      "id": "wikimedia-vi-page-58152",
+      "publisher": "Wikimedia Foundation / Vietnamese Wikipedia",
+      "title": "Áp suất chất lỏng",
+      "url": "https://vi.wikipedia.org/wiki/%C3%81p_su%E1%BA%A5t_ch%E1%BA%A5t_l%E1%BB%8Fng",
+      "retrieved_at_utc": "2026-09-05T15:05:00+00:00",
+      "license": "CC BY-SA 4.0 (page text; verify page history before reuse)",
+      "license_url": "https://meta.wikimedia.org/wiki/Terms_of_use/Creative_Commons_4.0/FAQ/en",
+      "ai_reuse_guidance_url": "https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/",
+      "revision": {
+        "pageid": 58152,
+        "revid": 72008356,
+        "timestamp": "2024-12-11T16:01:36Z",
+        "api_sha1": "b298e0ecf1ceaee39d22355149577f33c3ae328f"
+      },
+      "revision_content_sha256": "abbb99b56a28afa454fccd61ea8f44865d1e4230bf1768989bea4f77bba72fe1",
+      "raw_bundle": {
+        "path": ".local/source-cache/20260905/wikimedia-vi-pages-extended.json",
+        "sha256": "bba8af6d047fc8f8d1dd5d703fd21cdf8deabfd4575cac7dc5d90b3920ceb2bc"
+      },
+      "coverage": "topic evidence only; no copied exercise or learner record",
+      "training_eligible": true,
+      "redistribution": "PENDING_LEGAL_REVIEW_FOR_DATASET_AND_MODEL; preserve attribution and share-alike obligations"
+    },
+    {
+      "id": "wikimedia-vi-page-286043",
+      "publisher": "Wikimedia Foundation / Vietnamese Wikipedia",
+      "title": "Đa dạng sinh học",
+      "url": "https://vi.wikipedia.org/wiki/%C4%90a_d%E1%BA%A1ng_sinh_h%E1%BB%8Dc",
+      "retrieved_at_utc": "2026-09-05T15:05:00+00:00",
+      "license": "CC BY-SA 4.0 (page text; verify page history before reuse)",
+      "license_url": "https://meta.wikimedia.org/wiki/Terms_of_use/Creative_Commons_4.0/FAQ/en",
+      "ai_reuse_guidance_url": "https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/",
+      "revision": {
+        "pageid": 286043,
+        "revid": 75352880,
+        "timestamp": "2026-07-24T12:40:44Z",
+        "api_sha1": "934d6d06fb85d8f6ca9794556b00158c30b9f901"
+      },
+      "revision_content_sha256": "1f06bfea932e4655e405b612ce148dfab803991b1899e34607297643b9d98a75",
+      "raw_bundle": {
+        "path": ".local/source-cache/20260905/wikimedia-vi-pages-extended.json",
+        "sha256": "bba8af6d047fc8f8d1dd5d703fd21cdf8deabfd4575cac7dc5d90b3920ceb2bc"
+      },
+      "coverage": "topic evidence only; no copied exercise or learner record",
+      "training_eligible": true,
+      "redistribution": "PENDING_LEGAL_REVIEW_FOR_DATASET_AND_MODEL; preserve attribution and share-alike obligations"
+    },
+    {
+      "id": "wikimedia-vi-page-78327",
+      "publisher": "Wikimedia Foundation / Vietnamese Wikipedia",
+      "title": "Điện",
+      "url": "https://vi.wikipedia.org/wiki/%C4%90i%E1%BB%87n",
+      "retrieved_at_utc": "2026-09-05T15:05:00+00:00",
+      "license": "CC BY-SA 4.0 (page text; verify page history before reuse)",
+      "license_url": "https://meta.wikimedia.org/wiki/Terms_of_use/Creative_Commons_4.0/FAQ/en",
+      "ai_reuse_guidance_url": "https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/",
+      "revision": {
+        "pageid": 78327,
+        "revid": 75195983,
+        "timestamp": "2026-06-17T05:16:32Z",
+        "api_sha1": "d8d7ac182d24e782e69aff3fa9359692f65938e7"
+      },
+      "revision_content_sha256": "7ea948112e47f15fa7728f0a78e9e305909891f126cf92c96eba8f424f25735d",
+      "raw_bundle": {
+        "path": ".local/source-cache/20260905/wikimedia-vi-pages-extended.json",
+        "sha256": "bba8af6d047fc8f8d1dd5d703fd21cdf8deabfd4575cac7dc5d90b3920ceb2bc"
+      },
+      "coverage": "topic evidence only; no copied exercise or learner record",
+      "training_eligible": true,
+      "redistribution": "PENDING_LEGAL_REVIEW_FOR_DATASET_AND_MODEL; preserve attribution and share-alike obligations"
+    },
+    {
+      "id": "wikimedia-vi-page-79478",
+      "publisher": "Wikimedia Foundation / Vietnamese Wikipedia",
+      "title": "Định luật bảo toàn khối lượng",
+      "url": "https://vi.wikipedia.org/wiki/%C4%90%E1%BB%8Bnh_lu%E1%BA%ADt_b%E1%BA%A3o_to%C3%A0n_kh%E1%BB%91i_l%C6%B0%E1%BB%A3ng",
+      "retrieved_at_utc": "2026-09-05T15:05:00+00:00",
+      "license": "CC BY-SA 4.0 (page text; verify page history before reuse)",
+      "license_url": "https://meta.wikimedia.org/wiki/Terms_of_use/Creative_Commons_4.0/FAQ/en",
+      "ai_reuse_guidance_url": "https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/",
+      "revision": {
+        "pageid": 79478,
+        "revid": 74669796,
+        "timestamp": "2026-01-12T13:21:06Z",
+        "api_sha1": "ed8211ff4b27cfc4160470d9cc236e75b41504b8"
+      },
+      "revision_content_sha256": "de4ceca99326e235c3fcc32ee62413f03a7e54f0241e6633214afa70619317be",
+      "raw_bundle": {
+        "path": ".local/source-cache/20260905/wikimedia-vi-pages-extended.json",
+        "sha256": "bba8af6d047fc8f8d1dd5d703fd21cdf8deabfd4575cac7dc5d90b3920ceb2bc"
+      },
+      "coverage": "topic evidence only; no copied exercise or learner record",
+      "training_eligible": true,
+      "redistribution": "PENDING_LEGAL_REVIEW_FOR_DATASET_AND_MODEL; preserve attribution and share-alike obligations"
+    }
+  ],
+  "excluded_sources": [
+    {
+      "id": "openstax-current-textbooks",
+      "publisher": "OpenStax",
+      "url": "https://help.openstax.org/s/article/Licensing-information-of-OpenStax-textbooks",
+      "license": "CC BY-NC-SA 4.0 for current textbook editions",
+      "training_eligible": false,
+      "reason": "Non-commercial terms and current OpenStax guidance restrict ingestion into generative AI offerings without permission; excluded from training until written permission and legal interpretation."
+    },
+    {
+      "id": "phet-simulations",
+      "publisher": "University of Colorado Boulder",
+      "url": "https://phet.colorado.edu/hr/licensing",
+      "license": "CC BY-NC 4.0 for regular HTML simulation files",
+      "training_eligible": false,
+      "reason": "Non-commercial terms; reference-only unless commercial/reuse permission is separately established."
+    },
+    {
+      "id": "user-provided-pdfs",
+      "publisher": "User-provided files",
+      "url": null,
+      "license": "UNCONFIRMED",
+      "training_eligible": false,
+      "reason": "Public availability does not establish reuse permission; retained in ml/source_intake.json as local reference-only."
+    },
+    {
+      "title": "Nồng độ phần trăm",
+      "reason": "missing_or_empty_revision_payload"
+    }
+  ],
+  "model_candidates": [
+    {
+      "id": "sentence-transformers-paraphrase-multilingual-minilm-l12-v2",
+      "url": "https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "license": "Apache-2.0",
+      "role": "unadapted/reproducibility baseline",
+      "local_checkpoint_sha256": "107e710d9671953f77cee22b07015538af96b264040a26ea16a3b135fb79b4b2"
+    },
+    {
+      "id": "vinai-phobert-base",
+      "url": "https://huggingface.co/vinai/phobert-base",
+      "license": "MIT (model card)",
+      "role": "Vietnamese-specific encoder candidate",
+      "local_checkpoint_sha256": null,
+      "training_status": "candidate_not_downloaded"
+    },
+    {
+      "id": "sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
+      "url": "https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+      "license": "Apache-2.0",
+      "role": "larger multilingual encoder candidate",
+      "local_checkpoint_sha256": null,
+      "training_status": "candidate_not_downloaded"
+    },
+    {
+      "id": "qwen2.5-1.5b-instruct",
+      "url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct",
+      "license": "Apache-2.0 (model card/repository)",
+      "role": "grounded instruction-model candidate",
+      "local_checkpoint_sha256": null,
+      "training_status": "candidate_not_downloaded; prompt/evaluation cost and generation rights review pending"
+    }
+  ],
+  "concepts": [
+    {
+      "id": "chemical_reaction",
+      "domain": "chemistry",
+      "chapter": "Phản ứng hóa học",
+      "title": "Phản ứng hóa học",
+      "description": "Nhận biết chất tham gia, sản phẩm và dấu hiệu của phản ứng hóa học.",
+      "anchor": "nhận biết chất tham gia và sản phẩm, mô tả sự biến đổi tạo chất mới",
+      "misconception": "coi mọi sự thay đổi trạng thái là tạo ra chất mới",
+      "method": "nêu chất ban đầu, sản phẩm và dấu hiệu quan sát được",
+      "source_page_assignments": {
+        "train": [
+          "wikimedia-vi-page-981",
+          "wikimedia-vi-page-2279",
+          "wikimedia-vi-page-183800",
+          "wikimedia-vi-page-5632",
+          "wikimedia-vi-page-5630"
+        ],
+        "dev": [
+          "wikimedia-vi-page-424134",
+          "wikimedia-vi-page-12955",
+          "wikimedia-vi-page-99561",
+          "wikimedia-vi-page-75420"
+        ],
+        "test": [
+          "wikimedia-vi-page-77061",
+          "wikimedia-vi-page-79478",
+          "wikimedia-vi-page-567157",
+          "wikimedia-vi-page-100185",
+          "wikimedia-vi-page-23842"
+        ]
+      },
+      "alignment": "DRAFT_PENDING_VIETNAMESE_KHTN8_SUBJECT_REVIEW"
+    },
+    {
+      "id": "conservation_mass",
+      "domain": "chemistry",
+      "chapter": "Phản ứng hóa học",
+      "title": "Định luật bảo toàn khối lượng",
+      "description": "Vận dụng tổng khối lượng chất tham gia bằng tổng khối lượng sản phẩm trong phản ứng kín.",
+      "anchor": "tổng khối lượng trước phản ứng bằng tổng khối lượng sau phản ứng trong hệ kín",
+      "misconception": "lấy khối lượng một chất thay cho tổng khối lượng",
+      "method": "lập phương trình tổng khối lượng rồi thay các dữ kiện đã biết",
+      "source_page_assignments": {
+        "train": [
+          "wikimedia-vi-page-981",
+          "wikimedia-vi-page-2279",
+          "wikimedia-vi-page-183800",
+          "wikimedia-vi-page-5632",
+          "wikimedia-vi-page-5630"
+        ],
+        "dev": [
+          "wikimedia-vi-page-424134",
+          "wikimedia-vi-page-12955",
+          "wikimedia-vi-page-99561",
+          "wikimedia-vi-page-75420"
+        ],
+        "test": [
+          "wikimedia-vi-page-77061",
+          "wikimedia-vi-page-79478",
+          "wikimedia-vi-page-567157",
+          "wikimedia-vi-page-100185",
+          "wikimedia-vi-page-23842"
+        ]
+      },
+      "alignment": "DRAFT_PENDING_VIETNAMESE_KHTN8_SUBJECT_REVIEW"
+    },
+    {
+      "id": "chemical_equation",
+      "domain": "chemistry",
+      "chapter": "Phản ứng hóa học",
+      "title": "Phương trình hóa học",
+      "description": "Đọc công thức, chỉ số và hệ số trong phương trình hóa học.",
+      "anchor": "hệ số đứng trước công thức biểu thị tỉ lệ số hạt hoặc số mol",
+      "misconception": "đổi chỉ số trong công thức để cân bằng phương trình",
+      "method": "giữ chỉ số công thức và điều chỉnh hệ số trước các chất",
+      "source_page_assignments": {
+        "train": [
+          "wikimedia-vi-page-981",
+          "wikimedia-vi-page-2279",
+          "wikimedia-vi-page-183800",
+          "wikimedia-vi-page-5632",
+          "wikimedia-vi-page-5630"
+        ],
+        "dev": [
+          "wikimedia-vi-page-424134",
+          "wikimedia-vi-page-12955",
+          "wikimedia-vi-page-99561",
+          "wikimedia-vi-page-75420"
+        ],
+        "test": [
+          "wikimedia-vi-page-77061",
+          "wikimedia-vi-page-79478",
+          "wikimedia-vi-page-567157",
+          "wikimedia-vi-page-100185",
+          "wikimedia-vi-page-23842"
+        ]
+      },
+      "alignment": "DRAFT_PENDING_VIETNAMESE_KHTN8_SUBJECT_REVIEW"
+    },
+    {
+      "id": "mol",
+      "domain": "chemistry",
+      "chapter": "Một số hợp chất thông dụng",
+      "title": "Mol và lượng chất",
+      "description": "Liên hệ số mol với số hạt và dữ kiện của chất.",
+      "anchor": "mol là lượng chất chứa số hạt xác định và được dùng để đếm lượng chất",
+      "misconception": "coi mol là đơn vị khối lượng hoặc thể tích",
+      "method": "xác định đại lượng đã biết, chọn quan hệ mol phù hợp và ghi đơn vị",
+      "source_page_assignments": {
+        "train": [
+          "wikimedia-vi-page-981",
+          "wikimedia-vi-page-2279",
+          "wikimedia-vi-page-183800",
+          "wikimedia-vi-page-5632",
+          "wikimedia-vi-page-5630"
+        ],
+        "dev": [
+          "wikimedia-vi-page-424134",
+          "wikimedia-vi-page-12955",
+          "wikimedia-vi-page-99561",
+          "wikimedia-vi-page-75420"
+        ],
+        "test": [
+          "wikimedia-vi-page-77061",
+          "wikimedia-vi-page-79478",
+          "wikimedia-vi-page-567157",
+          "wikimedia-vi-page-100185",
+          "wikimedia-vi-page-23842"
+        ]
+      },
+      "alignment": "DRAFT_PENDING_VIETNAMESE_KHTN8_SUBJECT_REVIEW"
+    },
+    {
+      "id": "solution",
+      "domain": "chemistry",
+      "chapter": "Một số hợp chất thông dụng",
+      "title": "Dung dịch",
+      "description": "Phân biệt chất tan, dung môi và dung dịch trong hỗn hợp đồng nhất.",
+      "anchor": "dung dịch gồm chất tan phân bố đồng nhất trong dung môi",
+      "misconception": "gọi mọi hỗn hợp nhìn thấy nhiều pha là dung dịch",
+      "method": "xác định chất tan, dung môi và kiểm tra tính đồng nhất",
+      "source_page_assignments": {
+        "train": [
+          "wikimedia-vi-page-981",
+          "wikimedia-vi-page-2279",
+          "wikimedia-vi-page-183800",
+          "wikimedia-vi-page-5632",
+          "wikimedia-vi-page-5630"
+        ],
+        "dev": [
+          "wikimedia-vi-page-424134",
+          "wikimedia-vi-page-12955",
+          "wikimedia-vi-page-99561",
+          "wikimedia-vi-page-75420"
+        ],
+        "test": [
+          "wikimedia-vi-page-77061",
+          "wikimedia-vi-page-79478",
+          "wikimedia-vi-page-567157",
+          "wikimedia-vi-page-100185",
+          "wikimedia-vi-page-23842"
+        ]
+      },
+      "alignment": "DRAFT_PENDING_VIETNAMESE_KHTN8_SUBJECT_REVIEW"
+    },
+    {
+      "id": "acid",
+      "domain": "chemistry",
+      "chapter": "Một số hợp chất thông dụng",
+      "title": "Axit",
+      "description": "Nhận biết tính chất và cách biểu diễn đơn giản của axit.",
+      "anchor": "axit là nhóm chất có tính chất đặc trưng và có thể phản ứng theo điều kiện phù hợp",
+      "misconception": "đồng nhất mọi chất có vị chua với axit dùng trong thí nghiệm",
+      "method": "dựa vào công thức, chỉ thị hoặc phản ứng được cung cấp, không suy đoán bằng vị giác",
+      "source_page_assignments": {
+        "train": [
+          "wikimedia-vi-page-981",
+          "wikimedia-vi-page-2279",
+          "wikimedia-vi-page-183800",
+          "wikimedia-vi-page-5632",
+          "wikimedia-vi-page-5630"
+        ],
+        "dev": [
+          "wikimedia-vi-page-424134",
+          "wikimedia-vi-page-12955",
+          "wikimedia-vi-page-99561",
+          "wikimedia-vi-page-75420"
+        ],
+        "test": [
+          "wikimedia-vi-page-77061",
+          "wikimedia-vi-page-79478",
+          "wikimedia-vi-page-567157",
+          "wikimedia-vi-page-100185",
+          "wikimedia-vi-page-23842"
+        ]
+      },
+      "alignment": "DRAFT_PENDING_VIETNAMESE_KHTN8_SUBJECT_REVIEW"
+    },
+    {
+      "id": "base",
+      "domain": "chemistry",
+      "chapter": "Một số hợp chất thông dụng",
+      "title": "Bazơ",
+      "description": "Nhận biết bazơ và mô tả phản ứng hoặc chỉ thị phù hợp.",
+      "anchor": "bazơ có tính chất đặc trưng và làm đổi màu một số chất chỉ thị",
+      "misconception": "dùng cảm giác trơn để kết luận an toàn về bazơ",
+      "method": "dùng công thức và phép thử được cho, tuân thủ điều kiện an toàn",
+      "source_page_assignments": {
+        "train": [
+          "wikimedia-vi-page-981",
+          "wikimedia-vi-page-2279",
+          "wikimedia-vi-page-183800",
+          "wikimedia-vi-page-5632",
+          "wikimedia-vi-page-5630"
+        ],
+        "dev": [
+          "wikimedia-vi-page-424134",
+          "wikimedia-vi-page-12955",
+          "wikimedia-vi-page-99561",
+          "wikimedia-vi-page-75420"
+        ],
+        "test": [
+          "wikimedia-vi-page-77061",
+          "wikimedia-vi-page-79478",
+          "wikimedia-vi-page-567157",
+          "wikimedia-vi-page-100185",
+          "wikimedia-vi-page-23842"
+        ]
+      },
+      "alignment": "DRAFT_PENDING_VIETNAMESE_KHTN8_SUBJECT_REVIEW"
+    },
+    {
+      "id": "ph",
+      "domain": "chemistry",
+      "chapter": "Một số hợp chất thông dụng",
+      "title": "Thang pH",
+      "description": "Đọc và so sánh độ axit hoặc bazơ từ giá trị pH.",
+      "anchor": "giá trị pH dùng để mô tả môi trường axit, trung tính hoặc bazơ",
+      "misconception": "kết luận pH lớn hơn luôn có tính axit mạnh hơn",
+      "method": "so sánh giá trị pH với mốc trung tính theo quy ước đã học",
+      "source_page_assignments": {
+        "train": [
+          "wikimedia-vi-page-981",
+          "wikimedia-vi-page-2279",
+          "wikimedia-vi-page-183800",
+          "wikimedia-vi-page-5632",
+          "wikimedia-vi-page-5630"
+        ],
+        "dev": [
+          "wikimedia-vi-page-424134",
+          "wikimedia-vi-page-12955",
+          "wikimedia-vi-page-99561",
+          "wikimedia-vi-page-75420"
+        ],
+        "test": [
+          "wikimedia-vi-page-77061",
+          "wikimedia-vi-page-79478",
+          "wikimedia-vi-page-567157",
+          "wikimedia-vi-page-100185",
+          "wikimedia-vi-page-23842"
+        ]
+      },
+      "alignment": "DRAFT_PENDING_VIETNAMESE_KHTN8_SUBJECT_REVIEW"
+    },
+    {
+      "id": "oxide",
+      "domain": "chemistry",
+      "chapter": "Một số hợp chất thông dụng",
+      "title": "Ôxít",
+      "description": "Nhận dạng hợp chất ôxít và phân loại theo dữ kiện đã cho.",
+      "anchor": "ôxít là hợp chất của oxygen với một nguyên tố khác",
+      "misconception": "gọi mọi hợp chất có oxygen là ôxít",
+      "method": "kiểm tra thành phần gồm oxygen và đúng một nguyên tố khác",
+      "source_page_assignments": {
+        "train": [
+          "wikimedia-vi-page-981",
+          "wikimedia-vi-page-2279",
+          "wikimedia-vi-page-183800",
+          "wikimedia-vi-page-5632",
+          "wikimedia-vi-page-5630"
+        ],
+        "dev": [
+          "wikimedia-vi-page-424134",
+          "wikimedia-vi-page-12955",
+          "wikimedia-vi-page-99561",
+          "wikimedia-vi-page-75420"
+        ],
+        "test": [
+          "wikimedia-vi-page-77061",
+          "wikimedia-vi-page-79478",
+          "wikimedia-vi-page-567157",
+          "wikimedia-vi-page-100185",
+          "wikimedia-vi-page-23842"
+        ]
+      },
+      "alignment": "DRAFT_PENDING_VIETNAMESE_KHTN8_SUBJECT_REVIEW"
+    },
+    {
+      "id": "salt",
+      "domain": "chemistry",
+      "chapter": "Một số hợp chất thông dụng",
+      "title": "Muối",
+      "description": "Nhận biết muối và liên hệ với phản ứng tạo muối.",
+      "anchor": "muối là hợp chất ion có thể được tạo thành trong một số phản ứng axit-bazơ",
+      "misconception": "đồng nhất muối ăn với mọi muối trong hóa học",
+      "method": "đọc công thức và xét phản ứng hoặc ion được cung cấp",
+      "source_page_assignments": {
+        "train": [
+          "wikimedia-vi-page-981",
+          "wikimedia-vi-page-2279",
+          "wikimedia-vi-page-183800",
+          "wikimedia-vi-page-5632",
+          "wikimedia-vi-page-5630"
+        ],
+        "dev": [
+          "wikimedia-vi-page-424134",
+          "wikimedia-vi-page-12955",
+          "wikimedia-vi-page-99561",
+          "wikimedia-vi-page-75420"
+        ],
+        "test": [
+          "wikimedia-vi-page-77061",
+          "wikimedia-vi-page-79478",
+          "wikimedia-vi-page-567157",
+          "wikimedia-vi-page-100185",
+          "wikimedia-vi-page-23842"
+        ]
+      },
+      "alignment": "DRAFT_PENDING_VIETNAMESE_KHTN8_SUBJECT_REVIEW"
+    },
+    {
+      "id": "fertilizer",
+      "domain": "chemistry",
+      "chapter": "Một số hợp chất thông dụng",
+      "title": "Phân bón hóa học",
+      "description": "Nhận biết vai trò cung cấp chất dinh dưỡng của phân bón.",
+      "anchor": "phân bón cung cấp một hoặc nhiều chất dinh dưỡng cần cho cây",
+      "misconception": "càng bón nhiều phân thì cây luôn phát triển tốt hơn",
+      "method": "đọc thành phần, nhu cầu cây và điều kiện sử dụng trước khi kết luận",
+      "source_page_assignments": {
+        "train": [
+          "wikimedia-vi-page-981",
+          "wikimedia-vi-page-2279",
+          "wikimedia-vi-page-183800",
+          "wikimedia-vi-page-5632",
+          "wikimedia-vi-page-5630"
+        ],
+        "dev": [
+          "wikimedia-vi-page-424134",
+          "wikimedia-vi-page-12955",
+          "wikimedia-vi-page-99561",
+          "wikimedia-vi-page-75420"
+        ],
+        "test": [
+          "wikimedia-vi-page-77061",
+          "wikimedia-vi-page-79478",
+          "wikimedia-vi-page-567157",
+          "wikimedia-vi-page-100185",
+          "wikimedia-vi-page-23842"
+        ]
+      },
+      "alignment": "DRAFT_PENDING_VIETNAMESE_KHTN8_SUBJECT_REVIEW"
+    },
+    {
+      "id": "density",
+      "domain": "physics",
+      "chapter": "Khối lượng riêng và áp suất",
+      "title": "Khối lượng riêng",
+      "description": "Tính và giải thích khối lượng riêng từ khối lượng và thể tích.",
+      "anchor": "khối lượng riêng bằng khối lượng chia cho thể tích của cùng một vật",
+      "misconception": "đổi ngược tử số và mẫu số trong công thức",
+      "method": "đổi về đơn vị thống nhất rồi dùng d bằng m chia V và ghi đơn vị",
+      "source_page_assignments": {
+        "train": [
+          "wikimedia-vi-page-1419",
+          "wikimedia-vi-page-16374",
+          "wikimedia-vi-page-78327"
+        ],
+        "dev": [
+          "wikimedia-vi-page-7719",
+          "wikimedia-vi-page-9816",
+          "wikimedia-vi-page-26547"
+        ],
+        "test": [
+          "wikimedia-vi-page-40619",
+          "wikimedia-vi-page-25583",
+          "wikimedia-vi-page-58152",
+          "wikimedia-vi-page-24380",
+          "wikimedia-vi-page-54577",
+          "wikimedia-vi-page-124623",
+          "wikimedia-vi-page-25164",
+          "wikimedia-vi-page-15741"
+        ]
+      },
+      "alignment": "DRAFT_PENDING_VIETNAMESE_KHTN8_SUBJECT_REVIEW"
+    },
+    {
+      "id": "pressure",
+      "domain": "physics",
+      "chapter": "Khối lượng riêng và áp suất",
+      "title": "Áp suất",
+      "description": "Liên hệ áp suất với áp lực và diện tích bị ép.",
+      "anchor": "áp suất bằng áp lực chia cho diện tích bị ép",
+      "misconception": "diện tích tiếp xúc lớn luôn làm áp suất lớn hơn",
+      "method": "xác định áp lực và diện tích cùng đơn vị trước khi so sánh",
+      "source_page_assignments": {
+        "train": [
+          "wikimedia-vi-page-1419",
+          "wikimedia-vi-page-16374",
+          "wikimedia-vi-page-78327"
+        ],
+        "dev": [
+          "wikimedia-vi-page-7719",
+          "wikimedia-vi-page-9816",
+          "wikimedia-vi-page-26547"
+        ],
+        "test": [
+          "wikimedia-vi-page-40619",
+          "wikimedia-vi-page-25583",
+          "wikimedia-vi-page-58152",
+          "wikimedia-vi-page-24380",
+          "wikimedia-vi-page-54577",
+          "wikimedia-vi-page-124623",
+          "wikimedia-vi-page-25164",
+          "wikimedia-vi-page-15741"
+        ]
+      },
+      "alignment": "DRAFT_PENDING_VIETNAMESE_KHTN8_SUBJECT_REVIEW"
+    },
+    {
+      "id": "liquid_pressure",
+      "domain": "physics",
+      "chapter": "Khối lượng riêng và áp suất",
+      "title": "Áp suất chất lỏng",
+      "description": "Mô tả sự phụ thuộc của áp suất chất lỏng vào độ sâu và chất lỏng.",
+      "anchor": "áp suất chất lỏng tăng theo độ sâu trong cùng điều kiện",
+      "misconception": "áp suất ở mọi điểm trong bình đều bằng nhau bất kể độ sâu",
+      "method": "so sánh độ sâu và các yếu tố được giữ cố định",
+      "source_page_assignments": {
+        "train": [
+          "wikimedia-vi-page-1419",
+          "wikimedia-vi-page-16374",
+          "wikimedia-vi-page-78327"
+        ],
+        "dev": [
+          "wikimedia-vi-page-7719",
+          "wikimedia-vi-page-9816",
+          "wikimedia-vi-page-26547"
+        ],
+        "test": [
+          "wikimedia-vi-page-40619",
+          "wikimedia-vi-page-25583",
+          "wikimedia-vi-page-58152",
+          "wikimedia-vi-page-24380",
+          "wikimedia-vi-page-54577",
+          "wikimedia-vi-page-124623",
+          "wikimedia-vi-page-25164",
+          "wikimedia-vi-page-15741"
+        ]
+      },
+      "alignment": "DRAFT_PENDING_VIETNAMESE_KHTN8_SUBJECT_REVIEW"
+    },
+    {
+      "id": "force_moment",
+      "domain": "physics",
+      "chapter": "Tác dụng làm quay của lực",
+      "title": "Mômen lực",
+      "description": "Giải thích tác dụng làm quay của lực qua cánh tay đòn.",
+      "anchor": "tác dụng làm quay phụ thuộc vào lực và cánh tay đòn",
+      "misconception": "chỉ độ lớn lực quyết định tác dụng làm quay",
+      "method": "xác định trục quay, giá của lực và cánh tay đòn",
+      "source_page_assignments": {
+        "train": [
+          "wikimedia-vi-page-1419",
+          "wikimedia-vi-page-16374",
+          "wikimedia-vi-page-78327"
+        ],
+        "dev": [
+          "wikimedia-vi-page-7719",
+          "wikimedia-vi-page-9816",
+          "wikimedia-vi-page-26547"
+        ],
+        "test": [
+          "wikimedia-vi-page-40619",
+          "wikimedia-vi-page-25583",
+          "wikimedia-vi-page-58152",
+          "wikimedia-vi-page-24380",
+          "wikimedia-vi-page-54577",
+          "wikimedia-vi-page-124623",
+          "wikimedia-vi-page-25164",
+          "wikimedia-vi-page-15741"
+        ]
+      },
+      "alignment": "DRAFT_PENDING_VIETNAMESE_KHTN8_SUBJECT_REVIEW"
+    },
+    {
+      "id": "current",
+      "domain": "physics",
+      "chapter": "Điện",
+      "title": "Dòng điện",
+      "description": "Nhận biết dòng điện và chiều quy ước của dòng điện.",
+      "anchor": "dòng điện là sự chuyển dời có hướng của các hạt mang điện",
+      "misconception": "đồng nhất chiều dòng điện quy ước với chiều chuyển động electron trong kim loại",
+      "method": "phân biệt hạt mang điện và chiều quy ước trong mạch",
+      "source_page_assignments": {
+        "train": [
+          "wikimedia-vi-page-1419",
+          "wikimedia-vi-page-16374",
+          "wikimedia-vi-page-78327"
+        ],
+        "dev": [
+          "wikimedia-vi-page-7719",
+          "wikimedia-vi-page-9816",
+          "wikimedia-vi-page-26547"
+        ],
+        "test": [
+          "wikimedia-vi-page-40619",
+          "wikimedia-vi-page-25583",
+          "wikimedia-vi-page-58152",
+          "wikimedia-vi-page-24380",
+          "wikimedia-vi-page-54577",
+          "wikimedia-vi-page-124623",
+          "wikimedia-vi-page-25164",
+          "wikimedia-vi-page-15741"
+        ]
+      },
+      "alignment": "DRAFT_PENDING_VIETNAMESE_KHTN8_SUBJECT_REVIEW"
+    },
+    {
+      "id": "circuit",
+      "domain": "physics",
+      "chapter": "Điện",
+      "title": "Mạch điện",
+      "description": "Đọc sơ đồ và điều kiện để mạch điện hoạt động.",
+      "anchor": "mạch điện cần đường dẫn kín và các bộ phận được nối phù hợp",
+      "misconception": "mạch hở vẫn làm thiết bị hoạt động bình thường",
+      "method": "kiểm tra nguồn, dây dẫn, thiết bị và trạng thái kín của mạch",
+      "source_page_assignments": {
+        "train": [
+          "wikimedia-vi-page-1419",
+          "wikimedia-vi-page-16374",
+          "wikimedia-vi-page-78327"
+        ],
+        "dev": [
+          "wikimedia-vi-page-7719",
+          "wikimedia-vi-page-9816",
+          "wikimedia-vi-page-26547"
+        ],
+        "test": [
+          "wikimedia-vi-page-40619",
+          "wikimedia-vi-page-25583",
+          "wikimedia-vi-page-58152",
+          "wikimedia-vi-page-24380",
+          "wikimedia-vi-page-54577",
+          "wikimedia-vi-page-124623",
+          "wikimedia-vi-page-25164",
+          "wikimedia-vi-page-15741"
+        ]
+      },
+      "alignment": "DRAFT_PENDING_VIETNAMESE_KHTN8_SUBJECT_REVIEW"
+    },
+    {
+      "id": "voltage",
+      "domain": "physics",
+      "chapter": "Điện",
+      "title": "Hiệu điện thế",
+      "description": "Đọc hiệu điện thế và cách mắc dụng cụ đo.",
+      "anchor": "hiệu điện thế giữa hai điểm được đo bằng vôn kế mắc song song",
+      "misconception": "mắc vôn kế nối tiếp như ampe kế",
+      "method": "xác định hai điểm cần đo và mắc dụng cụ đúng sơ đồ",
+      "source_page_assignments": {
+        "train": [
+          "wikimedia-vi-page-1419",
+          "wikimedia-vi-page-16374",
+          "wikimedia-vi-page-78327"
+        ],
+        "dev": [
+          "wikimedia-vi-page-7719",
+          "wikimedia-vi-page-9816",
+          "wikimedia-vi-page-26547"
+        ],
+        "test": [
+          "wikimedia-vi-page-40619",
+          "wikimedia-vi-page-25583",
+          "wikimedia-vi-page-58152",
+          "wikimedia-vi-page-24380",
+          "wikimedia-vi-page-54577",
+          "wikimedia-vi-page-124623",
+          "wikimedia-vi-page-25164",
+          "wikimedia-vi-page-15741"
+        ]
+      },
+      "alignment": "DRAFT_PENDING_VIETNAMESE_KHTN8_SUBJECT_REVIEW"
+    },
+    {
+      "id": "heat_energy",
+      "domain": "physics",
+      "chapter": "Nhiệt",
+      "title": "Nhiệt năng",
+      "description": "Liên hệ nhiệt năng với chuyển động của các hạt và sự truyền năng lượng.",
+      "anchor": "nhiệt năng liên quan đến chuyển động của các hạt cấu tạo nên vật",
+      "misconception": "vật nóng luôn có nhiệt năng nhỏ hơn vật lạnh vì kích thước khác nhau",
+      "method": "xét trạng thái vật và điều kiện thay đổi nhiệt năng",
+      "source_page_assignments": {
+        "train": [
+          "wikimedia-vi-page-1419",
+          "wikimedia-vi-page-16374",
+          "wikimedia-vi-page-78327"
+        ],
+        "dev": [
+          "wikimedia-vi-page-7719",
+          "wikimedia-vi-page-9816",
+          "wikimedia-vi-page-26547"
+        ],
+        "test": [
+          "wikimedia-vi-page-40619",
+          "wikimedia-vi-page-25583",
+          "wikimedia-vi-page-58152",
+          "wikimedia-vi-page-24380",
+          "wikimedia-vi-page-54577",
+          "wikimedia-vi-page-124623",
+          "wikimedia-vi-page-25164",
+          "wikimedia-vi-page-15741"
+        ]
+      },
+      "alignment": "DRAFT_PENDING_VIETNAMESE_KHTN8_SUBJECT_REVIEW"
+    },
+    {
+      "id": "heat_exchange",
+      "domain": "physics",
+      "chapter": "Nhiệt",
+      "title": "Trao đổi nhiệt",
+      "description": "Mô tả chiều truyền nhiệt và cân bằng nhiệt.",
+      "anchor": "nhiệt truyền từ vật có nhiệt độ cao hơn sang vật có nhiệt độ thấp hơn cho đến cân bằng",
+      "misconception": "vật lạnh truyền nhiệt cho vật nóng trong mọi trường hợp",
+      "method": "so sánh nhiệt độ ban đầu và xác định hệ trao đổi",
+      "source_page_assignments": {
+        "train": [
+          "wikimedia-vi-page-1419",
+          "wikimedia-vi-page-16374",
+          "wikimedia-vi-page-78327"
+        ],
+        "dev": [
+          "wikimedia-vi-page-7719",
+          "wikimedia-vi-page-9816",
+          "wikimedia-vi-page-26547"
+        ],
+        "test": [
+          "wikimedia-vi-page-40619",
+          "wikimedia-vi-page-25583",
+          "wikimedia-vi-page-58152",
+          "wikimedia-vi-page-24380",
+          "wikimedia-vi-page-54577",
+          "wikimedia-vi-page-124623",
+          "wikimedia-vi-page-25164",
+          "wikimedia-vi-page-15741"
+        ]
+      },
+      "alignment": "DRAFT_PENDING_VIETNAMESE_KHTN8_SUBJECT_REVIEW"
+    },
+    {
+      "id": "body_organization",
+      "domain": "biology",
+      "chapter": "Sinh học cơ thể người",
+      "title": "Tổ chức cơ thể",
+      "description": "Phân biệt tế bào, mô, cơ quan và hệ cơ quan.",
+      "anchor": "các cấp tổ chức liên kết từ tế bào đến mô, cơ quan và hệ cơ quan",
+      "misconception": "một cơ quan chỉ gồm một loại tế bào duy nhất",
+      "method": "xác định cấp tổ chức dựa trên cấu tạo và chức năng",
+      "source_page_assignments": {
+        "train": [
+          "wikimedia-vi-page-2011",
+          "wikimedia-vi-page-2019",
+          "wikimedia-vi-page-13598",
+          "wikimedia-vi-page-5710"
+        ],
+        "dev": [
+          "wikimedia-vi-page-543948",
+          "wikimedia-vi-page-375250",
+          "wikimedia-vi-page-248255",
+          "wikimedia-vi-page-34055",
+          "wikimedia-vi-page-469956"
+        ],
+        "test": [
+          "wikimedia-vi-page-6291",
+          "wikimedia-vi-page-15010203",
+          "wikimedia-vi-page-206643",
+          "wikimedia-vi-page-42440",
+          "wikimedia-vi-page-16162",
+          "wikimedia-vi-page-5941",
+          "wikimedia-vi-page-15036905",
+          "wikimedia-vi-page-286043",
+          "wikimedia-vi-page-13055"
+        ]
+      },
+      "alignment": "DRAFT_PENDING_VIETNAMESE_KHTN8_SUBJECT_REVIEW"
+    },
+    {
+      "id": "locomotor",
+      "domain": "biology",
+      "chapter": "Sinh học cơ thể người",
+      "title": "Hệ vận động",
+      "description": "Mô tả vai trò phối hợp của xương, khớp và cơ.",
+      "anchor": "xương, khớp và cơ phối hợp tạo vận động và nâng đỡ cơ thể",
+      "misconception": "xương tự co để tạo mọi chuyển động",
+      "method": "nêu bộ phận tham gia và mối quan hệ co cơ, khớp, xương",
+      "source_page_assignments": {
+        "train": [
+          "wikimedia-vi-page-2011",
+          "wikimedia-vi-page-2019",
+          "wikimedia-vi-page-13598",
+          "wikimedia-vi-page-5710"
+        ],
+        "dev": [
+          "wikimedia-vi-page-543948",
+          "wikimedia-vi-page-375250",
+          "wikimedia-vi-page-248255",
+          "wikimedia-vi-page-34055",
+          "wikimedia-vi-page-469956"
+        ],
+        "test": [
+          "wikimedia-vi-page-6291",
+          "wikimedia-vi-page-15010203",
+          "wikimedia-vi-page-206643",
+          "wikimedia-vi-page-42440",
+          "wikimedia-vi-page-16162",
+          "wikimedia-vi-page-5941",
+          "wikimedia-vi-page-15036905",
+          "wikimedia-vi-page-286043",
+          "wikimedia-vi-page-13055"
+        ]
+      },
+      "alignment": "DRAFT_PENDING_VIETNAMESE_KHTN8_SUBJECT_REVIEW"
+    },
+    {
+      "id": "digestive",
+      "domain": "biology",
+      "chapter": "Sinh học cơ thể người",
+      "title": "Hệ tiêu hóa",
+      "description": "Theo dõi đường đi của thức ăn và sự biến đổi trong hệ tiêu hóa.",
+      "anchor": "thức ăn được biến đổi và hấp thụ qua các cơ quan của hệ tiêu hóa",
+      "misconception": "mọi chất dinh dưỡng được hấp thụ ngay ở dạ dày",
+      "method": "xác định cơ quan, quá trình biến đổi và vị trí hấp thụ",
+      "source_page_assignments": {
+        "train": [
+          "wikimedia-vi-page-2011",
+          "wikimedia-vi-page-2019",
+          "wikimedia-vi-page-13598",
+          "wikimedia-vi-page-5710"
+        ],
+        "dev": [
+          "wikimedia-vi-page-543948",
+          "wikimedia-vi-page-375250",
+          "wikimedia-vi-page-248255",
+          "wikimedia-vi-page-34055",
+          "wikimedia-vi-page-469956"
+        ],
+        "test": [
+          "wikimedia-vi-page-6291",
+          "wikimedia-vi-page-15010203",
+          "wikimedia-vi-page-206643",
+          "wikimedia-vi-page-42440",
+          "wikimedia-vi-page-16162",
+          "wikimedia-vi-page-5941",
+          "wikimedia-vi-page-15036905",
+          "wikimedia-vi-page-286043",
+          "wikimedia-vi-page-13055"
+        ]
+      },
+      "alignment": "DRAFT_PENDING_VIETNAMESE_KHTN8_SUBJECT_REVIEW"
+    },
+    {
+      "id": "respiratory",
+      "domain": "biology",
+      "chapter": "Sinh học cơ thể người",
+      "title": "Hệ hô hấp",
+      "description": "Mô tả trao đổi khí và vai trò của hệ hô hấp.",
+      "anchor": "hệ hô hấp đưa oxygen vào và thải carbon dioxide ra qua trao đổi khí",
+      "misconception": "trao đổi khí chỉ xảy ra ở khoang mũi",
+      "method": "phân biệt đường dẫn khí với bề mặt trao đổi khí",
+      "source_page_assignments": {
+        "train": [
+          "wikimedia-vi-page-2011",
+          "wikimedia-vi-page-2019",
+          "wikimedia-vi-page-13598",
+          "wikimedia-vi-page-5710"
+        ],
+        "dev": [
+          "wikimedia-vi-page-543948",
+          "wikimedia-vi-page-375250",
+          "wikimedia-vi-page-248255",
+          "wikimedia-vi-page-34055",
+          "wikimedia-vi-page-469956"
+        ],
+        "test": [
+          "wikimedia-vi-page-6291",
+          "wikimedia-vi-page-15010203",
+          "wikimedia-vi-page-206643",
+          "wikimedia-vi-page-42440",
+          "wikimedia-vi-page-16162",
+          "wikimedia-vi-page-5941",
+          "wikimedia-vi-page-15036905",
+          "wikimedia-vi-page-286043",
+          "wikimedia-vi-page-13055"
+        ]
+      },
+      "alignment": "DRAFT_PENDING_VIETNAMESE_KHTN8_SUBJECT_REVIEW"
+    },
+    {
+      "id": "circulatory",
+      "domain": "biology",
+      "chapter": "Sinh học cơ thể người",
+      "title": "Hệ tuần hoàn",
+      "description": "Mô tả vai trò của tim, mạch máu và máu trong vận chuyển.",
+      "anchor": "tim và mạch máu phối hợp vận chuyển máu trong cơ thể",
+      "misconception": "động mạch luôn chứa máu giàu oxygen và tĩnh mạch luôn chứa máu ít oxygen",
+      "method": "phân biệt mạch theo hướng dòng máu so với tim và điều kiện trao đổi khí",
+      "source_page_assignments": {
+        "train": [
+          "wikimedia-vi-page-2011",
+          "wikimedia-vi-page-2019",
+          "wikimedia-vi-page-13598",
+          "wikimedia-vi-page-5710"
+        ],
+        "dev": [
+          "wikimedia-vi-page-543948",
+          "wikimedia-vi-page-375250",
+          "wikimedia-vi-page-248255",
+          "wikimedia-vi-page-34055",
+          "wikimedia-vi-page-469956"
+        ],
+        "test": [
+          "wikimedia-vi-page-6291",
+          "wikimedia-vi-page-15010203",
+          "wikimedia-vi-page-206643",
+          "wikimedia-vi-page-42440",
+          "wikimedia-vi-page-16162",
+          "wikimedia-vi-page-5941",
+          "wikimedia-vi-page-15036905",
+          "wikimedia-vi-page-286043",
+          "wikimedia-vi-page-13055"
+        ]
+      },
+      "alignment": "DRAFT_PENDING_VIETNAMESE_KHTN8_SUBJECT_REVIEW"
+    },
+    {
+      "id": "excretory",
+      "domain": "biology",
+      "chapter": "Sinh học cơ thể người",
+      "title": "Hệ bài tiết",
+      "description": "Nhận biết vai trò bài tiết và cân bằng môi trường trong.",
+      "anchor": "hệ bài tiết loại bỏ một số sản phẩm chuyển hóa và góp phần giữ ổn định môi trường trong",
+      "misconception": "bài tiết chỉ là thải phân ra khỏi cơ thể",
+      "method": "phân biệt bài tiết với tiêu hóa và xác định sản phẩm được loại bỏ",
+      "source_page_assignments": {
+        "train": [
+          "wikimedia-vi-page-2011",
+          "wikimedia-vi-page-2019",
+          "wikimedia-vi-page-13598",
+          "wikimedia-vi-page-5710"
+        ],
+        "dev": [
+          "wikimedia-vi-page-543948",
+          "wikimedia-vi-page-375250",
+          "wikimedia-vi-page-248255",
+          "wikimedia-vi-page-34055",
+          "wikimedia-vi-page-469956"
+        ],
+        "test": [
+          "wikimedia-vi-page-6291",
+          "wikimedia-vi-page-15010203",
+          "wikimedia-vi-page-206643",
+          "wikimedia-vi-page-42440",
+          "wikimedia-vi-page-16162",
+          "wikimedia-vi-page-5941",
+          "wikimedia-vi-page-15036905",
+          "wikimedia-vi-page-286043",
+          "wikimedia-vi-page-13055"
+        ]
+      },
+      "alignment": "DRAFT_PENDING_VIETNAMESE_KHTN8_SUBJECT_REVIEW"
+    },
+    {
+      "id": "nervous",
+      "domain": "biology",
+      "chapter": "Sinh học cơ thể người",
+      "title": "Hệ thần kinh",
+      "description": "Mô tả tiếp nhận kích thích và điều khiển hoạt động của cơ thể.",
+      "anchor": "hệ thần kinh tiếp nhận, xử lí thông tin và điều khiển phản ứng",
+      "misconception": "mọi phản ứng của cơ thể đều do cơ bắp tự phát không qua điều khiển",
+      "method": "xác định kích thích, trung tâm xử lí và cơ quan đáp ứng",
+      "source_page_assignments": {
+        "train": [
+          "wikimedia-vi-page-2011",
+          "wikimedia-vi-page-2019",
+          "wikimedia-vi-page-13598",
+          "wikimedia-vi-page-5710"
+        ],
+        "dev": [
+          "wikimedia-vi-page-543948",
+          "wikimedia-vi-page-375250",
+          "wikimedia-vi-page-248255",
+          "wikimedia-vi-page-34055",
+          "wikimedia-vi-page-469956"
+        ],
+        "test": [
+          "wikimedia-vi-page-6291",
+          "wikimedia-vi-page-15010203",
+          "wikimedia-vi-page-206643",
+          "wikimedia-vi-page-42440",
+          "wikimedia-vi-page-16162",
+          "wikimedia-vi-page-5941",
+          "wikimedia-vi-page-15036905",
+          "wikimedia-vi-page-286043",
+          "wikimedia-vi-page-13055"
+        ]
+      },
+      "alignment": "DRAFT_PENDING_VIETNAMESE_KHTN8_SUBJECT_REVIEW"
+    },
+    {
+      "id": "endocrine",
+      "domain": "biology",
+      "chapter": "Sinh học cơ thể người",
+      "title": "Hệ nội tiết",
+      "description": "Nhận biết vai trò của hormone và tuyến nội tiết.",
+      "anchor": "tuyến nội tiết tiết hormone vào máu để điều hòa nhiều hoạt động",
+      "misconception": "hormone chỉ tác động tại nơi tuyến tiết ra",
+      "method": "phân biệt tuyến nội tiết và ngoại tiết, nêu vai trò hormone",
+      "source_page_assignments": {
+        "train": [
+          "wikimedia-vi-page-2011",
+          "wikimedia-vi-page-2019",
+          "wikimedia-vi-page-13598",
+          "wikimedia-vi-page-5710"
+        ],
+        "dev": [
+          "wikimedia-vi-page-543948",
+          "wikimedia-vi-page-375250",
+          "wikimedia-vi-page-248255",
+          "wikimedia-vi-page-34055",
+          "wikimedia-vi-page-469956"
+        ],
+        "test": [
+          "wikimedia-vi-page-6291",
+          "wikimedia-vi-page-15010203",
+          "wikimedia-vi-page-206643",
+          "wikimedia-vi-page-42440",
+          "wikimedia-vi-page-16162",
+          "wikimedia-vi-page-5941",
+          "wikimedia-vi-page-15036905",
+          "wikimedia-vi-page-286043",
+          "wikimedia-vi-page-13055"
+        ]
+      },
+      "alignment": "DRAFT_PENDING_VIETNAMESE_KHTN8_SUBJECT_REVIEW"
+    },
+    {
+      "id": "ecosystem",
+      "domain": "biology",
+      "chapter": "Sinh vật và môi trường",
+      "title": "Hệ sinh thái",
+      "description": "Phân tích thành phần sinh vật, môi trường và quan hệ trong hệ sinh thái.",
+      "anchor": "hệ sinh thái gồm quần xã sinh vật và môi trường vô sinh có tương tác",
+      "misconception": "hệ sinh thái chỉ gồm các loài sinh vật",
+      "method": "tách thành phần hữu sinh, vô sinh và mối quan hệ trao đổi",
+      "source_page_assignments": {
+        "train": [
+          "wikimedia-vi-page-2011",
+          "wikimedia-vi-page-2019",
+          "wikimedia-vi-page-13598",
+          "wikimedia-vi-page-5710"
+        ],
+        "dev": [
+          "wikimedia-vi-page-543948",
+          "wikimedia-vi-page-375250",
+          "wikimedia-vi-page-248255",
+          "wikimedia-vi-page-34055",
+          "wikimedia-vi-page-469956"
+        ],
+        "test": [
+          "wikimedia-vi-page-6291",
+          "wikimedia-vi-page-15010203",
+          "wikimedia-vi-page-206643",
+          "wikimedia-vi-page-42440",
+          "wikimedia-vi-page-16162",
+          "wikimedia-vi-page-5941",
+          "wikimedia-vi-page-15036905",
+          "wikimedia-vi-page-286043",
+          "wikimedia-vi-page-13055"
+        ]
+      },
+      "alignment": "DRAFT_PENDING_VIETNAMESE_KHTN8_SUBJECT_REVIEW"
+    },
+    {
+      "id": "biodiversity",
+      "domain": "biology",
+      "chapter": "Sinh vật và môi trường",
+      "title": "Đa dạng sinh học",
+      "description": "Mô tả các mức độ và ý nghĩa của đa dạng sinh học.",
+      "anchor": "đa dạng sinh học thể hiện ở sự đa dạng gene, loài và hệ sinh thái",
+      "misconception": "chỉ số lượng cá thể của một loài là đủ để mô tả đa dạng sinh học",
+      "method": "xác định mức độ đa dạng được hỏi và nêu ví dụ phù hợp",
+      "source_page_assignments": {
+        "train": [
+          "wikimedia-vi-page-2011",
+          "wikimedia-vi-page-2019",
+          "wikimedia-vi-page-13598",
+          "wikimedia-vi-page-5710"
+        ],
+        "dev": [
+          "wikimedia-vi-page-543948",
+          "wikimedia-vi-page-375250",
+          "wikimedia-vi-page-248255",
+          "wikimedia-vi-page-34055",
+          "wikimedia-vi-page-469956"
+        ],
+        "test": [
+          "wikimedia-vi-page-6291",
+          "wikimedia-vi-page-15010203",
+          "wikimedia-vi-page-206643",
+          "wikimedia-vi-page-42440",
+          "wikimedia-vi-page-16162",
+          "wikimedia-vi-page-5941",
+          "wikimedia-vi-page-15036905",
+          "wikimedia-vi-page-286043",
+          "wikimedia-vi-page-13055"
+        ]
+      },
+      "alignment": "DRAFT_PENDING_VIETNAMESE_KHTN8_SUBJECT_REVIEW"
+    }
+  ],
+  "limitations": [
+    "Synthetic observations are not teacher-authored, learner-authenticated, or evidence of learning outcomes.",
+    "The official curriculum PDF was not successfully archived this run; the mapping remains draft until the authoritative artifact is retrieved and reviewed.",
+    "Wikimedia page text is a topic evidence source, not a substitute for subject-matter review or a school-approved assessment blueprint.",
+    "Model/data redistribution remains pending legal review even where page-level CC BY-SA reuse is recorded."
+  ]
+}

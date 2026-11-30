@@ -1,0 +1,361 @@
+{
+  "schema": "spec-lint-planning-knowledge/v1",
+  "status": "planning-context-recorded; full implementation startup gate pending OP-03",
+  "observed_at": "2026-09-15",
+  "git_head": "5192a7fd33ae16f0e846bcb7b5973fea0aed9cd0",
+  "sources": [
+    {
+      "id": "/home/ubuntu/.codex/AGENTS.md",
+      "location": "/home/ubuntu/.codex/AGENTS.md",
+      "sha256": "a896cee166533c5d8c8b5e7cf442a89c3ef89af735c01bf8c90c55aead4e1298",
+      "read_state": "reviewed-current-or-conversation-context",
+      "implementation_requirement": "complete full applicable read in W01/OP-03 before implementation; this draft is not a startup gate receipt"
+    },
+    {
+      "id": "AGENTS.md",
+      "location": "/home/ubuntu/web-server/AGENTS.md",
+      "sha256": "9722e74b02171848badf771583df37254cb474872f2232b78cc7b5510234cef6",
+      "read_state": "reviewed-current-or-conversation-context",
+      "implementation_requirement": "complete full applicable read in W01/OP-03 before implementation; this draft is not a startup gate receipt"
+    },
+    {
+      "id": "CLAUDE.md",
+      "location": "/home/ubuntu/web-server/CLAUDE.md",
+      "sha256": "f361709a798e091adca8292b255eef2d8a39b334ed752325c6b1520a8230c116",
+      "read_state": "reviewed-current-or-conversation-context",
+      "implementation_requirement": "complete full applicable read in W01/OP-03 before implementation; this draft is not a startup gate receipt"
+    },
+    {
+      "id": ".specify/memory/constitution.md",
+      "location": "/home/ubuntu/web-server/.specify/memory/constitution.md",
+      "sha256": "2206591b3ef8064b14c6cae4d9c323fe40251f7910db2304cdc3aa6f19248186",
+      "read_state": "reviewed-current-or-conversation-context",
+      "implementation_requirement": "complete full applicable read in W01/OP-03 before implementation; this draft is not a startup gate receipt"
+    },
+    {
+      "id": ".specify/scripts/bash/setup-plan.sh",
+      "location": "/home/ubuntu/web-server/.specify/scripts/bash/setup-plan.sh",
+      "sha256": "061cec0c6d71f8f88008b4d3d7f5bbc2bfbdb85d734d9e73fc5f07a3c60c88a6",
+      "read_state": "reviewed-current-or-conversation-context",
+      "implementation_requirement": "complete full applicable read in W01/OP-03 before implementation; this draft is not a startup gate receipt"
+    },
+    {
+      "id": ".specify/scripts/bash/check-prerequisites.sh",
+      "location": "/home/ubuntu/web-server/.specify/scripts/bash/check-prerequisites.sh",
+      "sha256": "8df68b7eae2b3c241a880e3cbbb7945307c03731a6f4bf4915eb0f30b3a6d435",
+      "read_state": "reviewed-current-or-conversation-context",
+      "implementation_requirement": "complete full applicable read in W01/OP-03 before implementation; this draft is not a startup gate receipt"
+    },
+    {
+      "id": "docs/spec-lint/README.md",
+      "location": "/home/ubuntu/web-server/docs/spec-lint/README.md",
+      "sha256": "6faf6ea890cf025e1041a972c085d8a118dad01daae023aaca960d1ff2166ded",
+      "read_state": "reviewed-current-or-conversation-context",
+      "implementation_requirement": "complete full applicable read in W01/OP-03 before implementation; this draft is not a startup gate receipt"
+    },
+    {
+      "id": "docs/standards/spec-lint.md",
+      "location": "/home/ubuntu/web-server/docs/standards/spec-lint.md",
+      "sha256": "d66f53d880dd6b8eded3803fd8a451a3488f0a4d9a968b3dbe39e6adf4ffe63c",
+      "read_state": "reviewed-current-or-conversation-context",
+      "implementation_requirement": "complete full applicable read in W01/OP-03 before implementation; this draft is not a startup gate receipt"
+    },
+    {
+      "id": "docs/standards/spec-tightness-parity.md",
+      "location": "/home/ubuntu/web-server/docs/standards/spec-tightness-parity.md",
+      "sha256": "50f4aa56da447210b09532103804ef6d7df553ece4a1e5447700cbf17358e957",
+      "read_state": "reviewed-current-or-conversation-context",
+      "implementation_requirement": "complete full applicable read in W01/OP-03 before implementation; this draft is not a startup gate receipt"
+    },
+    {
+      "id": ".assets/spec-lint/review-20260915/review.md",
+      "location": "/home/ubuntu/web-server/.assets/spec-lint/review-20260915/review.md",
+      "sha256": "1646788ace78d11cf5e4e9da76e0122a99a764f85599224c8be1997bc588ee82",
+      "read_state": "reviewed-current-or-conversation-context",
+      "implementation_requirement": "complete full applicable read in W01/OP-03 before implementation; this draft is not a startup gate receipt"
+    },
+    {
+      "id": "docs/standards/README.md",
+      "location": "/home/ubuntu/web-server/docs/standards/README.md",
+      "sha256": "d78e200e97c7b31f354c6295b392529c8bd395537a30a993f6d983a917997d96",
+      "read_state": "partially-read-or-prior-turn-context",
+      "implementation_requirement": "complete full applicable read in W01/OP-03 before implementation; this draft is not a startup gate receipt"
+    },
+    {
+      "id": "docs/standards/domains.md",
+      "location": "/home/ubuntu/web-server/docs/standards/domains.md",
+      "sha256": "32705030de2497b3a50a59bf63aefa831c2e98be6be666068ff91b647655b320",
+      "read_state": "partially-read-or-prior-turn-context",
+      "implementation_requirement": "complete full applicable read in W01/OP-03 before implementation; this draft is not a startup gate receipt"
+    },
+    {
+      "id": "docs/standards/change-taxonomy.md",
+      "location": "/home/ubuntu/web-server/docs/standards/change-taxonomy.md",
+      "sha256": "e7c45791fbd113449525b7dea0d05fbd968158e97a0d6a0984079f1241c8077f",
+      "read_state": "partially-read-or-prior-turn-context",
+      "implementation_requirement": "complete full applicable read in W01/OP-03 before implementation; this draft is not a startup gate receipt"
+    },
+    {
+      "id": "docs/standards/checklist-index.md",
+      "location": "/home/ubuntu/web-server/docs/standards/checklist-index.md",
+      "sha256": "27b193ae30c77dead2e04a9f59ef517ba71d2d5431f0c41971f36419945ead5f",
+      "read_state": "partially-read-or-prior-turn-context",
+      "implementation_requirement": "complete full applicable read in W01/OP-03 before implementation; this draft is not a startup gate receipt"
+    },
+    {
+      "id": "docs/standards/measurement-rubrics.md",
+      "location": "/home/ubuntu/web-server/docs/standards/measurement-rubrics.md",
+      "sha256": "424b463aba6e560ecb86fee81bb136ee0bb99e344df5ff98e34b45cb14475477",
+      "read_state": "partially-read-or-prior-turn-context",
+      "implementation_requirement": "complete full applicable read in W01/OP-03 before implementation; this draft is not a startup gate receipt"
+    },
+    {
+      "id": "docs/standards/consumer-matrix.md",
+      "location": "/home/ubuntu/web-server/docs/standards/consumer-matrix.md",
+      "sha256": "0c362c079248855952aa4d2196b7e510a9c0c08b5a4ea642a60f1d20a1d21a38",
+      "read_state": "partially-read-or-prior-turn-context",
+      "implementation_requirement": "complete full applicable read in W01/OP-03 before implementation; this draft is not a startup gate receipt"
+    },
+    {
+      "id": "docs/standards/impact-matrix.md",
+      "location": "/home/ubuntu/web-server/docs/standards/impact-matrix.md",
+      "sha256": "3a56acca10160c7255a393f08ef17d6745d89ee847d857cbc45dddb283662991",
+      "read_state": "partially-read-or-prior-turn-context",
+      "implementation_requirement": "complete full applicable read in W01/OP-03 before implementation; this draft is not a startup gate receipt"
+    },
+    {
+      "id": "docs/standards/scenario-generation.md",
+      "location": "/home/ubuntu/web-server/docs/standards/scenario-generation.md",
+      "sha256": "a8f51a43c818368b98c801b764006ca6170c92837a7820343d6148f47a4a3d8d",
+      "read_state": "partially-read-or-prior-turn-context",
+      "implementation_requirement": "complete full applicable read in W01/OP-03 before implementation; this draft is not a startup gate receipt"
+    },
+    {
+      "id": "docs/standards/requirements-taxonomy.md",
+      "location": "/home/ubuntu/web-server/docs/standards/requirements-taxonomy.md",
+      "sha256": "084f98f16a12159f5b6e4219494cd8a1708c11d327b2d1b76e12e031a38da377",
+      "read_state": "partially-read-or-prior-turn-context",
+      "implementation_requirement": "complete full applicable read in W01/OP-03 before implementation; this draft is not a startup gate receipt"
+    },
+    {
+      "id": "docs/agent-memory/feature-knowledge-index.md",
+      "location": "/home/ubuntu/web-server/docs/agent-memory/feature-knowledge-index.md",
+      "sha256": "701800daf41d41f61ab228fecf65608592c661dd84158fc30d5f4de355274021",
+      "read_state": "partially-read-or-prior-turn-context",
+      "implementation_requirement": "complete full applicable read in W01/OP-03 before implementation; this draft is not a startup gate receipt"
+    },
+    {
+      "id": "docs/agent-memory/document-writing-checklist.md",
+      "location": "/home/ubuntu/web-server/docs/agent-memory/document-writing-checklist.md",
+      "sha256": "168826167c79a85ee4eeca4265dfcb5f750100a3c50f9b6d7c620f304db2f11f",
+      "read_state": "partially-read-or-prior-turn-context",
+      "implementation_requirement": "complete full applicable read in W01/OP-03 before implementation; this draft is not a startup gate receipt"
+    },
+    {
+      "id": "docs/agent-memory/memory.md",
+      "location": "/home/ubuntu/web-server/docs/agent-memory/memory.md",
+      "sha256": "9f7bd85cc347d99d7dc5cad333e346c3086a7e01ebf6dc12cd8baf86b734ef47",
+      "read_state": "partially-read-or-prior-turn-context",
+      "implementation_requirement": "complete full applicable read in W01/OP-03 before implementation; this draft is not a startup gate receipt"
+    },
+    {
+      "id": "docs/memory/feature-requirements.md",
+      "location": "/home/ubuntu/web-server/docs/memory/feature-requirements.md",
+      "sha256": "b2b249493190cd114eccadca56b27b7cdd288aea1276e6b4d1bf8367cf07f914",
+      "read_state": "partially-read-or-prior-turn-context",
+      "implementation_requirement": "complete full applicable read in W01/OP-03 before implementation; this draft is not a startup gate receipt"
+    },
+    {
+      "id": "docs/general_harness/harness.md",
+      "location": "/home/ubuntu/web-server/docs/general_harness/harness.md",
+      "sha256": "57528c164d7d85a550f0cfc3fe60193024633af6db766f37fc136422d0ef355f",
+      "read_state": "partially-read-or-prior-turn-context",
+      "implementation_requirement": "complete full applicable read in W01/OP-03 before implementation; this draft is not a startup gate receipt"
+    },
+    {
+      "id": "docs/harness/knowledge-first-feature-pack-authoring-checklist.md",
+      "location": "/home/ubuntu/web-server/docs/harness/knowledge-first-feature-pack-authoring-checklist.md",
+      "sha256": "c5e0b7550b18e542638448b533503a9e87dd6c3311226de620eb8da3c7099b4d",
+      "read_state": "partially-read-or-prior-turn-context",
+      "implementation_requirement": "complete full applicable read in W01/OP-03 before implementation; this draft is not a startup gate receipt"
+    },
+    {
+      "id": "docs/harness/attendance-bonus.md",
+      "location": "/home/ubuntu/web-server/docs/harness/attendance-bonus.md",
+      "sha256": "35cd855b4b51d1dd1bef2cbea709c1c7823f969bc4c480c7038d6d4b9bf036c0",
+      "read_state": "partially-read-or-prior-turn-context",
+      "implementation_requirement": "complete full applicable read in W01/OP-03 before implementation; this draft is not a startup gate receipt"
+    },
+    {
+      "id": "docs/harness/audit-employee-update.md",
+      "location": "/home/ubuntu/web-server/docs/harness/audit-employee-update.md",
+      "sha256": "f1288d970f122c6b19989a359ab43a006e3ea88ea391eab7fcf6a1c9ce2773af",
+      "read_state": "partially-read-or-prior-turn-context",
+      "implementation_requirement": "complete full applicable read in W01/OP-03 before implementation; this draft is not a startup gate receipt"
+    },
+    {
+      "id": "docs/architecture/machine-spec-linters-implementation-plan.md",
+      "location": "/home/ubuntu/web-server/docs/architecture/machine-spec-linters-implementation-plan.md",
+      "sha256": "566c30f80336b6ba55c7da8c6a589dd0da136571c0dae0a4825108493e39ead9",
+      "read_state": "partially-read-or-prior-turn-context",
+      "implementation_requirement": "complete full applicable read in W01/OP-03 before implementation; this draft is not a startup gate receipt"
+    },
+    {
+      "id": ".specify/templates/spec-template.md",
+      "location": "/home/ubuntu/web-server/.specify/templates/spec-template.md",
+      "sha256": "b2bdde28541934252f1290723c69de7fa33621aba859f2b8948bace0c13d15d6",
+      "read_state": "partially-read-or-prior-turn-context",
+      "implementation_requirement": "complete full applicable read in W01/OP-03 before implementation; this draft is not a startup gate receipt"
+    },
+    {
+      "id": ".specify/templates/plan-template.md",
+      "location": "/home/ubuntu/web-server/.specify/templates/plan-template.md",
+      "sha256": "362e0a040a77876eadba85cf214e87e1cd231c8bd5a4e4835af747faf06a7a24",
+      "read_state": "partially-read-or-prior-turn-context",
+      "implementation_requirement": "complete full applicable read in W01/OP-03 before implementation; this draft is not a startup gate receipt"
+    },
+    {
+      "id": ".specify/templates/consumer-research-template.md",
+      "location": "/home/ubuntu/web-server/.specify/templates/consumer-research-template.md",
+      "sha256": "20d590c67f8a8ed891f7b9356f9643d3e1396db5319cfc7099f01193bf69cc61",
+      "read_state": "partially-read-or-prior-turn-context",
+      "implementation_requirement": "complete full applicable read in W01/OP-03 before implementation; this draft is not a startup gate receipt"
+    },
+    {
+      "id": ".specify/scripts/bash/common.sh",
+      "location": "/home/ubuntu/web-server/.specify/scripts/bash/common.sh",
+      "sha256": "de9a49210b1a136e4e7b2bc0c16010a773bace22ef6fa19419b6bc652d50bc3c",
+      "read_state": "partially-read-or-prior-turn-context",
+      "implementation_requirement": "complete full applicable read in W01/OP-03 before implementation; this draft is not a startup gate receipt"
+    },
+    {
+      "id": "ENGINE-01",
+      "location": "/home/ubuntu/.config/reasonix/workspaces/web-server/scripts/harness/validators/spec_lint/graph.py",
+      "sha256": "739a1a89bc49a867b166c7e56c2462c37216d7cb24eaf53fbc72477c5965bb2e",
+      "read_state": "relevant-functions-inspected; receipt/bundle interfaces also independently researched"
+    },
+    {
+      "id": "ENGINE-02",
+      "location": "/home/ubuntu/.config/reasonix/workspaces/web-server/scripts/harness/validators/spec_lint/rules/parity.py",
+      "sha256": "bd4b00f404241eda4944032942a5820ae2bc8670d5edbbde7ff8a24b02c3e00b",
+      "read_state": "relevant-functions-inspected; receipt/bundle interfaces also independently researched"
+    },
+    {
+      "id": "ENGINE-03",
+      "location": "/home/ubuntu/.config/reasonix/workspaces/web-server/scripts/harness/validators/spec_lint/rules/structural.py",
+      "sha256": "1ac3003740eacf7bb6546dd2683e745aab71c4db4968f8deb39cbac2f1a41d86",
+      "read_state": "relevant-functions-inspected; receipt/bundle interfaces also independently researched"
+    },
+    {
+      "id": "ENGINE-04",
+      "location": "/home/ubuntu/.config/reasonix/workspaces/web-server/scripts/harness/validators/spec_lint/cli.py",
+      "sha256": "3022ee7f74ad7785e50f30039b108efc407629d57bc972f99dd91ed75ca13a66",
+      "read_state": "relevant-functions-inspected; receipt/bundle interfaces also independently researched"
+    },
+    {
+      "id": "ENGINE-05",
+      "location": "/home/ubuntu/.config/reasonix/workspaces/web-server/scripts/harness/validators/spec_lint/adapters.py",
+      "sha256": "06801362d672d1be380e41117daf1080b56c2ce8003d6fc24865dc15c86ceeac",
+      "read_state": "relevant-functions-inspected; receipt/bundle interfaces also independently researched"
+    },
+    {
+      "id": "ENGINE-06",
+      "location": "/home/ubuntu/.config/reasonix/workspaces/web-server/scripts/harness/validators/spec_lint/bundle.py",
+      "sha256": "43fa0cbdab9437f006c2f7e6951721ceb3ddf708e0240dbeb52ed6ec623601ed",
+      "read_state": "relevant-functions-inspected; receipt/bundle interfaces also independently researched"
+    },
+    {
+      "id": "ENGINE-07",
+      "location": "/home/ubuntu/.config/reasonix/workspaces/web-server/scripts/harness/validators/spec_lint/stages.py",
+      "sha256": "ee67122989ca73e874eda0f9c30044ff219800b503c5188defdc16d65c5708eb",
+      "read_state": "relevant-functions-inspected; receipt/bundle interfaces also independently researched"
+    },
+    {
+      "id": "ENGINE-08",
+      "location": "/home/ubuntu/.config/reasonix/workspaces/web-server/scripts/harness/validators/spec_lint/paths.py",
+      "sha256": "da4c38e535b57cefd1303c8345507a5d00477feb6c0e4fbe0438acab3730c94b",
+      "read_state": "relevant-functions-inspected; receipt/bundle interfaces also independently researched"
+    }
+  ],
+  "facts": [
+    {
+      "id": "FACT-01",
+      "statement": "Current review corpus demonstrates nine escaping mutations despite 100 existing tests.",
+      "source": "evidence/review-probe-summary.json",
+      "requirements": [
+        "FR-001",
+        "FR-003",
+        "FR-005",
+        "FR-006",
+        "FR-007",
+        "FR-008",
+        "FR-009",
+        "FR-010",
+        "FR-011"
+      ]
+    },
+    {
+      "id": "FACT-02",
+      "statement": "The source denominator cannot be independently verified from generated projections alone.",
+      "source": "evidence/review.md",
+      "requirements": [
+        "FR-003",
+        "FR-004",
+        "FR-012"
+      ]
+    },
+    {
+      "id": "FACT-03",
+      "statement": "Current receipt importer has no independently authenticated provider; optional signature verifier trusts receipt-selected key without adapter pinning.",
+      "source": "research.md#d-01--trusted-receipt-integration",
+      "requirements": [
+        "FR-010",
+        "ER-003"
+      ]
+    },
+    {
+      "id": "FACT-04",
+      "statement": "Current all-mode selects spec directories, not every registry feature; snapshot preserved separately.",
+      "source": "routing-inventory.json",
+      "requirements": [
+        "FR-013"
+      ]
+    },
+    {
+      "id": "FACT-05",
+      "statement": "Spec Kit setup-plan works through Bash; update-agent-context.sh absent; local feature pointer selects 006.",
+      "source": "validation.md",
+      "requirements": [
+        "FR-014",
+        "NFR-004"
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "CONFLICT-01",
+      "description": "Docs promise schema/complete admission enforcement beyond current engine.",
+      "resolution": "Plan targets executable repairs and truthful coverage; no current guarantee inferred."
+    },
+    {
+      "id": "CONFLICT-02",
+      "description": "Plan template says no null evaluators while stage policy allows planned draft evaluator work.",
+      "resolution": "Draft/pre-tasks retain null executable bindings with explicit reserved tasks; ready/admission remain blocked until their appropriate bindings exist."
+    },
+    {
+      "id": "CONFLICT-03",
+      "description": "Documented controller status CLI differs from installed coding-agent binary.",
+      "resolution": "OP-01 read-only provider discovery, no assumed command."
+    }
+  ],
+  "operational_dependencies": [
+    "OP-01",
+    "OP-02",
+    "OP-03",
+    "OP-04",
+    "OP-05",
+    "OP-06"
+  ],
+  "product_decisions_unresolved": [],
+  "scope": "planning only; no implementation readiness or product admission claim"
+}

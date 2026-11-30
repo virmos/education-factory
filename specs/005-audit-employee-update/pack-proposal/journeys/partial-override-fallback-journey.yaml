@@ -1,0 +1,22 @@
+{
+  "schema": "reasonix-human-journey/v1",
+  "id": "partial-override-fallback-journey",
+  "feature": "audit-employee-update",
+  "actor": "authorized HRA auditor",
+  "goal": "Reset selected overrides and resign Audit employees without deleting shared HRE facts",
+  "steps": [
+    "Start with existing title, false insurance and zero seniority overrides; save another field, then reset title with null, then update an inherited HRE field and navigate afresh.",
+    "Use visible Reset to HRE, cancel/reopen and Audit delete for HRE-backed and Audit-only members; repeat resignation and verify historical readback."
+  ],
+  "checkpoints": [
+    "Every independent obligation and variant has its own exact result; sharing setup never permits skipped assertions.",
+    "Immediate and fresh consumer values match fixture expectations; nearest controls and cleanup verified."
+  ],
+  "consumers": [
+    "employee-update-api",
+    "audit-employee-detail-ui",
+    "audit-employee-management-ui",
+    "downstream-audit-reports"
+  ],
+  "status": "draft"
+}

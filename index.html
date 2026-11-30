@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101d35" />
+    <meta name="description" content="Trợ lý Minh chứng KHTN — demo P0 teacher-controlled evidence workflow" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Minh chứng · KHTN 8</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Điều hướng chính">
+        <div class="brand-lockup">
+          <div class="brand-mark"><span></span><span></span><span></span></div>
+          <div>
+            <div class="brand-name">minh chứng</div>
+            <div class="brand-sub">KHTN evidence assistant</div>
+          </div>
+        </div>
+
+        <div class="workspace-switcher">
+          <div class="workspace-icon">LA</div>
+          <div class="workspace-copy"><strong>Lighthouse Academy</strong><span>Campus Tây Hồ · 2026–27</span></div>
+          <span class="chevron">⌄</span>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+        <nav class="nav-list">
+          <button class="nav-item active" data-view="overview"><span class="nav-icon">◈</span><span>Tổng quan</span><span class="nav-count">P0</span></button>
+          <button class="nav-item" data-view="evidence"><span class="nav-icon">◌</span><span>Minh chứng</span><span class="nav-count" id="nav-evidence-count">3</span></button>
+          <button class="nav-item" data-view="students"><span class="nav-icon">◎</span><span>Học sinh</span></button>
+          <button class="nav-item" data-view="team"><span class="nav-icon">⌁</span><span>Góc tổ bộ môn</span><span class="nav-dot"></span></button>
+          <button class="nav-item" data-view="interventions"><span class="nav-icon">✦</span><span>Hoạt động bổ trợ</span></button>
+        </nav>
+        <div class="nav-label secondary-label">DELIVER</div>
+        <nav class="nav-list">
+          <button class="nav-item" data-view="comments"><span class="nav-icon">▤</span><span>Nhận xét</span></button>
+          <button class="nav-item" data-view="export"><span class="nav-icon">↗</span><span>Xuất &amp; quản trị</span></button>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+        <div class="pilot-status-card">
+          <div class="status-line"><span class="status-pulse"></span><span>Demo workspace</span><span class="status-lock">⌑</span></div>
+          <p>Dữ liệu hư cấu · live-data gate đang khóa</p>
+          <button class="text-link" data-view="export">Xem guardrails <span>→</span></button>
+        </div>
+        <div class="profile-row"><div class="avatar avatar-indigo">LA</div><div><strong>Lan Anh</strong><span>KHTN teacher</span></div><button class="more-button">•••</button></div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumbs"><span>Workspace</span><b>/</b><strong id="page-label">Tổng quan</strong></div>
+          <div class="topbar-actions"><div class="sync-status"><span class="sync-dot"></span> Đã đồng bộ <span class="sync-time">vừa xong</span></div><button class="icon-button" aria-label="Thông báo">♧<span class="notification-dot"></span></button><div class="avatar avatar-indigo">LA</div></div>
+        </header>
+
+        <div class="demo-strip"><span class="demo-badge">SYNTHETIC DEMO</span><span>Không có dữ liệu học sinh thật · mọi AI output đều cần giáo viên xác nhận</span><button class="strip-link" data-view="export">Xem chính sách dữ liệu <span>→</span></button></div>
+
+        <section id="view-overview" class="view active">
+          <div class="hero-grid">
+            <div class="hero-card">
+              <div class="eyebrow"><span class="eyebrow-dot"></span>PILOT WORKSPACE <span class="eyebrow-divider"></span> KHTN 8</div>
+              <h1>Turn evidence into<br /><em>the next right move.</em></h1>
+              <p class="hero-copy">Biến vài minh chứng đã được giáo viên xác nhận thành một giả thuyết có thể kiểm tra, hoạt động 5 phút và nhận xét có dẫn chứng.</p>
+              <div class="hero-actions"><button class="primary-button" id="open-student">Mở hồ sơ Minh <span>→</span></button><button class="secondary-button" id="load-demo">Nạp case demo <span class="play-icon">▶</span></button></div>
+              <div class="hero-footnote"><span class="mini-check">✓</span> Teacher-controlled · không chẩn đoán · traceable claims</div>
+            </div>
+            <div class="signal-card">
+              <div class="signal-top"><span class="signal-label">TODAY'S SIGNAL</span><span class="sparkle">✦</span></div>
+              <div class="signal-value"><span id="signal-number">11</span><span class="signal-unit"> học sinh</span></div>
+              <p class="signal-title">đang có mã <strong>MISSED_UNIT_CONVERSION</strong></p>
+              <div class="signal-rule"></div>
+              <div class="signal-meta"><span class="trend-up">↗</span><span>Pattern đủ mạnh để chuẩn bị warm-up cho cả lớp</span></div>
+              <div class="signal-orbit orbit-one"></div><div class="signal-orbit orbit-two"></div>
+            </div>
+          </div>
+
+          <div class="section-heading flow-heading"><div><span class="section-kicker">THE PILOT LOOP</span><h2>Từ tín hiệu đến hành động</h2></div><div class="flow-caption"><span class="legend-dot green"></span> trạng thái cập nhật theo thao tác của bạn</div></div>
+          <div class="workflow-card" id="workflow-card">
+            <button class="flow-step done" data-flow="import"><span class="flow-number">01</span><span class="flow-step-copy"><strong>Nhập kết quả</strong><small>42 rows · reconciled</small></span><span class="flow-state">✓</span></button>
+            <span class="flow-connector"></span>
+            <button class="flow-step done" data-flow="evidence"><span class="flow-number">02</span><span class="flow-step-copy"><strong>Xác nhận minh chứng</strong><small>3 teacher notes</small></span><span class="flow-state">✓</span></button>
+            <span class="flow-connector"></span>
+            <button class="flow-step current" data-flow="hypothesis"><span class="flow-number">03</span><span class="flow-step-copy"><strong>Kiểm tra giả thuyết</strong><small>needs your review</small></span><span class="flow-state">→</span></button>
+            <span class="flow-connector"></span>
+            <button class="flow-step" data-flow="action"><span class="flow-number">04</span><span class="flow-step-copy"><strong>Ra quyết định</strong><small>probe · intervene · comment</small></span><span class="flow-state">○</span></button>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card"><div class="kpi-label">APPROVED EVIDENCE <span class="tiny-info">i</span></div><div class="kpi-value" id="kpi-evidence">3</div><div class="kpi-footer"><span class="kpi-accent teal"></span><span id="kpi-evidence-meta">+3 so với đầu tuần</span><span class="kpi-arrow">↗</span></div></div>
+            <div class="kpi-card"><div class="kpi-label">TEACHER TIME SAVED <span class="tiny-info">i</span></div><div class="kpi-value">32<span class="kpi-suffix">%</span></div><div class="kpi-footer"><span class="kpi-accent violet"></span><span>so với baseline pilot</span><span class="kpi-arrow">↗</span></div></div>
+            <div class="kpi-card"><div class="kpi-label">TEACHERS ACTIVE <span class="tiny-info">i</span></div><div class="kpi-value">3<span class="kpi-muted">/4</span></div><div class="kpi-footer"><span class="kpi-accent lime"></span><span>weekly active</span><span class="kpi-arrow">↗</span></div></div>
+            <div class="kpi-card"><div class="kpi-label">GROUNDING CHECK <span class="tiny-info">i</span></div><div class="kpi-value">100<span class="kpi-suffix">%</span></div><div class="kpi-footer"><span class="kpi-accent amber"></span><span>0 critical claims</span><span class="kpi-lock">⌑</span></div></div>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="panel heatmap-panel">
+              <div class="panel-header"><div><span class="section-kicker">CLASS SIGNALS · 8A1</span><h3>Điều gì đang lặp lại?</h3></div><button class="panel-menu">•••</button></div>
+              <div class="heatmap-summary"><strong id="heatmap-total">42</strong><span>responses reconciled from<br />KHTN8-CHEM-2026-08-v1</span><span class="reconciled-tag"><span>✓</span> reconciled</span></div>
+              <div class="bar-chart" id="heatmap-chart"><div class="chart-axis"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span><span>25</span></div></div>
+              <div class="chart-legend"><span><i class="legend-dot rose"></i> cần kiểm tra</span><span><i class="legend-dot blue"></i> đã thể hiện hiểu</span><button class="tiny-action" data-view="team">Mở heatmap đầy đủ →</button></div>
+            </section>
+            <section class="panel activity-panel">
+              <div class="panel-header"><div><span class="section-kicker">LIVE AUDIT TRAIL</span><h3>Hoạt động gần đây</h3></div><button class="panel-menu">•••</button></div>
+              <div class="activity-list" id="activity-list"></div>
+              <button class="full-width-link" data-view="export">Xem toàn bộ audit trail <span>→</span></button>
+            </section>
+          </div>
+
+          <div class="bottom-grid">
+            <section class="panel action-panel"><div class="panel-header"><div><span class="section-kicker">NEXT BEST ACTION</span><h3>Việc nên làm tiếp theo</h3></div><span class="priority-chip">HIGH LEVERAGE</span></div><div class="action-body"><div class="action-icon">✦</div><div class="action-copy"><h4>Chuẩn bị một warm-up 5 phút cho 8A1</h4><p>11/42 học sinh cùng có tín hiệu nhầm đổi đơn vị. Một hoạt động chung giúp kiểm tra nhanh trước khi đi sâu vào hoá học.</p><div class="action-tags"><span>11 học sinh</span><span>3 câu hỏi</span><span>~5 phút</span></div></div><button class="round-arrow" id="open-team-action">↗</button></div></section>
+            <section class="panel spotlight-panel"><div class="panel-header"><div><span class="section-kicker">STUDENT SPOTLIGHT</span><h3>Minh Nguyễn <span class="student-class">8A1 · #01</span></h3></div><button class="view-link" id="view-minh">Mở hồ sơ →</button></div><div class="spotlight-body"><div class="mini-avatar">MN</div><div class="spotlight-copy"><div class="spotlight-status"><span class="status-pill amber">CẦN KIỂM TRA</span><span class="spotlight-date">cập nhật 2 phút trước</span></div><p>“Có cơ sở để kiểm tra kỹ năng nền trước khi dạy lại quy trình hoá học.”</p><div class="evidence-stack"><span class="evidence-chip teal-chip">E-097 · KHTN</span><span class="evidence-chip violet-chip">E-081 · Toán</span><span class="evidence-chip muted-chip">+1 đối chiếu</span></div></div></div></section>
+          </div>
+        </section>
+
+        <section id="view-evidence" class="view"><div class="view-header"><div><span class="section-kicker">EVIDENCE LEDGER</span><h1>Minh chứng đã xác nhận</h1><p>Mỗi dòng bắt đầu từ một quan sát cụ thể, không phải một nhãn suy đoán.</p></div><button class="primary-button" id="add-observation">+ Ghi nhận quan sát</button></div><div class="evidence-layout"><section class="panel evidence-list-panel"><div class="panel-header"><div><h3>Timeline của Minh Nguyễn</h3><span class="subtle-text">8A1 · KHTN–Toán team</span></div><span class="filter-chip">Tất cả nguồn⌄</span></div><div class="timeline" id="timeline"></div></section><aside class="panel trust-panel"><span class="section-kicker">TRUST LAYER</span><h3>Chỉ 1 điều được downstream</h3><p>Chỉ minh chứng <strong>APPROVED</strong> mới có thể chạm vào hypothesis, intervention hoặc comment.</p><div class="trust-meter"><span style="width:100%"></span></div><div class="trust-row"><span>APPROVED</span><strong id="approved-count-side">3</strong></div><div class="trust-row pending"><span>NEEDS REVIEW</span><strong id="pending-count-side">0</strong></div><div class="guardrail-list"><div><span>✓</span> source + author + time</div><div><span>✓</span> curriculum node đã review</div><div><span>✓</span> revision history bất biến</div></div></aside></div></section>
+
+        <section id="view-students" class="view"><div class="view-header"><div><span class="section-kicker">ROSTER · 84 STUDENTS</span><h1>Học sinh</h1><p>Tìm nhanh theo lớp, mã ngoài hoặc số minh chứng.</p></div><div class="view-actions"><button class="secondary-button" id="reset-demo">↻ Reset demo</button><button class="primary-button" id="load-demo-2">+ Import kết quả</button></div></div><section class="panel table-panel"><div class="table-toolbar"><div class="search-box"><span>⌕</span><input id="student-search" placeholder="Tìm học sinh..." /></div><div class="table-filters"><span class="filter-chip">Lớp 8A1⌄</span><span class="filter-chip">Tất cả trạng thái⌄</span></div></div><div class="student-table-wrap"><table class="student-table"><thead><tr><th>HỌC SINH</th><th>LỚP</th><th>MINH CHỨNG</th><th>TÍN HIỆU GẦN NHẤT</th><th></th></tr></thead><tbody id="student-table-body"></tbody></table></div></section></section>
+
+        <section id="view-team" class="view"><div class="view-header"><div><span class="section-kicker">TEAM HANDOFF · KHTN × TOÁN</span><h1>Góc tổ bộ môn</h1><p>Nhìn pattern ở cấp lớp, rồi quyết định bằng chứng nào cần kiểm tra tiếp.</p></div><span class="data-freshness"><span class="sync-dot"></span> dữ liệu mới nhất · 2 phút</span></div><div class="team-top-grid"><section class="panel class-trend-large"><div class="panel-header"><div><span class="section-kicker">8A1 · 42 STUDENTS</span><h3>Heatmap outcome codes</h3></div><span class="reconciled-tag"><span>✓</span> source reconciled</span></div><div class="large-trend-number"><strong id="team-total">42</strong><span>responses trong quiz<br />teacher-scored</span></div><div id="large-heatmap" class="large-bars"></div><div class="chart-note"><span class="legend-dot rose"></span> Mã do giáo viên/nhà trường cung cấp · hệ thống không tự chấm đúng/sai.</div></section><section class="panel handoff-panel"><span class="section-kicker">MATH TEAM HANDOFF</span><div class="handoff-icon">↗</div><h3>11 bạn cần warm-up đổi đơn vị</h3><p>Pattern đủ rõ ở cấp lớp để giao cho đồng nghiệp Toán một hoạt động ngắn.</p><div class="handoff-owner"><div class="avatar avatar-coral">MQ</div><div><strong>Trần Minh Quân</strong><span>Math teacher · shared scope</span></div><span class="handoff-check">✓</span></div><button class="secondary-button full-button" id="create-team-intervention">Tạo hoạt động cho nhóm <span>→</span></button></section></div><section class="panel hypothesis-callout"><div class="hypothesis-callout-icon">✦</div><div><span class="section-kicker">DESIGN PRINCIPLE</span><h3>Class trend is stronger than a lonely label.</h3><p>Nhóm 11 học sinh là tín hiệu để dạy lại một kỹ năng quan sát được — không phải bảng xếp hạng và không phải dự đoán rủi ro.</p></div><span class="principle-tag">NO RANKING</span></section></section>
+
+        <section id="view-interventions" class="view"><div class="view-header"><div><span class="section-kicker">CLOSE THE LOOP</span><h1>Hoạt động bổ trợ</h1><p>Hoạt động bắt đầu từ template đã review và kết thúc bằng exit ticket do giáo viên xem.</p></div><span class="state-badge" id="intervention-state">Chưa có hoạt động</span></div><div id="interventions-content" class="interventions-content"><div class="empty-state"><div class="empty-icon">✦</div><h3>Chưa tạo hoạt động cho Minh</h3><p>Chạy một hypothesis từ hồ sơ học sinh để tạo phiếu 5 phút có answer key.</p><button class="primary-button" id="start-hypothesis">Mở hồ sơ Minh <span>→</span></button></div></div></section>
+
+        <section id="view-comments" class="view"><div class="view-header"><div><span class="section-kicker">TEACHER REVIEW QUEUE</span><h1>Nhận xét có dẫn chứng</h1><p>Typed claims trước, câu chữ sau. Không evidence thì không có nhận xét cụ thể.</p></div><button class="primary-button" id="draft-comment">Tạo draft cho Minh <span>✦</span></button></div><div id="comments-content" class="comments-content"><div class="comment-empty panel"><div class="empty-icon">▤</div><h3>Chưa có draft trong kỳ này</h3><p>Hoàn tất exit ticket hoặc nạp case demo để tạo một nhận xét có evidence chips.</p></div></div></section>
+
+        <section id="view-export" class="view"><div class="view-header"><div><span class="section-kicker">DELIVERY &amp; GOVERNANCE</span><h1>Xuất &amp; quản trị</h1><p>Ranh giới rõ: trợ lý chuẩn bị working evidence; hệ thống chính thức vẫn cần thao tác được ủy quyền.</p></div><span class="state-badge danger">LIVE DATA · NO-GO</span></div><div class="export-grid"><section class="panel export-card"><div class="export-file-icon">CSV<br />XLSX</div><span class="section-kicker">SCHOOL EXPORT PROFILE · V1</span><h3>lighthouse-progress-v1</h3><p>84 học sinh · UTF-8 BOM / workbook · exact columns · validation report kèm theo.</p><div class="export-checks"><div><span>✓</span> Header &amp; column order</div><div><span>✓</span> 84/84 student IDs matched</div><div><span>✓</span> Evidence draft IDs attached</div></div><div class="export-actions"><button class="primary-button full-button" id="download-export">Tải CSV <span>↓</span></button><button class="secondary-button full-button" id="download-export-xlsx">Tải XLSX <span>↓</span></button></div><div class="export-note">Official upload / signing remains a separate human action.</div></section><section class="panel governance-card"><div class="panel-header"><div><span class="section-kicker">GOVERNANCE CHECKLIST</span><h3>Binary live-data gate</h3></div><span class="no-go-pill">NO-GO</span></div><div class="gate-message"><span class="lock-large">⌑</span><div><strong>Demo đang được bảo vệ</strong><p>Public demo chỉ dùng fictional roster &amp; synthetic artifacts.</p></div></div><div class="governance-list"><div class="governance-row"><span class="row-icon">◉</span><div><strong>Data flow &amp; retention</strong><small>owner + purpose + deletion path</small></div><span class="row-state">pending</span></div><div class="governance-row"><span class="row-icon">◇</span><div><strong>AI classification</strong><small>exact frozen function + deployment</small></div><span class="row-state">pending</span></div><div class="governance-row"><span class="row-icon">▣</span><div><strong>Tenant isolation &amp; restore</strong><small>negative tests + backup exercise</small></div><span class="row-state">pending</span></div></div><div class="governance-footer"><span>✓</span> Audit trail đang bật · model/prompt version tracked</div></section></div><section class="panel audit-panel"><div class="panel-header"><div><span class="section-kicker">APPEND-ONLY</span><h3>Audit trail</h3></div><span class="subtle-text">Không có student content trong logs</span></div><div class="audit-table" id="audit-table"></div></section></section>
+      </main>
+    </div>
+
+    <div id="modal" class="modal-backdrop" aria-hidden="true"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="modal-close" id="modal-close" aria-label="Đóng">×</button><div id="modal-content"></div></div></div>
+    <div id="toast-region" class="toast-region" aria-live="polite"></div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

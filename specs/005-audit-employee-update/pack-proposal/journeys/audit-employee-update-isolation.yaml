@@ -1,0 +1,35 @@
+{
+  "schema": "reasonix-human-journey/v1",
+  "id": "audit-employee-update-isolation",
+  "feature": "audit-employee-update",
+  "actor": "authorized HRA auditor",
+  "goal": "Update employee attributes in Audit mode and verify HRE sees unmodified data",
+  "steps": [
+    "Exercise HRA, HRE, denied, canonical/legacy, dual-role and superuser actors on real v1/v2 employee routes; classify execution context under approved D09.",
+    "Attempt conflicting role assignment, pre-existing dual-role mutation and superuser missing/explicit context.",
+    "Use the visible Audit edit form to save title Chuyên viên vận hành and department 502 for An; verify POST update 204-empty plus GET readback, PATCH detail 200 wrapped result, and the admitted v2 worker variant.",
+    "Update an existing override, create an absent override with two concurrent writers, and inject a persistence failure before commit.",
+    "Test explicit/inherited collisions, cross-group reuse, concurrent claim, code reset, membership/reactivation and subsequent HRE code change.",
+    "Parameterize all declared scalar fields including phone_number, rejoin_date, seniority and both insurance dates, plus typed invalid and unsupported field cases.",
+    "Upload photo with Triton unavailable, reload Audit visual reference, update pregnancy/extended fields and inspect HRE controls.",
+    "Open the real employee detail/edit screen after Audit save; leave/reopen, cancel/reopen, and read the same employee as HRE.",
+    "Use actual list search/filter/order/pagination controls with An overridden, Bình inherited, Cường audit-only and a nonmember; include empty and page-size-plus-one fixtures.",
+    "Change Audit department 501 to 502 with distinct HRE and HRA assignments; read HRA downstream after applying approved D02 policy.",
+    "Exercise department change with explicit start_date and null/omitted start_date. Verify previous assignment closes at D-1 and new open assignment takes HraDepartmentShiftDefault.",
+    "Exercise the D08-approved pregnancy/profile mutation and an HRE pregnancy positive control with deterministic attendance fixtures."
+  ],
+  "checkpoints": [
+    "Every independent obligation and variant has its own exact result; sharing setup never permits skipped assertions.",
+    "Immediate and fresh consumer values match fixture expectations; nearest controls and cleanup verified."
+  ],
+  "consumers": [
+    "employee-update-api",
+    "audit-employee-management-ui",
+    "audit-employee-detail-ui",
+    "downstream-audit-reports",
+    "hre-department-sync-quarantine",
+    "hre-recompute-quarantine",
+    "employee-create-api"
+  ],
+  "status": "draft"
+}

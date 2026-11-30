@@ -1,0 +1,374 @@
+[
+  {
+    "clause_id": "CL-01",
+    "clause_text": "Cập nhật thông tin nhân viên ở tài khoản audit nhưng không ảnh hưởng đến thông tin nhân viên ở tài khoản HRE",
+    "requirement_id": "FR-002",
+    "story": "US1",
+    "consumer": "employee-update-api",
+    "oracle": "Bản ghi Employee gốc trong bảng branch_management_employee không thay đổi; HraEmployeeOverride được tạo/cập nhật với giá trị mới; HRE user đọc ra giá trị cũ; Audit user đọc ra giá trị mới.",
+    "negative_control": "HRE user truy vấn cùng ID nhân viên nhận được nguyên vẹn thông tin gốc; chi nhánh khác không bị ảnh hưởng.",
+    "status": "confirmed",
+    "interpretation_status": "source-derived; technical details remain subject to decisions.md",
+    "enforcement_obligation_ids": [
+      "OB-FR002"
+    ],
+    "legacy_obligation_id": "OB-001"
+  },
+  {
+    "clause_id": "CL-02",
+    "clause_text": "Thêm mới nhân viên ở tài khoản HRA/audit không làm ảnh hưởng/sai lệch thông tin nhân viên ở tài khoản HRE",
+    "requirement_id": "FR-006",
+    "story": "US2",
+    "consumer": "employee-create-api",
+    "oracle": "Nhân viên mới được tạo với is_audit_only=True và gắn vào AuditEmployeeGroupMember; HRE employee list không hiển thị nhân viên này; HRE employee detail trả về 404.",
+    "negative_control": "Tổng số lượng nhân viên trong HRE list trước và sau khi tạo nhân viên audit là không đổi.",
+    "status": "confirmed",
+    "interpretation_status": "source-derived; technical details remain subject to decisions.md",
+    "enforcement_obligation_ids": [
+      "OB-FR006"
+    ],
+    "legacy_obligation_id": "OB-002"
+  },
+  {
+    "clause_id": "CL-03",
+    "clause_text": "Hỗ trợ ghi đè các trường thông tin nhân viên trong Audit (họ tên, mã NV, chức vụ, bộ phận, loại hợp đồng, ngày gia nhập, ngày sinh, giới tính, bảo hiểm)",
+    "requirement_id": "FR-004",
+    "story": "US1",
+    "consumer": "employee-update-api",
+    "oracle": "Every supported field persists exactly; omitted keys preserve prior overrides, null resets to HRE, false/zero remain explicit.",
+    "negative_control": "Trường không được sửa trong Audit giữ nguyên giá trị lấy từ HRE.",
+    "status": "confirmed",
+    "interpretation_status": "Accepted with D01 supersession: original code-edit clause retained as history; shared code readonly and no override code column.",
+    "enforcement_obligation_ids": [
+      "OB-FR004",
+      "OB-FR010-columns"
+    ],
+    "legacy_obligation_id": "OB-003"
+  },
+  {
+    "clause_id": "CL-04",
+    "clause_text": "Xem danh sách và chi tiết nhân viên phân tách theo vai trò tài khoản",
+    "requirement_id": "FR-008",
+    "story": "US3",
+    "consumer": "audit-employee-management-ui",
+    "oracle": "Giao diện và API EmployeeListView / EmployeeDetailView trả về hồ sơ hợp nhất cho tài khoản Audit và hồ sơ gốc cho tài khoản HRE.",
+    "negative_control": "Tài khoản HRE không bao giờ nhận được trường dữ liệu bị ghi đè hay cờ is_audit_override=True.",
+    "status": "confirmed",
+    "interpretation_status": "source-derived; technical details remain subject to decisions.md",
+    "enforcement_obligation_ids": [
+      "OB-FR008"
+    ],
+    "legacy_obligation_id": "OB-004"
+  },
+  {
+    "clause_id": "CL-05",
+    "clause_text": "Xuất file danh sách nhân viên (Danh sách CBNV) thể hiện thông tin theo đúng vai trò tài khoản",
+    "requirement_id": "FR-010",
+    "story": "US4",
+    "consumer": "audit-report-export",
+    "oracle": "File Excel xuất ra từ tài khoản Audit chứa các giá trị đã ghi đè trong các ô tương ứng (Chức vụ, Bộ phận, Ngày gia nhập, Loại hợp đồng). File xuất từ HRE chứa dữ liệu gốc.",
+    "negative_control": "File Excel xuất từ HRE không chứa bất kỳ giá trị ghi đè nào của Audit.",
+    "status": "confirmed",
+    "interpretation_status": "source-derived; technical details remain subject to decisions.md",
+    "enforcement_obligation_ids": [
+      "OB-FR010"
+    ],
+    "legacy_obligation_id": "OB-005"
+  },
+  {
+    "clause_id": "CL-06",
+    "clause_text": "Tuyệt đối không phát tán sự kiện Kafka tới camera cổng khi thao tác ở tài khoản Audit",
+    "requirement_id": "FR-011",
+    "story": "US5",
+    "consumer": "kafka-camera-isolation",
+    "oracle": "Số lượng message gửi tới topic location_{branch_id} qua kafka_send_update_message_task khi cập nhật/tạo nhân viên từ tài khoản Audit bằng chính xác 0.",
+    "negative_control": "Thao tác cập nhật nhân viên từ tài khoản HRE vẫn phát message Kafka tới camera bình thường.",
+    "status": "confirmed",
+    "interpretation_status": "source-derived; technical details remain subject to decisions.md",
+    "enforcement_obligation_ids": [
+      "OB-FR011"
+    ],
+    "legacy_obligation_id": "OB-006"
+  },
+  {
+    "clause_id": "CL-07",
+    "clause_text": "Không kích hoạt recompute tính công vận hành HRE khi thay đổi thông tin nhân sự trong Audit",
+    "requirement_id": "FR-013",
+    "story": "US5",
+    "consumer": "employee-update-api",
+    "oracle": "schedule_employee_pregnancy_attendance_recompute và sync_employee_department_change không được gọi khi tài khoản Audit cập nhật nhân viên.",
+    "negative_control": "Cập nhật bộ phận trong HRE vẫn gọi sync_employee_department_change.",
+    "status": "confirmed",
+    "interpretation_status": "source-derived; technical details remain subject to decisions.md",
+    "enforcement_obligation_ids": [
+      "OB-FR004-extended",
+      "OB-FR013"
+    ],
+    "legacy_obligation_id": "OB-007"
+  },
+  {
+    "clause_id": "CL-08",
+    "clause_text": "Bảo lưu ghi đè độc lập giữa các nhóm đánh giá khi chuyển đổi Active Group",
+    "requirement_id": "FR-014",
+    "story": "US1",
+    "consumer": "employee-update-api",
+    "oracle": "Deactivate Group 101 và Activate Group 102: các bản ghi HraEmployeeOverride thuộc Group 101 vẫn tồn tại nguyên vẹn trong DB; Audit view chuyển sang đọc override của Group 102.",
+    "negative_control": "Kích hoạt lại Group 101 khôi phục lại 100% các giá trị ghi đè trước đó.",
+    "status": "confirmed",
+    "interpretation_status": "source-derived; technical details remain subject to decisions.md",
+    "enforcement_obligation_ids": [
+      "OB-FR014"
+    ],
+    "legacy_obligation_id": "OB-008"
+  },
+  {
+    "clause_id": "CL-D01",
+    "clause_text": "D01: employee code is immutable for shared employees in Audit (Invariant 1). Audit-only employees reserve their code directly in the base Employee table under the unfiltered unique_client_employee constraint on (code, branch) (Invariant 2 Base Reservation), eliminating HRE vs Audit code collisions by design (0% probability).",
+    "source": "decisions.md",
+    "fact_id": "F-D01",
+    "requirement_id": "ER-03",
+    "consumer": "employee-update-api",
+    "enforcement_obligation_ids": [
+      "OB-FR003-identity"
+    ],
+    "status": "confirmed",
+    "interpretation_status": "Accepted answer; D01 revised base reservation supersedes original code-override proposal"
+  },
+  {
+    "clause_id": "CL-D02",
+    "clause_text": "D02: department 502 cascades group 101 HRA assignment directly to its HraDepartmentShiftDefault starting from effective date (override start_date when non-null, otherwise frozen today), closing previous assignment at D-1. Per-employee hra_override retention is eliminated. HRE and group 102 assignments stay unchanged.",
+    "source": "decisions.md",
+    "fact_id": "F-D02",
+    "requirement_id": "FR-012",
+    "consumer": "hre-department-sync-quarantine",
+    "enforcement_obligation_ids": [
+      "OB-FR012-hra"
+    ],
+    "status": "confirmed",
+    "interpretation_status": "Accepted answer; D01 revised base reservation supersedes original code-override proposal"
+  },
+  {
+    "clause_id": "CL-D03",
+    "clause_text": "D03: visible Audit delete sets only group 101 override.status=Đã nghỉ việc. HRE deleted_at/status, group membership and group 102 overrides stay unchanged. Repeat is idempotent; fresh detail and historical report retain same employee ID with resigned status; cancel changes nothing. Exercise both HRE-backed and Audit-only members.",
+    "source": "decisions.md",
+    "fact_id": "F-D03",
+    "requirement_id": "ER-07",
+    "consumer": "employee-update-api",
+    "enforcement_obligation_ids": [
+      "OB-FR005-resignation"
+    ],
+    "status": "confirmed",
+    "interpretation_status": "Accepted answer; D01 revised base reservation supersedes original code-override proposal"
+  },
+  {
+    "clause_id": "CL-D04",
+    "clause_text": "D04: Audit-only creation stores embedding=null and an optional photo in standard media/S3, without Triton or camera Kafka. With Triton disconnected valid Audit creation succeeds; the supplied photo renders on authorized Audit readback, and HRE biometric controls stay unchanged.",
+    "source": "decisions.md",
+    "fact_id": "F-D04",
+    "requirement_id": "ER-05",
+    "consumer": "employee-create-api",
+    "enforcement_obligation_ids": [
+      "OB-FR006-device"
+    ],
+    "status": "confirmed",
+    "interpretation_status": "Accepted answer; D01 revised base reservation supersedes original code-override proposal"
+  },
+  {
+    "clause_id": "CL-D05",
+    "clause_text": "Omitting title retains Chuyên viên vận hành; explicit title null resets to Kỹ sư phần mềm. using_insurance=false and seniority=0 persist and render exactly, never HRE truthy fallback.",
+    "source": "decisions.md",
+    "fact_id": "F-D05",
+    "requirement_id": "FR-005",
+    "consumer": "employee-update-api",
+    "enforcement_obligation_ids": [
+      "OB-FR005"
+    ],
+    "status": "confirmed",
+    "interpretation_status": "Accepted answer; D01 revised base reservation supersedes original code-override proposal"
+  },
+  {
+    "clause_id": "CL-D06",
+    "clause_text": "D06/D10: create-file and update-file workers use captured client/branch/group/job identity and row-level atomicity. Three unique-code rows, two valid and one invalid, produce total=3, success=2, failed=1 and exact row error; valid rows persist in Audit only, invalid row has no partial writes.",
+    "source": "decisions.md",
+    "fact_id": "F-D06",
+    "requirement_id": "FR-015",
+    "consumer": "employee-bulk-create-file",
+    "enforcement_obligation_ids": [
+      "OB-FR015"
+    ],
+    "status": "confirmed",
+    "interpretation_status": "Accepted answer; D01 revised base reservation supersedes original code-override proposal"
+  },
+  {
+    "clause_id": "CL-D07",
+    "clause_text": "Late group-101 responses cannot overwrite group-102 list/detail/form/cache. D07 synchronous mutation crossing a group switch returns 409 and commits zero writes; an accepted asynchronous job completes only into captured group 101, with a non-blocking deactivation notification, never into group 102.",
+    "source": "decisions.md",
+    "fact_id": "F-D07",
+    "requirement_id": "FR-014",
+    "consumer": "audit-group-switch",
+    "enforcement_obligation_ids": [
+      "OB-FR014-stale"
+    ],
+    "status": "confirmed",
+    "interpretation_status": "Accepted answer; D01 revised base reservation supersedes original code-override proposal"
+  },
+  {
+    "clause_id": "CL-D08",
+    "clause_text": "D08: Danh sách CBNV row-3 columns M=birth_date, N=government_id, O=email, P=phone_number are populated for both roles using Audit effective values or HRE base values. Assert exact fixture cells/types, birth-date format and leading zeros in ID/phone; B:P follow the approved field/cell contract, including localized gender, false insurance=Không and seniority.",
+    "source": "decisions.md",
+    "fact_id": "F-D08",
+    "requirement_id": "FR-004",
+    "consumer": "audit-report-export",
+    "enforcement_obligation_ids": [
+      "OB-FR010-columns"
+    ],
+    "status": "confirmed",
+    "interpretation_status": "Accepted answer; D01 revised base reservation supersedes original code-override proposal"
+  },
+  {
+    "clause_id": "CL-D09",
+    "clause_text": "D09: assigning GROUP_HRA with GROUP_HRE/GROUP_HRM rejects atomically and preserves prior roles; a pre-existing dual-role actor cannot mutate in either mode. Superuser mutation without explicit authorized context rejects without writes; separate explicit HRA/HRE controls mutate only their context.",
+    "source": "decisions.md",
+    "fact_id": "F-D09",
+    "requirement_id": "ER-01",
+    "consumer": "employee-update-api",
+    "enforcement_obligation_ids": [
+      "OB-FR001-roles"
+    ],
+    "status": "confirmed",
+    "interpretation_status": "Accepted answer; D01 revised base reservation supersedes original code-override proposal"
+  },
+  {
+    "clause_id": "CL-D10",
+    "clause_text": "D10: blank update cells preserve existing values, valid false/zero remain values and explicit API null is reset. Intra-file duplicates are identified during validation. Test below/at/above 10MB and 1000 rows; over-limit files cause zero jobs/writes. Pin exact byte unit and duplicate-row report policy in implementation contract.",
+    "source": "decisions.md",
+    "fact_id": "F-D10",
+    "requirement_id": "FR-015",
+    "consumer": "employee-bulk-update-file",
+    "enforcement_obligation_ids": [
+      "OB-FR015-input-policy"
+    ],
+    "status": "confirmed",
+    "interpretation_status": "Accepted answer; D01 revised base reservation supersedes original code-override proposal"
+  },
+  {
+    "clause_id": "CL-16",
+    "clause_text": "Audit/HRA workbook exports are independent consumers of the effective audit profile, including the Chuyên cần Tháng X column resolved from the report-rule Saturday/Sunday day-offs.",
+    "requirement_id": "FR-016",
+    "story": "US4",
+    "consumer": "audit-report-export + downstream-audit-reports",
+    "oracle": "Each HRA workbook (generic/config/tabular) parses the effective name/code/title/gender/department/start and the Chuyên cần Tháng X cell; the audit tier uses ReportRuleGroup.is_saturday_leave/is_sunday_leave (AL-ATT-BONUS-03), not Branch.dayoffs_of_week; HRE control row unchanged.",
+    "negative_control": "A CBNV-list-only or HRE-only artifact does not satisfy the HRA workbook consumer; an audit group is_saturday_leave=True over a branch dayoffs_of_week=[1] schedules no Saturday shift.",
+    "status": "confirmed",
+    "interpretation_status": "extension authored 2026-09-14; certification delta pending (P2/P3/P7)",
+    "enforcement_obligation_ids": [
+      "OB-FR016"
+    ],
+    "legacy_obligation_id": null
+  },
+  {
+    "clause_id": "CL-17",
+    "clause_text": "HRA workbook consumers must be validated independently from each other and from the HRE report/CBNV export.",
+    "requirement_id": "ER-09",
+    "story": "US4",
+    "consumer": "audit-report-export + downstream-audit-reports",
+    "oracle": "Three independent parsed artifacts (generic/config/tabular) each with its own entrypoint/worker/writer; a shared helper does not promote coverage.",
+    "negative_control": "Representative-writer substitution (checking one workbook and claiming the others).",
+    "status": "confirmed",
+    "interpretation_status": "extension authored 2026-09-14; certification delta pending",
+    "enforcement_obligation_ids": [
+      "OB-ER09"
+    ],
+    "legacy_obligation_id": null
+  },
+  {
+    "clause_id": "CL-18",
+    "clause_text": "HRE workbook, HRA workbooks and CBNV-list export are separate consumer families.",
+    "requirement_id": "NFR-01",
+    "story": "US4",
+    "consumer": "audit-report-export + downstream-audit-reports",
+    "oracle": "Each artifact parsed independently; no helper-based promotion of coverage.",
+    "negative_control": "Declaring HRA covered because the CBNV export was checked.",
+    "status": "confirmed",
+    "interpretation_status": "extension authored 2026-09-14",
+    "enforcement_obligation_ids": [
+      "OB-NFR01"
+    ],
+    "legacy_obligation_id": null
+  },
+  {
+    "clause_id": "CL-19",
+    "clause_text": "Effective value resolution and group membership are applied before search/order/page and artifact build.",
+    "requirement_id": "NFR-02",
+    "story": "US3/US4",
+    "consumer": "employee-list + audit-report-export",
+    "oracle": "Filtered/paged/exported rows agree with effective overrides; no post-fetch in-memory filtering.",
+    "negative_control": "Filter widens branch/group scope or leaks a foreign row.",
+    "status": "confirmed",
+    "interpretation_status": "extension authored 2026-09-14",
+    "enforcement_obligation_ids": [
+      "OB-NFR02"
+    ],
+    "legacy_obligation_id": null
+  },
+  {
+    "clause_id": "CL-20",
+    "clause_text": "Lists and workbooks keep code ASC, name ASC, id ASC with stable pagination.",
+    "requirement_id": "NFR-03",
+    "story": "US3",
+    "consumer": "employee-list + audit-report-export",
+    "oracle": "Repeated identical reads return the same order after mutation; tie-break by id.",
+    "negative_control": "Unstable page under mutation.",
+    "status": "confirmed",
+    "interpretation_status": "extension authored 2026-09-14",
+    "enforcement_obligation_ids": [
+      "OB-NFR03"
+    ],
+    "legacy_obligation_id": null
+  },
+  {
+    "clause_id": "CL-21",
+    "clause_text": "Derived Chuyên cần tier fixes unit (hours) and source interval/authority.",
+    "requirement_id": "NFR-04",
+    "story": "US4",
+    "consumer": "audit-report-export + downstream-audit-reports",
+    "oracle": "Tier asserted in parsed workbook cells with boundary and control rows; no công-day/hours conflation.",
+    "negative_control": "Blank cell for an eligible employee.",
+    "status": "confirmed",
+    "interpretation_status": "authority AL-ATT-BONUS-02/03",
+    "enforcement_obligation_ids": [
+      "OB-NFR04"
+    ],
+    "legacy_obligation_id": null
+  },
+  {
+    "clause_id": "CL-22",
+    "clause_text": "Each HRA workbook enforces client/branch/active-group scope and task_id ownership before data read/poll.",
+    "requirement_id": "NFR-05",
+    "story": "US4",
+    "consumer": "audit-report-export + downstream-audit-reports",
+    "oracle": "Out-of-scope empty/404/403 control with divergent-attribute actor; poll checks owner.",
+    "negative_control": "Foreign branch or group reads the artifact/task.",
+    "status": "confirmed",
+    "interpretation_status": "extension authored 2026-09-14",
+    "enforcement_obligation_ids": [
+      "OB-NFR05"
+    ],
+    "legacy_obligation_id": null
+  },
+  {
+    "clause_id": "CL-23",
+    "clause_text": "Workbook workers end in a terminal state with no leaked artifact/poll/spinner.",
+    "requirement_id": "NFR-06",
+    "story": "US4",
+    "consumer": "audit-report-export (worker)",
+    "oracle": "trigger -> task id -> poll -> terminal -> parsed artifact; timeout/cancel/failure terminal; no residue.",
+    "negative_control": "Poll after terminal state or surviving spinner/artifact.",
+    "status": "confirmed",
+    "interpretation_status": "extension authored 2026-09-14",
+    "enforcement_obligation_ids": [
+      "OB-NFR06"
+    ],
+    "legacy_obligation_id": null
+  }
+]

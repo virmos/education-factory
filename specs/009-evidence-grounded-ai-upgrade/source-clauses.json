@@ -1,0 +1,55 @@
+[
+  {
+    "clause_id": "U1",
+    "source": "user request 2026-09-19",
+    "clause_text": "Review the current approach: deterministic explanations may compromise external LLM strength.",
+    "requirement_ids": [
+      "FR-001",
+      "FR-002",
+      "FR-003",
+      "FR-004",
+      "FR-005",
+      "FR-011"
+    ]
+  },
+  {
+    "clause_id": "U2",
+    "source": "user request 2026-09-19",
+    "clause_text": "Review the system and use Spec Kit to write a detailed upgrade plan.",
+    "requirement_ids": [
+      "FR-012",
+      "ER-001",
+      "ER-002",
+      "ER-003",
+      "NFR-001",
+      "NFR-002",
+      "NFR-003"
+    ]
+  },
+  {
+    "clause_id": "U3",
+    "source": "user request 2026-09-19",
+    "clause_text": "Review other usages of the current system.",
+    "requirement_ids": [
+      "FR-006",
+      "FR-007",
+      "FR-008",
+      "FR-009",
+      "FR-010"
+    ]
+  },
+  {
+    "clause_id": "U4",
+    "source": "user request 2026-09-19",
+    "clause_text": "Identify what is lacking and what would make the system competitive.",
+    "requirement_ids": [
+      "FR-006",
+      "FR-007",
+      "FR-008",
+      "FR-009",
+      "FR-010",
+      "FR-011",
+      "FR-012"
+    ]
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "schema": "reasonix-human-journey/v1",
+  "id": "no-active-group-rejection-journey",
+  "feature": "audit-employee-update",
+  "actor": "authorized HRA auditor",
+  "goal": "Attempt to update employee in Audit mode when branch has NO active audit group and verify rejection",
+  "steps": [
+    "Attempt create, update and file upload with zero active groups and with invalid multiple-active-group state; then repeat with one valid active group.",
+    "Attempt member reads/writes, creates/uploads and department/group FK injection across sibling branch 9102 and foreign client 902, then use a valid same-scope control."
+  ],
+  "checkpoints": [
+    "Every independent obligation and variant has its own exact result; sharing setup never permits skipped assertions.",
+    "Immediate and fresh consumer values match fixture expectations; nearest controls and cleanup verified."
+  ],
+  "consumers": [
+    "employee-update-api",
+    "employee-create-api",
+    "employee-bulk-update-file",
+    "employee-bulk-create-file"
+  ],
+  "status": "draft"
+}

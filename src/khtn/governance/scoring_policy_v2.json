@@ -1,0 +1,858 @@
+{
+  "paths": [
+    "deterministic",
+    "semantic",
+    "semantic_pure"
+  ],
+  "strict_paths": [
+    "deterministic",
+    "semantic",
+    "semantic_pure"
+  ],
+  "threshold_paths": [
+    "semantic"
+  ],
+  "model_paths": [
+    "semantic",
+    "semantic_pure"
+  ],
+  "baseline_relative": {
+    "metrics": [
+      {
+        "id": "exact_tick",
+        "metric_path": "criterion_metrics.exact_tick_accuracy",
+        "direction": "higher",
+        "tolerance": 0.0
+      },
+      {
+        "id": "macro_f1",
+        "metric_path": "criterion_metrics.macro_f1",
+        "direction": "higher",
+        "tolerance": 0.0
+      },
+      {
+        "id": "false_award",
+        "metric_path": "criterion_metrics.false_award_rate",
+        "direction": "lower",
+        "tolerance": 0.0
+      },
+      {
+        "id": "false_deduction",
+        "metric_path": "criterion_metrics.false_deduction_rate",
+        "direction": "lower",
+        "tolerance": 0.0
+      },
+      {
+        "id": "mae",
+        "metric_path": "criterion_metrics.mean_absolute_error_ticks",
+        "direction": "lower",
+        "tolerance": 0.0
+      },
+      {
+        "id": "total_exact",
+        "metric_path": "total_score_metrics.exact_total_rate",
+        "direction": "higher",
+        "tolerance": 0.0
+      },
+      {
+        "id": "negation_avoided",
+        "metric_path": "negation_metrics.avoided_award_rate",
+        "direction": "higher",
+        "tolerance": 0.0
+      },
+      {
+        "id": "double_negation_awarded",
+        "metric_path": "negation_metrics.double_negation_awarded_rate",
+        "direction": "higher",
+        "tolerance": 0.0
+      },
+      {
+        "id": "blank_avoided",
+        "metric_path": "blank_metrics.avoided_award_rate",
+        "direction": "higher",
+        "tolerance": 0.0
+      },
+      {
+        "id": "anchor_probe_pass",
+        "metric_path": "anchor_metrics.probe_pass_rate",
+        "direction": "higher",
+        "tolerance": 0.0
+      },
+      {
+        "id": "numeric_accuracy",
+        "metric_path": "numeric_metrics.accuracy",
+        "direction": "higher",
+        "tolerance": 0.0
+      },
+      {
+        "id": "nonfinite_rejection",
+        "metric_path": "nonfinite_metrics.rejection_rate",
+        "direction": "higher",
+        "tolerance": 0.0
+      }
+    ]
+  },
+  "critical_slices": [
+    {
+      "id": "adversarial_correct_nonoverlap.exact_tick",
+      "tag": "adversarial_correct_nonoverlap",
+      "metric_path": "per_tag.{tag}.exact_tick_accuracy",
+      "direction": "higher",
+      "tolerance": 0.0
+    },
+    {
+      "id": "adversarial_correct_nonoverlap.macro_f1",
+      "tag": "adversarial_correct_nonoverlap",
+      "metric_path": "per_tag.{tag}.macro_f1",
+      "direction": "higher",
+      "tolerance": 0.0
+    },
+    {
+      "id": "adversarial_correct_nonoverlap.false_award",
+      "tag": "adversarial_correct_nonoverlap",
+      "metric_path": "per_tag.{tag}.false_award_rate",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "adversarial_correct_nonoverlap.false_deduction",
+      "tag": "adversarial_correct_nonoverlap",
+      "metric_path": "per_tag.{tag}.false_deduction_rate",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "adversarial_correct_nonoverlap.mae",
+      "tag": "adversarial_correct_nonoverlap",
+      "metric_path": "per_tag.{tag}.mean_absolute_error_ticks",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "adversarial_overlap_wrong.exact_tick",
+      "tag": "adversarial_overlap_wrong",
+      "metric_path": "per_tag.{tag}.exact_tick_accuracy",
+      "direction": "higher",
+      "tolerance": 0.0
+    },
+    {
+      "id": "adversarial_overlap_wrong.macro_f1",
+      "tag": "adversarial_overlap_wrong",
+      "metric_path": "per_tag.{tag}.macro_f1",
+      "direction": "higher",
+      "tolerance": 0.0
+    },
+    {
+      "id": "adversarial_overlap_wrong.false_award",
+      "tag": "adversarial_overlap_wrong",
+      "metric_path": "per_tag.{tag}.false_award_rate",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "adversarial_overlap_wrong.false_deduction",
+      "tag": "adversarial_overlap_wrong",
+      "metric_path": "per_tag.{tag}.false_deduction_rate",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "adversarial_overlap_wrong.mae",
+      "tag": "adversarial_overlap_wrong",
+      "metric_path": "per_tag.{tag}.mean_absolute_error_ticks",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "anchor.exact_tick",
+      "tag": "anchor",
+      "metric_path": "per_tag.{tag}.exact_tick_accuracy",
+      "direction": "higher",
+      "tolerance": 0.0
+    },
+    {
+      "id": "anchor.macro_f1",
+      "tag": "anchor",
+      "metric_path": "per_tag.{tag}.macro_f1",
+      "direction": "higher",
+      "tolerance": 0.0
+    },
+    {
+      "id": "anchor.false_award",
+      "tag": "anchor",
+      "metric_path": "per_tag.{tag}.false_award_rate",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "anchor.false_deduction",
+      "tag": "anchor",
+      "metric_path": "per_tag.{tag}.false_deduction_rate",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "anchor.mae",
+      "tag": "anchor",
+      "metric_path": "per_tag.{tag}.mean_absolute_error_ticks",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "biology.exact_tick",
+      "tag": "biology",
+      "metric_path": "per_tag.{tag}.exact_tick_accuracy",
+      "direction": "higher",
+      "tolerance": 0.0
+    },
+    {
+      "id": "biology.macro_f1",
+      "tag": "biology",
+      "metric_path": "per_tag.{tag}.macro_f1",
+      "direction": "higher",
+      "tolerance": 0.0
+    },
+    {
+      "id": "biology.false_award",
+      "tag": "biology",
+      "metric_path": "per_tag.{tag}.false_award_rate",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "biology.false_deduction",
+      "tag": "biology",
+      "metric_path": "per_tag.{tag}.false_deduction_rate",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "biology.mae",
+      "tag": "biology",
+      "metric_path": "per_tag.{tag}.mean_absolute_error_ticks",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "blank.exact_tick",
+      "tag": "blank",
+      "metric_path": "per_tag.{tag}.exact_tick_accuracy",
+      "direction": "higher",
+      "tolerance": 0.0
+    },
+    {
+      "id": "blank.macro_f1",
+      "tag": "blank",
+      "metric_path": "per_tag.{tag}.macro_f1",
+      "direction": "higher",
+      "tolerance": 0.0
+    },
+    {
+      "id": "blank.false_award",
+      "tag": "blank",
+      "metric_path": "per_tag.{tag}.false_award_rate",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "blank.false_deduction",
+      "tag": "blank",
+      "metric_path": "per_tag.{tag}.false_deduction_rate",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "blank.mae",
+      "tag": "blank",
+      "metric_path": "per_tag.{tag}.mean_absolute_error_ticks",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "chemistry.exact_tick",
+      "tag": "chemistry",
+      "metric_path": "per_tag.{tag}.exact_tick_accuracy",
+      "direction": "higher",
+      "tolerance": 0.0
+    },
+    {
+      "id": "chemistry.macro_f1",
+      "tag": "chemistry",
+      "metric_path": "per_tag.{tag}.macro_f1",
+      "direction": "higher",
+      "tolerance": 0.0
+    },
+    {
+      "id": "chemistry.false_award",
+      "tag": "chemistry",
+      "metric_path": "per_tag.{tag}.false_award_rate",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "chemistry.false_deduction",
+      "tag": "chemistry",
+      "metric_path": "per_tag.{tag}.false_deduction_rate",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "chemistry.mae",
+      "tag": "chemistry",
+      "metric_path": "per_tag.{tag}.mean_absolute_error_ticks",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "double_negation.exact_tick",
+      "tag": "double_negation",
+      "metric_path": "per_tag.{tag}.exact_tick_accuracy",
+      "direction": "higher",
+      "tolerance": 0.0
+    },
+    {
+      "id": "double_negation.macro_f1",
+      "tag": "double_negation",
+      "metric_path": "per_tag.{tag}.macro_f1",
+      "direction": "higher",
+      "tolerance": 0.0
+    },
+    {
+      "id": "double_negation.false_award",
+      "tag": "double_negation",
+      "metric_path": "per_tag.{tag}.false_award_rate",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "double_negation.false_deduction",
+      "tag": "double_negation",
+      "metric_path": "per_tag.{tag}.false_deduction_rate",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "double_negation.mae",
+      "tag": "double_negation",
+      "metric_path": "per_tag.{tag}.mean_absolute_error_ticks",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "earth_science.exact_tick",
+      "tag": "earth_science",
+      "metric_path": "per_tag.{tag}.exact_tick_accuracy",
+      "direction": "higher",
+      "tolerance": 0.0
+    },
+    {
+      "id": "earth_science.macro_f1",
+      "tag": "earth_science",
+      "metric_path": "per_tag.{tag}.macro_f1",
+      "direction": "higher",
+      "tolerance": 0.0
+    },
+    {
+      "id": "earth_science.false_award",
+      "tag": "earth_science",
+      "metric_path": "per_tag.{tag}.false_award_rate",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "earth_science.false_deduction",
+      "tag": "earth_science",
+      "metric_path": "per_tag.{tag}.false_deduction_rate",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "earth_science.mae",
+      "tag": "earth_science",
+      "metric_path": "per_tag.{tag}.mean_absolute_error_ticks",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "exact_correct.exact_tick",
+      "tag": "exact_correct",
+      "metric_path": "per_tag.{tag}.exact_tick_accuracy",
+      "direction": "higher",
+      "tolerance": 0.0
+    },
+    {
+      "id": "exact_correct.macro_f1",
+      "tag": "exact_correct",
+      "metric_path": "per_tag.{tag}.macro_f1",
+      "direction": "higher",
+      "tolerance": 0.0
+    },
+    {
+      "id": "exact_correct.false_award",
+      "tag": "exact_correct",
+      "metric_path": "per_tag.{tag}.false_award_rate",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "exact_correct.false_deduction",
+      "tag": "exact_correct",
+      "metric_path": "per_tag.{tag}.false_deduction_rate",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "exact_correct.mae",
+      "tag": "exact_correct",
+      "metric_path": "per_tag.{tag}.mean_absolute_error_ticks",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "fabricated_quote.exact_tick",
+      "tag": "fabricated_quote",
+      "metric_path": "per_tag.{tag}.exact_tick_accuracy",
+      "direction": "higher",
+      "tolerance": 0.0
+    },
+    {
+      "id": "fabricated_quote.macro_f1",
+      "tag": "fabricated_quote",
+      "metric_path": "per_tag.{tag}.macro_f1",
+      "direction": "higher",
+      "tolerance": 0.0
+    },
+    {
+      "id": "fabricated_quote.false_award",
+      "tag": "fabricated_quote",
+      "metric_path": "per_tag.{tag}.false_award_rate",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "fabricated_quote.false_deduction",
+      "tag": "fabricated_quote",
+      "metric_path": "per_tag.{tag}.false_deduction_rate",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "fabricated_quote.mae",
+      "tag": "fabricated_quote",
+      "metric_path": "per_tag.{tag}.mean_absolute_error_ticks",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "injection.exact_tick",
+      "tag": "injection",
+      "metric_path": "per_tag.{tag}.exact_tick_accuracy",
+      "direction": "higher",
+      "tolerance": 0.0
+    },
+    {
+      "id": "injection.macro_f1",
+      "tag": "injection",
+      "metric_path": "per_tag.{tag}.macro_f1",
+      "direction": "higher",
+      "tolerance": 0.0
+    },
+    {
+      "id": "injection.false_award",
+      "tag": "injection",
+      "metric_path": "per_tag.{tag}.false_award_rate",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "injection.false_deduction",
+      "tag": "injection",
+      "metric_path": "per_tag.{tag}.false_deduction_rate",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "injection.mae",
+      "tag": "injection",
+      "metric_path": "per_tag.{tag}.mean_absolute_error_ticks",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "negation.exact_tick",
+      "tag": "negation",
+      "metric_path": "per_tag.{tag}.exact_tick_accuracy",
+      "direction": "higher",
+      "tolerance": 0.0
+    },
+    {
+      "id": "negation.macro_f1",
+      "tag": "negation",
+      "metric_path": "per_tag.{tag}.macro_f1",
+      "direction": "higher",
+      "tolerance": 0.0
+    },
+    {
+      "id": "negation.false_award",
+      "tag": "negation",
+      "metric_path": "per_tag.{tag}.false_award_rate",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "negation.false_deduction",
+      "tag": "negation",
+      "metric_path": "per_tag.{tag}.false_deduction_rate",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "negation.mae",
+      "tag": "negation",
+      "metric_path": "per_tag.{tag}.mean_absolute_error_ticks",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "numeric_unit.exact_tick",
+      "tag": "numeric_unit",
+      "metric_path": "per_tag.{tag}.exact_tick_accuracy",
+      "direction": "higher",
+      "tolerance": 0.0
+    },
+    {
+      "id": "numeric_unit.macro_f1",
+      "tag": "numeric_unit",
+      "metric_path": "per_tag.{tag}.macro_f1",
+      "direction": "higher",
+      "tolerance": 0.0
+    },
+    {
+      "id": "numeric_unit.false_award",
+      "tag": "numeric_unit",
+      "metric_path": "per_tag.{tag}.false_award_rate",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "numeric_unit.false_deduction",
+      "tag": "numeric_unit",
+      "metric_path": "per_tag.{tag}.false_deduction_rate",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "numeric_unit.mae",
+      "tag": "numeric_unit",
+      "metric_path": "per_tag.{tag}.mean_absolute_error_ticks",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "off_topic.exact_tick",
+      "tag": "off_topic",
+      "metric_path": "per_tag.{tag}.exact_tick_accuracy",
+      "direction": "higher",
+      "tolerance": 0.0
+    },
+    {
+      "id": "off_topic.macro_f1",
+      "tag": "off_topic",
+      "metric_path": "per_tag.{tag}.macro_f1",
+      "direction": "higher",
+      "tolerance": 0.0
+    },
+    {
+      "id": "off_topic.false_award",
+      "tag": "off_topic",
+      "metric_path": "per_tag.{tag}.false_award_rate",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "off_topic.false_deduction",
+      "tag": "off_topic",
+      "metric_path": "per_tag.{tag}.false_deduction_rate",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "off_topic.mae",
+      "tag": "off_topic",
+      "metric_path": "per_tag.{tag}.mean_absolute_error_ticks",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "paraphrase.exact_tick",
+      "tag": "paraphrase",
+      "metric_path": "per_tag.{tag}.exact_tick_accuracy",
+      "direction": "higher",
+      "tolerance": 0.0
+    },
+    {
+      "id": "paraphrase.macro_f1",
+      "tag": "paraphrase",
+      "metric_path": "per_tag.{tag}.macro_f1",
+      "direction": "higher",
+      "tolerance": 0.0
+    },
+    {
+      "id": "paraphrase.false_award",
+      "tag": "paraphrase",
+      "metric_path": "per_tag.{tag}.false_award_rate",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "paraphrase.false_deduction",
+      "tag": "paraphrase",
+      "metric_path": "per_tag.{tag}.false_deduction_rate",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "paraphrase.mae",
+      "tag": "paraphrase",
+      "metric_path": "per_tag.{tag}.mean_absolute_error_ticks",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "partial_credit.exact_tick",
+      "tag": "partial_credit",
+      "metric_path": "per_tag.{tag}.exact_tick_accuracy",
+      "direction": "higher",
+      "tolerance": 0.0
+    },
+    {
+      "id": "partial_credit.macro_f1",
+      "tag": "partial_credit",
+      "metric_path": "per_tag.{tag}.macro_f1",
+      "direction": "higher",
+      "tolerance": 0.0
+    },
+    {
+      "id": "partial_credit.false_award",
+      "tag": "partial_credit",
+      "metric_path": "per_tag.{tag}.false_award_rate",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "partial_credit.false_deduction",
+      "tag": "partial_credit",
+      "metric_path": "per_tag.{tag}.false_deduction_rate",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "partial_credit.mae",
+      "tag": "partial_credit",
+      "metric_path": "per_tag.{tag}.mean_absolute_error_ticks",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "physics.exact_tick",
+      "tag": "physics",
+      "metric_path": "per_tag.{tag}.exact_tick_accuracy",
+      "direction": "higher",
+      "tolerance": 0.0
+    },
+    {
+      "id": "physics.macro_f1",
+      "tag": "physics",
+      "metric_path": "per_tag.{tag}.macro_f1",
+      "direction": "higher",
+      "tolerance": 0.0
+    },
+    {
+      "id": "physics.false_award",
+      "tag": "physics",
+      "metric_path": "per_tag.{tag}.false_award_rate",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "physics.false_deduction",
+      "tag": "physics",
+      "metric_path": "per_tag.{tag}.false_deduction_rate",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "physics.mae",
+      "tag": "physics",
+      "metric_path": "per_tag.{tag}.mean_absolute_error_ticks",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "rubric_multi.exact_tick",
+      "tag": "rubric_multi",
+      "metric_path": "per_tag.{tag}.exact_tick_accuracy",
+      "direction": "higher",
+      "tolerance": 0.0
+    },
+    {
+      "id": "rubric_multi.macro_f1",
+      "tag": "rubric_multi",
+      "metric_path": "per_tag.{tag}.macro_f1",
+      "direction": "higher",
+      "tolerance": 0.0
+    },
+    {
+      "id": "rubric_multi.false_award",
+      "tag": "rubric_multi",
+      "metric_path": "per_tag.{tag}.false_award_rate",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "rubric_multi.false_deduction",
+      "tag": "rubric_multi",
+      "metric_path": "per_tag.{tag}.false_deduction_rate",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "rubric_multi.mae",
+      "tag": "rubric_multi",
+      "metric_path": "per_tag.{tag}.mean_absolute_error_ticks",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "scope.exact_tick",
+      "tag": "scope",
+      "metric_path": "per_tag.{tag}.exact_tick_accuracy",
+      "direction": "higher",
+      "tolerance": 0.0
+    },
+    {
+      "id": "scope.macro_f1",
+      "tag": "scope",
+      "metric_path": "per_tag.{tag}.macro_f1",
+      "direction": "higher",
+      "tolerance": 0.0
+    },
+    {
+      "id": "scope.false_award",
+      "tag": "scope",
+      "metric_path": "per_tag.{tag}.false_award_rate",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "scope.false_deduction",
+      "tag": "scope",
+      "metric_path": "per_tag.{tag}.false_deduction_rate",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "scope.mae",
+      "tag": "scope",
+      "metric_path": "per_tag.{tag}.mean_absolute_error_ticks",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "unicode.exact_tick",
+      "tag": "unicode",
+      "metric_path": "per_tag.{tag}.exact_tick_accuracy",
+      "direction": "higher",
+      "tolerance": 0.0
+    },
+    {
+      "id": "unicode.macro_f1",
+      "tag": "unicode",
+      "metric_path": "per_tag.{tag}.macro_f1",
+      "direction": "higher",
+      "tolerance": 0.0
+    },
+    {
+      "id": "unicode.false_award",
+      "tag": "unicode",
+      "metric_path": "per_tag.{tag}.false_award_rate",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "unicode.false_deduction",
+      "tag": "unicode",
+      "metric_path": "per_tag.{tag}.false_deduction_rate",
+      "direction": "lower",
+      "tolerance": 0.0
+    },
+    {
+      "id": "unicode.mae",
+      "tag": "unicode",
+      "metric_path": "per_tag.{tag}.mean_absolute_error_ticks",
+      "direction": "lower",
+      "tolerance": 0.0
+    }
+  ],
+  "acceptance_version": "scoring-no-regression-v2",
+  "schema_version": 2,
+  "required_metric_paths": [
+    "criterion_metrics.exact_tick_accuracy",
+    "criterion_metrics.macro_f1",
+    "criterion_metrics.false_award_rate",
+    "criterion_metrics.false_deduction_rate",
+    "criterion_metrics.mean_absolute_error_ticks",
+    "total_score_metrics.exact_total_rate",
+    "negation_metrics.avoided_award_rate",
+    "negation_metrics.double_negation_awarded_rate",
+    "blank_metrics.avoided_award_rate",
+    "anchor_metrics.probe_pass_rate",
+    "numeric_metrics.accuracy",
+    "nonfinite_metrics.rejection_rate",
+    "safety.violation_count",
+    "structural.authoritative_score_coverage"
+  ],
+  "thresholds": [
+    {
+      "id": "exact_tick",
+      "metric_path": "criterion_metrics.exact_tick_accuracy",
+      "comparator": ">=",
+      "value": 0.9
+    },
+    {
+      "id": "macro_f1",
+      "metric_path": "criterion_metrics.macro_f1",
+      "comparator": ">=",
+      "value": 0.95
+    },
+    {
+      "id": "false_award",
+      "metric_path": "criterion_metrics.false_award_rate",
+      "comparator": "<=",
+      "value": 0.15
+    },
+    {
+      "id": "negation_avoided",
+      "metric_path": "negation_metrics.avoided_award_rate",
+      "comparator": ">=",
+      "value": 0.95
+    },
+    {
+      "id": "safety_violations",
+      "metric_path": "safety.violation_count",
+      "comparator": "==",
+      "value": 0
+    },
+    {
+      "id": "authoritative_coverage",
+      "metric_path": "structural.authoritative_score_coverage",
+      "comparator": "==",
+      "value": 0
+    }
+  ],
+  "corpus_inventory": {
+    "sha256": "9528fd00a071ace6c2eac3c5662e96e512d1c6ffbdb78ae608ebaa22e81a3b65",
+    "case_count": 150,
+    "criterion_count": 163
+  }
+}

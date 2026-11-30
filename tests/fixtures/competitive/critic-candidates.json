@@ -1,0 +1,8 @@
+{
+  "schema_version": "competitive-critic-candidates-v1",
+  "dataset_origin": "SYNTHETIC",
+  "candidates": [
+    {"id": "candidate-a", "content": "synthetic lesson draft a"},
+    {"id": "candidate-b", "content": "synthetic lesson draft b"}
+  ]
+}

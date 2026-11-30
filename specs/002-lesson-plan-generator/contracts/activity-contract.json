@@ -1,0 +1,1061 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://khtn.example/contracts/lesson-plan/v1/activity-contract.json",
+  "title": "LearningActivity v1",
+  "$ref": "#/$defs/LearningActivity",
+  "$defs": {
+    "ClaimRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "claim_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "source_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "claim_id",
+        "source_id",
+        "locator",
+        "sha256"
+      ]
+    },
+    "PedagogicalBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pattern": {
+          "type": "string",
+          "enum": [
+            "INQUIRY",
+            "DIRECT_INSTRUCTION",
+            "POE",
+            "GUIDED_PRACTICE",
+            "RETRIEVAL",
+            "TRANSFER"
+          ]
+        },
+        "stages": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "ENGAGE",
+              "EXPLORE",
+              "EXPLAIN",
+              "ELABORATE",
+              "EVALUATE",
+              "ATTENTION",
+              "OBJECTIVES",
+              "RECALL",
+              "PRESENT",
+              "GUIDANCE",
+              "PRACTICE",
+              "FEEDBACK",
+              "ASSESS",
+              "TRANSFER"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 9
+        },
+        "scaffold": {
+          "type": "string",
+          "enum": [
+            "MODELED",
+            "GUIDED",
+            "INDEPENDENT",
+            "TRANSFER"
+          ]
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "pattern": "\\S"
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "ASSIGN",
+                  "EXECUTE",
+                  "REPORT",
+                  "CONCLUDE",
+                  "PREDICT",
+                  "OBSERVE",
+                  "EXPLAIN"
+                ]
+              },
+              "teacher_action": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000,
+                "pattern": "\\S"
+              },
+              "student_action": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000,
+                "pattern": "\\S"
+              },
+              "expected_evidence": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "kind",
+              "teacher_action",
+              "student_action",
+              "expected_evidence"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 12
+        },
+        "cognitive_load": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "pattern": "\\S"
+        },
+        "dual_coding": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "verbal": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2000,
+                  "pattern": "\\S"
+                },
+                "visual_description": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2000,
+                  "pattern": "\\S"
+                },
+                "claim_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "verbal",
+                "visual_description",
+                "claim_id"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "worked_example": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "problem": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2000,
+                  "pattern": "\\S"
+                },
+                "solution_steps": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000,
+                    "pattern": "\\S"
+                  },
+                  "minItems": 1,
+                  "maxItems": 10
+                },
+                "fading": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2000,
+                  "pattern": "\\S"
+                },
+                "transfer_check": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2000,
+                  "pattern": "\\S"
+                },
+                "claim_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100,
+                    "pattern": "\\S"
+                  },
+                  "minItems": 1,
+                  "maxItems": 20
+                }
+              },
+              "required": [
+                "problem",
+                "solution_steps",
+                "fading",
+                "transfer_check",
+                "claim_ids"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "retrieval": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "unaided_prompt": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2000,
+                  "pattern": "\\S"
+                },
+                "feedback_after_attempt": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2000,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "unaided_prompt",
+                "feedback_after_attempt"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "omission_rationale": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "pattern",
+        "stages",
+        "scaffold",
+        "rationale",
+        "steps",
+        "cognitive_load",
+        "dual_coding",
+        "worked_example",
+        "retrieval",
+        "omission_rationale"
+      ]
+    },
+    "LogisticsBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "SOLO",
+            "THINK_PAIR_SHARE",
+            "TEAMS"
+          ]
+        },
+        "group_sizes": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "minItems": 1,
+          "maxItems": 60
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "role": {
+                "type": "string",
+                "enum": [
+                  "LEADER",
+                  "SCRIBE",
+                  "TECHNICIAN",
+                  "SPEAKER"
+                ]
+              },
+              "duty": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "role",
+              "duty"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 4
+        },
+        "equipment": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "item": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "pattern": "\\S"
+              },
+              "quantity": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "pattern": "\\S"
+              },
+              "basis": {
+                "type": "string",
+                "enum": [
+                  "PER_GROUP",
+                  "CLASS"
+                ]
+              },
+              "available": {
+                "type": "boolean"
+              },
+              "safety": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000,
+                "pattern": "\\S"
+              },
+              "alternative_claim_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100,
+                    "pattern": "\\S"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "item",
+              "quantity",
+              "unit",
+              "basis",
+              "available",
+              "safety",
+              "alternative_claim_id"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 30
+        },
+        "setup_minutes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 45
+        },
+        "transition_minutes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 45
+        },
+        "cleanup_minutes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 45
+        },
+        "visual_cue": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "pattern": "\\S"
+        },
+        "audible_cue": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "safety_instructions": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "mode",
+        "group_sizes",
+        "roles",
+        "equipment",
+        "setup_minutes",
+        "transition_minutes",
+        "cleanup_minutes",
+        "visual_cue",
+        "audible_cue",
+        "safety_instructions"
+      ]
+    },
+    "DifferentiationTier": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tier": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "demand": {
+          "type": "string",
+          "enum": [
+            "REMEMBER",
+            "UNDERSTAND",
+            "APPLY",
+            "ANALYZE_CREATE"
+          ]
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "pattern": "\\S"
+        },
+        "hints": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "pattern": "\\S"
+          },
+          "minItems": 0,
+          "maxItems": 5
+        },
+        "expected_evidence": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "pattern": "\\S"
+        },
+        "claim_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "\\S"
+          },
+          "minItems": 1,
+          "maxItems": 20
+        }
+      },
+      "required": [
+        "tier",
+        "demand",
+        "prompt",
+        "hints",
+        "expected_evidence",
+        "claim_ids"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "tier": {
+                "const": 1
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "hints": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "LearningActivity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 18
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "concept_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "objective_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "\\S"
+          },
+          "minItems": 1,
+          "maxItems": 20
+        },
+        "claim_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ClaimRef"
+          },
+          "minItems": 1,
+          "maxItems": 30
+        },
+        "cv5512_section": {
+          "type": "string",
+          "enum": [
+            "OPENING",
+            "NEW_KNOWLEDGE",
+            "PRACTICE",
+            "APPLICATION"
+          ]
+        },
+        "setting": {
+          "type": "string",
+          "enum": [
+            "IN_CLASS",
+            "OUTSIDE_CLASS"
+          ]
+        },
+        "period": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "duration_minutes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 45
+        },
+        "duration_locked": {
+          "type": "boolean"
+        },
+        "depends_on": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "minItems": 0,
+          "maxItems": 17
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "pattern": "\\S"
+        },
+        "expected_product": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "pattern": "\\S"
+        },
+        "pedagogy": {
+          "$ref": "#/$defs/PedagogicalBlock"
+        },
+        "logistics": {
+          "$ref": "#/$defs/LogisticsBlock"
+        },
+        "tiers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DifferentiationTier"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "allOf": [
+            {
+              "contains": {
+                "properties": {
+                  "tier": {
+                    "const": 1
+                  }
+                },
+                "required": [
+                  "tier"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "tier": {
+                    "const": 2
+                  }
+                },
+                "required": [
+                  "tier"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "tier": {
+                    "const": 3
+                  }
+                },
+                "required": [
+                  "tier"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "order",
+        "title",
+        "concept_id",
+        "objective_ids",
+        "claim_refs",
+        "cv5512_section",
+        "setting",
+        "period",
+        "duration_minutes",
+        "duration_locked",
+        "depends_on",
+        "content",
+        "expected_product",
+        "pedagogy",
+        "logistics",
+        "tiers"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "setting": {
+                "const": "IN_CLASS"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "period": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "period": {
+                "type": "null"
+              },
+              "cv5512_section": {
+                "const": "APPLICATION"
+              },
+              "logistics": {
+                "properties": {
+                  "mode": {
+                    "const": "SOLO"
+                  },
+                  "group_sizes": {
+                    "const": [
+                      1
+                    ]
+                  },
+                  "roles": {
+                    "maxItems": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "LearningActivityV2": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 18
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "concept_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "objective_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "\\S"
+          },
+          "minItems": 1,
+          "maxItems": 20
+        },
+        "claim_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ClaimRef"
+          },
+          "minItems": 1,
+          "maxItems": 30
+        },
+        "cv5512_section": {
+          "type": "string",
+          "enum": [
+            "OPENING",
+            "NEW_KNOWLEDGE",
+            "PRACTICE",
+            "APPLICATION"
+          ]
+        },
+        "setting": {
+          "type": "string",
+          "enum": [
+            "IN_CLASS",
+            "OUTSIDE_CLASS"
+          ]
+        },
+        "period": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "duration_minutes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 45
+        },
+        "duration_locked": {
+          "type": "boolean"
+        },
+        "depends_on": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "minItems": 0,
+          "maxItems": 17
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "pattern": "\\S"
+        },
+        "expected_product": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "pattern": "\\S"
+        },
+        "pedagogy": {
+          "$ref": "#/$defs/PedagogicalBlock"
+        },
+        "logistics": {
+          "$ref": "#/$defs/LogisticsBlock"
+        },
+        "tiers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DifferentiationTier"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "allOf": [
+            {
+              "contains": {
+                "properties": {
+                  "tier": {
+                    "const": 1
+                  }
+                },
+                "required": [
+                  "tier"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "tier": {
+                    "const": 2
+                  }
+                },
+                "required": [
+                  "tier"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "tier": {
+                    "const": 3
+                  }
+                },
+                "required": [
+                  "tier"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          ]
+        },
+        "recommendation_binding": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "recommendation_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "candidate_id": {
+              "type": "string",
+              "enum": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F"
+              ]
+            },
+            "policy_version": {
+              "const": "pre-policy-v1"
+            },
+            "context_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "structure": {
+              "type": "string",
+              "enum": [
+                "SOLO_RETRIEVAL",
+                "THINK_PAIR_SHARE",
+                "NUMBERED_HEADS_TOGETHER",
+                "ROUND_ROBIN",
+                "JIGSAW"
+              ]
+            },
+            "reason_codes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "pattern": "\\S"
+              },
+              "minItems": 1,
+              "maxItems": 10
+            },
+            "individual_accountability": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000,
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "recommendation_id",
+            "candidate_id",
+            "policy_version",
+            "context_sha256",
+            "structure",
+            "reason_codes",
+            "individual_accountability"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "order",
+        "title",
+        "concept_id",
+        "objective_ids",
+        "claim_refs",
+        "cv5512_section",
+        "setting",
+        "period",
+        "duration_minutes",
+        "duration_locked",
+        "depends_on",
+        "content",
+        "expected_product",
+        "pedagogy",
+        "logistics",
+        "tiers",
+        "recommendation_binding"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "setting": {
+                "const": "IN_CLASS"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "period": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "period": {
+                "type": "null"
+              },
+              "cv5512_section": {
+                "const": "APPLICATION"
+              },
+              "logistics": {
+                "properties": {
+                  "mode": {
+                    "const": "SOLO"
+                  },
+                  "group_sizes": {
+                    "const": [
+                      1
+                    ]
+                  },
+                  "roles": {
+                    "maxItems": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "x-semantic-validation": [
+    "unique tiers1,2,3; Tier3 extension judged against objective",
+    "in-class group_sizes sum class_size; role functions complete by mode",
+    "claim and objective references resolve in pinned packet",
+    "setup+transition+cleanup < duration_minutes for in-class activity",
+    "dependency IDs exist and precede current activity; DAG",
+    "POE includes ordered PREDICT,OBSERVE,EXPLAIN steps",
+    "the four CV5512 implementation steps are available at projection level"
+  ]
+}

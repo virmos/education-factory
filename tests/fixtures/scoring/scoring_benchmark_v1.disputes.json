@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "corpus_id": "scoring_benchmark_v1",
+  "corpus_sha256": "a207e426ceafeee2201b284737e50cff84730937dd1fdeb04faca7a80301a4a6",
+  "note": "Ground-truth labels disputed by the implementer and confirmed indefensible by the loop-4 independent reviewer. The corpus is NOT edited; these labels are excluded only when reporting with the harness --exclude-file and are not used to tune algorithms.",
+  "disputes": [
+    {
+      "case_id": "multi-spec-tick-example",
+      "criterion_id": "c3",
+      "question": "Trình bày đầy đủ ba mức độ bảo toàn trong phản ứng hóa học.",
+      "target": "Số mol và thể tích khí bảo toàn ở điều kiện tiêu chuẩn",
+      "answer": "Khối lượng được bảo toàn. Số nguyên tử mỗi nguyên tố được bảo toàn.",
+      "ground_truth_ticks": 400,
+      "max_ticks": 500,
+      "reason": "The answer never mentions số mol or thể tích khí; 400/500 is inconsistent with the other partial-credit labels."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "status": "AI_AUTHORED_DEVELOPMENT_ONLY",
+  "independent_reviewers": 0,
+  "promotion_allowed": false,
+  "selection": "Fixed seed 17 only; raw ranking comparison, no threshold tuning or checkpoint selection",
+  "cases": [
+    {"id":"v1","concept":"volume","text":"Em tính 325 mL bằng 0,325 L rồi kiểm tra lại hệ số nghìn."},
+    {"id":"r1","concept":"ratio","text":"Em tăng cả hai lượng lên ba lần để giữ quan hệ tỉ lệ ban đầu."},
+    {"id":"c1","concept":"chemistry","text":"Từ phương trình đã cho, em đọc số đứng trước công thức để xác định tỉ lệ các chất."},
+    {"id":"s1","concept":"steps","text":"Kết quả cuối đúng nhưng bài làm thiếu phép thay số và các bước tính trung gian."},
+    {"id":"f1","concept":"fractions","text":"Em cộng hai phân số khác mẫu bằng cách cộng cả tử và mẫu."},
+    {"id":"d1","concept":"decimal","text":"Khi nhân 0,038 với 100, em đặt dấu phẩy sai vị trí."},
+    {"id":"u1","concept":"units","text":"Em ghi giá trị khối lượng nhưng dùng đơn vị lít thay vì gam."},
+    {"id":"k1","concept":"calculation","text":"Em dùng hệ số trong phương trình và số mol chất ban đầu để tính lượng sản phẩm."},
+    {"id":"v2","concept":"volume","text":"Em doi 325 mL thanh 325 L, chua biet phai chia cho 1000."},
+    {"id":"r2","concept":"ratio","text":"Em tang mot dai luong gap doi nhung giu nguyen dai luong con lai nen ti le thay doi."},
+    {"id":"c2","concept":"chemistry","text":"Em nham chi so nho trong cong thuc hoa hoc voi he so truoc chat."},
+    {"id":"s2","concept":"steps","text":"Bai lam chi co dap so, khong co buoc tinh hay phep thay so."},
+    {"id":"f2","concept":"fractions","text":"Em chua quy dong mau so truoc khi tru hai phan so."},
+    {"id":"d2","concept":"decimal","text":"Em chia so thap phan cho 100 nhung dich dau phay sang phai."},
+    {"id":"u2","concept":"units","text":"Em ghi don vi gam cho dai luong the tich."},
+    {"id":"k2","concept":"calculation","text":"Em can tinh khoi luong san pham tu so mol va ti le trong phuong trinh."},
+    {"id":"o1","concept":null,"text":"Giáo viên đổi tên tệp bài tập thể tích trước khi gửi cho lớp."},
+    {"id":"o2","concept":null,"text":"Ngày mai lớp thay thời khóa biểu và chuyển phòng học."},
+    {"id":"o3","concept":null,"text":"Em phân tích nhân vật trong truyện vừa đọc."},
+    {"id":"o4","concept":null,"text":"Chưa có bài làm để biết học sinh thực hiện nội dung nào."}
+  ]
+}

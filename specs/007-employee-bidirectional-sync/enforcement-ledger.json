@@ -1,0 +1,1373 @@
+[
+  {
+    "obligation_id": "OB-001",
+    "requirement_id": "FR-001",
+    "requirement_ids": [
+      "FR-001"
+    ],
+    "scenario_id": "S01/S02",
+    "consumers": [
+      "C02"
+    ],
+    "primary_assertion": "HRE/A/B title equals Tổ trưởng after HRE edit, Trưởng ca after HRA edit",
+    "nearest_control": "Bình/foreign branch unchanged",
+    "wrong_behavior": "Only update source-side table",
+    "owner": "backend and harness owners",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "Draft: evaluator not yet authored/bound; no runtime execution.",
+    "evaluator": null,
+    "planned_evaluator_task": "T006",
+    "planned_implementation_task": "T003",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-002",
+    "requirement_id": "FR-002",
+    "requirement_ids": [
+      "FR-002"
+    ],
+    "scenario_id": "S04",
+    "consumers": [
+      "C02"
+    ],
+    "primary_assertion": "Exactly one persisted profile per branch/group/employee membership",
+    "nearest_control": "Nonmember has no synthesized profile on read",
+    "wrong_behavior": "Replace separate storage with a view",
+    "owner": "backend and harness owners",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "Draft: evaluator not yet authored/bound; no runtime execution.",
+    "evaluator": null,
+    "planned_evaluator_task": "T006",
+    "planned_implementation_task": "T002",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-003",
+    "requirement_id": "FR-003",
+    "requirement_ids": [
+      "FR-003"
+    ],
+    "scenario_id": "S01/S02",
+    "consumers": [
+      "C02"
+    ],
+    "primary_assertion": "HRE edit leaves A=2024-06-01 and B=2024-09-01; HRA A edit leaves HRE/B dates unchanged",
+    "nearest_control": "Shared title does synchronize",
+    "wrong_behavior": "Retain null start-date fallback",
+    "owner": "backend and harness owners",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "Draft: evaluator not yet authored/bound; no runtime execution.",
+    "evaluator": null,
+    "planned_evaluator_task": "T006",
+    "planned_implementation_task": "T003",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-004",
+    "requirement_id": "FR-004",
+    "requirement_ids": [
+      "FR-004"
+    ],
+    "scenario_id": "S05/S06",
+    "consumers": [
+      "C02"
+    ],
+    "primary_assertion": "NV001→NV007 keeps employee_id7001 and all linked references; NV002 collision400, zero changes",
+    "nearest_control": "Same code in B2 legal",
+    "wrong_behavior": "Identify or recreate employee by new code",
+    "owner": "backend and harness owners",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "Draft: evaluator not yet authored/bound; no runtime execution.",
+    "evaluator": null,
+    "planned_evaluator_task": "T006",
+    "planned_implementation_task": "T003",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-005",
+    "requirement_id": "FR-005",
+    "requirement_ids": [
+      "FR-005"
+    ],
+    "scenario_id": "S08/S09",
+    "consumers": [
+      "C02"
+    ],
+    "primary_assertion": "One identity visible HRE+A after HRA create; group B membership absent",
+    "nearest_control": "No active group HRE create succeeds",
+    "wrong_behavior": "Leave is_audit_only enabled for new HRA record",
+    "owner": "backend and harness owners",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "Draft: evaluator not yet authored/bound; no runtime execution.",
+    "evaluator": null,
+    "planned_evaluator_task": "T006",
+    "planned_implementation_task": "T003",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-006",
+    "requirement_id": "FR-006",
+    "requirement_ids": [
+      "FR-006"
+    ],
+    "scenario_id": "S10",
+    "consumers": [
+      "C02"
+    ],
+    "primary_assertion": "All profiles have same lifecycle boundary; restored ID7001 and all original start dates",
+    "nearest_control": "Historical valid-period report remains available",
+    "wrong_behavior": "Only change HRA status string",
+    "owner": "backend and harness owners",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "Draft: evaluator not yet authored/bound; no runtime execution.",
+    "evaluator": null,
+    "planned_evaluator_task": "T006",
+    "planned_implementation_task": "T003",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-007",
+    "requirement_id": "FR-007",
+    "requirement_ids": [
+      "FR-007"
+    ],
+    "scenario_id": "S03",
+    "consumers": [
+      "C02"
+    ],
+    "primary_assertion": "Omission retains, null email clears both, false stays false; invalid date400 writes nothing",
+    "nearest_control": "Unrelated phone edit preserves title",
+    "wrong_behavior": "Use truthy fallback or null inheritance",
+    "owner": "backend and harness owners",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "Draft: evaluator not yet authored/bound; no runtime execution.",
+    "evaluator": null,
+    "planned_evaluator_task": "T006",
+    "planned_implementation_task": "T003",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-008",
+    "requirement_id": "FR-008",
+    "requirement_ids": [
+      "FR-008"
+    ],
+    "scenario_id": "S07/S13",
+    "consumers": [
+      "C02"
+    ],
+    "primary_assertion": "Each ingress variant produces exact same shared state; import row bound to7001 across rename",
+    "nearest_control": "Unrelated file row unchanged",
+    "wrong_behavior": "Bypass coordinator in v2 or bulk_update",
+    "owner": "backend and harness owners",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "Draft: evaluator not yet authored/bound; no runtime execution.",
+    "evaluator": null,
+    "planned_evaluator_task": "T006",
+    "planned_implementation_task": "T003",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-009",
+    "requirement_id": "FR-009",
+    "requirement_ids": [
+      "FR-009"
+    ],
+    "scenario_id": "S15/S16",
+    "consumers": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C08",
+      "C09",
+      "C10",
+      "C11",
+      "C12",
+      "C13",
+      "C14",
+      "C15"
+    ],
+    "primary_assertion": "Each independent consumer matches its declared field/set/date oracle",
+    "nearest_control": "Same-name and nonmember controls excluded",
+    "wrong_behavior": "Treat shared helper test as every export proof",
+    "owner": "backend and harness owners",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "Draft: evaluator not yet authored/bound; no runtime execution.",
+    "evaluator": null,
+    "planned_evaluator_task": "T006",
+    "planned_implementation_task": "T003",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-010",
+    "requirement_id": "FR-010",
+    "requirement_ids": [
+      "FR-010"
+    ],
+    "scenario_id": "S17",
+    "consumers": [
+      "C02"
+    ],
+    "primary_assertion": "Durable HRE/HRA intents for affected windows; obsolete generation cannot apply",
+    "nearest_control": "Raw punches and audit-only rules unchanged",
+    "wrong_behavior": "Skip operational effect for HRA source",
+    "owner": "backend and harness owners",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "Draft: evaluator not yet authored/bound; no runtime execution.",
+    "evaluator": null,
+    "planned_evaluator_task": "T006",
+    "planned_implementation_task": "T003",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-011",
+    "requirement_id": "FR-011",
+    "requirement_ids": [
+      "FR-011"
+    ],
+    "scenario_id": "migration-null/conflict",
+    "consumers": [
+      "C02"
+    ],
+    "primary_assertion": "Backfill preserves old effective A/B dates and archives every divergent legacy value; rerun zero duplicates",
+    "nearest_control": "Explicitly different profile dates preserved",
+    "wrong_behavior": "Overwrite sparse conflicts or promote all legacy identities",
+    "owner": "backend and harness owners",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "Draft: evaluator not yet authored/bound; no runtime execution.",
+    "evaluator": null,
+    "planned_evaluator_task": "T006",
+    "planned_implementation_task": "T002",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-012",
+    "requirement_id": "ER-001",
+    "requirement_ids": [
+      "ER-001"
+    ],
+    "scenario_id": "S11",
+    "consumers": [
+      "C02"
+    ],
+    "primary_assertion": "One same-revision command commits, second409; failure injection rolls back all profiles/receipt",
+    "nearest_control": "Fresh revision update succeeds",
+    "wrong_behavior": "Blind last-write-wins",
+    "owner": "backend and harness owners",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "Draft: evaluator not yet authored/bound; no runtime execution.",
+    "evaluator": null,
+    "planned_evaluator_task": "T006",
+    "planned_implementation_task": "T003",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-013",
+    "requirement_id": "ER-002",
+    "requirement_ids": [
+      "ER-002"
+    ],
+    "scenario_id": "S13/S14",
+    "consumers": [
+      "C02"
+    ],
+    "primary_assertion": "Same key/digest returns same ID/revision; divergent key409; row replay one receipt",
+    "nearest_control": "New key valid command succeeds",
+    "wrong_behavior": "Cache-only idempotency",
+    "owner": "backend and harness owners",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "Draft: evaluator not yet authored/bound; no runtime execution.",
+    "evaluator": null,
+    "planned_evaluator_task": "T006",
+    "planned_implementation_task": "T003",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-014",
+    "requirement_id": "ER-003",
+    "requirement_ids": [
+      "ER-003"
+    ],
+    "scenario_id": "TL-04/TL-05",
+    "consumers": [
+      "C02"
+    ],
+    "primary_assertion": "Queued old revision conflicts; captured group remains target; revoked actor next row denied",
+    "nearest_control": "Authorized captured group command succeeds after deactivation",
+    "wrong_behavior": "Resolve target code or active group at retry time",
+    "owner": "backend and harness owners",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "Draft: evaluator not yet authored/bound; no runtime execution.",
+    "evaluator": null,
+    "planned_evaluator_task": "T006",
+    "planned_implementation_task": "T003",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-015",
+    "requirement_id": "ER-004",
+    "requirement_ids": [
+      "ER-004"
+    ],
+    "scenario_id": "TL-01/TL-02/TL-06",
+    "consumers": [
+      "C02"
+    ],
+    "primary_assertion": "Each TL-01/02/06 terminal result has exact row accounting and durable postcommit intentions",
+    "nearest_control": "Normal job completes",
+    "wrong_behavior": "Publish before commit or lose pending work after crash",
+    "owner": "backend and harness owners",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "Draft: evaluator not yet authored/bound; no runtime execution.",
+    "evaluator": null,
+    "planned_evaluator_task": "T006",
+    "planned_implementation_task": "T003",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-016",
+    "requirement_id": "NFR-001",
+    "requirement_ids": [
+      "NFR-001"
+    ],
+    "scenario_id": "S12",
+    "consumers": [
+      "C02"
+    ],
+    "primary_assertion": "All barrier schedules and mixed workload have zero PostgreSQL deadlock detections and no unfinished command beyond deadline",
+    "nearest_control": "Independent branch mutation progresses",
+    "wrong_behavior": "Retry deadlocked transaction and call it a pass",
+    "owner": "backend and harness owners",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "Draft: evaluator not yet authored/bound; no runtime execution.",
+    "evaluator": null,
+    "planned_evaluator_task": "T006",
+    "planned_implementation_task": "T003",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-017",
+    "requirement_id": "NFR-002",
+    "requirement_ids": [
+      "NFR-002"
+    ],
+    "scenario_id": "role/scope matrix",
+    "consumers": [
+      "C02"
+    ],
+    "primary_assertion": "Exact400/403/404/409 from contract for each context/role; zero unauthorized changes",
+    "nearest_control": "Pure HRE and valid mixed-role edits succeed",
+    "wrong_behavior": "Trust actor default branch or role label",
+    "owner": "backend and harness owners",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "Draft: evaluator not yet authored/bound; no runtime execution.",
+    "evaluator": null,
+    "planned_evaluator_task": "T006",
+    "planned_implementation_task": "T003",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-018",
+    "requirement_id": "NFR-003",
+    "requirement_ids": [
+      "NFR-003"
+    ],
+    "scenario_id": "S15/S16",
+    "consumers": [
+      "C02"
+    ],
+    "primary_assertion": "Primary read reflects acknowledged revision; exact code/name/id ordering; prior artifact unchanged",
+    "nearest_control": "Unmodified artifact digest remains identical",
+    "wrong_behavior": "Read replica randomly or merge after pagination",
+    "owner": "backend and harness owners",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "Draft: evaluator not yet authored/bound; no runtime execution.",
+    "evaluator": null,
+    "planned_evaluator_task": "T006",
+    "planned_implementation_task": "T003",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-019",
+    "requirement_id": "NFR-004",
+    "requirement_ids": [
+      "NFR-004"
+    ],
+    "scenario_id": "deadline/scale fixture",
+    "consumers": [
+      "C02"
+    ],
+    "primary_assertion": "Lock hold>2s yields503 with rollback; max file boundary and10s command deadline observed",
+    "nearest_control": "Uncontended command succeeds",
+    "wrong_behavior": "Network call or unbounded wait under lock",
+    "owner": "backend and harness owners",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "Draft: evaluator not yet authored/bound; no runtime execution.",
+    "evaluator": null,
+    "planned_evaluator_task": "T006",
+    "planned_implementation_task": "T003",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-020",
+    "requirement_id": "NFR-005",
+    "requirement_ids": [
+      "NFR-005"
+    ],
+    "scenario_id": "audit/drift-repair",
+    "consumers": [
+      "C02"
+    ],
+    "primary_assertion": "Receipt contains actor/source/group/target/revisions; injected drift found and repaired under version check",
+    "nearest_control": "No drift reports empty mismatch set",
+    "wrong_behavior": "Log only toast or mutate stale reconciliation read",
+    "owner": "backend and harness owners",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "Draft: evaluator not yet authored/bound; no runtime execution.",
+    "evaluator": null,
+    "planned_evaluator_task": "T006",
+    "planned_implementation_task": "T003",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-021",
+    "requirement_id": "NFR-006",
+    "requirement_ids": [
+      "NFR-006"
+    ],
+    "scenario_id": "S05/UI terminal",
+    "consumers": [
+      "C02"
+    ],
+    "primary_assertion": "HRA code control enabled, dirty payload submitted, exact localized field error rendered, spinner stops and refreshed data correct",
+    "nearest_control": "Valid corrected value succeeds",
+    "wrong_behavior": "Backend supports rename but form disables code",
+    "owner": "backend and harness owners",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "Draft: evaluator not yet authored/bound; no runtime execution.",
+    "evaluator": null,
+    "planned_evaluator_task": "T006",
+    "planned_implementation_task": "T003",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-022",
+    "requirement_id": "NFR-007",
+    "requirement_ids": [
+      "NFR-007"
+    ],
+    "scenario_id": "migration/rollback",
+    "consumers": [
+      "C02"
+    ],
+    "primary_assertion": "Old-policy job cannot write migrated branch; reverse migration preserves every postcutover accepted mutation",
+    "nearest_control": "Unmigrated branch retains005 behavior",
+    "wrong_behavior": "Toggle old writer back on without data reconciliation",
+    "owner": "backend and harness owners",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "Draft: evaluator not yet authored/bound; no runtime execution.",
+    "evaluator": null,
+    "planned_evaluator_task": "T006",
+    "planned_implementation_task": "T002",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-023",
+    "requirement_id": "FR-009",
+    "requirement_ids": [
+      "FR-009",
+      "NFR-003"
+    ],
+    "scenario_id": "C01-independent-readback",
+    "consumers": [
+      "C01"
+    ],
+    "primary_assertion": "S15 exact sets/count/order before page; 7002/B2 controls.",
+    "nearest_control": "Bình7002 and foreign B2 identity; HRE/A/B unequal start dates",
+    "wrong_behavior": "Consumer uses stale base/override, wrong group date, bypassed worker or substituted sibling evidence",
+    "owner": "consumer owner and harness owner",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "T007 must expand each independently implemented route/variant and bind exact evaluator",
+    "evaluator": null,
+    "planned_evaluator_task": "T007",
+    "planned_implementation_task": "T005",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-024",
+    "requirement_id": "FR-009",
+    "requirement_ids": [
+      "FR-009",
+      "NFR-003"
+    ],
+    "scenario_id": "C02-independent-readback",
+    "consumers": [
+      "C02"
+    ],
+    "primary_assertion": "S01–S10 captured action/body/status, refreshed HRE/A/B dates and stable identity.",
+    "nearest_control": "Bình7002 and foreign B2 identity; HRE/A/B unequal start dates",
+    "wrong_behavior": "Consumer uses stale base/override, wrong group date, bypassed worker or substituted sibling evidence",
+    "owner": "consumer owner and harness owner",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "T007 must expand each independently implemented route/variant and bind exact evaluator",
+    "evaluator": null,
+    "planned_evaluator_task": "T007",
+    "planned_implementation_task": "T005",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-025",
+    "requirement_id": "FR-009",
+    "requirement_ids": [
+      "FR-009",
+      "NFR-003"
+    ],
+    "scenario_id": "C03-independent-readback",
+    "consumers": [
+      "C03"
+    ],
+    "primary_assertion": "Membership and exact renamed option set; selected ID stable; nonmember absent.",
+    "nearest_control": "Bình7002 and foreign B2 identity; HRE/A/B unequal start dates",
+    "wrong_behavior": "Consumer uses stale base/override, wrong group date, bypassed worker or substituted sibling evidence",
+    "owner": "consumer owner and harness owner",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "T007 must expand each independently implemented route/variant and bind exact evaluator",
+    "evaluator": null,
+    "planned_evaluator_task": "T007",
+    "planned_implementation_task": "T005",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-026",
+    "requirement_id": "FR-009",
+    "requirement_ids": [
+      "FR-009",
+      "NFR-003"
+    ],
+    "scenario_id": "C04-independent-readback",
+    "consumers": [
+      "C04"
+    ],
+    "primary_assertion": "S07/S13, real queued rows, partial errors, no duplicated replay or ambiguous rename.",
+    "nearest_control": "Bình7002 and foreign B2 identity; HRE/A/B unequal start dates",
+    "wrong_behavior": "Consumer uses stale base/override, wrong group date, bypassed worker or substituted sibling evidence",
+    "owner": "consumer owner and harness owner",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "T007 must expand each independently implemented route/variant and bind exact evaluator",
+    "evaluator": null,
+    "planned_evaluator_task": "T007",
+    "planned_implementation_task": "T005",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-027",
+    "requirement_id": "FR-009",
+    "requirement_ids": [
+      "FR-009",
+      "NFR-003"
+    ],
+    "scenario_id": "C05-independent-readback",
+    "consumers": [
+      "C05"
+    ],
+    "primary_assertion": "S16 code/title/start-date plus email/phone/ID cells; no worker substitution.",
+    "nearest_control": "Bình7002 and foreign B2 identity; HRE/A/B unequal start dates",
+    "wrong_behavior": "Consumer uses stale base/override, wrong group date, bypassed worker or substituted sibling evidence",
+    "owner": "consumer owner and harness owner",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "T007 must expand each independently implemented route/variant and bind exact evaluator",
+    "evaluator": null,
+    "planned_evaluator_task": "T007",
+    "planned_implementation_task": "T005",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-028",
+    "requirement_id": "FR-009",
+    "requirement_ids": [
+      "FR-009",
+      "NFR-003"
+    ],
+    "scenario_id": "C06-independent-readback",
+    "consumers": [
+      "C06"
+    ],
+    "primary_assertion": "Independently parse identity/date, valid lifecycle period and bonus; HRA-specific dates do not leak.",
+    "nearest_control": "Bình7002 and foreign B2 identity; HRE/A/B unequal start dates",
+    "wrong_behavior": "Consumer uses stale base/override, wrong group date, bypassed worker or substituted sibling evidence",
+    "owner": "consumer owner and harness owner",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "T007 must expand each independently implemented route/variant and bind exact evaluator",
+    "evaluator": null,
+    "planned_evaluator_task": "T007",
+    "planned_implementation_task": "T005",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-029",
+    "requirement_id": "FR-009",
+    "requirement_ids": [
+      "FR-009",
+      "NFR-003"
+    ],
+    "scenario_id": "C07-independent-readback",
+    "consumers": [
+      "C07"
+    ],
+    "primary_assertion": "Separate worker/artifact and writer variant proof.",
+    "nearest_control": "Bình7002 and foreign B2 identity; HRE/A/B unequal start dates",
+    "wrong_behavior": "Consumer uses stale base/override, wrong group date, bypassed worker or substituted sibling evidence",
+    "owner": "consumer owner and harness owner",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "T007 must expand each independently implemented route/variant and bind exact evaluator",
+    "evaluator": null,
+    "planned_evaluator_task": "T007",
+    "planned_implementation_task": "T005",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-030",
+    "requirement_id": "FR-009",
+    "requirement_ids": [
+      "FR-009",
+      "NFR-003"
+    ],
+    "scenario_id": "C08-independent-readback",
+    "consumers": [
+      "C08"
+    ],
+    "primary_assertion": "Exact group-local date, new code/title and independent `Chuyên cần` cells.",
+    "nearest_control": "Bình7002 and foreign B2 identity; HRE/A/B unequal start dates",
+    "wrong_behavior": "Consumer uses stale base/override, wrong group date, bypassed worker or substituted sibling evidence",
+    "owner": "consumer owner and harness owner",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "T007 must expand each independently implemented route/variant and bind exact evaluator",
+    "evaluator": null,
+    "planned_evaluator_task": "T007",
+    "planned_implementation_task": "T005",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-031",
+    "requirement_id": "FR-009",
+    "requirement_ids": [
+      "FR-009",
+      "NFR-003"
+    ],
+    "scenario_id": "C09-independent-readback",
+    "consumers": [
+      "C09"
+    ],
+    "primary_assertion": "Independent artifact; preserve uploaded blank/zero and audit rule source.",
+    "nearest_control": "Bình7002 and foreign B2 identity; HRE/A/B unequal start dates",
+    "wrong_behavior": "Consumer uses stale base/override, wrong group date, bypassed worker or substituted sibling evidence",
+    "owner": "consumer owner and harness owner",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "T007 must expand each independently implemented route/variant and bind exact evaluator",
+    "evaluator": null,
+    "planned_evaluator_task": "T007",
+    "planned_implementation_task": "T005",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-032",
+    "requirement_id": "FR-009",
+    "requirement_ids": [
+      "FR-009",
+      "NFR-003"
+    ],
+    "scenario_id": "C10-independent-readback",
+    "consumers": [
+      "C10"
+    ],
+    "primary_assertion": "Separate artifact/version/control, no inference from C08/C09.",
+    "nearest_control": "Bình7002 and foreign B2 identity; HRE/A/B unequal start dates",
+    "wrong_behavior": "Consumer uses stale base/override, wrong group date, bypassed worker or substituted sibling evidence",
+    "owner": "consumer owner and harness owner",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "T007 must expand each independently implemented route/variant and bind exact evaluator",
+    "evaluator": null,
+    "planned_evaluator_task": "T007",
+    "planned_implementation_task": "T005",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-033",
+    "requirement_id": "FR-009",
+    "requirement_ids": [
+      "FR-009",
+      "NFR-003"
+    ],
+    "scenario_id": "C11-independent-readback",
+    "consumers": [
+      "C11"
+    ],
+    "primary_assertion": "Stable ID after rename; lifecycle/date windows; visible pending generation until refresh.",
+    "nearest_control": "Bình7002 and foreign B2 identity; HRE/A/B unequal start dates",
+    "wrong_behavior": "Consumer uses stale base/override, wrong group date, bypassed worker or substituted sibling evidence",
+    "owner": "consumer owner and harness owner",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "T007 must expand each independently implemented route/variant and bind exact evaluator",
+    "evaluator": null,
+    "planned_evaluator_task": "T007",
+    "planned_implementation_task": "T005",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-034",
+    "requirement_id": "FR-009",
+    "requirement_ids": [
+      "FR-009",
+      "NFR-003"
+    ],
+    "scenario_id": "C12-independent-readback",
+    "consumers": [
+      "C12"
+    ],
+    "primary_assertion": "S17 date-scoped effects; no raw punch or shift-rule copying; reset dependencies.",
+    "nearest_control": "Bình7002 and foreign B2 identity; HRE/A/B unequal start dates",
+    "wrong_behavior": "Consumer uses stale base/override, wrong group date, bypassed worker or substituted sibling evidence",
+    "owner": "consumer owner and harness owner",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "T007 must expand each independently implemented route/variant and bind exact evaluator",
+    "evaluator": null,
+    "planned_evaluator_task": "T007",
+    "planned_implementation_task": "T005",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-035",
+    "requirement_id": "FR-009",
+    "requirement_ids": [
+      "FR-009",
+      "NFR-003"
+    ],
+    "scenario_id": "C13-independent-readback",
+    "consumers": [
+      "C13"
+    ],
+    "primary_assertion": "Stable-ID rename and one logical lifecycle effect; old generation cannot replace new; provider failure repair.",
+    "nearest_control": "Bình7002 and foreign B2 identity; HRE/A/B unequal start dates",
+    "wrong_behavior": "Consumer uses stale base/override, wrong group date, bypassed worker or substituted sibling evidence",
+    "owner": "consumer owner and harness owner",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "T007 must expand each independently implemented route/variant and bind exact evaluator",
+    "evaluator": null,
+    "planned_evaluator_task": "T007",
+    "planned_implementation_task": "T005",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-036",
+    "requirement_id": "FR-009",
+    "requirement_ids": [
+      "FR-009",
+      "NFR-003"
+    ],
+    "scenario_id": "C14-independent-readback",
+    "consumers": [
+      "C14"
+    ],
+    "primary_assertion": "Foreign actor404 for every child endpoint; owner exact result; timeout/expiry cleanup.",
+    "nearest_control": "Bình7002 and foreign B2 identity; HRE/A/B unequal start dates",
+    "wrong_behavior": "Consumer uses stale base/override, wrong group date, bypassed worker or substituted sibling evidence",
+    "owner": "consumer owner and harness owner",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "T007 must expand each independently implemented route/variant and bind exact evaluator",
+    "evaluator": null,
+    "planned_evaluator_task": "T007",
+    "planned_implementation_task": "T005",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-037",
+    "requirement_id": "FR-009",
+    "requirement_ids": [
+      "FR-009",
+      "NFR-003"
+    ],
+    "scenario_id": "C15-independent-readback",
+    "consumers": [
+      "C15"
+    ],
+    "primary_assertion": "Initiating actor/mode and version recorded; emailed attachment independently parsed from frozen generation.",
+    "nearest_control": "Bình7002 and foreign B2 identity; HRE/A/B unequal start dates",
+    "wrong_behavior": "Consumer uses stale base/override, wrong group date, bypassed worker or substituted sibling evidence",
+    "owner": "consumer owner and harness owner",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "T007 must expand each independently implemented route/variant and bind exact evaluator",
+    "evaluator": null,
+    "planned_evaluator_task": "T007",
+    "planned_implementation_task": "T005",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-038",
+    "requirement_id": "D-001",
+    "requirement_ids": [
+      "D-001"
+    ],
+    "scenario_id": "D-001-falsification",
+    "consumers": [
+      "C02",
+      "C12"
+    ],
+    "primary_assertion": "Execute falsifying scenario/control for D-001 in decisions.md and exact algorithm/migration assertions in plan.md",
+    "nearest_control": "Preserved005 scope/raw-fact/report-rule invariants",
+    "wrong_behavior": "Apply superseded005 rule or over-broaden007 to audit-only rule data",
+    "owner": "backend owner and independent reviewer",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "T001 authority/parity review and T006 executable binding required",
+    "evaluator": null,
+    "planned_evaluator_task": "T006",
+    "planned_implementation_task": "T001",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-039",
+    "requirement_id": "D-002",
+    "requirement_ids": [
+      "D-002"
+    ],
+    "scenario_id": "D-002-falsification",
+    "consumers": [
+      "C02",
+      "C12"
+    ],
+    "primary_assertion": "Execute falsifying scenario/control for D-002 in decisions.md and exact algorithm/migration assertions in plan.md",
+    "nearest_control": "Preserved005 scope/raw-fact/report-rule invariants",
+    "wrong_behavior": "Apply superseded005 rule or over-broaden007 to audit-only rule data",
+    "owner": "backend owner and independent reviewer",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "T001 authority/parity review and T006 executable binding required",
+    "evaluator": null,
+    "planned_evaluator_task": "T006",
+    "planned_implementation_task": "T001",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-040",
+    "requirement_id": "D-003",
+    "requirement_ids": [
+      "D-003"
+    ],
+    "scenario_id": "D-003-falsification",
+    "consumers": [
+      "C02",
+      "C12"
+    ],
+    "primary_assertion": "Execute falsifying scenario/control for D-003 in decisions.md and exact algorithm/migration assertions in plan.md",
+    "nearest_control": "Preserved005 scope/raw-fact/report-rule invariants",
+    "wrong_behavior": "Apply superseded005 rule or over-broaden007 to audit-only rule data",
+    "owner": "backend owner and independent reviewer",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "T001 authority/parity review and T006 executable binding required",
+    "evaluator": null,
+    "planned_evaluator_task": "T006",
+    "planned_implementation_task": "T001",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-041",
+    "requirement_id": "D-004",
+    "requirement_ids": [
+      "D-004"
+    ],
+    "scenario_id": "D-004-falsification",
+    "consumers": [
+      "C02",
+      "C12"
+    ],
+    "primary_assertion": "Execute falsifying scenario/control for D-004 in decisions.md and exact algorithm/migration assertions in plan.md",
+    "nearest_control": "Preserved005 scope/raw-fact/report-rule invariants",
+    "wrong_behavior": "Apply superseded005 rule or over-broaden007 to audit-only rule data",
+    "owner": "backend owner and independent reviewer",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "T001 authority/parity review and T006 executable binding required",
+    "evaluator": null,
+    "planned_evaluator_task": "T006",
+    "planned_implementation_task": "T001",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-042",
+    "requirement_id": "D-005",
+    "requirement_ids": [
+      "D-005"
+    ],
+    "scenario_id": "D-005-falsification",
+    "consumers": [
+      "C02",
+      "C12"
+    ],
+    "primary_assertion": "Execute falsifying scenario/control for D-005 in decisions.md and exact algorithm/migration assertions in plan.md",
+    "nearest_control": "Preserved005 scope/raw-fact/report-rule invariants",
+    "wrong_behavior": "Apply superseded005 rule or over-broaden007 to audit-only rule data",
+    "owner": "backend owner and independent reviewer",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "T001 authority/parity review and T006 executable binding required",
+    "evaluator": null,
+    "planned_evaluator_task": "T006",
+    "planned_implementation_task": "T001",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-043",
+    "requirement_id": "D-006",
+    "requirement_ids": [
+      "D-006"
+    ],
+    "scenario_id": "D-006-falsification",
+    "consumers": [
+      "C02",
+      "C12"
+    ],
+    "primary_assertion": "Execute falsifying scenario/control for D-006 in decisions.md and exact algorithm/migration assertions in plan.md",
+    "nearest_control": "Preserved005 scope/raw-fact/report-rule invariants",
+    "wrong_behavior": "Apply superseded005 rule or over-broaden007 to audit-only rule data",
+    "owner": "backend owner and independent reviewer",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "T001 authority/parity review and T006 executable binding required",
+    "evaluator": null,
+    "planned_evaluator_task": "T006",
+    "planned_implementation_task": "T001",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-044",
+    "requirement_id": "D-007",
+    "requirement_ids": [
+      "D-007"
+    ],
+    "scenario_id": "D-007-falsification",
+    "consumers": [
+      "C02",
+      "C12"
+    ],
+    "primary_assertion": "Execute falsifying scenario/control for D-007 in decisions.md and exact algorithm/migration assertions in plan.md",
+    "nearest_control": "Preserved005 scope/raw-fact/report-rule invariants",
+    "wrong_behavior": "Apply superseded005 rule or over-broaden007 to audit-only rule data",
+    "owner": "backend owner and independent reviewer",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "T001 authority/parity review and T006 executable binding required",
+    "evaluator": null,
+    "planned_evaluator_task": "T006",
+    "planned_implementation_task": "T001",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-045",
+    "requirement_id": "D-008",
+    "requirement_ids": [
+      "D-008"
+    ],
+    "scenario_id": "D-008-falsification",
+    "consumers": [
+      "C02",
+      "C12"
+    ],
+    "primary_assertion": "Execute falsifying scenario/control for D-008 in decisions.md and exact algorithm/migration assertions in plan.md",
+    "nearest_control": "Preserved005 scope/raw-fact/report-rule invariants",
+    "wrong_behavior": "Apply superseded005 rule or over-broaden007 to audit-only rule data",
+    "owner": "backend owner and independent reviewer",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "T001 authority/parity review and T006 executable binding required",
+    "evaluator": null,
+    "planned_evaluator_task": "T006",
+    "planned_implementation_task": "T001",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-046",
+    "requirement_id": "D-009",
+    "requirement_ids": [
+      "D-009"
+    ],
+    "scenario_id": "D-009-falsification",
+    "consumers": [
+      "C02",
+      "C12"
+    ],
+    "primary_assertion": "Execute falsifying scenario/control for D-009 in decisions.md and exact algorithm/migration assertions in plan.md",
+    "nearest_control": "Preserved005 scope/raw-fact/report-rule invariants",
+    "wrong_behavior": "Apply superseded005 rule or over-broaden007 to audit-only rule data",
+    "owner": "backend owner and independent reviewer",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "T001 authority/parity review and T006 executable binding required",
+    "evaluator": null,
+    "planned_evaluator_task": "T006",
+    "planned_implementation_task": "T001",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-047",
+    "requirement_id": "D-010",
+    "requirement_ids": [
+      "D-010"
+    ],
+    "scenario_id": "D-010-falsification",
+    "consumers": [
+      "C02",
+      "C12"
+    ],
+    "primary_assertion": "Execute falsifying scenario/control for D-010 in decisions.md and exact algorithm/migration assertions in plan.md",
+    "nearest_control": "Preserved005 scope/raw-fact/report-rule invariants",
+    "wrong_behavior": "Apply superseded005 rule or over-broaden007 to audit-only rule data",
+    "owner": "backend owner and independent reviewer",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "T001 authority/parity review and T006 executable binding required",
+    "evaluator": null,
+    "planned_evaluator_task": "T006",
+    "planned_implementation_task": "T001",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-048",
+    "requirement_id": "ER-004",
+    "requirement_ids": [
+      "ER-002",
+      "ER-003",
+      "ER-004"
+    ],
+    "scenario_id": "TL-01",
+    "consumers": [
+      "C04",
+      "C14"
+    ],
+    "primary_assertion": "Exact durable state/recovery oracle TL-01 in contracts/interfaces.md section5",
+    "nearest_control": "Same row succeeds without injected failure, prior committed row unchanged",
+    "wrong_behavior": "Lost/duplicate mutation, stale retarget, missing terminal result",
+    "owner": "worker and harness owners",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "Real worker fault/recovery binding required at T007",
+    "evaluator": null,
+    "planned_evaluator_task": "T007",
+    "planned_implementation_task": "T004",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-049",
+    "requirement_id": "ER-004",
+    "requirement_ids": [
+      "ER-002",
+      "ER-003",
+      "ER-004"
+    ],
+    "scenario_id": "TL-02",
+    "consumers": [
+      "C04",
+      "C14"
+    ],
+    "primary_assertion": "Exact durable state/recovery oracle TL-02 in contracts/interfaces.md section5",
+    "nearest_control": "Same row succeeds without injected failure, prior committed row unchanged",
+    "wrong_behavior": "Lost/duplicate mutation, stale retarget, missing terminal result",
+    "owner": "worker and harness owners",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "Real worker fault/recovery binding required at T007",
+    "evaluator": null,
+    "planned_evaluator_task": "T007",
+    "planned_implementation_task": "T004",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-050",
+    "requirement_id": "ER-004",
+    "requirement_ids": [
+      "ER-002",
+      "ER-003",
+      "ER-004"
+    ],
+    "scenario_id": "TL-03",
+    "consumers": [
+      "C04",
+      "C14"
+    ],
+    "primary_assertion": "Exact durable state/recovery oracle TL-03 in contracts/interfaces.md section5",
+    "nearest_control": "Same row succeeds without injected failure, prior committed row unchanged",
+    "wrong_behavior": "Lost/duplicate mutation, stale retarget, missing terminal result",
+    "owner": "worker and harness owners",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "Real worker fault/recovery binding required at T007",
+    "evaluator": null,
+    "planned_evaluator_task": "T007",
+    "planned_implementation_task": "T004",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-051",
+    "requirement_id": "ER-004",
+    "requirement_ids": [
+      "ER-002",
+      "ER-003",
+      "ER-004"
+    ],
+    "scenario_id": "TL-04",
+    "consumers": [
+      "C04",
+      "C14"
+    ],
+    "primary_assertion": "Exact durable state/recovery oracle TL-04 in contracts/interfaces.md section5",
+    "nearest_control": "Same row succeeds without injected failure, prior committed row unchanged",
+    "wrong_behavior": "Lost/duplicate mutation, stale retarget, missing terminal result",
+    "owner": "worker and harness owners",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "Real worker fault/recovery binding required at T007",
+    "evaluator": null,
+    "planned_evaluator_task": "T007",
+    "planned_implementation_task": "T004",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-052",
+    "requirement_id": "ER-004",
+    "requirement_ids": [
+      "ER-002",
+      "ER-003",
+      "ER-004"
+    ],
+    "scenario_id": "TL-05",
+    "consumers": [
+      "C04",
+      "C14"
+    ],
+    "primary_assertion": "Exact durable state/recovery oracle TL-05 in contracts/interfaces.md section5",
+    "nearest_control": "Same row succeeds without injected failure, prior committed row unchanged",
+    "wrong_behavior": "Lost/duplicate mutation, stale retarget, missing terminal result",
+    "owner": "worker and harness owners",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "Real worker fault/recovery binding required at T007",
+    "evaluator": null,
+    "planned_evaluator_task": "T007",
+    "planned_implementation_task": "T004",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-053",
+    "requirement_id": "ER-004",
+    "requirement_ids": [
+      "ER-002",
+      "ER-003",
+      "ER-004"
+    ],
+    "scenario_id": "TL-06",
+    "consumers": [
+      "C04",
+      "C14"
+    ],
+    "primary_assertion": "Exact durable state/recovery oracle TL-06 in contracts/interfaces.md section5",
+    "nearest_control": "Same row succeeds without injected failure, prior committed row unchanged",
+    "wrong_behavior": "Lost/duplicate mutation, stale retarget, missing terminal result",
+    "owner": "worker and harness owners",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "Real worker fault/recovery binding required at T007",
+    "evaluator": null,
+    "planned_evaluator_task": "T007",
+    "planned_implementation_task": "T004",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-054",
+    "requirement_id": "ER-004",
+    "requirement_ids": [
+      "ER-004"
+    ],
+    "scenario_id": "R1",
+    "consumers": [
+      "C02",
+      "C13"
+    ],
+    "primary_assertion": "Operational revision12 intent delivers after local-date revision13; chained A→B→C yields one downstream identity at C",
+    "nearest_control": "Group B date unchanged",
+    "wrong_behavior": "Fence all effect kinds with broad employee revision",
+    "owner": "backend and harness owners",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "Independent-review scenario requires executable binding and runtime evidence",
+    "evaluator": null,
+    "planned_evaluator_task": "T006",
+    "planned_implementation_task": "T004",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-055",
+    "requirement_id": "NFR-003",
+    "requirement_ids": [
+      "NFR-003"
+    ],
+    "scenario_id": "R2",
+    "consumers": [
+      "C02",
+      "C08"
+    ],
+    "primary_assertion": "Barrier read across concurrent commit returns all generation12 or all13 fields, never mixed; frozen export matches that snapshot",
+    "nearest_control": "Single-statement read coherent",
+    "wrong_behavior": "Assume primary READ COMMITTED multi-query reads share a snapshot",
+    "owner": "backend and harness owners",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "Independent-review scenario requires executable binding and runtime evidence",
+    "evaluator": null,
+    "planned_evaluator_task": "T006",
+    "planned_implementation_task": "T003",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-056",
+    "requirement_id": "ER-001",
+    "requirement_ids": [
+      "ER-001"
+    ],
+    "scenario_id": "R3",
+    "consumers": [
+      "C02",
+      "C08"
+    ],
+    "primary_assertion": "Exact shared/profile/mutation counter changes from data-model.md; no-op/replay increments zero",
+    "nearest_control": "Real shared change increments each affected counter once",
+    "wrong_behavior": "Increment any accepted command or share counters across unrelated scopes",
+    "owner": "backend and harness owners",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "Independent-review scenario requires executable binding and runtime evidence",
+    "evaluator": null,
+    "planned_evaluator_task": "T006",
+    "planned_implementation_task": "T003",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-057",
+    "requirement_id": "FR-012",
+    "requirement_ids": [
+      "FR-012"
+    ],
+    "scenario_id": "kafka-camera-ai-parity",
+    "consumers": [
+      "C13"
+    ],
+    "primary_assertion": "Kafka events emitted with 100% parity across HRE and HRA mutations to location_{branch_id}: every event has type_message, employee_id, employee_name and embedding; UPDATE also has old_code and new_code",
+    "nearest_control": "Non-resignation membership removal emits zero Camera AI Kafka DELETE events",
+    "wrong_behavior": "Skip Kafka dispatch for HRA origin or miss DELETE on resignation",
+    "owner": "backend and harness owners",
+    "enforcement_state": "blocked",
+    "status": "blocked",
+    "blocker": "Draft: evaluator not yet authored/bound; no runtime execution.",
+    "evaluator": null,
+    "planned_evaluator_task": "T006",
+    "planned_implementation_task": "T003",
+    "planned_verification_task": "T008",
+    "rejection_evidence": null
+  }
+]

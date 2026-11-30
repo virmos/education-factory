@@ -1,0 +1,861 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://khtn.example/contracts/lesson-plan/v1/pedagogical-recommendation.json",
+  "title": "Deterministic PRE output v1",
+  "$ref": "#/$defs/Recommendation",
+  "$defs": {
+    "Group": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "seats": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60
+          },
+          "minItems": 1,
+          "maxItems": 4
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "seat": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 60
+              },
+              "functions": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "LEADER",
+                    "SCRIBE",
+                    "TECHNICIAN",
+                    "SPEAKER"
+                  ]
+                },
+                "minItems": 1,
+                "maxItems": 4
+              }
+            },
+            "required": [
+              "seat",
+              "functions"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 4
+        }
+      },
+      "required": [
+        "id",
+        "seats",
+        "roles"
+      ]
+    },
+    "Grouping": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "SOLO",
+            "THINK_PAIR_SHARE",
+            "TEAMS"
+          ]
+        },
+        "structure": {
+          "type": "string",
+          "enum": [
+            "SOLO_RETRIEVAL",
+            "THINK_PAIR_SHARE",
+            "NUMBERED_HEADS_TOGETHER",
+            "ROUND_ROBIN",
+            "JIGSAW"
+          ]
+        },
+        "layout": {
+          "type": "string",
+          "enum": [
+            "INDIVIDUAL",
+            "NEIGHBOR_PAIRS",
+            "MOVABLE_TEAMS",
+            "BENCH_LOCAL"
+          ]
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Group"
+          },
+          "minItems": 1,
+          "maxItems": 60
+        },
+        "expert_groups": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "segment_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "pattern": "\\S"
+              },
+              "seats": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 60
+                },
+                "minItems": 1,
+                "maxItems": 4
+              }
+            },
+            "required": [
+              "segment_id",
+              "seats"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 60
+        },
+        "individual_accountability": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "pattern": "\\S"
+        },
+        "shared_goal": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "pattern": "\\S"
+        },
+        "turn_protocol": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "pattern": "\\S"
+        },
+        "reflection_prompt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "pattern": "\\S"
+        },
+        "visual_cue": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "pattern": "\\S"
+        },
+        "audible_cue": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "transition_minutes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 15
+        }
+      },
+      "required": [
+        "mode",
+        "structure",
+        "layout",
+        "groups",
+        "expert_groups",
+        "individual_accountability",
+        "shared_goal",
+        "turn_protocol",
+        "reflection_prompt",
+        "visual_cue",
+        "audible_cue",
+        "transition_minutes"
+      ]
+    },
+    "Reason": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "text_vi": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "pattern": "\\S"
+        },
+        "principle_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "minItems": 1,
+          "maxItems": 8
+        },
+        "context_fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "minItems": 1,
+          "maxItems": 12
+        }
+      },
+      "required": [
+        "code",
+        "text_vi",
+        "principle_ids",
+        "context_fields"
+      ]
+    },
+    "Factors": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "misconception_resolution": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "cognitive_load_fit": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "time_feasibility": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "active_engagement": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        }
+      },
+      "required": [
+        "misconception_resolution",
+        "cognitive_load_fit",
+        "time_feasibility",
+        "active_engagement"
+      ]
+    },
+    "Candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "candidate_id": {
+          "type": "string",
+          "enum": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ]
+        },
+        "strategy": {
+          "type": "string",
+          "enum": [
+            "FIVE_E_LAB_POE",
+            "FIVE_E_DEMO_POE",
+            "FIVE_E_SIM_POE",
+            "GUIDED_WORKED_DUAL",
+            "EXPLICIT_RETRIEVAL",
+            "JIGSAW_TRANSFER"
+          ]
+        },
+        "framework": {
+          "type": "string",
+          "enum": [
+            "FIVE_E",
+            "GAGNE"
+          ]
+        },
+        "activity_patterns": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "INQUIRY",
+              "DIRECT_INSTRUCTION",
+              "POE",
+              "GUIDED_PRACTICE",
+              "RETRIEVAL",
+              "TRANSFER"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 6
+        },
+        "factors": {
+          "$ref": "#/$defs/Factors"
+        },
+        "score": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 400
+        },
+        "minimum_minutes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 90
+        },
+        "period_totals": {
+          "type": "array",
+          "items": {
+            "const": 45
+          },
+          "minItems": 1,
+          "maxItems": 2
+        },
+        "required_resources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "resource_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "pattern": "\\S"
+              },
+              "required_count": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000
+              },
+              "available_count": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000
+              }
+            },
+            "required": [
+              "resource_id",
+              "required_count",
+              "available_count"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 100
+        },
+        "grouping": {
+          "$ref": "#/$defs/Grouping"
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Reason"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "required": [
+        "candidate_id",
+        "strategy",
+        "framework",
+        "activity_patterns",
+        "factors",
+        "score",
+        "minimum_minutes",
+        "period_totals",
+        "required_resources",
+        "grouping",
+        "reasons"
+      ]
+    },
+    "Pruned": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "candidate_id": {
+          "type": "string",
+          "enum": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ]
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "minItems": 1,
+          "maxItems": 20
+        },
+        "context_fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "minItems": 1,
+          "maxItems": 30
+        }
+      },
+      "required": [
+        "candidate_id",
+        "reason_codes",
+        "context_fields"
+      ]
+    },
+    "Fallback": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "AVAILABLE",
+            "UNAVAILABLE"
+          ]
+        },
+        "trigger": {
+          "type": "string",
+          "enum": [
+            "STUDENT_KITS_UNAVAILABLE",
+            "PRIMARY_RESOURCE_UNAVAILABLE",
+            "ALTERNATIVE_METHOD"
+          ]
+        },
+        "removed_resource_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "minItems": 0,
+          "maxItems": 100
+        },
+        "resolved_context": {
+          "$ref": "classroom-context-profile.json#/$defs/ResolvedContext"
+        },
+        "candidate": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Candidate"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pruned": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Pruned"
+          },
+          "minItems": 0,
+          "maxItems": 6
+        },
+        "unavailable_reason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "trigger",
+        "removed_resource_ids",
+        "resolved_context",
+        "candidate",
+        "pruned",
+        "unavailable_reason"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "AVAILABLE"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "candidate": {
+                "$ref": "#/$defs/Candidate"
+              },
+              "unavailable_reason": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "candidate": {
+                "type": "null"
+              },
+              "unavailable_reason": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500,
+                "pattern": "\\S"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Recommendation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "pedagogical-recommendation-v1"
+        },
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "class_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "actor_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "concept_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "curriculum_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "packet_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "annotation_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "policy_version": {
+          "const": "pre-policy-v1"
+        },
+        "policy_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "misconception_resolution": {
+              "const": 35
+            },
+            "cognitive_load_fit": {
+              "const": 30
+            },
+            "time_feasibility": {
+              "const": 20
+            },
+            "active_engagement": {
+              "const": 15
+            }
+          },
+          "required": [
+            "misconception_resolution",
+            "cognitive_load_fit",
+            "time_feasibility",
+            "active_engagement"
+          ]
+        },
+        "resolved_context": {
+          "$ref": "classroom-context-profile.json#/$defs/ResolvedContext"
+        },
+        "primary": {
+          "$ref": "#/$defs/Candidate"
+        },
+        "ranked_candidates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Candidate"
+          },
+          "minItems": 1,
+          "maxItems": 6
+        },
+        "pruned": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Pruned"
+          },
+          "minItems": 0,
+          "maxItems": 6
+        },
+        "fallback": {
+          "$ref": "#/$defs/Fallback"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "recommendation_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "schema_version",
+        "id",
+        "class_id",
+        "actor_id",
+        "concept_id",
+        "curriculum_version",
+        "packet_sha256",
+        "annotation_sha256",
+        "policy_version",
+        "policy_sha256",
+        "weights",
+        "resolved_context",
+        "primary",
+        "ranked_candidates",
+        "pruned",
+        "fallback",
+        "created_at",
+        "expires_at",
+        "recommendation_sha256"
+      ]
+    },
+    "Request": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "concept_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "class_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "curriculum_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "profile_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "profile_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "overrides": {
+          "$ref": "classroom-context-profile.json#/$defs/Overrides"
+        }
+      },
+      "required": [
+        "concept_id"
+      ]
+    },
+    "Selection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "recommendation_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "recommendation_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "choice": {
+          "type": "string",
+          "enum": [
+            "PRIMARY",
+            "FALLBACK"
+          ]
+        }
+      },
+      "required": [
+        "recommendation_id",
+        "recommendation_sha256",
+        "choice"
+      ]
+    },
+    "Metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "pre-selection-v1"
+        },
+        "selection": {
+          "$ref": "#/$defs/Selection"
+        },
+        "candidate_id": {
+          "type": "string",
+          "enum": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ]
+        },
+        "strategy": {
+          "type": "string",
+          "enum": [
+            "FIVE_E_LAB_POE",
+            "FIVE_E_DEMO_POE",
+            "FIVE_E_SIM_POE",
+            "GUIDED_WORKED_DUAL",
+            "EXPLICIT_RETRIEVAL",
+            "JIGSAW_TRANSFER"
+          ]
+        },
+        "policy_version": {
+          "const": "pre-policy-v1"
+        },
+        "policy_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "context": {
+          "$ref": "classroom-context-profile.json#/$defs/ResolvedContext"
+        },
+        "score": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 400
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Reason"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "recommendation_record": {
+          "$ref": "#/$defs/Recommendation"
+        },
+        "selection_status": {
+          "type": "string",
+          "enum": [
+            "AS_RECOMMENDED",
+            "TEACHER_MODIFIED"
+          ]
+        },
+        "override_reason": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 1000
+        }
+      },
+      "required": [
+        "schema_version",
+        "selection",
+        "candidate_id",
+        "strategy",
+        "policy_version",
+        "policy_sha256",
+        "context",
+        "score",
+        "reasons",
+        "recommendation_record",
+        "selection_status",
+        "override_reason"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "selection_status": {
+                "const": "TEACHER_MODIFIED"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "override_reason": {
+                "type": "string",
+                "pattern": "\\S",
+                "maxLength": 1000
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "x-semantics": [
+    "rank only feasible IDs; selected first in sorted score,transition,id order; score exact35M+30C+20T+15E",
+    "distinct fallback recomputed under its own resolved context, never primary renamed",
+    "all group seats disjoint complete1..N; rows/benches preserved; roles include all functions",
+    "recommendation digest canonical full object excluding id,created_at,expires_at,recommendation_sha256; authority identity included",
+    "expires_at=created_at+900s; current profile/source/authority rechecked before consume",
+    "rationale exactly two factual templates; citations from pinned research principle registry; no efficacy probability"
+  ]
+}

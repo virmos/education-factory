@@ -1,0 +1,23 @@
+{
+  "schema": "reasonix-human-journey/v1",
+  "id": "audit-employee-create-isolation",
+  "feature": "audit-employee-update",
+  "actor": "authorized HRA auditor",
+  "goal": "Create audit-only employee NV003 and verify total privacy from HRE",
+  "steps": [
+    "Create Cường NV003 through the visible Audit form; exercise both admitted v1 and v2 entrypoints, failed membership creation and lost-response reconciliation.",
+    "After Audit create, exercise HRE list/detail/search/filter/export/picker/report/dashboard, feature/biometric reads and operational worker/partner selection with the new ID.",
+    "Observe HRE employee/picker/dashboard/report browser surfaces after creation, refresh exact control rows and parse HRE export row set."
+  ],
+  "checkpoints": [
+    "Every independent obligation and variant has its own exact result; sharing setup never permits skipped assertions.",
+    "Immediate and fresh consumer values match fixture expectations; nearest controls and cleanup verified."
+  ],
+  "consumers": [
+    "employee-create-api",
+    "audit-employee-management-ui",
+    "audit-employee-detail-ui",
+    "kafka-camera-isolation"
+  ],
+  "status": "draft"
+}

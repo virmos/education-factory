@@ -1,0 +1,19 @@
+{
+  "version": "algorithm-lab-original-synthetic-v1",
+  "scope": "Original fictional demonstration passages; not reviewed classroom content",
+  "documents": [
+    {"id":"pressure","title":"Áp suất trên bề mặt","text":"Áp suất bằng lực ép chia cho diện tích tiếp xúc: p = F / S. Cùng một lực, diện tích tiếp xúc nhỏ hơn tạo áp suất lớn hơn. Đơn vị áp suất là pascal (Pa).","prerequisites":["force","area"]},
+    {"id":"density","title":"Khối lượng riêng","text":"Khối lượng riêng bằng khối lượng chia cho thể tích: D = m / V. Cần đổi khối lượng và thể tích về đơn vị tương thích trước khi tính.","prerequisites":["volume","units"]},
+    {"id":"force","title":"Lực và tác dụng của lực","text":"Lực có thể làm thay đổi chuyển động hoặc làm vật biến dạng. Lực được đo bằng newton (N).","prerequisites":["units"]},
+    {"id":"area","title":"Diện tích tiếp xúc","text":"Diện tích hình chữ nhật bằng chiều dài nhân chiều rộng. Diện tích tiếp xúc xác định phần bề mặt chịu lực ép.","prerequisites":["units"]},
+    {"id":"volume","title":"Thể tích của vật","text":"Thể tích thể hiện phần không gian vật chiếm chỗ. Một lít bằng một phần nghìn mét khối.","prerequisites":["units"]},
+    {"id":"units","title":"Đổi đơn vị đo","text":"Khi đổi đơn vị độ dài sang diện tích hoặc thể tích, hệ số đổi phải được bình phương hoặc lập phương. Một mét vuông bằng mười nghìn xentimét vuông.","prerequisites":[]},
+    {"id":"buoyancy","title":"Lực đẩy của chất lỏng","text":"Vật nhúng trong chất lỏng chịu lực đẩy hướng lên. Lực đẩy có độ lớn bằng trọng lượng phần chất lỏng bị vật chiếm chỗ.","prerequisites":["volume","force"]}
+  ],
+  "queries": [
+    {"id":"pressure","text":"Vì sao giày gót nhọn lún sâu hơn giày đế rộng?","target":"pressure"},
+    {"id":"density","text":"Tính khối lượng riêng từ khối lượng và thể tích","target":"density"},
+    {"id":"buoyancy","text":"Vì sao một vật thấy nhẹ hơn khi nhúng trong nước?","target":"buoyancy"},
+    {"id":"unknown","text":"Dự báo giá cổ phiếu ngày mai","target":null}
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "schema": "reasonix-human-scenario/v1",
+  "id": "fr010-excel-export-parity",
+  "feature": "audit-employee-update",
+  "requirements": [
+    "FR-010",
+    "FR-004",
+    "ER-06"
+  ],
+  "journey": "audit-export-isolation",
+  "risk": "browser-required",
+  "given": {
+    "fixture": "audit-employee.fixture",
+    "facts": {
+      "identity_mode": "logical aliases mapped to run-owned actual IDs",
+      "client_id": 901,
+      "branch_id": 9101,
+      "group_id": 101,
+      "sibling_group_id": 102,
+      "foreign_branch_id": 9102,
+      "foreign_client_id": 902,
+      "subject_employee_id": 91001,
+      "control_employee_id": 91002,
+      "base_title": "Kỹ sư phần mềm",
+      "audit_title": "Chuyên viên vận hành",
+      "base_department_code": "TECH01",
+      "audit_department_code": "OPS01",
+      "audit_birth_date": "1992-03-04",
+      "base_birth_date": "1990-01-02",
+      "audit_government_id": "001234567890",
+      "base_government_id": "009876543210",
+      "audit_email": "audit-an@example.invalid",
+      "base_email": "hre-an@example.invalid",
+      "audit_phone_number": "0901234567",
+      "base_phone_number": "0912345678"
+    }
+  },
+  "when": [
+    "Click employee export in Audit and HRE; then execute each independent Audit report download, report-items/subjects and HRA history/filter-options consumer against the same fixture."
+  ],
+  "then": [
+    {
+      "id": "OB-FR010",
+      "requirement_ids": [
+        "FR-010"
+      ],
+      "outcome": "Parse Danh sách CBNV row-3 headers: An title G=Chuyên viên vận hành, department code I=OPS01, start D=01/06/2024; HRE G=Kỹ sư phần mềm, I=TECH01, D=15/01/2024. Exact scoped row sets match approved selection."
+    },
+    {
+      "id": "OB-FR010-columns",
+      "requirement_ids": [
+        "FR-004"
+      ],
+      "outcome": "D08: Danh sách CBNV row-3 columns M=birth_date, N=government_id, O=email, P=phone_number are populated for both roles using Audit effective values or HRE base values. Assert exact fixture cells/types, birth-date format and leading zeros in ID/phone; B:P follow the approved field/cell contract, including localized gender, false insurance=Không and seniority."
+    },
+    {
+      "id": "OB-FR010-reports",
+      "requirement_ids": [
+        "ER-06"
+      ],
+      "outcome": "Report-items, subjects, HRA entries and employee filter-options each return the selected-group employee metadata and correct identity/sets. Legacy/config/tabular download writers each have separate live task, terminal poll and parsed cells; metadata-only edits leave raw attendance totals unchanged."
+    },
+    {
+      "id": "OB-FR010-seniority",
+      "requirement_ids": [
+        "FR-004"
+      ],
+      "outcome": "Stored seniority is accumulated days, including explicit zero; raw input/readback never uses formatted tenure. Workbook E uses effective start_date calendar tenure. Rehire fixture raw 365 remains 365, not 367 or 365 years."
+    },
+    {
+      "id": "OB-FR010-delivery",
+      "requirement_ids": [
+        "ER-06"
+      ],
+      "outcome": "Each configured email-enabled HRA writer delivers the parsed scoped artifact to the captured requester recipient. Employee email edits never retarget delivery; changed requester/group cannot retarget accepted delivery. Provider unknown outcome is terminal without automatic resend; revoked owner cannot retrieve the artifact. Delivery-disabled download remains valid."
+    },
+    {
+      "id": "OB-FR010-writer-variants",
+      "requirement_ids": [
+        "ER-06"
+      ],
+      "outcome": "Record deployed writer identity and independently parse effective-profile cells for every enabled optimized Python, compiled and legacy variant; stale compiled output fails even when Python passes. Preserve the named optimized-aggregation regression contract."
+    },
+    {
+      "id": "OB-FR010-route-migration",
+      "requirement_ids": [
+        "ER-06"
+      ],
+      "outcome": "Reachable legacy report UI calls registered root/query/POST interfaces after migration; no unregistered container-path request remains. Generic/config/tabular outputs each have separate task and parsed artifact evidence. Old container jobs are drained before activation."
+    }
+  ],
+  "forbid": [
+    {
+      "outcome": "Success/row existence/HTTP status/probe silence without the exact changed values, scoped identity, independent consumer results and unchanged controls."
+    },
+    {
+      "outcome": "Export workbook showing base HRE values for overridden employee"
+    }
+  ],
+  "control": {
+    "fixture": "audit-employee.control",
+    "assert": {
+      "hre_export_department_code": "TECH01",
+      "unchanged_report_employee_id": 91002
+    }
+  },
+  "evidence": {
+    "require": [
+      "screenshot",
+      "browser-network",
+      "browser-console",
+      "api-response",
+      "database-row",
+      "artifact-download",
+      "parsed-workbook"
+    ]
+  },
+  "status": "active",
+  "review_required": true
+}

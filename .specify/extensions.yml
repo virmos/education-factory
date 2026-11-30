@@ -1,0 +1,56 @@
+# Spec Kit Extension Hook Registry — Local Agent Factory
+# Schema consumed by .agent/skills/speckit-* and .claude/skills/speckit-* commands.
+hooks:
+  before_plan:
+    - extension: agent-factory
+      command: factory-feature-map-check
+      description: "Verify or refresh .specify/factory/feature-map.json before architecture planning"
+      prompt: "Run `.specify/scripts/bash/factory-gate.sh feature-map --check` (and regenerate with `.specify/scripts/bash/factory-gate.sh feature-map` if stale) so planning uses live codebase modules and boundaries."
+      enabled: true
+      optional: false
+
+  after_plan:
+    - extension: agent-factory
+      command: factory-arch-boundary-check
+      description: "Verify architectural boundary rules in .specify/factory/rules.json against the planned architecture"
+      prompt: "Run `.specify/scripts/bash/factory-gate.sh lint --skip-ruff` and confirm all planned modules respect Inverse Pyramid layer boundaries (`ARCH-001`..`ARCH-007`)."
+      enabled: true
+      optional: false
+
+  after_tasks:
+    - extension: agent-factory
+      command: factory-wave-plan
+      description: "Run deterministic wave planner to verify disjoint file ownership across [P] parallel waves"
+      prompt: "Run `.specify/scripts/bash/factory-gate.sh wave-plan --tasks <FEATURE_DIR>/tasks.md` and resolve every `file_overlap_warnings` entry before implementation."
+      enabled: true
+      optional: false
+
+  after_analyze:
+    - extension: agent-factory
+      command: factory-ratchet-test
+      description: "Self-test all promoted mistake-to-lint ratchet rules in .specify/factory/rules.json"
+      prompt: "Run `.specify/scripts/bash/factory-gate.sh ratchet test` to verify every custom ratchet rule fails on its positive escape sample and passes its negative control."
+      enabled: true
+      optional: false
+
+  before_implement:
+    - extension: agent-factory
+      command: factory-init
+      description: "Initialize Agent Factory runtime layout, verify Feature Map freshness, and self-test ratchet rules"
+      prompt: "Run `.specify/scripts/bash/factory-gate.sh init` before dispatching isolated task worktrees."
+      enabled: true
+      optional: false
+
+  after_implement:
+    - extension: agent-factory
+      command: speckit-verify
+      description: "Run the Independent Verification Swarm to emit SHA-bound, non-self-approved verification receipts"
+      prompt: "Execute `/speckit-verify` (`.specify/scripts/bash/factory-gate.sh verify`) with a distinct verifier agent ID for every implemented branch before queuing for merge."
+      enabled: true
+      optional: false
+    - extension: agent-factory
+      command: speckit-merge
+      description: "Drain verified branches through the Autonomous Merge Train with batch binary-search bisection"
+      prompt: "Execute `/speckit-merge` (`.specify/scripts/bash/factory-gate.sh queue drain`) to integrate verified branches safely into the target branch."
+      enabled: true
+      optional: false

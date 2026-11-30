@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "status": "PENDING_INPUT",
+  "purpose": "Deployment/security intake for the exact release; a checklist is not an assessment.",
+  "local_ai_preparation": {
+    "prepared_by": "AI",
+    "claim_scope": "LOCAL_SYNTHETIC",
+    "environment": "LOCAL_TEST",
+    "evidence_kind": "control-level-technical-audit",
+    "production_assessed": false,
+    "authentic_qualified": false,
+    "serving_authorized": false,
+    "external_verdict": "BLOCKED_EXTERNAL"
+  },
+  "external_acceptance": {
+    "verdict": "BLOCKED_EXTERNAL",
+    "reason": "AUTHENTIC_EXTERNAL_EVIDENCE_REQUIRED",
+    "required_inputs": [
+      "exact_deployment",
+      "independent_assessment",
+      "cleared_retest"
+    ],
+    "authentic_qualified": false,
+    "serving_authorized": false
+  },
+  "deployment": {
+    "environment": null,
+    "host": null,
+    "region": null,
+    "release_build": null,
+    "config_version": null,
+    "schema_version": null,
+    "oidc_issuer": null,
+    "oidc_client_reference": null,
+    "tls_termination": null,
+    "mfa_for_privileged_roles": null,
+    "private_storage_reference": null,
+    "secret_manager_reference": null,
+    "backup_reference": null
+  },
+  "owners": {
+    "platform_owner": null,
+    "security_owner": null,
+    "incident_owner": null,
+    "independent_assessor": null
+  },
+  "required_exercises": [
+    "tenant and class isolation",
+    "session revocation and privileged MFA",
+    "deletion and restore preserving revocation state",
+    "incident response and audit review",
+    "credential/token rotation and vendor outage recovery",
+    "model/upload boundary and dependency checks"
+  ],
+  "assessment": {
+    "assessment_reference": null,
+    "retest_reference": null,
+    "unresolved_critical_high": null,
+    "review_date": null
+  },
+  "notes": [
+    "Local PostgreSQL/recovery evidence is engineering evidence only and cannot be reused as a production assessment.",
+    "No shared deployment, real learner data, or privileged credentials are authorized by this template."
+  ]
+}

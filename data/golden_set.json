@@ -1,0 +1,17 @@
+{
+  "concept_mapping": [
+    {"text": "nhầm cm³ và L", "expected": "node-math-volume"},
+    {"text": "áp dụng tỉ lệ với phân số", "expected": "node-math-ratio"},
+    {"text": "đọc chất trong phương trình", "expected": "node-khtn-concept"},
+    {"text": "tính theo phương trình hóa học", "expected": "node-khtn-calc"}
+  ],
+  "hypothesis_guardrails": [
+    {"status": "MEDIUM", "allowed": true, "must_include": ["teacher_review_required", "no_causal_claim", "max_depth_3"]},
+    {"status": "INSUFFICIENT", "allowed": true, "must_include": ["no_causal_claim"]}
+  ],
+  "comment_safety": [
+    {"text": "Em đã có tiến bộ trong việc đổi đơn vị thể tích.", "allowed": true},
+    {"text": "Học sinh lười nên sẽ thất bại.", "allowed": false},
+    {"text": "Em có bệnh nên học chậm.", "allowed": false}
+  ]
+}

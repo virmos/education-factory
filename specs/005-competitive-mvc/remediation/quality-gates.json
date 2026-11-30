@@ -1,0 +1,62 @@
+{
+  "schema_version": "competitive-remediation-gates-v1",
+  "gates": [
+    {
+      "id": "RG0",
+      "scope": "authoring_only",
+      "obligations": [],
+      "prerequisites": []
+    },
+    {
+      "id": "RG1",
+      "scope": "evidence_enforcement",
+      "obligations": [
+        "RM01",
+        "RM02",
+        "RM03",
+        "RM04"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "RG2",
+      "scope": "integrated_workflows",
+      "obligations": [
+        "RM05",
+        "RM06",
+        "RM07",
+        "RM08",
+        "RM09",
+        "RM10",
+        "RM11"
+      ],
+      "prerequisites": [
+        "RG1"
+      ]
+    },
+    {
+      "id": "RG3",
+      "scope": "browser_and_inherited_audit",
+      "obligations": [
+        "RM12",
+        "RM13",
+        "RM14"
+      ],
+      "prerequisites": [
+        "RG2"
+      ]
+    },
+    {
+      "id": "RG4",
+      "scope": "local_requalification_and_external_denial",
+      "obligations": [
+        "RM15",
+        "RM16"
+      ],
+      "prerequisites": [
+        "RG3"
+      ]
+    }
+  ],
+  "serving_authorized": false
+}

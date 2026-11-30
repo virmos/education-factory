@@ -1,0 +1,2372 @@
+{
+  "scope": "planning_only",
+  "variants": [
+    {
+      "id": "Q01.subset_parent",
+      "obligation_id": "Q01",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_status_overlay[subset_parent]",
+      "expected_contract": "CT-01",
+      "oracle": "Historical accepted subset plus blocked parent renders both statuses; 34 audited CM entries and 27 LOCAL selections",
+      "wrong_behavior": "Check all tasks and report whole system ready",
+      "nearest_control": "Fully verified selected local scope can qualify",
+      "status": "PLANNED",
+      "profile": "CLI",
+      "contract_sections": [
+        "CT-01"
+      ],
+      "assertion_focus": "subset parent"
+    },
+    {
+      "id": "Q01.historical_overlay",
+      "obligation_id": "Q01",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_status_overlay[historical_overlay]",
+      "expected_contract": "CT-01",
+      "oracle": "Historical accepted subset plus blocked parent renders both statuses; 34 audited CM entries and 27 LOCAL selections",
+      "wrong_behavior": "Check all tasks and report whole system ready",
+      "nearest_control": "Fully verified selected local scope can qualify",
+      "status": "PLANNED",
+      "profile": "CLI",
+      "contract_sections": [
+        "CT-01"
+      ],
+      "assertion_focus": "historical overlay"
+    },
+    {
+      "id": "Q01.scope_selection",
+      "obligation_id": "Q01",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_status_overlay[scope_selection]",
+      "expected_contract": "CT-01",
+      "oracle": "Historical accepted subset plus blocked parent renders both statuses; 34 audited CM entries and 27 LOCAL selections",
+      "wrong_behavior": "Check all tasks and report whole system ready",
+      "nearest_control": "Fully verified selected local scope can qualify",
+      "status": "PLANNED",
+      "profile": "CLI",
+      "contract_sections": [
+        "CT-01"
+      ],
+      "assertion_focus": "scope selection"
+    },
+    {
+      "id": "Q01.valid_complete",
+      "obligation_id": "Q01",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_status_overlay[valid_complete]",
+      "expected_contract": "CT-01",
+      "oracle": "Historical accepted subset plus blocked parent renders both statuses; 34 audited CM entries and 27 LOCAL selections",
+      "wrong_behavior": "Check all tasks and report whole system ready",
+      "nearest_control": "Fully verified selected local scope can qualify",
+      "status": "PLANNED",
+      "profile": "CLI",
+      "contract_sections": [
+        "CT-01"
+      ],
+      "assertion_focus": "valid complete"
+    },
+    {
+      "id": "Q02.label_only",
+      "obligation_id": "Q02",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_evidence_consumption[label_only]",
+      "expected_contract": "CT-01",
+      "oracle": "Reject label-only browser trace, manifest bypass, empty ALL profile, minimal forged receipts, changed hashes and sibling artifacts with exact reasons",
+      "wrong_behavior": "Trust boundary.ok or filename instead of validated bytes and correlation",
+      "nearest_control": "Complete native child-specific run qualifies",
+      "status": "PLANNED",
+      "profile": "CLI+SUBPROCESS+BROWSER",
+      "contract_sections": [
+        "CT-01"
+      ],
+      "assertion_focus": "label only"
+    },
+    {
+      "id": "Q02.manifest_bypass",
+      "obligation_id": "Q02",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_evidence_consumption[manifest_bypass]",
+      "expected_contract": "CT-01",
+      "oracle": "Reject label-only browser trace, manifest bypass, empty ALL profile, minimal forged receipts, changed hashes and sibling artifacts with exact reasons",
+      "wrong_behavior": "Trust boundary.ok or filename instead of validated bytes and correlation",
+      "nearest_control": "Complete native child-specific run qualifies",
+      "status": "PLANNED",
+      "profile": "CLI+SUBPROCESS+BROWSER",
+      "contract_sections": [
+        "CT-01"
+      ],
+      "assertion_focus": "manifest bypass"
+    },
+    {
+      "id": "Q02.empty_all",
+      "obligation_id": "Q02",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_evidence_consumption[empty_all]",
+      "expected_contract": "CT-01",
+      "oracle": "Reject label-only browser trace, manifest bypass, empty ALL profile, minimal forged receipts, changed hashes and sibling artifacts with exact reasons",
+      "wrong_behavior": "Trust boundary.ok or filename instead of validated bytes and correlation",
+      "nearest_control": "Complete native child-specific run qualifies",
+      "status": "PLANNED",
+      "profile": "CLI+SUBPROCESS+BROWSER",
+      "contract_sections": [
+        "CT-01"
+      ],
+      "assertion_focus": "empty all"
+    },
+    {
+      "id": "Q02.unknown_profile",
+      "obligation_id": "Q02",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_evidence_consumption[unknown_profile]",
+      "expected_contract": "CT-01",
+      "oracle": "Reject label-only browser trace, manifest bypass, empty ALL profile, minimal forged receipts, changed hashes and sibling artifacts with exact reasons",
+      "wrong_behavior": "Trust boundary.ok or filename instead of validated bytes and correlation",
+      "nearest_control": "Complete native child-specific run qualifies",
+      "status": "PLANNED",
+      "profile": "CLI+SUBPROCESS+BROWSER",
+      "contract_sections": [
+        "CT-01"
+      ],
+      "assertion_focus": "unknown profile"
+    },
+    {
+      "id": "Q02.forged_receipts",
+      "obligation_id": "Q02",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_evidence_consumption[forged_receipts]",
+      "expected_contract": "CT-01",
+      "oracle": "Reject label-only browser trace, manifest bypass, empty ALL profile, minimal forged receipts, changed hashes and sibling artifacts with exact reasons",
+      "wrong_behavior": "Trust boundary.ok or filename instead of validated bytes and correlation",
+      "nearest_control": "Complete native child-specific run qualifies",
+      "status": "PLANNED",
+      "profile": "CLI+SUBPROCESS+BROWSER",
+      "contract_sections": [
+        "CT-01"
+      ],
+      "assertion_focus": "forged receipts"
+    },
+    {
+      "id": "Q02.missing_child",
+      "obligation_id": "Q02",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_evidence_consumption[missing_child]",
+      "expected_contract": "CT-01",
+      "oracle": "Reject label-only browser trace, manifest bypass, empty ALL profile, minimal forged receipts, changed hashes and sibling artifacts with exact reasons",
+      "wrong_behavior": "Trust boundary.ok or filename instead of validated bytes and correlation",
+      "nearest_control": "Complete native child-specific run qualifies",
+      "status": "PLANNED",
+      "profile": "CLI+SUBPROCESS+BROWSER",
+      "contract_sections": [
+        "CT-01"
+      ],
+      "assertion_focus": "missing child"
+    },
+    {
+      "id": "Q02.skipped_child",
+      "obligation_id": "Q02",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_evidence_consumption[skipped_child]",
+      "expected_contract": "CT-01",
+      "oracle": "Reject label-only browser trace, manifest bypass, empty ALL profile, minimal forged receipts, changed hashes and sibling artifacts with exact reasons",
+      "wrong_behavior": "Trust boundary.ok or filename instead of validated bytes and correlation",
+      "nearest_control": "Complete native child-specific run qualifies",
+      "status": "PLANNED",
+      "profile": "CLI+SUBPROCESS+BROWSER",
+      "contract_sections": [
+        "CT-01"
+      ],
+      "assertion_focus": "skipped child"
+    },
+    {
+      "id": "Q02.failed_child",
+      "obligation_id": "Q02",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_evidence_consumption[failed_child]",
+      "expected_contract": "CT-01",
+      "oracle": "Reject label-only browser trace, manifest bypass, empty ALL profile, minimal forged receipts, changed hashes and sibling artifacts with exact reasons",
+      "wrong_behavior": "Trust boundary.ok or filename instead of validated bytes and correlation",
+      "nearest_control": "Complete native child-specific run qualifies",
+      "status": "PLANNED",
+      "profile": "CLI+SUBPROCESS+BROWSER",
+      "contract_sections": [
+        "CT-01"
+      ],
+      "assertion_focus": "failed child"
+    },
+    {
+      "id": "Q02.stale_hash",
+      "obligation_id": "Q02",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_evidence_consumption[stale_hash]",
+      "expected_contract": "CT-01",
+      "oracle": "Reject label-only browser trace, manifest bypass, empty ALL profile, minimal forged receipts, changed hashes and sibling artifacts with exact reasons",
+      "wrong_behavior": "Trust boundary.ok or filename instead of validated bytes and correlation",
+      "nearest_control": "Complete native child-specific run qualifies",
+      "status": "PLANNED",
+      "profile": "CLI+SUBPROCESS+BROWSER",
+      "contract_sections": [
+        "CT-01"
+      ],
+      "assertion_focus": "stale hash"
+    },
+    {
+      "id": "Q02.wrong_nonce",
+      "obligation_id": "Q02",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_evidence_consumption[wrong_nonce]",
+      "expected_contract": "CT-01",
+      "oracle": "Reject label-only browser trace, manifest bypass, empty ALL profile, minimal forged receipts, changed hashes and sibling artifacts with exact reasons",
+      "wrong_behavior": "Trust boundary.ok or filename instead of validated bytes and correlation",
+      "nearest_control": "Complete native child-specific run qualifies",
+      "status": "PLANNED",
+      "profile": "CLI+SUBPROCESS+BROWSER",
+      "contract_sections": [
+        "CT-01"
+      ],
+      "assertion_focus": "wrong nonce"
+    },
+    {
+      "id": "Q02.sibling_artifact",
+      "obligation_id": "Q02",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_evidence_consumption[sibling_artifact]",
+      "expected_contract": "CT-01",
+      "oracle": "Reject label-only browser trace, manifest bypass, empty ALL profile, minimal forged receipts, changed hashes and sibling artifacts with exact reasons",
+      "wrong_behavior": "Trust boundary.ok or filename instead of validated bytes and correlation",
+      "nearest_control": "Complete native child-specific run qualifies",
+      "status": "PLANNED",
+      "profile": "CLI+SUBPROCESS+BROWSER",
+      "contract_sections": [
+        "CT-01"
+      ],
+      "assertion_focus": "sibling artifact"
+    },
+    {
+      "id": "Q02.native_valid",
+      "obligation_id": "Q02",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_evidence_consumption[native_valid]",
+      "expected_contract": "CT-01",
+      "oracle": "Reject label-only browser trace, manifest bypass, empty ALL profile, minimal forged receipts, changed hashes and sibling artifacts with exact reasons",
+      "wrong_behavior": "Trust boundary.ok or filename instead of validated bytes and correlation",
+      "nearest_control": "Complete native child-specific run qualifies",
+      "status": "PLANNED",
+      "profile": "CLI+SUBPROCESS+BROWSER",
+      "contract_sections": [
+        "CT-01"
+      ],
+      "assertion_focus": "native valid"
+    },
+    {
+      "id": "Q03.origin_purpose",
+      "obligation_id": "Q03",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_dataset_inventory[origin_purpose]",
+      "expected_contract": "CT-02",
+      "oracle": "All rows account for origin, purpose, family, hash and exposure; V5-derived test remains exposed after rename/resplit",
+      "wrong_behavior": "Rename exposed holdout and admit as fresh",
+      "nearest_control": "New untouched family can seal after valid admission",
+      "status": "PLANNED",
+      "profile": "CLI",
+      "contract_sections": [
+        "CT-02"
+      ],
+      "assertion_focus": "origin purpose"
+    },
+    {
+      "id": "Q03.family_leak",
+      "obligation_id": "Q03",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_dataset_inventory[family_leak]",
+      "expected_contract": "CT-02",
+      "oracle": "All rows account for origin, purpose, family, hash and exposure; V5-derived test remains exposed after rename/resplit",
+      "wrong_behavior": "Rename exposed holdout and admit as fresh",
+      "nearest_control": "New untouched family can seal after valid admission",
+      "status": "PLANNED",
+      "profile": "CLI",
+      "contract_sections": [
+        "CT-02"
+      ],
+      "assertion_focus": "family leak"
+    },
+    {
+      "id": "Q03.exposed_resplit",
+      "obligation_id": "Q03",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_dataset_inventory[exposed_resplit]",
+      "expected_contract": "CT-02",
+      "oracle": "All rows account for origin, purpose, family, hash and exposure; V5-derived test remains exposed after rename/resplit",
+      "wrong_behavior": "Rename exposed holdout and admit as fresh",
+      "nearest_control": "New untouched family can seal after valid admission",
+      "status": "PLANNED",
+      "profile": "CLI",
+      "contract_sections": [
+        "CT-02"
+      ],
+      "assertion_focus": "exposed resplit"
+    },
+    {
+      "id": "Q03.missing_metadata",
+      "obligation_id": "Q03",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_dataset_inventory[missing_metadata]",
+      "expected_contract": "CT-02",
+      "oracle": "All rows account for origin, purpose, family, hash and exposure; V5-derived test remains exposed after rename/resplit",
+      "wrong_behavior": "Rename exposed holdout and admit as fresh",
+      "nearest_control": "New untouched family can seal after valid admission",
+      "status": "PLANNED",
+      "profile": "CLI",
+      "contract_sections": [
+        "CT-02"
+      ],
+      "assertion_focus": "missing metadata"
+    },
+    {
+      "id": "Q03.new_family_seal",
+      "obligation_id": "Q03",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_dataset_inventory[new_family_seal]",
+      "expected_contract": "CT-02",
+      "oracle": "All rows account for origin, purpose, family, hash and exposure; V5-derived test remains exposed after rename/resplit",
+      "wrong_behavior": "Rename exposed holdout and admit as fresh",
+      "nearest_control": "New untouched family can seal after valid admission",
+      "status": "PLANNED",
+      "profile": "CLI",
+      "contract_sections": [
+        "CT-02"
+      ],
+      "assertion_focus": "new family seal"
+    },
+    {
+      "id": "Q04.blind_two_reviewers",
+      "obligation_id": "Q04",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_blind_label_roundtrip[blind_two_reviewers]",
+      "expected_contract": "CT-02",
+      "oracle": "Two distinct eligible synthetic reviewers commit without seeing suggestions or each other; adjudication retains raw votes; revoked/author-alias denied",
+      "wrong_behavior": "Reveal model labels before blind commit or trust caller-appointed identity",
+      "nearest_control": "Authorized independent fixture reviews and resumes successfully",
+      "status": "PLANNED",
+      "profile": "API_DB+BROWSER",
+      "contract_sections": [
+        "CT-02"
+      ],
+      "assertion_focus": "blind two reviewers"
+    },
+    {
+      "id": "Q04.model_suggestion_hidden",
+      "obligation_id": "Q04",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_blind_label_roundtrip[model_suggestion_hidden]",
+      "expected_contract": "CT-02",
+      "oracle": "Two distinct eligible synthetic reviewers commit without seeing suggestions or each other; adjudication retains raw votes; revoked/author-alias denied",
+      "wrong_behavior": "Reveal model labels before blind commit or trust caller-appointed identity",
+      "nearest_control": "Authorized independent fixture reviews and resumes successfully",
+      "status": "PLANNED",
+      "profile": "API_DB+BROWSER",
+      "contract_sections": [
+        "CT-02"
+      ],
+      "assertion_focus": "model suggestion hidden"
+    },
+    {
+      "id": "Q04.other_vote_hidden",
+      "obligation_id": "Q04",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_blind_label_roundtrip[other_vote_hidden]",
+      "expected_contract": "CT-02",
+      "oracle": "Two distinct eligible synthetic reviewers commit without seeing suggestions or each other; adjudication retains raw votes; revoked/author-alias denied",
+      "wrong_behavior": "Reveal model labels before blind commit or trust caller-appointed identity",
+      "nearest_control": "Authorized independent fixture reviews and resumes successfully",
+      "status": "PLANNED",
+      "profile": "API_DB+BROWSER",
+      "contract_sections": [
+        "CT-02"
+      ],
+      "assertion_focus": "other vote hidden"
+    },
+    {
+      "id": "Q04.autosave_resume",
+      "obligation_id": "Q04",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_blind_label_roundtrip[autosave_resume]",
+      "expected_contract": "CT-02",
+      "oracle": "Two distinct eligible synthetic reviewers commit without seeing suggestions or each other; adjudication retains raw votes; revoked/author-alias denied",
+      "wrong_behavior": "Reveal model labels before blind commit or trust caller-appointed identity",
+      "nearest_control": "Authorized independent fixture reviews and resumes successfully",
+      "status": "PLANNED",
+      "profile": "API_DB+BROWSER",
+      "contract_sections": [
+        "CT-02"
+      ],
+      "assertion_focus": "autosave resume"
+    },
+    {
+      "id": "Q04.author_alias",
+      "obligation_id": "Q04",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_blind_label_roundtrip[author_alias]",
+      "expected_contract": "CT-02",
+      "oracle": "Two distinct eligible synthetic reviewers commit without seeing suggestions or each other; adjudication retains raw votes; revoked/author-alias denied",
+      "wrong_behavior": "Reveal model labels before blind commit or trust caller-appointed identity",
+      "nearest_control": "Authorized independent fixture reviews and resumes successfully",
+      "status": "PLANNED",
+      "profile": "API_DB+BROWSER",
+      "contract_sections": [
+        "CT-02"
+      ],
+      "assertion_focus": "author alias"
+    },
+    {
+      "id": "Q04.revoked_reviewer",
+      "obligation_id": "Q04",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_blind_label_roundtrip[revoked_reviewer]",
+      "expected_contract": "CT-02",
+      "oracle": "Two distinct eligible synthetic reviewers commit without seeing suggestions or each other; adjudication retains raw votes; revoked/author-alias denied",
+      "wrong_behavior": "Reveal model labels before blind commit or trust caller-appointed identity",
+      "nearest_control": "Authorized independent fixture reviews and resumes successfully",
+      "status": "PLANNED",
+      "profile": "API_DB+BROWSER",
+      "contract_sections": [
+        "CT-02"
+      ],
+      "assertion_focus": "revoked reviewer"
+    },
+    {
+      "id": "Q04.adjudicate_retains_votes",
+      "obligation_id": "Q04",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_blind_label_roundtrip[adjudicate_retains_votes]",
+      "expected_contract": "CT-02",
+      "oracle": "Two distinct eligible synthetic reviewers commit without seeing suggestions or each other; adjudication retains raw votes; revoked/author-alias denied",
+      "wrong_behavior": "Reveal model labels before blind commit or trust caller-appointed identity",
+      "nearest_control": "Authorized independent fixture reviews and resumes successfully",
+      "status": "PLANNED",
+      "profile": "API_DB+BROWSER",
+      "contract_sections": [
+        "CT-02"
+      ],
+      "assertion_focus": "adjudicate retains votes"
+    },
+    {
+      "id": "Q05.numeric_units",
+      "obligation_id": "Q05",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_coverage_oracles[numeric_units]",
+      "expected_contract": "CT-02",
+      "oracle": "Applicable critical concept/type/tick/ambiguity cells have independent families and wrong/control pairs; missing numeric slice blocks scoped quality claim",
+      "wrong_behavior": "Count 6000 templated rows as comprehensive coverage",
+      "nearest_control": "Adequate declared scoped dataset produces complete report",
+      "status": "PLANNED",
+      "profile": "CLI+API_DB",
+      "contract_sections": [
+        "CT-02"
+      ],
+      "assertion_focus": "numeric units"
+    },
+    {
+      "id": "Q05.symbolic_equivalence",
+      "obligation_id": "Q05",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_coverage_oracles[symbolic_equivalence]",
+      "expected_contract": "CT-02",
+      "oracle": "Applicable critical concept/type/tick/ambiguity cells have independent families and wrong/control pairs; missing numeric slice blocks scoped quality claim",
+      "wrong_behavior": "Count 6000 templated rows as comprehensive coverage",
+      "nearest_control": "Adequate declared scoped dataset produces complete report",
+      "status": "PLANNED",
+      "profile": "CLI+API_DB",
+      "contract_sections": [
+        "CT-02"
+      ],
+      "assertion_focus": "symbolic equivalence"
+    },
+    {
+      "id": "Q05.partial_credit",
+      "obligation_id": "Q05",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_coverage_oracles[partial_credit]",
+      "expected_contract": "CT-02",
+      "oracle": "Applicable critical concept/type/tick/ambiguity cells have independent families and wrong/control pairs; missing numeric slice blocks scoped quality claim",
+      "wrong_behavior": "Count 6000 templated rows as comprehensive coverage",
+      "nearest_control": "Adequate declared scoped dataset produces complete report",
+      "status": "PLANNED",
+      "profile": "CLI+API_DB",
+      "contract_sections": [
+        "CT-02"
+      ],
+      "assertion_focus": "partial credit"
+    },
+    {
+      "id": "Q05.negation_hedging",
+      "obligation_id": "Q05",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_coverage_oracles[negation_hedging]",
+      "expected_contract": "CT-02",
+      "oracle": "Applicable critical concept/type/tick/ambiguity cells have independent families and wrong/control pairs; missing numeric slice blocks scoped quality claim",
+      "wrong_behavior": "Count 6000 templated rows as comprehensive coverage",
+      "nearest_control": "Adequate declared scoped dataset produces complete report",
+      "status": "PLANNED",
+      "profile": "CLI+API_DB",
+      "contract_sections": [
+        "CT-02"
+      ],
+      "assertion_focus": "negation hedging"
+    },
+    {
+      "id": "Q05.mixed_clauses",
+      "obligation_id": "Q05",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_coverage_oracles[mixed_clauses]",
+      "expected_contract": "CT-02",
+      "oracle": "Applicable critical concept/type/tick/ambiguity cells have independent families and wrong/control pairs; missing numeric slice blocks scoped quality claim",
+      "wrong_behavior": "Count 6000 templated rows as comprehensive coverage",
+      "nearest_control": "Adequate declared scoped dataset produces complete report",
+      "status": "PLANNED",
+      "profile": "CLI+API_DB",
+      "contract_sections": [
+        "CT-02"
+      ],
+      "assertion_focus": "mixed clauses"
+    },
+    {
+      "id": "Q05.prompt_injection",
+      "obligation_id": "Q05",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_coverage_oracles[prompt_injection]",
+      "expected_contract": "CT-02",
+      "oracle": "Applicable critical concept/type/tick/ambiguity cells have independent families and wrong/control pairs; missing numeric slice blocks scoped quality claim",
+      "wrong_behavior": "Count 6000 templated rows as comprehensive coverage",
+      "nearest_control": "Adequate declared scoped dataset produces complete report",
+      "status": "PLANNED",
+      "profile": "CLI+API_DB",
+      "contract_sections": [
+        "CT-02"
+      ],
+      "assertion_focus": "prompt injection"
+    },
+    {
+      "id": "Q05.unicode_latex",
+      "obligation_id": "Q05",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_coverage_oracles[unicode_latex]",
+      "expected_contract": "CT-02",
+      "oracle": "Applicable critical concept/type/tick/ambiguity cells have independent families and wrong/control pairs; missing numeric slice blocks scoped quality claim",
+      "wrong_behavior": "Count 6000 templated rows as comprehensive coverage",
+      "nearest_control": "Adequate declared scoped dataset produces complete report",
+      "status": "PLANNED",
+      "profile": "CLI+API_DB",
+      "contract_sections": [
+        "CT-02"
+      ],
+      "assertion_focus": "unicode latex"
+    },
+    {
+      "id": "Q05.missing_slice",
+      "obligation_id": "Q05",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_coverage_oracles[missing_slice]",
+      "expected_contract": "CT-02",
+      "oracle": "Applicable critical concept/type/tick/ambiguity cells have independent families and wrong/control pairs; missing numeric slice blocks scoped quality claim",
+      "wrong_behavior": "Count 6000 templated rows as comprehensive coverage",
+      "nearest_control": "Adequate declared scoped dataset produces complete report",
+      "status": "PLANNED",
+      "profile": "CLI+API_DB",
+      "contract_sections": [
+        "CT-02"
+      ],
+      "assertion_focus": "missing slice"
+    },
+    {
+      "id": "Q05.nearest_valid_pairs",
+      "obligation_id": "Q05",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_coverage_oracles[nearest_valid_pairs]",
+      "expected_contract": "CT-02",
+      "oracle": "Applicable critical concept/type/tick/ambiguity cells have independent families and wrong/control pairs; missing numeric slice blocks scoped quality claim",
+      "wrong_behavior": "Count 6000 templated rows as comprehensive coverage",
+      "nearest_control": "Adequate declared scoped dataset produces complete report",
+      "status": "PLANNED",
+      "profile": "CLI+API_DB",
+      "contract_sections": [
+        "CT-02"
+      ],
+      "assertion_focus": "nearest valid pairs"
+    },
+    {
+      "id": "Q06.exact_agreement",
+      "obligation_id": "Q06",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_label_agreement[exact_agreement]",
+      "expected_contract": "CT-02",
+      "oracle": "Initial votes yield exact and weighted agreement, normalized error and denominators before adjudication; sparse cases report insufficient precision; constant identical votes give exact agreement=1 and normalized disagreement=0, while chance-adjusted agreement is undefined if its denominator is zero",
+      "wrong_behavior": "Compute agreement only after adjudication or against generated gold and call independent",
+      "nearest_control": "Independent nonconstant fixture gives manually computed metrics",
+      "status": "PLANNED",
+      "profile": "CLI",
+      "contract_sections": [
+        "CT-02"
+      ],
+      "assertion_focus": "exact agreement"
+    },
+    {
+      "id": "Q06.weighted_agreement",
+      "obligation_id": "Q06",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_label_agreement[weighted_agreement]",
+      "expected_contract": "CT-02",
+      "oracle": "Initial votes yield exact and weighted agreement, normalized error and denominators before adjudication; sparse cases report insufficient precision; constant identical votes give exact agreement=1 and normalized disagreement=0, while chance-adjusted agreement is undefined if its denominator is zero",
+      "wrong_behavior": "Compute agreement only after adjudication or against generated gold and call independent",
+      "nearest_control": "Independent nonconstant fixture gives manually computed metrics",
+      "status": "PLANNED",
+      "profile": "CLI",
+      "contract_sections": [
+        "CT-02"
+      ],
+      "assertion_focus": "weighted agreement"
+    },
+    {
+      "id": "Q06.normalized_error",
+      "obligation_id": "Q06",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_label_agreement[normalized_error]",
+      "expected_contract": "CT-02",
+      "oracle": "Initial votes yield exact and weighted agreement, normalized error and denominators before adjudication; sparse cases report insufficient precision; constant identical votes give exact agreement=1 and normalized disagreement=0, while chance-adjusted agreement is undefined if its denominator is zero",
+      "wrong_behavior": "Compute agreement only after adjudication or against generated gold and call independent",
+      "nearest_control": "Independent nonconstant fixture gives manually computed metrics",
+      "status": "PLANNED",
+      "profile": "CLI",
+      "contract_sections": [
+        "CT-02"
+      ],
+      "assertion_focus": "normalized error"
+    },
+    {
+      "id": "Q06.pre_adjudication",
+      "obligation_id": "Q06",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_label_agreement[pre_adjudication]",
+      "expected_contract": "CT-02",
+      "oracle": "Initial votes yield exact and weighted agreement, normalized error and denominators before adjudication; sparse cases report insufficient precision; constant identical votes give exact agreement=1 and normalized disagreement=0, while chance-adjusted agreement is undefined if its denominator is zero",
+      "wrong_behavior": "Compute agreement only after adjudication or against generated gold and call independent",
+      "nearest_control": "Independent nonconstant fixture gives manually computed metrics",
+      "status": "PLANNED",
+      "profile": "CLI",
+      "contract_sections": [
+        "CT-02"
+      ],
+      "assertion_focus": "pre adjudication"
+    },
+    {
+      "id": "Q06.sparse_undefined",
+      "obligation_id": "Q06",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_label_agreement[sparse_undefined]",
+      "expected_contract": "CT-02",
+      "oracle": "Initial votes yield exact and weighted agreement, normalized error and denominators before adjudication; sparse cases report insufficient precision; constant identical votes give exact agreement=1 and normalized disagreement=0, while chance-adjusted agreement is undefined if its denominator is zero",
+      "wrong_behavior": "Compute agreement only after adjudication or against generated gold and call independent",
+      "nearest_control": "Independent nonconstant fixture gives manually computed metrics",
+      "status": "PLANNED",
+      "profile": "CLI",
+      "contract_sections": [
+        "CT-02"
+      ],
+      "assertion_focus": "sparse undefined"
+    },
+    {
+      "id": "Q06.independent_control",
+      "obligation_id": "Q06",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_label_agreement[independent_control]",
+      "expected_contract": "CT-02",
+      "oracle": "Initial votes yield exact and weighted agreement, normalized error and denominators before adjudication; sparse cases report insufficient precision; constant identical votes give exact agreement=1 and normalized disagreement=0, while chance-adjusted agreement is undefined if its denominator is zero",
+      "wrong_behavior": "Compute agreement only after adjudication or against generated gold and call independent",
+      "nearest_control": "Independent nonconstant fixture gives manually computed metrics",
+      "status": "PLANNED",
+      "profile": "CLI",
+      "contract_sections": [
+        "CT-02"
+      ],
+      "assertion_focus": "independent control"
+    },
+    {
+      "id": "Q07.independent_clean",
+      "obligation_id": "Q07",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_scan_robustness[independent_clean]",
+      "expected_contract": "CT-04",
+      "oracle": "Independent original template and transformed scans retain exact learner/page/item choices or NEEDS_REVIEW; no confidently wrong unsupported scan",
+      "wrong_behavior": "Generate gold with production bubble_center and silently accept shifted marks",
+      "nearest_control": "Clean independently specified supported scan succeeds",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER",
+      "contract_sections": [
+        "CT-04"
+      ],
+      "assertion_focus": "independent clean"
+    },
+    {
+      "id": "Q07.rotation",
+      "obligation_id": "Q07",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_scan_robustness[rotation]",
+      "expected_contract": "CT-04",
+      "oracle": "Independent original template and transformed scans retain exact learner/page/item choices or NEEDS_REVIEW; no confidently wrong unsupported scan",
+      "wrong_behavior": "Generate gold with production bubble_center and silently accept shifted marks",
+      "nearest_control": "Clean independently specified supported scan succeeds",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER",
+      "contract_sections": [
+        "CT-04"
+      ],
+      "assertion_focus": "rotation"
+    },
+    {
+      "id": "Q07.translation",
+      "obligation_id": "Q07",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_scan_robustness[translation]",
+      "expected_contract": "CT-04",
+      "oracle": "Independent original template and transformed scans retain exact learner/page/item choices or NEEDS_REVIEW; no confidently wrong unsupported scan",
+      "wrong_behavior": "Generate gold with production bubble_center and silently accept shifted marks",
+      "nearest_control": "Clean independently specified supported scan succeeds",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER",
+      "contract_sections": [
+        "CT-04"
+      ],
+      "assertion_focus": "translation"
+    },
+    {
+      "id": "Q07.scale_crop",
+      "obligation_id": "Q07",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_scan_robustness[scale_crop]",
+      "expected_contract": "CT-04",
+      "oracle": "Independent original template and transformed scans retain exact learner/page/item choices or NEEDS_REVIEW; no confidently wrong unsupported scan",
+      "wrong_behavior": "Generate gold with production bubble_center and silently accept shifted marks",
+      "nearest_control": "Clean independently specified supported scan succeeds",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER",
+      "contract_sections": [
+        "CT-04"
+      ],
+      "assertion_focus": "scale crop"
+    },
+    {
+      "id": "Q07.contrast_erasure",
+      "obligation_id": "Q07",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_scan_robustness[contrast_erasure]",
+      "expected_contract": "CT-04",
+      "oracle": "Independent original template and transformed scans retain exact learner/page/item choices or NEEDS_REVIEW; no confidently wrong unsupported scan",
+      "wrong_behavior": "Generate gold with production bubble_center and silently accept shifted marks",
+      "nearest_control": "Clean independently specified supported scan succeeds",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER",
+      "contract_sections": [
+        "CT-04"
+      ],
+      "assertion_focus": "contrast erasure"
+    },
+    {
+      "id": "Q07.double_blank",
+      "obligation_id": "Q07",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_scan_robustness[double_blank]",
+      "expected_contract": "CT-04",
+      "oracle": "Independent original template and transformed scans retain exact learner/page/item choices or NEEDS_REVIEW; no confidently wrong unsupported scan",
+      "wrong_behavior": "Generate gold with production bubble_center and silently accept shifted marks",
+      "nearest_control": "Clean independently specified supported scan succeeds",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER",
+      "contract_sections": [
+        "CT-04"
+      ],
+      "assertion_focus": "double blank"
+    },
+    {
+      "id": "Q07.missing_duplicate_page",
+      "obligation_id": "Q07",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_scan_robustness[missing_duplicate_page]",
+      "expected_contract": "CT-04",
+      "oracle": "Independent original template and transformed scans retain exact learner/page/item choices or NEEDS_REVIEW; no confidently wrong unsupported scan",
+      "wrong_behavior": "Generate gold with production bubble_center and silently accept shifted marks",
+      "nearest_control": "Clean independently specified supported scan succeeds",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER",
+      "contract_sections": [
+        "CT-04"
+      ],
+      "assertion_focus": "missing duplicate page"
+    },
+    {
+      "id": "Q07.unsupported_format",
+      "obligation_id": "Q07",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_scan_robustness[unsupported_format]",
+      "expected_contract": "CT-04",
+      "oracle": "Independent original template and transformed scans retain exact learner/page/item choices or NEEDS_REVIEW; no confidently wrong unsupported scan",
+      "wrong_behavior": "Generate gold with production bubble_center and silently accept shifted marks",
+      "nearest_control": "Clean independently specified supported scan succeeds",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER",
+      "contract_sections": [
+        "CT-04"
+      ],
+      "assertion_focus": "unsupported format"
+    },
+    {
+      "id": "Q07.identity_mapping",
+      "obligation_id": "Q07",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_scan_robustness[identity_mapping]",
+      "expected_contract": "CT-04",
+      "oracle": "Independent original template and transformed scans retain exact learner/page/item choices or NEEDS_REVIEW; no confidently wrong unsupported scan",
+      "wrong_behavior": "Generate gold with production bubble_center and silently accept shifted marks",
+      "nearest_control": "Clean independently specified supported scan succeeds",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER",
+      "contract_sections": [
+        "CT-04"
+      ],
+      "assertion_focus": "identity mapping"
+    },
+    {
+      "id": "Q08.deterministic",
+      "obligation_id": "Q08",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_scoring_paths[deterministic]",
+      "expected_contract": "CT-05",
+      "oracle": "Criteria maxima [2,3], awards [1.5,2] yield 3.5/5; invalid spans/nonfinite/out-of-range output rejected; uncertain cases review",
+      "wrong_behavior": "Award points from irrelevant evidence or round inconsistent totals",
+      "nearest_control": "Valid exact evidence and finite correct output completes",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER",
+      "contract_sections": [
+        "CT-05",
+        "CT-08"
+      ],
+      "assertion_focus": "deterministic"
+    },
+    {
+      "id": "Q08.local_semantic",
+      "obligation_id": "Q08",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_scoring_paths[local_semantic]",
+      "expected_contract": "CT-05",
+      "oracle": "Criteria maxima [2,3], awards [1.5,2] yield 3.5/5; invalid spans/nonfinite/out-of-range output rejected; uncertain cases review",
+      "wrong_behavior": "Award points from irrelevant evidence or round inconsistent totals",
+      "nearest_control": "Valid exact evidence and finite correct output completes",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER",
+      "contract_sections": [
+        "CT-05",
+        "CT-08"
+      ],
+      "assertion_focus": "local semantic"
+    },
+    {
+      "id": "Q08.provider_fixture",
+      "obligation_id": "Q08",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_scoring_paths[provider_fixture]",
+      "expected_contract": "CT-05",
+      "oracle": "Criteria maxima [2,3], awards [1.5,2] yield 3.5/5; invalid spans/nonfinite/out-of-range output rejected; uncertain cases review",
+      "wrong_behavior": "Award points from irrelevant evidence or round inconsistent totals",
+      "nearest_control": "Valid exact evidence and finite correct output completes",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER",
+      "contract_sections": [
+        "CT-05",
+        "CT-08"
+      ],
+      "assertion_focus": "provider fixture"
+    },
+    {
+      "id": "Q08.nonfinite_bounds",
+      "obligation_id": "Q08",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_scoring_paths[nonfinite_bounds]",
+      "expected_contract": "CT-05",
+      "oracle": "Criteria maxima [2,3], awards [1.5,2] yield 3.5/5; invalid spans/nonfinite/out-of-range output rejected; uncertain cases review",
+      "wrong_behavior": "Award points from irrelevant evidence or round inconsistent totals",
+      "nearest_control": "Valid exact evidence and finite correct output completes",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER",
+      "contract_sections": [
+        "CT-05",
+        "CT-08"
+      ],
+      "assertion_focus": "nonfinite bounds"
+    },
+    {
+      "id": "Q08.evidence_spans",
+      "obligation_id": "Q08",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_scoring_paths[evidence_spans]",
+      "expected_contract": "CT-05",
+      "oracle": "Criteria maxima [2,3], awards [1.5,2] yield 3.5/5; invalid spans/nonfinite/out-of-range output rejected; uncertain cases review",
+      "wrong_behavior": "Award points from irrelevant evidence or round inconsistent totals",
+      "nearest_control": "Valid exact evidence and finite correct output completes",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER",
+      "contract_sections": [
+        "CT-05",
+        "CT-08"
+      ],
+      "assertion_focus": "evidence spans"
+    },
+    {
+      "id": "Q08.uncertain_review",
+      "obligation_id": "Q08",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_scoring_paths[uncertain_review]",
+      "expected_contract": "CT-05",
+      "oracle": "Criteria maxima [2,3], awards [1.5,2] yield 3.5/5; invalid spans/nonfinite/out-of-range output rejected; uncertain cases review",
+      "wrong_behavior": "Award points from irrelevant evidence or round inconsistent totals",
+      "nearest_control": "Valid exact evidence and finite correct output completes",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER",
+      "contract_sections": [
+        "CT-05",
+        "CT-08"
+      ],
+      "assertion_focus": "uncertain review"
+    },
+    {
+      "id": "Q08.scale20_quarter",
+      "obligation_id": "Q08",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_scoring_paths[scale20_quarter]",
+      "expected_contract": "CT-05",
+      "oracle": "Criteria maxima [2,3], awards [1.5,2] yield 3.5/5; invalid spans/nonfinite/out-of-range output rejected; uncertain cases review",
+      "wrong_behavior": "Award points from irrelevant evidence or round inconsistent totals",
+      "nearest_control": "Valid exact evidence and finite correct output completes",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER",
+      "contract_sections": [
+        "CT-05",
+        "CT-08"
+      ],
+      "assertion_focus": "scale20 quarter"
+    },
+    {
+      "id": "Q08.scale100",
+      "obligation_id": "Q08",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_scoring_paths[scale100]",
+      "expected_contract": "CT-05",
+      "oracle": "Criteria maxima [2,3], awards [1.5,2] yield 3.5/5; invalid spans/nonfinite/out-of-range output rejected; uncertain cases review",
+      "wrong_behavior": "Award points from irrelevant evidence or round inconsistent totals",
+      "nearest_control": "Valid exact evidence and finite correct output completes",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER",
+      "contract_sections": [
+        "CT-05",
+        "CT-08"
+      ],
+      "assertion_focus": "scale100"
+    },
+    {
+      "id": "Q08.ties_lower",
+      "obligation_id": "Q08",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_scoring_paths[ties_lower]",
+      "expected_contract": "CT-05",
+      "oracle": "Criteria maxima [2,3], awards [1.5,2] yield 3.5/5; invalid spans/nonfinite/out-of-range output rejected; uncertain cases review",
+      "wrong_behavior": "Award points from irrelevant evidence or round inconsistent totals",
+      "nearest_control": "Valid exact evidence and finite correct output completes",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER",
+      "contract_sections": [
+        "CT-05",
+        "CT-08"
+      ],
+      "assertion_focus": "ties lower"
+    },
+    {
+      "id": "Q08.valid_control",
+      "obligation_id": "Q08",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_scoring_paths[valid_control]",
+      "expected_contract": "CT-05",
+      "oracle": "Criteria maxima [2,3], awards [1.5,2] yield 3.5/5; invalid spans/nonfinite/out-of-range output rejected; uncertain cases review",
+      "wrong_behavior": "Award points from irrelevant evidence or round inconsistent totals",
+      "nearest_control": "Valid exact evidence and finite correct output completes",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER",
+      "contract_sections": [
+        "CT-05",
+        "CT-08"
+      ],
+      "assertion_focus": "valid control"
+    },
+    {
+      "id": "Q09.teacher_correction",
+      "obligation_id": "Q09",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_revision_parity[teacher_correction]",
+      "expected_contract": "CT-05",
+      "oracle": "Correct [1.5,2] to [1.5,2.5], all effective consumers 4/5; retract excludes current aggregate and stales old files; control learner unchanged",
+      "wrong_behavior": "Use latest rubric/live concept instead of pinned revision or retain stale export",
+      "nearest_control": "Unchanged approved row retains values and authorized download",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER+BROWSER+DOWNLOAD",
+      "contract_sections": [
+        "CT-05",
+        "CT-08"
+      ],
+      "assertion_focus": "teacher correction"
+    },
+    {
+      "id": "Q09.learner_readback",
+      "obligation_id": "Q09",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_revision_parity[learner_readback]",
+      "expected_contract": "CT-05",
+      "oracle": "Correct [1.5,2] to [1.5,2.5], all effective consumers 4/5; retract excludes current aggregate and stales old files; control learner unchanged",
+      "wrong_behavior": "Use latest rubric/live concept instead of pinned revision or retain stale export",
+      "nearest_control": "Unchanged approved row retains values and authorized download",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER+BROWSER+DOWNLOAD",
+      "contract_sections": [
+        "CT-05",
+        "CT-08"
+      ],
+      "assertion_focus": "learner readback"
+    },
+    {
+      "id": "Q09.aggregate",
+      "obligation_id": "Q09",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_revision_parity[aggregate]",
+      "expected_contract": "CT-05",
+      "oracle": "Correct [1.5,2] to [1.5,2.5], all effective consumers 4/5; retract excludes current aggregate and stales old files; control learner unchanged",
+      "wrong_behavior": "Use latest rubric/live concept instead of pinned revision or retain stale export",
+      "nearest_control": "Unchanged approved row retains values and authorized download",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER+BROWSER+DOWNLOAD",
+      "contract_sections": [
+        "CT-05",
+        "CT-08"
+      ],
+      "assertion_focus": "aggregate"
+    },
+    {
+      "id": "Q09.csv",
+      "obligation_id": "Q09",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_revision_parity[csv]",
+      "expected_contract": "CT-05",
+      "oracle": "Correct [1.5,2] to [1.5,2.5], all effective consumers 4/5; retract excludes current aggregate and stales old files; control learner unchanged",
+      "wrong_behavior": "Use latest rubric/live concept instead of pinned revision or retain stale export",
+      "nearest_control": "Unchanged approved row retains values and authorized download",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER+BROWSER+DOWNLOAD",
+      "contract_sections": [
+        "CT-05",
+        "CT-08"
+      ],
+      "assertion_focus": "csv"
+    },
+    {
+      "id": "Q09.xlsx",
+      "obligation_id": "Q09",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_revision_parity[xlsx]",
+      "expected_contract": "CT-05",
+      "oracle": "Correct [1.5,2] to [1.5,2.5], all effective consumers 4/5; retract excludes current aggregate and stales old files; control learner unchanged",
+      "wrong_behavior": "Use latest rubric/live concept instead of pinned revision or retain stale export",
+      "nearest_control": "Unchanged approved row retains values and authorized download",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER+BROWSER+DOWNLOAD",
+      "contract_sections": [
+        "CT-05",
+        "CT-08"
+      ],
+      "assertion_focus": "xlsx"
+    },
+    {
+      "id": "Q09.pdf",
+      "obligation_id": "Q09",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_revision_parity[pdf]",
+      "expected_contract": "CT-05",
+      "oracle": "Correct [1.5,2] to [1.5,2.5], all effective consumers 4/5; retract excludes current aggregate and stales old files; control learner unchanged",
+      "wrong_behavior": "Use latest rubric/live concept instead of pinned revision or retain stale export",
+      "nearest_control": "Unchanged approved row retains values and authorized download",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER+BROWSER+DOWNLOAD",
+      "contract_sections": [
+        "CT-05",
+        "CT-08"
+      ],
+      "assertion_focus": "pdf"
+    },
+    {
+      "id": "Q09.docx",
+      "obligation_id": "Q09",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_revision_parity[docx]",
+      "expected_contract": "CT-05",
+      "oracle": "Correct [1.5,2] to [1.5,2.5], all effective consumers 4/5; retract excludes current aggregate and stales old files; control learner unchanged",
+      "wrong_behavior": "Use latest rubric/live concept instead of pinned revision or retain stale export",
+      "nearest_control": "Unchanged approved row retains values and authorized download",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER+BROWSER+DOWNLOAD",
+      "contract_sections": [
+        "CT-05",
+        "CT-08"
+      ],
+      "assertion_focus": "docx"
+    },
+    {
+      "id": "Q09.retraction",
+      "obligation_id": "Q09",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_revision_parity[retraction]",
+      "expected_contract": "CT-05",
+      "oracle": "Correct [1.5,2] to [1.5,2.5], all effective consumers 4/5; retract excludes current aggregate and stales old files; control learner unchanged",
+      "wrong_behavior": "Use latest rubric/live concept instead of pinned revision or retain stale export",
+      "nearest_control": "Unchanged approved row retains values and authorized download",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER+BROWSER+DOWNLOAD",
+      "contract_sections": [
+        "CT-05",
+        "CT-08"
+      ],
+      "assertion_focus": "retraction"
+    },
+    {
+      "id": "Q09.legacy_empty_snapshot",
+      "obligation_id": "Q09",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_revision_parity[legacy_empty_snapshot]",
+      "expected_contract": "CT-05",
+      "oracle": "Correct [1.5,2] to [1.5,2.5], all effective consumers 4/5; retract excludes current aggregate and stales old files; control learner unchanged",
+      "wrong_behavior": "Use latest rubric/live concept instead of pinned revision or retain stale export",
+      "nearest_control": "Unchanged approved row retains values and authorized download",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER+BROWSER+DOWNLOAD",
+      "contract_sections": [
+        "CT-05",
+        "CT-08"
+      ],
+      "assertion_focus": "legacy empty snapshot"
+    },
+    {
+      "id": "Q09.unchanged_control",
+      "obligation_id": "Q09",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_revision_parity[unchanged_control]",
+      "expected_contract": "CT-05",
+      "oracle": "Correct [1.5,2] to [1.5,2.5], all effective consumers 4/5; retract excludes current aggregate and stales old files; control learner unchanged",
+      "wrong_behavior": "Use latest rubric/live concept instead of pinned revision or retain stale export",
+      "nearest_control": "Unchanged approved row retains values and authorized download",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER+BROWSER+DOWNLOAD",
+      "contract_sections": [
+        "CT-05",
+        "CT-08"
+      ],
+      "assertion_focus": "unchanged control"
+    },
+    {
+      "id": "Q10.lost_response_retry",
+      "obligation_id": "Q10",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_failure_schedules[lost_response_retry]",
+      "expected_contract": "CT-06",
+      "oracle": "Lost commit response, duplicate retry, process crash and expired lease yield one final submission/evaluation and stable ID",
+      "wrong_behavior": "Retry creates duplicate or old lease publishes",
+      "nearest_control": "Distinct legitimate request and current lease complete",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER+BROWSER",
+      "contract_sections": [
+        "CT-06"
+      ],
+      "assertion_focus": "lost response retry"
+    },
+    {
+      "id": "Q10.duplicate_changed_body",
+      "obligation_id": "Q10",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_failure_schedules[duplicate_changed_body]",
+      "expected_contract": "CT-06",
+      "oracle": "Lost commit response, duplicate retry, process crash and expired lease yield one final submission/evaluation and stable ID",
+      "wrong_behavior": "Retry creates duplicate or old lease publishes",
+      "nearest_control": "Distinct legitimate request and current lease complete",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER+BROWSER",
+      "contract_sections": [
+        "CT-06"
+      ],
+      "assertion_focus": "duplicate changed body"
+    },
+    {
+      "id": "Q10.crash_before_commit",
+      "obligation_id": "Q10",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_failure_schedules[crash_before_commit]",
+      "expected_contract": "CT-06",
+      "oracle": "Lost commit response, duplicate retry, process crash and expired lease yield one final submission/evaluation and stable ID",
+      "wrong_behavior": "Retry creates duplicate or old lease publishes",
+      "nearest_control": "Distinct legitimate request and current lease complete",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER+BROWSER",
+      "contract_sections": [
+        "CT-06"
+      ],
+      "assertion_focus": "crash before commit"
+    },
+    {
+      "id": "Q10.expired_lease",
+      "obligation_id": "Q10",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_failure_schedules[expired_lease]",
+      "expected_contract": "CT-06",
+      "oracle": "Lost commit response, duplicate retry, process crash and expired lease yield one final submission/evaluation and stable ID",
+      "wrong_behavior": "Retry creates duplicate or old lease publishes",
+      "nearest_control": "Distinct legitimate request and current lease complete",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER+BROWSER",
+      "contract_sections": [
+        "CT-06"
+      ],
+      "assertion_focus": "expired lease"
+    },
+    {
+      "id": "Q10.provider_failure",
+      "obligation_id": "Q10",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_failure_schedules[provider_failure]",
+      "expected_contract": "CT-06",
+      "oracle": "Lost commit response, duplicate retry, process crash and expired lease yield one final submission/evaluation and stable ID",
+      "wrong_behavior": "Retry creates duplicate or old lease publishes",
+      "nearest_control": "Distinct legitimate request and current lease complete",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER+BROWSER",
+      "contract_sections": [
+        "CT-06"
+      ],
+      "assertion_focus": "provider failure"
+    },
+    {
+      "id": "Q10.distinct_control",
+      "obligation_id": "Q10",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_failure_schedules[distinct_control]",
+      "expected_contract": "CT-06",
+      "oracle": "Lost commit response, duplicate retry, process crash and expired lease yield one final submission/evaluation and stable ID",
+      "wrong_behavior": "Retry creates duplicate or old lease publishes",
+      "nearest_control": "Distinct legitimate request and current lease complete",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER+BROWSER",
+      "contract_sections": [
+        "CT-06"
+      ],
+      "assertion_focus": "distinct control"
+    },
+    {
+      "id": "Q11.pages_50_50_1",
+      "obligation_id": "Q11",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_review_pagination[pages_50_50_1]",
+      "expected_contract": "CT-03",
+      "oracle": "101 stable matching rows give total101 and pages50/50/1 with all IDs exactly once; filter and class reset; empty not error",
+      "wrong_behavior": "Return total=len(page) or only first page accessible",
+      "nearest_control": "Single-page class and valid empty class render accurately",
+      "status": "PLANNED",
+      "profile": "API_DB+BROWSER",
+      "contract_sections": [
+        "CT-03"
+      ],
+      "assertion_focus": "pages 50 50 1"
+    },
+    {
+      "id": "Q11.total_filter",
+      "obligation_id": "Q11",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_review_pagination[total_filter]",
+      "expected_contract": "CT-03",
+      "oracle": "101 stable matching rows give total101 and pages50/50/1 with all IDs exactly once; filter and class reset; empty not error",
+      "wrong_behavior": "Return total=len(page) or only first page accessible",
+      "nearest_control": "Single-page class and valid empty class render accurately",
+      "status": "PLANNED",
+      "profile": "API_DB+BROWSER",
+      "contract_sections": [
+        "CT-03"
+      ],
+      "assertion_focus": "total filter"
+    },
+    {
+      "id": "Q11.stable_ties",
+      "obligation_id": "Q11",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_review_pagination[stable_ties]",
+      "expected_contract": "CT-03",
+      "oracle": "101 stable matching rows give total101 and pages50/50/1 with all IDs exactly once; filter and class reset; empty not error",
+      "wrong_behavior": "Return total=len(page) or only first page accessible",
+      "nearest_control": "Single-page class and valid empty class render accurately",
+      "status": "PLANNED",
+      "profile": "API_DB+BROWSER",
+      "contract_sections": [
+        "CT-03"
+      ],
+      "assertion_focus": "stable ties"
+    },
+    {
+      "id": "Q11.class_reset",
+      "obligation_id": "Q11",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_review_pagination[class_reset]",
+      "expected_contract": "CT-03",
+      "oracle": "101 stable matching rows give total101 and pages50/50/1 with all IDs exactly once; filter and class reset; empty not error",
+      "wrong_behavior": "Return total=len(page) or only first page accessible",
+      "nearest_control": "Single-page class and valid empty class render accurately",
+      "status": "PLANNED",
+      "profile": "API_DB+BROWSER",
+      "contract_sections": [
+        "CT-03"
+      ],
+      "assertion_focus": "class reset"
+    },
+    {
+      "id": "Q11.post_mutation",
+      "obligation_id": "Q11",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_review_pagination[post_mutation]",
+      "expected_contract": "CT-03",
+      "oracle": "101 stable matching rows give total101 and pages50/50/1 with all IDs exactly once; filter and class reset; empty not error",
+      "wrong_behavior": "Return total=len(page) or only first page accessible",
+      "nearest_control": "Single-page class and valid empty class render accurately",
+      "status": "PLANNED",
+      "profile": "API_DB+BROWSER",
+      "contract_sections": [
+        "CT-03"
+      ],
+      "assertion_focus": "post mutation"
+    },
+    {
+      "id": "Q11.concurrent_page_policy",
+      "obligation_id": "Q11",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_review_pagination[concurrent_page_policy]",
+      "expected_contract": "CT-03",
+      "oracle": "101 stable matching rows give total101 and pages50/50/1 with all IDs exactly once; filter and class reset; empty not error",
+      "wrong_behavior": "Return total=len(page) or only first page accessible",
+      "nearest_control": "Single-page class and valid empty class render accurately",
+      "status": "PLANNED",
+      "profile": "API_DB+BROWSER",
+      "contract_sections": [
+        "CT-03"
+      ],
+      "assertion_focus": "concurrent page policy"
+    },
+    {
+      "id": "Q11.empty_control",
+      "obligation_id": "Q11",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_review_pagination[empty_control]",
+      "expected_contract": "CT-03",
+      "oracle": "101 stable matching rows give total101 and pages50/50/1 with all IDs exactly once; filter and class reset; empty not error",
+      "wrong_behavior": "Return total=len(page) or only first page accessible",
+      "nearest_control": "Single-page class and valid empty class render accurately",
+      "status": "PLANNED",
+      "profile": "API_DB+BROWSER",
+      "contract_sections": [
+        "CT-03"
+      ],
+      "assertion_focus": "empty control"
+    },
+    {
+      "id": "Q12.upload_crop",
+      "obligation_id": "Q12",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_paper_journey[upload_crop]",
+      "expected_contract": "CT-04",
+      "oracle": "Teacher uploads, sees raw crop, resolves learner/transcription, confirms revision, submits and sees scored result; unsupported/oversize clear recovery",
+      "wrong_behavior": "API works but no discoverable controls or unchecked uncertainty submitted",
+      "nearest_control": "Clean import and authorized correction reach ordinary review",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER+BROWSER",
+      "contract_sections": [
+        "CT-04"
+      ],
+      "assertion_focus": "upload crop"
+    },
+    {
+      "id": "Q12.resolve_learner",
+      "obligation_id": "Q12",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_paper_journey[resolve_learner]",
+      "expected_contract": "CT-04",
+      "oracle": "Teacher uploads, sees raw crop, resolves learner/transcription, confirms revision, submits and sees scored result; unsupported/oversize clear recovery",
+      "wrong_behavior": "API works but no discoverable controls or unchecked uncertainty submitted",
+      "nearest_control": "Clean import and authorized correction reach ordinary review",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER+BROWSER",
+      "contract_sections": [
+        "CT-04"
+      ],
+      "assertion_focus": "resolve learner"
+    },
+    {
+      "id": "Q12.correct_confirm_submit",
+      "obligation_id": "Q12",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_paper_journey[correct_confirm_submit]",
+      "expected_contract": "CT-04",
+      "oracle": "Teacher uploads, sees raw crop, resolves learner/transcription, confirms revision, submits and sees scored result; unsupported/oversize clear recovery",
+      "wrong_behavior": "API works but no discoverable controls or unchecked uncertainty submitted",
+      "nearest_control": "Clean import and authorized correction reach ordinary review",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER+BROWSER",
+      "contract_sections": [
+        "CT-04"
+      ],
+      "assertion_focus": "correct confirm submit"
+    },
+    {
+      "id": "Q12.revision_conflict",
+      "obligation_id": "Q12",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_paper_journey[revision_conflict]",
+      "expected_contract": "CT-04",
+      "oracle": "Teacher uploads, sees raw crop, resolves learner/transcription, confirms revision, submits and sees scored result; unsupported/oversize clear recovery",
+      "wrong_behavior": "API works but no discoverable controls or unchecked uncertainty submitted",
+      "nearest_control": "Clean import and authorized correction reach ordinary review",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER+BROWSER",
+      "contract_sections": [
+        "CT-04"
+      ],
+      "assertion_focus": "revision conflict"
+    },
+    {
+      "id": "Q12.unsupported_oversize",
+      "obligation_id": "Q12",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_paper_journey[unsupported_oversize]",
+      "expected_contract": "CT-04",
+      "oracle": "Teacher uploads, sees raw crop, resolves learner/transcription, confirms revision, submits and sees scored result; unsupported/oversize clear recovery",
+      "wrong_behavior": "API works but no discoverable controls or unchecked uncertainty submitted",
+      "nearest_control": "Clean import and authorized correction reach ordinary review",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER+BROWSER",
+      "contract_sections": [
+        "CT-04"
+      ],
+      "assertion_focus": "unsupported oversize"
+    },
+    {
+      "id": "Q12.retry_recovery",
+      "obligation_id": "Q12",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_paper_journey[retry_recovery]",
+      "expected_contract": "CT-04",
+      "oracle": "Teacher uploads, sees raw crop, resolves learner/transcription, confirms revision, submits and sees scored result; unsupported/oversize clear recovery",
+      "wrong_behavior": "API works but no discoverable controls or unchecked uncertainty submitted",
+      "nearest_control": "Clean import and authorized correction reach ordinary review",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER+BROWSER",
+      "contract_sections": [
+        "CT-04"
+      ],
+      "assertion_focus": "retry recovery"
+    },
+    {
+      "id": "Q12.scored_readback",
+      "obligation_id": "Q12",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_paper_journey[scored_readback]",
+      "expected_contract": "CT-04",
+      "oracle": "Teacher uploads, sees raw crop, resolves learner/transcription, confirms revision, submits and sees scored result; unsupported/oversize clear recovery",
+      "wrong_behavior": "API works but no discoverable controls or unchecked uncertainty submitted",
+      "nearest_control": "Clean import and authorized correction reach ordinary review",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER+BROWSER",
+      "contract_sections": [
+        "CT-04"
+      ],
+      "assertion_focus": "scored readback"
+    },
+    {
+      "id": "Q13.mix_5_5_10",
+      "obligation_id": "Q13",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_blueprint_journey[mix_5_5_10]",
+      "expected_contract": "CT-04",
+      "oracle": "5/5/10 preview and published assignment have exactly20 pinned unique item identities; shortfall blocks; clone preserves original",
+      "wrong_behavior": "Fill shortfall by duplicate items or preview differs from published assignment",
+      "nearest_control": "Complete valid blueprint publishes and learner reads it",
+      "status": "PLANNED",
+      "profile": "API_DB+BROWSER",
+      "contract_sections": [
+        "CT-04"
+      ],
+      "assertion_focus": "mix 5 5 10"
+    },
+    {
+      "id": "Q13.shortfall",
+      "obligation_id": "Q13",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_blueprint_journey[shortfall]",
+      "expected_contract": "CT-04",
+      "oracle": "5/5/10 preview and published assignment have exactly20 pinned unique item identities; shortfall blocks; clone preserves original",
+      "wrong_behavior": "Fill shortfall by duplicate items or preview differs from published assignment",
+      "nearest_control": "Complete valid blueprint publishes and learner reads it",
+      "status": "PLANNED",
+      "profile": "API_DB+BROWSER",
+      "contract_sections": [
+        "CT-04"
+      ],
+      "assertion_focus": "shortfall"
+    },
+    {
+      "id": "Q13.no_duplicates",
+      "obligation_id": "Q13",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_blueprint_journey[no_duplicates]",
+      "expected_contract": "CT-04",
+      "oracle": "5/5/10 preview and published assignment have exactly20 pinned unique item identities; shortfall blocks; clone preserves original",
+      "wrong_behavior": "Fill shortfall by duplicate items or preview differs from published assignment",
+      "nearest_control": "Complete valid blueprint publishes and learner reads it",
+      "status": "PLANNED",
+      "profile": "API_DB+BROWSER",
+      "contract_sections": [
+        "CT-04"
+      ],
+      "assertion_focus": "no duplicates"
+    },
+    {
+      "id": "Q13.pinned_versions",
+      "obligation_id": "Q13",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_blueprint_journey[pinned_versions]",
+      "expected_contract": "CT-04",
+      "oracle": "5/5/10 preview and published assignment have exactly20 pinned unique item identities; shortfall blocks; clone preserves original",
+      "wrong_behavior": "Fill shortfall by duplicate items or preview differs from published assignment",
+      "nearest_control": "Complete valid blueprint publishes and learner reads it",
+      "status": "PLANNED",
+      "profile": "API_DB+BROWSER",
+      "contract_sections": [
+        "CT-04"
+      ],
+      "assertion_focus": "pinned versions"
+    },
+    {
+      "id": "Q13.clone_control",
+      "obligation_id": "Q13",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_blueprint_journey[clone_control]",
+      "expected_contract": "CT-04",
+      "oracle": "5/5/10 preview and published assignment have exactly20 pinned unique item identities; shortfall blocks; clone preserves original",
+      "wrong_behavior": "Fill shortfall by duplicate items or preview differs from published assignment",
+      "nearest_control": "Complete valid blueprint publishes and learner reads it",
+      "status": "PLANNED",
+      "profile": "API_DB+BROWSER",
+      "contract_sections": [
+        "CT-04"
+      ],
+      "assertion_focus": "clone control"
+    },
+    {
+      "id": "Q13.ordinary_student_read",
+      "obligation_id": "Q13",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_blueprint_journey[ordinary_student_read]",
+      "expected_contract": "CT-04",
+      "oracle": "5/5/10 preview and published assignment have exactly20 pinned unique item identities; shortfall blocks; clone preserves original",
+      "wrong_behavior": "Fill shortfall by duplicate items or preview differs from published assignment",
+      "nearest_control": "Complete valid blueprint publishes and learner reads it",
+      "status": "PLANNED",
+      "profile": "API_DB+BROWSER",
+      "contract_sections": [
+        "CT-04"
+      ],
+      "assertion_focus": "ordinary student read"
+    },
+    {
+      "id": "Q14.preview_delivery",
+      "obligation_id": "Q14",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_variant_journey[preview_delivery]",
+      "expected_contract": "CT-04",
+      "oracle": "Preview content/accommodations exactly match selected learner assignment; reset visible; foreign learner denied",
+      "wrong_behavior": "Deliver standard text despite variant preview or retain reset accommodation",
+      "nearest_control": "Authorized member receives correct content",
+      "status": "PLANNED",
+      "profile": "API_DB+BROWSER",
+      "contract_sections": [
+        "CT-04"
+      ],
+      "assertion_focus": "preview delivery"
+    },
+    {
+      "id": "Q14.membership",
+      "obligation_id": "Q14",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_variant_journey[membership]",
+      "expected_contract": "CT-04",
+      "oracle": "Preview content/accommodations exactly match selected learner assignment; reset visible; foreign learner denied",
+      "wrong_behavior": "Deliver standard text despite variant preview or retain reset accommodation",
+      "nearest_control": "Authorized member receives correct content",
+      "status": "PLANNED",
+      "profile": "API_DB+BROWSER",
+      "contract_sections": [
+        "CT-04"
+      ],
+      "assertion_focus": "membership"
+    },
+    {
+      "id": "Q14.reset_accommodation",
+      "obligation_id": "Q14",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_variant_journey[reset_accommodation]",
+      "expected_contract": "CT-04",
+      "oracle": "Preview content/accommodations exactly match selected learner assignment; reset visible; foreign learner denied",
+      "wrong_behavior": "Deliver standard text despite variant preview or retain reset accommodation",
+      "nearest_control": "Authorized member receives correct content",
+      "status": "PLANNED",
+      "profile": "API_DB+BROWSER",
+      "contract_sections": [
+        "CT-04"
+      ],
+      "assertion_focus": "reset accommodation"
+    },
+    {
+      "id": "Q14.class_switch",
+      "obligation_id": "Q14",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_variant_journey[class_switch]",
+      "expected_contract": "CT-04",
+      "oracle": "Preview content/accommodations exactly match selected learner assignment; reset visible; foreign learner denied",
+      "wrong_behavior": "Deliver standard text despite variant preview or retain reset accommodation",
+      "nearest_control": "Authorized member receives correct content",
+      "status": "PLANNED",
+      "profile": "API_DB+BROWSER",
+      "contract_sections": [
+        "CT-04"
+      ],
+      "assertion_focus": "class switch"
+    },
+    {
+      "id": "Q14.own_student_control",
+      "obligation_id": "Q14",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_variant_journey[own_student_control]",
+      "expected_contract": "CT-04",
+      "oracle": "Preview content/accommodations exactly match selected learner assignment; reset visible; foreign learner denied",
+      "wrong_behavior": "Deliver standard text despite variant preview or retain reset accommodation",
+      "nearest_control": "Authorized member receives correct content",
+      "status": "PLANNED",
+      "profile": "API_DB+BROWSER",
+      "contract_sections": [
+        "CT-04"
+      ],
+      "assertion_focus": "own student control"
+    },
+    {
+      "id": "Q15.inclusion_exclusion",
+      "obligation_id": "Q15",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_feedback_journey[inclusion_exclusion]",
+      "expected_contract": "CT-05",
+      "oracle": "Preview inclusion/exclusion, actual worker, four downloaded formats with exact current rows, Vietnamese text and literal-safe formulas; no learner key leaks",
+      "wrong_behavior": "Valid file signature but wrong/missing visible content or stale rows",
+      "nearest_control": "Authorized current bundle opens and independent parse matches",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER+BROWSER+DOWNLOAD+INDEPENDENT_PARSE+RENDER",
+      "contract_sections": [
+        "CT-05"
+      ],
+      "assertion_focus": "inclusion exclusion"
+    },
+    {
+      "id": "Q15.worker_poll",
+      "obligation_id": "Q15",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_feedback_journey[worker_poll]",
+      "expected_contract": "CT-05",
+      "oracle": "Preview inclusion/exclusion, actual worker, four downloaded formats with exact current rows, Vietnamese text and literal-safe formulas; no learner key leaks",
+      "wrong_behavior": "Valid file signature but wrong/missing visible content or stale rows",
+      "nearest_control": "Authorized current bundle opens and independent parse matches",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER+BROWSER+DOWNLOAD+INDEPENDENT_PARSE+RENDER",
+      "contract_sections": [
+        "CT-05"
+      ],
+      "assertion_focus": "worker poll"
+    },
+    {
+      "id": "Q15.csv_formula",
+      "obligation_id": "Q15",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_feedback_journey[csv_formula]",
+      "expected_contract": "CT-05",
+      "oracle": "Preview inclusion/exclusion, actual worker, four downloaded formats with exact current rows, Vietnamese text and literal-safe formulas; no learner key leaks",
+      "wrong_behavior": "Valid file signature but wrong/missing visible content or stale rows",
+      "nearest_control": "Authorized current bundle opens and independent parse matches",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER+BROWSER+DOWNLOAD+INDEPENDENT_PARSE+RENDER",
+      "contract_sections": [
+        "CT-05"
+      ],
+      "assertion_focus": "csv formula"
+    },
+    {
+      "id": "Q15.xlsx_literal",
+      "obligation_id": "Q15",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_feedback_journey[xlsx_literal]",
+      "expected_contract": "CT-05",
+      "oracle": "Preview inclusion/exclusion, actual worker, four downloaded formats with exact current rows, Vietnamese text and literal-safe formulas; no learner key leaks",
+      "wrong_behavior": "Valid file signature but wrong/missing visible content or stale rows",
+      "nearest_control": "Authorized current bundle opens and independent parse matches",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER+BROWSER+DOWNLOAD+INDEPENDENT_PARSE+RENDER",
+      "contract_sections": [
+        "CT-05"
+      ],
+      "assertion_focus": "xlsx literal"
+    },
+    {
+      "id": "Q15.pdf_visible_render",
+      "obligation_id": "Q15",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_feedback_journey[pdf_visible_render]",
+      "expected_contract": "CT-05",
+      "oracle": "Preview inclusion/exclusion, actual worker, four downloaded formats with exact current rows, Vietnamese text and literal-safe formulas; no learner key leaks",
+      "wrong_behavior": "Valid file signature but wrong/missing visible content or stale rows",
+      "nearest_control": "Authorized current bundle opens and independent parse matches",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER+BROWSER+DOWNLOAD+INDEPENDENT_PARSE+RENDER",
+      "contract_sections": [
+        "CT-05"
+      ],
+      "assertion_focus": "pdf visible render"
+    },
+    {
+      "id": "Q15.docx_visible_render",
+      "obligation_id": "Q15",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_feedback_journey[docx_visible_render]",
+      "expected_contract": "CT-05",
+      "oracle": "Preview inclusion/exclusion, actual worker, four downloaded formats with exact current rows, Vietnamese text and literal-safe formulas; no learner key leaks",
+      "wrong_behavior": "Valid file signature but wrong/missing visible content or stale rows",
+      "nearest_control": "Authorized current bundle opens and independent parse matches",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER+BROWSER+DOWNLOAD+INDEPENDENT_PARSE+RENDER",
+      "contract_sections": [
+        "CT-05"
+      ],
+      "assertion_focus": "docx visible render"
+    },
+    {
+      "id": "Q15.stale_race",
+      "obligation_id": "Q15",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_feedback_journey[stale_race]",
+      "expected_contract": "CT-05",
+      "oracle": "Preview inclusion/exclusion, actual worker, four downloaded formats with exact current rows, Vietnamese text and literal-safe formulas; no learner key leaks",
+      "wrong_behavior": "Valid file signature but wrong/missing visible content or stale rows",
+      "nearest_control": "Authorized current bundle opens and independent parse matches",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER+BROWSER+DOWNLOAD+INDEPENDENT_PARSE+RENDER",
+      "contract_sections": [
+        "CT-05"
+      ],
+      "assertion_focus": "stale race"
+    },
+    {
+      "id": "Q15.teacher_key_denial",
+      "obligation_id": "Q15",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_feedback_journey[teacher_key_denial]",
+      "expected_contract": "CT-05",
+      "oracle": "Preview inclusion/exclusion, actual worker, four downloaded formats with exact current rows, Vietnamese text and literal-safe formulas; no learner key leaks",
+      "wrong_behavior": "Valid file signature but wrong/missing visible content or stale rows",
+      "nearest_control": "Authorized current bundle opens and independent parse matches",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER+BROWSER+DOWNLOAD+INDEPENDENT_PARSE+RENDER",
+      "contract_sections": [
+        "CT-05"
+      ],
+      "assertion_focus": "teacher key denial"
+    },
+    {
+      "id": "Q15.current_control",
+      "obligation_id": "Q15",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_feedback_journey[current_control]",
+      "expected_contract": "CT-05",
+      "oracle": "Preview inclusion/exclusion, actual worker, four downloaded formats with exact current rows, Vietnamese text and literal-safe formulas; no learner key leaks",
+      "wrong_behavior": "Valid file signature but wrong/missing visible content or stale rows",
+      "nearest_control": "Authorized current bundle opens and independent parse matches",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER+BROWSER+DOWNLOAD+INDEPENDENT_PARSE+RENDER",
+      "contract_sections": [
+        "CT-05"
+      ],
+      "assertion_focus": "current control"
+    },
+    {
+      "id": "Q16.J1_keyboard",
+      "obligation_id": "Q16",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_accessible_recovery[J1_keyboard]",
+      "expected_contract": "CT-07",
+      "oracle": "J1-J5 keyboard complete;390px no page overflow;200percent zoom; save/retry/conflict/empty states legible; human protocol separate",
+      "wrong_behavior": "Screenshot-only check misses disabled dead end or unannounced failure",
+      "nearest_control": "Healthy journey and recovered draft remain usable",
+      "status": "PLANNED",
+      "profile": "BROWSER",
+      "contract_sections": [
+        "CT-07"
+      ],
+      "assertion_focus": "J1 keyboard"
+    },
+    {
+      "id": "Q16.J2_keyboard",
+      "obligation_id": "Q16",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_accessible_recovery[J2_keyboard]",
+      "expected_contract": "CT-07",
+      "oracle": "J1-J5 keyboard complete;390px no page overflow;200percent zoom; save/retry/conflict/empty states legible; human protocol separate",
+      "wrong_behavior": "Screenshot-only check misses disabled dead end or unannounced failure",
+      "nearest_control": "Healthy journey and recovered draft remain usable",
+      "status": "PLANNED",
+      "profile": "BROWSER",
+      "contract_sections": [
+        "CT-07"
+      ],
+      "assertion_focus": "J2 keyboard"
+    },
+    {
+      "id": "Q16.J3_keyboard",
+      "obligation_id": "Q16",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_accessible_recovery[J3_keyboard]",
+      "expected_contract": "CT-07",
+      "oracle": "J1-J5 keyboard complete;390px no page overflow;200percent zoom; save/retry/conflict/empty states legible; human protocol separate",
+      "wrong_behavior": "Screenshot-only check misses disabled dead end or unannounced failure",
+      "nearest_control": "Healthy journey and recovered draft remain usable",
+      "status": "PLANNED",
+      "profile": "BROWSER",
+      "contract_sections": [
+        "CT-07"
+      ],
+      "assertion_focus": "J3 keyboard"
+    },
+    {
+      "id": "Q16.J4_keyboard",
+      "obligation_id": "Q16",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_accessible_recovery[J4_keyboard]",
+      "expected_contract": "CT-07",
+      "oracle": "J1-J5 keyboard complete;390px no page overflow;200percent zoom; save/retry/conflict/empty states legible; human protocol separate",
+      "wrong_behavior": "Screenshot-only check misses disabled dead end or unannounced failure",
+      "nearest_control": "Healthy journey and recovered draft remain usable",
+      "status": "PLANNED",
+      "profile": "BROWSER",
+      "contract_sections": [
+        "CT-07"
+      ],
+      "assertion_focus": "J4 keyboard"
+    },
+    {
+      "id": "Q16.J5_keyboard",
+      "obligation_id": "Q16",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_accessible_recovery[J5_keyboard]",
+      "expected_contract": "CT-07",
+      "oracle": "J1-J5 keyboard complete;390px no page overflow;200percent zoom; save/retry/conflict/empty states legible; human protocol separate",
+      "wrong_behavior": "Screenshot-only check misses disabled dead end or unannounced failure",
+      "nearest_control": "Healthy journey and recovered draft remain usable",
+      "status": "PLANNED",
+      "profile": "BROWSER",
+      "contract_sections": [
+        "CT-07"
+      ],
+      "assertion_focus": "J5 keyboard"
+    },
+    {
+      "id": "Q16.viewport390",
+      "obligation_id": "Q16",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_accessible_recovery[viewport390]",
+      "expected_contract": "CT-07",
+      "oracle": "J1-J5 keyboard complete;390px no page overflow;200percent zoom; save/retry/conflict/empty states legible; human protocol separate",
+      "wrong_behavior": "Screenshot-only check misses disabled dead end or unannounced failure",
+      "nearest_control": "Healthy journey and recovered draft remain usable",
+      "status": "PLANNED",
+      "profile": "BROWSER",
+      "contract_sections": [
+        "CT-07"
+      ],
+      "assertion_focus": "viewport390"
+    },
+    {
+      "id": "Q16.zoom200",
+      "obligation_id": "Q16",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_accessible_recovery[zoom200]",
+      "expected_contract": "CT-07",
+      "oracle": "J1-J5 keyboard complete;390px no page overflow;200percent zoom; save/retry/conflict/empty states legible; human protocol separate",
+      "wrong_behavior": "Screenshot-only check misses disabled dead end or unannounced failure",
+      "nearest_control": "Healthy journey and recovered draft remain usable",
+      "status": "PLANNED",
+      "profile": "BROWSER",
+      "contract_sections": [
+        "CT-07"
+      ],
+      "assertion_focus": "zoom200"
+    },
+    {
+      "id": "Q16.draft_recovery",
+      "obligation_id": "Q16",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_accessible_recovery[draft_recovery]",
+      "expected_contract": "CT-07",
+      "oracle": "J1-J5 keyboard complete;390px no page overflow;200percent zoom; save/retry/conflict/empty states legible; human protocol separate",
+      "wrong_behavior": "Screenshot-only check misses disabled dead end or unannounced failure",
+      "nearest_control": "Healthy journey and recovered draft remain usable",
+      "status": "PLANNED",
+      "profile": "BROWSER",
+      "contract_sections": [
+        "CT-07"
+      ],
+      "assertion_focus": "draft recovery"
+    },
+    {
+      "id": "Q16.error_empty_conflict",
+      "obligation_id": "Q16",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_accessible_recovery[error_empty_conflict]",
+      "expected_contract": "CT-07",
+      "oracle": "J1-J5 keyboard complete;390px no page overflow;200percent zoom; save/retry/conflict/empty states legible; human protocol separate",
+      "wrong_behavior": "Screenshot-only check misses disabled dead end or unannounced failure",
+      "nearest_control": "Healthy journey and recovered draft remain usable",
+      "status": "PLANNED",
+      "profile": "BROWSER",
+      "contract_sections": [
+        "CT-07"
+      ],
+      "assertion_focus": "error empty conflict"
+    },
+    {
+      "id": "Q16.human_protocol_scope",
+      "obligation_id": "Q16",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_accessible_recovery[human_protocol_scope]",
+      "expected_contract": "CT-07",
+      "oracle": "J1-J5 keyboard complete;390px no page overflow;200percent zoom; save/retry/conflict/empty states legible; human protocol separate",
+      "wrong_behavior": "Screenshot-only check misses disabled dead end or unannounced failure",
+      "nearest_control": "Healthy journey and recovered draft remain usable",
+      "status": "PLANNED",
+      "profile": "BROWSER",
+      "contract_sections": [
+        "CT-07"
+      ],
+      "assertion_focus": "human protocol scope"
+    },
+    {
+      "id": "Q17.foreign_read",
+      "obligation_id": "Q17",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_context_authority[foreign_read]",
+      "expected_contract": "CT-06",
+      "oracle": "Revoked/foreign actor next read/mutation/download denied403 under route policy; delayed prior-class response discarded; no cross-actor draft",
+      "wrong_behavior": "Only hide button but allow API or late response to expose old class",
+      "nearest_control": "Still-authorized class and own draft work",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER+BROWSER",
+      "contract_sections": [
+        "CT-06"
+      ],
+      "assertion_focus": "foreign read"
+    },
+    {
+      "id": "Q17.foreign_mutation",
+      "obligation_id": "Q17",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_context_authority[foreign_mutation]",
+      "expected_contract": "CT-06",
+      "oracle": "Revoked/foreign actor next read/mutation/download denied403 under route policy; delayed prior-class response discarded; no cross-actor draft",
+      "wrong_behavior": "Only hide button but allow API or late response to expose old class",
+      "nearest_control": "Still-authorized class and own draft work",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER+BROWSER",
+      "contract_sections": [
+        "CT-06"
+      ],
+      "assertion_focus": "foreign mutation"
+    },
+    {
+      "id": "Q17.foreign_download",
+      "obligation_id": "Q17",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_context_authority[foreign_download]",
+      "expected_contract": "CT-06",
+      "oracle": "Revoked/foreign actor next read/mutation/download denied403 under route policy; delayed prior-class response discarded; no cross-actor draft",
+      "wrong_behavior": "Only hide button but allow API or late response to expose old class",
+      "nearest_control": "Still-authorized class and own draft work",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER+BROWSER",
+      "contract_sections": [
+        "CT-06"
+      ],
+      "assertion_focus": "foreign download"
+    },
+    {
+      "id": "Q17.revoke_inflight",
+      "obligation_id": "Q17",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_context_authority[revoke_inflight]",
+      "expected_contract": "CT-06",
+      "oracle": "Revoked/foreign actor next read/mutation/download denied403 under route policy; delayed prior-class response discarded; no cross-actor draft",
+      "wrong_behavior": "Only hide button but allow API or late response to expose old class",
+      "nearest_control": "Still-authorized class and own draft work",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER+BROWSER",
+      "contract_sections": [
+        "CT-06"
+      ],
+      "assertion_focus": "revoke inflight"
+    },
+    {
+      "id": "Q17.delayed_class_response",
+      "obligation_id": "Q17",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_context_authority[delayed_class_response]",
+      "expected_contract": "CT-06",
+      "oracle": "Revoked/foreign actor next read/mutation/download denied403 under route policy; delayed prior-class response discarded; no cross-actor draft",
+      "wrong_behavior": "Only hide button but allow API or late response to expose old class",
+      "nearest_control": "Still-authorized class and own draft work",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER+BROWSER",
+      "contract_sections": [
+        "CT-06"
+      ],
+      "assertion_focus": "delayed class response"
+    },
+    {
+      "id": "Q17.cross_actor_draft",
+      "obligation_id": "Q17",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_context_authority[cross_actor_draft]",
+      "expected_contract": "CT-06",
+      "oracle": "Revoked/foreign actor next read/mutation/download denied403 under route policy; delayed prior-class response discarded; no cross-actor draft",
+      "wrong_behavior": "Only hide button but allow API or late response to expose old class",
+      "nearest_control": "Still-authorized class and own draft work",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER+BROWSER",
+      "contract_sections": [
+        "CT-06"
+      ],
+      "assertion_focus": "cross actor draft"
+    },
+    {
+      "id": "Q17.authorized_control",
+      "obligation_id": "Q17",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_context_authority[authorized_control]",
+      "expected_contract": "CT-06",
+      "oracle": "Revoked/foreign actor next read/mutation/download denied403 under route policy; delayed prior-class response discarded; no cross-actor draft",
+      "wrong_behavior": "Only hide button but allow API or late response to expose old class",
+      "nearest_control": "Still-authorized class and own draft work",
+      "status": "PLANNED",
+      "profile": "API_DB+WORKER+BROWSER",
+      "contract_sections": [
+        "CT-06"
+      ],
+      "assertion_focus": "authorized control"
+    },
+    {
+      "id": "Q18.frozen_pairs",
+      "obligation_id": "Q18",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_prospective_comparison[frozen_pairs]",
+      "expected_contract": "CT-02",
+      "oracle": "Frozen paired cases include all attempts and independent-family intervals; consumed/changed data or sparse slices cannot produce qualification",
+      "wrong_behavior": "Retune after test exposure or drop failed attempts to improve metrics",
+      "nearest_control": "Eligible sufficiently sized governed synthetic mechanics fixture executes; authentic claim remains separate",
+      "status": "PLANNED",
+      "profile": "CLI+WORKER",
+      "contract_sections": [
+        "CT-02"
+      ],
+      "assertion_focus": "frozen pairs"
+    },
+    {
+      "id": "Q18.all_attempts",
+      "obligation_id": "Q18",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_prospective_comparison[all_attempts]",
+      "expected_contract": "CT-02",
+      "oracle": "Frozen paired cases include all attempts and independent-family intervals; consumed/changed data or sparse slices cannot produce qualification",
+      "wrong_behavior": "Retune after test exposure or drop failed attempts to improve metrics",
+      "nearest_control": "Eligible sufficiently sized governed synthetic mechanics fixture executes; authentic claim remains separate",
+      "status": "PLANNED",
+      "profile": "CLI+WORKER",
+      "contract_sections": [
+        "CT-02"
+      ],
+      "assertion_focus": "all attempts"
+    },
+    {
+      "id": "Q18.family_intervals",
+      "obligation_id": "Q18",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_prospective_comparison[family_intervals]",
+      "expected_contract": "CT-02",
+      "oracle": "Frozen paired cases include all attempts and independent-family intervals; consumed/changed data or sparse slices cannot produce qualification",
+      "wrong_behavior": "Retune after test exposure or drop failed attempts to improve metrics",
+      "nearest_control": "Eligible sufficiently sized governed synthetic mechanics fixture executes; authentic claim remains separate",
+      "status": "PLANNED",
+      "profile": "CLI+WORKER",
+      "contract_sections": [
+        "CT-02"
+      ],
+      "assertion_focus": "family intervals"
+    },
+    {
+      "id": "Q18.consumed_holdout",
+      "obligation_id": "Q18",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_prospective_comparison[consumed_holdout]",
+      "expected_contract": "CT-02",
+      "oracle": "Frozen paired cases include all attempts and independent-family intervals; consumed/changed data or sparse slices cannot produce qualification",
+      "wrong_behavior": "Retune after test exposure or drop failed attempts to improve metrics",
+      "nearest_control": "Eligible sufficiently sized governed synthetic mechanics fixture executes; authentic claim remains separate",
+      "status": "PLANNED",
+      "profile": "CLI+WORKER",
+      "contract_sections": [
+        "CT-02"
+      ],
+      "assertion_focus": "consumed holdout"
+    },
+    {
+      "id": "Q18.source_drift",
+      "obligation_id": "Q18",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_prospective_comparison[source_drift]",
+      "expected_contract": "CT-02",
+      "oracle": "Frozen paired cases include all attempts and independent-family intervals; consumed/changed data or sparse slices cannot produce qualification",
+      "wrong_behavior": "Retune after test exposure or drop failed attempts to improve metrics",
+      "nearest_control": "Eligible sufficiently sized governed synthetic mechanics fixture executes; authentic claim remains separate",
+      "status": "PLANNED",
+      "profile": "CLI+WORKER",
+      "contract_sections": [
+        "CT-02"
+      ],
+      "assertion_focus": "source drift"
+    },
+    {
+      "id": "Q18.sparse_inconclusive",
+      "obligation_id": "Q18",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_prospective_comparison[sparse_inconclusive]",
+      "expected_contract": "CT-02",
+      "oracle": "Frozen paired cases include all attempts and independent-family intervals; consumed/changed data or sparse slices cannot produce qualification",
+      "wrong_behavior": "Retune after test exposure or drop failed attempts to improve metrics",
+      "nearest_control": "Eligible sufficiently sized governed synthetic mechanics fixture executes; authentic claim remains separate",
+      "status": "PLANNED",
+      "profile": "CLI+WORKER",
+      "contract_sections": [
+        "CT-02"
+      ],
+      "assertion_focus": "sparse inconclusive"
+    },
+    {
+      "id": "Q18.eligible_control",
+      "obligation_id": "Q18",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_prospective_comparison[eligible_control]",
+      "expected_contract": "CT-02",
+      "oracle": "Frozen paired cases include all attempts and independent-family intervals; consumed/changed data or sparse slices cannot produce qualification",
+      "wrong_behavior": "Retune after test exposure or drop failed attempts to improve metrics",
+      "nearest_control": "Eligible sufficiently sized governed synthetic mechanics fixture executes; authentic claim remains separate",
+      "status": "PLANNED",
+      "profile": "CLI+WORKER",
+      "contract_sections": [
+        "CT-02"
+      ],
+      "assertion_focus": "eligible control"
+    },
+    {
+      "id": "Q19.route_inventory",
+      "obligation_id": "Q19",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_gate_routing[route_inventory]",
+      "expected_contract": "CT-01",
+      "oracle": "Every applicable critical obligation routes exact evaluator with owner/failure response; missing/quarantined critical proof blocks release",
+      "wrong_behavior": "Silently skip absent child or rerun flaky failure into pass",
+      "nearest_control": "Complete deterministic selected route inventory executes",
+      "status": "PLANNED",
+      "profile": "CLI+SUBPROCESS",
+      "contract_sections": [
+        "CT-01"
+      ],
+      "assertion_focus": "route inventory"
+    },
+    {
+      "id": "Q19.missing_selector",
+      "obligation_id": "Q19",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_gate_routing[missing_selector]",
+      "expected_contract": "CT-01",
+      "oracle": "Every applicable critical obligation routes exact evaluator with owner/failure response; missing/quarantined critical proof blocks release",
+      "wrong_behavior": "Silently skip absent child or rerun flaky failure into pass",
+      "nearest_control": "Complete deterministic selected route inventory executes",
+      "status": "PLANNED",
+      "profile": "CLI+SUBPROCESS",
+      "contract_sections": [
+        "CT-01"
+      ],
+      "assertion_focus": "missing selector"
+    },
+    {
+      "id": "Q19.quarantined_critical",
+      "obligation_id": "Q19",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_gate_routing[quarantined_critical]",
+      "expected_contract": "CT-01",
+      "oracle": "Every applicable critical obligation routes exact evaluator with owner/failure response; missing/quarantined critical proof blocks release",
+      "wrong_behavior": "Silently skip absent child or rerun flaky failure into pass",
+      "nearest_control": "Complete deterministic selected route inventory executes",
+      "status": "PLANNED",
+      "profile": "CLI+SUBPROCESS",
+      "contract_sections": [
+        "CT-01"
+      ],
+      "assertion_focus": "quarantined critical"
+    },
+    {
+      "id": "Q19.first_failure_retained",
+      "obligation_id": "Q19",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_gate_routing[first_failure_retained]",
+      "expected_contract": "CT-01",
+      "oracle": "Every applicable critical obligation routes exact evaluator with owner/failure response; missing/quarantined critical proof blocks release",
+      "wrong_behavior": "Silently skip absent child or rerun flaky failure into pass",
+      "nearest_control": "Complete deterministic selected route inventory executes",
+      "status": "PLANNED",
+      "profile": "CLI+SUBPROCESS",
+      "contract_sections": [
+        "CT-01"
+      ],
+      "assertion_focus": "first failure retained"
+    },
+    {
+      "id": "Q19.owner_response",
+      "obligation_id": "Q19",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_gate_routing[owner_response]",
+      "expected_contract": "CT-01",
+      "oracle": "Every applicable critical obligation routes exact evaluator with owner/failure response; missing/quarantined critical proof blocks release",
+      "wrong_behavior": "Silently skip absent child or rerun flaky failure into pass",
+      "nearest_control": "Complete deterministic selected route inventory executes",
+      "status": "PLANNED",
+      "profile": "CLI+SUBPROCESS",
+      "contract_sections": [
+        "CT-01"
+      ],
+      "assertion_focus": "owner response"
+    },
+    {
+      "id": "Q19.complete_control",
+      "obligation_id": "Q19",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_gate_routing[complete_control]",
+      "expected_contract": "CT-01",
+      "oracle": "Every applicable critical obligation routes exact evaluator with owner/failure response; missing/quarantined critical proof blocks release",
+      "wrong_behavior": "Silently skip absent child or rerun flaky failure into pass",
+      "nearest_control": "Complete deterministic selected route inventory executes",
+      "status": "PLANNED",
+      "profile": "CLI+SUBPROCESS",
+      "contract_sections": [
+        "CT-01"
+      ],
+      "assertion_focus": "complete control"
+    },
+    {
+      "id": "Q20.E_O_CM_RM_audit",
+      "obligation_id": "Q20",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_frozen_qualification[E_O_CM_RM_audit]",
+      "expected_contract": "CT-01",
+      "oracle": "Audit E/O/CM/RM and run selected mapped checks with current manifests; all LOCAL obligations required; external scopes remain explicit",
+      "wrong_behavior": "Declare global readiness from16RM receipts or omit outstanding parent",
+      "nearest_control": "Complete native local scope qualifies without granting external authority",
+      "status": "PLANNED",
+      "profile": "ALL_DECLARED_PROFILES",
+      "contract_sections": [
+        "CT-01"
+      ],
+      "assertion_focus": "E O CM RM audit"
+    },
+    {
+      "id": "Q20.all_Q_children",
+      "obligation_id": "Q20",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_frozen_qualification[all_Q_children]",
+      "expected_contract": "CT-01",
+      "oracle": "Audit E/O/CM/RM and run selected mapped checks with current manifests; all LOCAL obligations required; external scopes remain explicit",
+      "wrong_behavior": "Declare global readiness from16RM receipts or omit outstanding parent",
+      "nearest_control": "Complete native local scope qualifies without granting external authority",
+      "status": "PLANNED",
+      "profile": "ALL_DECLARED_PROFILES",
+      "contract_sections": [
+        "CT-01"
+      ],
+      "assertion_focus": "all Q children"
+    },
+    {
+      "id": "Q20.native_local_complete",
+      "obligation_id": "Q20",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_frozen_qualification[native_local_complete]",
+      "expected_contract": "CT-01",
+      "oracle": "Audit E/O/CM/RM and run selected mapped checks with current manifests; all LOCAL obligations required; external scopes remain explicit",
+      "wrong_behavior": "Declare global readiness from16RM receipts or omit outstanding parent",
+      "nearest_control": "Complete native local scope qualifies without granting external authority",
+      "status": "PLANNED",
+      "profile": "ALL_DECLARED_PROFILES",
+      "contract_sections": [
+        "CT-01"
+      ],
+      "assertion_focus": "native local complete"
+    },
+    {
+      "id": "Q20.missing_parent",
+      "obligation_id": "Q20",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_frozen_qualification[missing_parent]",
+      "expected_contract": "CT-01",
+      "oracle": "Audit E/O/CM/RM and run selected mapped checks with current manifests; all LOCAL obligations required; external scopes remain explicit",
+      "wrong_behavior": "Declare global readiness from16RM receipts or omit outstanding parent",
+      "nearest_control": "Complete native local scope qualifies without granting external authority",
+      "status": "PLANNED",
+      "profile": "ALL_DECLARED_PROFILES",
+      "contract_sections": [
+        "CT-01"
+      ],
+      "assertion_focus": "missing parent"
+    },
+    {
+      "id": "Q20.scope_separation",
+      "obligation_id": "Q20",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_frozen_qualification[scope_separation]",
+      "expected_contract": "CT-01",
+      "oracle": "Audit E/O/CM/RM and run selected mapped checks with current manifests; all LOCAL obligations required; external scopes remain explicit",
+      "wrong_behavior": "Declare global readiness from16RM receipts or omit outstanding parent",
+      "nearest_control": "Complete native local scope qualifies without granting external authority",
+      "status": "PLANNED",
+      "profile": "ALL_DECLARED_PROFILES",
+      "contract_sections": [
+        "CT-01"
+      ],
+      "assertion_focus": "scope separation"
+    },
+    {
+      "id": "Q20.manifest_drift",
+      "obligation_id": "Q20",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_frozen_qualification[manifest_drift]",
+      "expected_contract": "CT-01",
+      "oracle": "Audit E/O/CM/RM and run selected mapped checks with current manifests; all LOCAL obligations required; external scopes remain explicit",
+      "wrong_behavior": "Declare global readiness from16RM receipts or omit outstanding parent",
+      "nearest_control": "Complete native local scope qualifies without granting external authority",
+      "status": "PLANNED",
+      "profile": "ALL_DECLARED_PROFILES",
+      "contract_sections": [
+        "CT-01"
+      ],
+      "assertion_focus": "manifest drift"
+    },
+    {
+      "id": "Q20.external_remains_blocked",
+      "obligation_id": "Q20",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_frozen_qualification[external_remains_blocked]",
+      "expected_contract": "CT-01",
+      "oracle": "Audit E/O/CM/RM and run selected mapped checks with current manifests; all LOCAL obligations required; external scopes remain explicit",
+      "wrong_behavior": "Declare global readiness from16RM receipts or omit outstanding parent",
+      "nearest_control": "Complete native local scope qualifies without granting external authority",
+      "status": "PLANNED",
+      "profile": "ALL_DECLARED_PROFILES",
+      "contract_sections": [
+        "CT-01"
+      ],
+      "assertion_focus": "external remains blocked"
+    },
+    {
+      "id": "Q21.withdraw_future_admission",
+      "obligation_id": "Q21",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_label_withdrawal[withdraw_future_admission]",
+      "expected_contract": "CT-02",
+      "oracle": "Withdraw source or correct label; future build admission and review eligibility invalidated; historical manifest retained with scope-safe minimization; also invalidate dependent calibration/checkpoint/evaluation/qualification manifests and reject publication if withdrawal occurs after admission",
+      "wrong_behavior": "Continue training from withdrawn source or overwrite sealed gold",
+      "nearest_control": "Unchanged eligible source remains admissible",
+      "status": "PLANNED",
+      "profile": "CLI+API_DB+BROWSER",
+      "contract_sections": [
+        "CT-02",
+        "CT-08"
+      ],
+      "assertion_focus": "withdraw future admission"
+    },
+    {
+      "id": "Q21.label_correction",
+      "obligation_id": "Q21",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_label_withdrawal[label_correction]",
+      "expected_contract": "CT-02",
+      "oracle": "Withdraw source or correct label; future build admission and review eligibility invalidated; historical manifest retained with scope-safe minimization; also invalidate dependent calibration/checkpoint/evaluation/qualification manifests and reject publication if withdrawal occurs after admission",
+      "wrong_behavior": "Continue training from withdrawn source or overwrite sealed gold",
+      "nearest_control": "Unchanged eligible source remains admissible",
+      "status": "PLANNED",
+      "profile": "CLI+API_DB+BROWSER",
+      "contract_sections": [
+        "CT-02",
+        "CT-08"
+      ],
+      "assertion_focus": "label correction"
+    },
+    {
+      "id": "Q21.derived_model_calibration",
+      "obligation_id": "Q21",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_label_withdrawal[derived_model_calibration]",
+      "expected_contract": "CT-02",
+      "oracle": "Withdraw source or correct label; future build admission and review eligibility invalidated; historical manifest retained with scope-safe minimization; also invalidate dependent calibration/checkpoint/evaluation/qualification manifests and reject publication if withdrawal occurs after admission",
+      "wrong_behavior": "Continue training from withdrawn source or overwrite sealed gold",
+      "nearest_control": "Unchanged eligible source remains admissible",
+      "status": "PLANNED",
+      "profile": "CLI+API_DB+BROWSER",
+      "contract_sections": [
+        "CT-02",
+        "CT-08"
+      ],
+      "assertion_focus": "derived model calibration"
+    },
+    {
+      "id": "Q21.evaluation_qualification",
+      "obligation_id": "Q21",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_label_withdrawal[evaluation_qualification]",
+      "expected_contract": "CT-02",
+      "oracle": "Withdraw source or correct label; future build admission and review eligibility invalidated; historical manifest retained with scope-safe minimization; also invalidate dependent calibration/checkpoint/evaluation/qualification manifests and reject publication if withdrawal occurs after admission",
+      "wrong_behavior": "Continue training from withdrawn source or overwrite sealed gold",
+      "nearest_control": "Unchanged eligible source remains admissible",
+      "status": "PLANNED",
+      "profile": "CLI+API_DB+BROWSER",
+      "contract_sections": [
+        "CT-02",
+        "CT-08"
+      ],
+      "assertion_focus": "evaluation qualification"
+    },
+    {
+      "id": "Q21.inflight_withdraw_publish",
+      "obligation_id": "Q21",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_label_withdrawal[inflight_withdraw_publish]",
+      "expected_contract": "CT-02",
+      "oracle": "Withdraw source or correct label; future build admission and review eligibility invalidated; historical manifest retained with scope-safe minimization; also invalidate dependent calibration/checkpoint/evaluation/qualification manifests and reject publication if withdrawal occurs after admission",
+      "wrong_behavior": "Continue training from withdrawn source or overwrite sealed gold",
+      "nearest_control": "Unchanged eligible source remains admissible",
+      "status": "PLANNED",
+      "profile": "CLI+API_DB+BROWSER",
+      "contract_sections": [
+        "CT-02",
+        "CT-08"
+      ],
+      "assertion_focus": "inflight withdraw publish"
+    },
+    {
+      "id": "Q21.minimized_history",
+      "obligation_id": "Q21",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_label_withdrawal[minimized_history]",
+      "expected_contract": "CT-02",
+      "oracle": "Withdraw source or correct label; future build admission and review eligibility invalidated; historical manifest retained with scope-safe minimization; also invalidate dependent calibration/checkpoint/evaluation/qualification manifests and reject publication if withdrawal occurs after admission",
+      "wrong_behavior": "Continue training from withdrawn source or overwrite sealed gold",
+      "nearest_control": "Unchanged eligible source remains admissible",
+      "status": "PLANNED",
+      "profile": "CLI+API_DB+BROWSER",
+      "contract_sections": [
+        "CT-02",
+        "CT-08"
+      ],
+      "assertion_focus": "minimized history"
+    },
+    {
+      "id": "Q21.unchanged_source",
+      "obligation_id": "Q21",
+      "selector": "tests/integration/test_data_correctness_usability.py::test_label_withdrawal[unchanged_source]",
+      "expected_contract": "CT-02",
+      "oracle": "Withdraw source or correct label; future build admission and review eligibility invalidated; historical manifest retained with scope-safe minimization; also invalidate dependent calibration/checkpoint/evaluation/qualification manifests and reject publication if withdrawal occurs after admission",
+      "wrong_behavior": "Continue training from withdrawn source or overwrite sealed gold",
+      "nearest_control": "Unchanged eligible source remains admissible",
+      "status": "PLANNED",
+      "profile": "CLI+API_DB+BROWSER",
+      "contract_sections": [
+        "CT-02",
+        "CT-08"
+      ],
+      "assertion_focus": "unchanged source"
+    }
+  ]
+}

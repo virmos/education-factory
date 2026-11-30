@@ -1,0 +1,71 @@
+{
+  "schema": "reasonix-human-scenario/v1",
+  "id": "e01-no-active-group-rejected",
+  "feature": "audit-employee-update",
+  "requirements": [
+    "FR-001",
+    "ER-08"
+  ],
+  "journey": "no-active-group-rejection-journey",
+  "risk": "api-contract-required",
+  "given": {
+    "fixture": "audit-employee.fixture",
+    "facts": {
+      "identity_mode": "logical aliases mapped to run-owned actual IDs",
+      "client_id": 901,
+      "branch_id": 9101,
+      "group_id": 101,
+      "sibling_group_id": 102,
+      "foreign_branch_id": 9102,
+      "foreign_client_id": 902,
+      "subject_employee_id": 91001,
+      "control_employee_id": 91002,
+      "base_title": "Kỹ sư phần mềm",
+      "audit_title": "Chuyên viên vận hành",
+      "base_department_code": "TECH01",
+      "audit_department_code": "OPS01"
+    }
+  },
+  "when": [
+    "Attempt create, update and file upload with zero active groups and with invalid multiple-active-group state; then repeat with one valid active group."
+  ],
+  "then": [
+    {
+      "id": "OB-E01",
+      "requirement_ids": [
+        "FR-001"
+      ],
+      "outcome": "Zero active groups returns 400 with Chưa có nhóm nhân viên đánh giá nào đang hoạt động trong chi nhánh.; no base/override/member/job/file writes. Multiple active groups fail closed with a pinned error rather than selecting one."
+    },
+    {
+      "id": "OB-E01-positive",
+      "requirement_ids": [
+        "ER-08"
+      ],
+      "outcome": "The otherwise identical authorized request with one active group succeeds and persists exact Audit values while HRE stays unchanged."
+    }
+  ],
+  "forbid": [
+    {
+      "outcome": "Success/row existence/HTTP status/probe silence without the exact changed values, scoped identity, independent consumer results and unchanged controls."
+    },
+    {
+      "outcome": "Silently writing overrides without group_id or falling back to mutating HRE employee record"
+    }
+  ],
+  "control": {
+    "fixture": "audit-employee.control",
+    "assert": {
+      "one_active_group_id": 101,
+      "same_subject_hre_title": "Kỹ sư phần mềm"
+    }
+  },
+  "evidence": {
+    "require": [
+      "api-response",
+      "database-row"
+    ]
+  },
+  "status": "active",
+  "review_required": true
+}

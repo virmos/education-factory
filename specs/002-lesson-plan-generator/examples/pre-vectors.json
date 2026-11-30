@@ -1,0 +1,1221 @@
+{
+  "scope": "SYNTHETIC_DESIGN_VECTORS_ONLY",
+  "vectors": [
+    {
+      "id": "full32-high-concept",
+      "context": {
+        "class_size": 32,
+        "duration_minutes": 45,
+        "room_layout": "MOVABLE_DESKS",
+        "seat_blocks": [
+          32
+        ],
+        "movement_allowed": true,
+        "equipment_tier": "FULL_LAB_KITS",
+        "inventory": [
+          {
+            "resource_id": "student-kit",
+            "count": 8,
+            "unit": "kit",
+            "verified_at": "2026-09-09T00:00:00Z"
+          },
+          {
+            "resource_id": "demo-kit",
+            "count": 1,
+            "unit": "kit",
+            "verified_at": "2026-09-09T00:00:00Z"
+          }
+        ],
+        "projector": true,
+        "board": true,
+        "internet": false,
+        "offline_simulation": true,
+        "printed_sources": true,
+        "pace": "STANDARD",
+        "learner_variance": "HOMOGENEOUS",
+        "prior_knowledge": "UNKNOWN",
+        "attention": "STANDARD",
+        "noise": "STANDARD"
+      },
+      "annotation": {
+        "knowledge_domain": "CONCEPTUAL",
+        "misconception_severity": "HIGH",
+        "empirical_misconception": true,
+        "cognitive_load_index": 3,
+        "eligible_candidate_ids": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "candidate_resources": [
+          {
+            "candidate_id": "A",
+            "requirements": [
+              {
+                "resource_id": "student-kit",
+                "count": 1,
+                "basis": "PER_GROUP"
+              }
+            ]
+          },
+          {
+            "candidate_id": "B",
+            "requirements": [
+              {
+                "resource_id": "demo-kit",
+                "count": 1,
+                "basis": "CLASS"
+              }
+            ]
+          },
+          {
+            "candidate_id": "C",
+            "requirements": []
+          },
+          {
+            "candidate_id": "D",
+            "requirements": []
+          },
+          {
+            "candidate_id": "E",
+            "requirements": []
+          },
+          {
+            "candidate_id": "F",
+            "requirements": []
+          }
+        ],
+        "observation_claim_ids": [
+          "synthetic-observation"
+        ],
+        "simulation_claim_ids": [
+          "synthetic-simulation"
+        ],
+        "visual_claim_ids": [
+          "synthetic-visual"
+        ],
+        "worked_example_claim_ids": [
+          "synthetic-example"
+        ],
+        "spoken_claim_ids": [
+          "synthetic-spoken"
+        ],
+        "jigsaw_segment_ids": [
+          "segment1",
+          "segment2",
+          "segment3"
+        ]
+      },
+      "expected_primary": {
+        "candidate_id": "A",
+        "score": 400,
+        "group_sizes": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "expected_pruned": [
+        "F"
+      ]
+    },
+    {
+      "id": "fixed30-no-kits-no-projector",
+      "context": {
+        "class_size": 30,
+        "duration_minutes": 45,
+        "room_layout": "FIXED_ROWS",
+        "seat_blocks": [
+          10,
+          10,
+          10
+        ],
+        "movement_allowed": false,
+        "equipment_tier": "NO_EQUIPMENT_DIGITAL_ONLY",
+        "inventory": [
+          {
+            "resource_id": "student-kit",
+            "count": 8,
+            "unit": "kit",
+            "verified_at": "2026-09-09T00:00:00Z"
+          },
+          {
+            "resource_id": "demo-kit",
+            "count": 1,
+            "unit": "kit",
+            "verified_at": "2026-09-09T00:00:00Z"
+          }
+        ],
+        "projector": false,
+        "board": true,
+        "internet": false,
+        "offline_simulation": false,
+        "printed_sources": true,
+        "pace": "STANDARD",
+        "learner_variance": "HOMOGENEOUS",
+        "prior_knowledge": "UNKNOWN",
+        "attention": "STANDARD",
+        "noise": "STANDARD"
+      },
+      "annotation": {
+        "knowledge_domain": "CONCEPTUAL",
+        "misconception_severity": "HIGH",
+        "empirical_misconception": true,
+        "cognitive_load_index": 3,
+        "eligible_candidate_ids": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "candidate_resources": [
+          {
+            "candidate_id": "A",
+            "requirements": [
+              {
+                "resource_id": "student-kit",
+                "count": 1,
+                "basis": "PER_GROUP"
+              }
+            ]
+          },
+          {
+            "candidate_id": "B",
+            "requirements": [
+              {
+                "resource_id": "demo-kit",
+                "count": 1,
+                "basis": "CLASS"
+              }
+            ]
+          },
+          {
+            "candidate_id": "C",
+            "requirements": []
+          },
+          {
+            "candidate_id": "D",
+            "requirements": []
+          },
+          {
+            "candidate_id": "E",
+            "requirements": []
+          },
+          {
+            "candidate_id": "F",
+            "requirements": []
+          }
+        ],
+        "observation_claim_ids": [
+          "synthetic-observation"
+        ],
+        "simulation_claim_ids": [
+          "synthetic-simulation"
+        ],
+        "visual_claim_ids": [
+          "synthetic-visual"
+        ],
+        "worked_example_claim_ids": [
+          "synthetic-example"
+        ],
+        "spoken_claim_ids": [
+          "synthetic-spoken"
+        ],
+        "jigsaw_segment_ids": [
+          "segment1",
+          "segment2",
+          "segment3"
+        ]
+      },
+      "expected_primary": {
+        "candidate_id": "D",
+        "score": 320,
+        "group_sizes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "expected_pruned": [
+        "A",
+        "B",
+        "C",
+        "F"
+      ]
+    },
+    {
+      "id": "fixed31-odd-rows",
+      "context": {
+        "class_size": 31,
+        "duration_minutes": 45,
+        "room_layout": "FIXED_ROWS",
+        "seat_blocks": [
+          11,
+          10,
+          10
+        ],
+        "movement_allowed": false,
+        "equipment_tier": "NO_EQUIPMENT_DIGITAL_ONLY",
+        "inventory": [
+          {
+            "resource_id": "student-kit",
+            "count": 8,
+            "unit": "kit",
+            "verified_at": "2026-09-09T00:00:00Z"
+          },
+          {
+            "resource_id": "demo-kit",
+            "count": 1,
+            "unit": "kit",
+            "verified_at": "2026-09-09T00:00:00Z"
+          }
+        ],
+        "projector": false,
+        "board": true,
+        "internet": false,
+        "offline_simulation": false,
+        "printed_sources": true,
+        "pace": "STANDARD",
+        "learner_variance": "HOMOGENEOUS",
+        "prior_knowledge": "UNKNOWN",
+        "attention": "STANDARD",
+        "noise": "STANDARD"
+      },
+      "annotation": {
+        "knowledge_domain": "CONCEPTUAL",
+        "misconception_severity": "HIGH",
+        "empirical_misconception": true,
+        "cognitive_load_index": 3,
+        "eligible_candidate_ids": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "candidate_resources": [
+          {
+            "candidate_id": "A",
+            "requirements": [
+              {
+                "resource_id": "student-kit",
+                "count": 1,
+                "basis": "PER_GROUP"
+              }
+            ]
+          },
+          {
+            "candidate_id": "B",
+            "requirements": [
+              {
+                "resource_id": "demo-kit",
+                "count": 1,
+                "basis": "CLASS"
+              }
+            ]
+          },
+          {
+            "candidate_id": "C",
+            "requirements": []
+          },
+          {
+            "candidate_id": "D",
+            "requirements": []
+          },
+          {
+            "candidate_id": "E",
+            "requirements": []
+          },
+          {
+            "candidate_id": "F",
+            "requirements": []
+          }
+        ],
+        "observation_claim_ids": [
+          "synthetic-observation"
+        ],
+        "simulation_claim_ids": [
+          "synthetic-simulation"
+        ],
+        "visual_claim_ids": [
+          "synthetic-visual"
+        ],
+        "worked_example_claim_ids": [
+          "synthetic-example"
+        ],
+        "spoken_claim_ids": [
+          "synthetic-spoken"
+        ],
+        "jigsaw_segment_ids": [
+          "segment1",
+          "segment2",
+          "segment3"
+        ]
+      },
+      "expected_primary": {
+        "candidate_id": "D",
+        "score": 320,
+        "group_sizes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "expected_pruned": [
+        "A",
+        "B",
+        "C",
+        "F"
+      ]
+    },
+    {
+      "id": "movable31-four-kits",
+      "context": {
+        "class_size": 31,
+        "duration_minutes": 45,
+        "room_layout": "MOVABLE_DESKS",
+        "seat_blocks": [
+          31
+        ],
+        "movement_allowed": true,
+        "equipment_tier": "FULL_LAB_KITS",
+        "inventory": [
+          {
+            "resource_id": "student-kit",
+            "count": 4,
+            "unit": "kit",
+            "verified_at": "2026-09-09T00:00:00Z"
+          },
+          {
+            "resource_id": "demo-kit",
+            "count": 1,
+            "unit": "kit",
+            "verified_at": "2026-09-09T00:00:00Z"
+          }
+        ],
+        "projector": true,
+        "board": true,
+        "internet": false,
+        "offline_simulation": true,
+        "printed_sources": true,
+        "pace": "STANDARD",
+        "learner_variance": "HOMOGENEOUS",
+        "prior_knowledge": "UNKNOWN",
+        "attention": "STANDARD",
+        "noise": "STANDARD"
+      },
+      "annotation": {
+        "knowledge_domain": "CONCEPTUAL",
+        "misconception_severity": "HIGH",
+        "empirical_misconception": true,
+        "cognitive_load_index": 3,
+        "eligible_candidate_ids": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "candidate_resources": [
+          {
+            "candidate_id": "A",
+            "requirements": [
+              {
+                "resource_id": "student-kit",
+                "count": 1,
+                "basis": "PER_GROUP"
+              }
+            ]
+          },
+          {
+            "candidate_id": "B",
+            "requirements": [
+              {
+                "resource_id": "demo-kit",
+                "count": 1,
+                "basis": "CLASS"
+              }
+            ]
+          },
+          {
+            "candidate_id": "C",
+            "requirements": []
+          },
+          {
+            "candidate_id": "D",
+            "requirements": []
+          },
+          {
+            "candidate_id": "E",
+            "requirements": []
+          },
+          {
+            "candidate_id": "F",
+            "requirements": []
+          }
+        ],
+        "observation_claim_ids": [
+          "synthetic-observation"
+        ],
+        "simulation_claim_ids": [
+          "synthetic-simulation"
+        ],
+        "visual_claim_ids": [
+          "synthetic-visual"
+        ],
+        "worked_example_claim_ids": [
+          "synthetic-example"
+        ],
+        "spoken_claim_ids": [
+          "synthetic-spoken"
+        ],
+        "jigsaw_segment_ids": [
+          "segment1",
+          "segment2",
+          "segment3"
+        ]
+      },
+      "expected_primary": {
+        "candidate_id": "B",
+        "score": 370,
+        "group_sizes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ]
+      },
+      "expected_pruned": [
+        "A",
+        "F"
+      ]
+    },
+    {
+      "id": "support-load",
+      "context": {
+        "class_size": 32,
+        "duration_minutes": 45,
+        "room_layout": "MOVABLE_DESKS",
+        "seat_blocks": [
+          32
+        ],
+        "movement_allowed": true,
+        "equipment_tier": "FULL_LAB_KITS",
+        "inventory": [
+          {
+            "resource_id": "student-kit",
+            "count": 8,
+            "unit": "kit",
+            "verified_at": "2026-09-09T00:00:00Z"
+          },
+          {
+            "resource_id": "demo-kit",
+            "count": 1,
+            "unit": "kit",
+            "verified_at": "2026-09-09T00:00:00Z"
+          }
+        ],
+        "projector": true,
+        "board": true,
+        "internet": false,
+        "offline_simulation": true,
+        "printed_sources": true,
+        "pace": "NEEDS_SUPPORT",
+        "learner_variance": "HOMOGENEOUS",
+        "prior_knowledge": "UNKNOWN",
+        "attention": "STANDARD",
+        "noise": "STANDARD"
+      },
+      "annotation": {
+        "knowledge_domain": "CONCEPTUAL",
+        "misconception_severity": "HIGH",
+        "empirical_misconception": true,
+        "cognitive_load_index": 5,
+        "eligible_candidate_ids": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "candidate_resources": [
+          {
+            "candidate_id": "A",
+            "requirements": [
+              {
+                "resource_id": "student-kit",
+                "count": 1,
+                "basis": "PER_GROUP"
+              }
+            ]
+          },
+          {
+            "candidate_id": "B",
+            "requirements": [
+              {
+                "resource_id": "demo-kit",
+                "count": 1,
+                "basis": "CLASS"
+              }
+            ]
+          },
+          {
+            "candidate_id": "C",
+            "requirements": []
+          },
+          {
+            "candidate_id": "D",
+            "requirements": []
+          },
+          {
+            "candidate_id": "E",
+            "requirements": []
+          },
+          {
+            "candidate_id": "F",
+            "requirements": []
+          }
+        ],
+        "observation_claim_ids": [
+          "synthetic-observation"
+        ],
+        "simulation_claim_ids": [
+          "synthetic-simulation"
+        ],
+        "visual_claim_ids": [
+          "synthetic-visual"
+        ],
+        "worked_example_claim_ids": [
+          "synthetic-example"
+        ],
+        "spoken_claim_ids": [
+          "synthetic-spoken"
+        ],
+        "jigsaw_segment_ids": [
+          "segment1",
+          "segment2",
+          "segment3"
+        ]
+      },
+      "expected_primary": {
+        "candidate_id": "D",
+        "score": 350,
+        "group_sizes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "expected_pruned": [
+        "F"
+      ]
+    },
+    {
+      "id": "offline-no-representations",
+      "context": {
+        "class_size": 32,
+        "duration_minutes": 45,
+        "room_layout": "MOVABLE_DESKS",
+        "seat_blocks": [
+          32
+        ],
+        "movement_allowed": true,
+        "equipment_tier": "NO_EQUIPMENT_DIGITAL_ONLY",
+        "inventory": [
+          {
+            "resource_id": "student-kit",
+            "count": 8,
+            "unit": "kit",
+            "verified_at": "2026-09-09T00:00:00Z"
+          },
+          {
+            "resource_id": "demo-kit",
+            "count": 1,
+            "unit": "kit",
+            "verified_at": "2026-09-09T00:00:00Z"
+          }
+        ],
+        "projector": false,
+        "board": false,
+        "internet": false,
+        "offline_simulation": false,
+        "printed_sources": false,
+        "pace": "STANDARD",
+        "learner_variance": "HOMOGENEOUS",
+        "prior_knowledge": "UNKNOWN",
+        "attention": "STANDARD",
+        "noise": "STANDARD"
+      },
+      "annotation": {
+        "knowledge_domain": "CONCEPTUAL",
+        "misconception_severity": "HIGH",
+        "empirical_misconception": true,
+        "cognitive_load_index": 3,
+        "eligible_candidate_ids": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "candidate_resources": [
+          {
+            "candidate_id": "A",
+            "requirements": [
+              {
+                "resource_id": "student-kit",
+                "count": 1,
+                "basis": "PER_GROUP"
+              }
+            ]
+          },
+          {
+            "candidate_id": "B",
+            "requirements": [
+              {
+                "resource_id": "demo-kit",
+                "count": 1,
+                "basis": "CLASS"
+              }
+            ]
+          },
+          {
+            "candidate_id": "C",
+            "requirements": []
+          },
+          {
+            "candidate_id": "D",
+            "requirements": []
+          },
+          {
+            "candidate_id": "E",
+            "requirements": []
+          },
+          {
+            "candidate_id": "F",
+            "requirements": []
+          }
+        ],
+        "observation_claim_ids": [
+          "synthetic-observation"
+        ],
+        "simulation_claim_ids": [
+          "synthetic-simulation"
+        ],
+        "visual_claim_ids": [
+          "synthetic-visual"
+        ],
+        "worked_example_claim_ids": [
+          "synthetic-example"
+        ],
+        "spoken_claim_ids": [
+          "synthetic-spoken"
+        ],
+        "jigsaw_segment_ids": [
+          "segment1",
+          "segment2",
+          "segment3"
+        ]
+      },
+      "expected_primary": {
+        "candidate_id": "E",
+        "score": 285,
+        "group_sizes": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "expected_pruned": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "F"
+      ]
+    },
+    {
+      "id": "no-feasible",
+      "context": {
+        "class_size": 32,
+        "duration_minutes": 45,
+        "room_layout": "MOVABLE_DESKS",
+        "seat_blocks": [
+          32
+        ],
+        "movement_allowed": true,
+        "equipment_tier": "NO_EQUIPMENT_DIGITAL_ONLY",
+        "inventory": [
+          {
+            "resource_id": "student-kit",
+            "count": 8,
+            "unit": "kit",
+            "verified_at": "2026-09-09T00:00:00Z"
+          },
+          {
+            "resource_id": "demo-kit",
+            "count": 1,
+            "unit": "kit",
+            "verified_at": "2026-09-09T00:00:00Z"
+          }
+        ],
+        "projector": false,
+        "board": false,
+        "internet": false,
+        "offline_simulation": false,
+        "printed_sources": false,
+        "pace": "STANDARD",
+        "learner_variance": "HOMOGENEOUS",
+        "prior_knowledge": "UNKNOWN",
+        "attention": "STANDARD",
+        "noise": "STANDARD"
+      },
+      "annotation": {
+        "knowledge_domain": "CONCEPTUAL",
+        "misconception_severity": "HIGH",
+        "empirical_misconception": true,
+        "cognitive_load_index": 3,
+        "eligible_candidate_ids": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "candidate_resources": [
+          {
+            "candidate_id": "A",
+            "requirements": [
+              {
+                "resource_id": "student-kit",
+                "count": 1,
+                "basis": "PER_GROUP"
+              }
+            ]
+          },
+          {
+            "candidate_id": "B",
+            "requirements": [
+              {
+                "resource_id": "demo-kit",
+                "count": 1,
+                "basis": "CLASS"
+              }
+            ]
+          },
+          {
+            "candidate_id": "C",
+            "requirements": []
+          },
+          {
+            "candidate_id": "D",
+            "requirements": []
+          },
+          {
+            "candidate_id": "E",
+            "requirements": []
+          },
+          {
+            "candidate_id": "F",
+            "requirements": []
+          }
+        ],
+        "observation_claim_ids": [
+          "synthetic-observation"
+        ],
+        "simulation_claim_ids": [
+          "synthetic-simulation"
+        ],
+        "visual_claim_ids": [
+          "synthetic-visual"
+        ],
+        "worked_example_claim_ids": [
+          "synthetic-example"
+        ],
+        "spoken_claim_ids": [],
+        "jigsaw_segment_ids": [
+          "segment1",
+          "segment2",
+          "segment3"
+        ]
+      },
+      "expected_primary": null,
+      "expected_pruned": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ]
+    },
+    {
+      "id": "jigsaw90-meta",
+      "context": {
+        "class_size": 32,
+        "duration_minutes": 90,
+        "room_layout": "MOVABLE_DESKS",
+        "seat_blocks": [
+          32
+        ],
+        "movement_allowed": true,
+        "equipment_tier": "FULL_LAB_KITS",
+        "inventory": [
+          {
+            "resource_id": "student-kit",
+            "count": 8,
+            "unit": "kit",
+            "verified_at": "2026-09-09T00:00:00Z"
+          },
+          {
+            "resource_id": "demo-kit",
+            "count": 1,
+            "unit": "kit",
+            "verified_at": "2026-09-09T00:00:00Z"
+          }
+        ],
+        "projector": true,
+        "board": true,
+        "internet": false,
+        "offline_simulation": true,
+        "printed_sources": true,
+        "pace": "STANDARD",
+        "learner_variance": "HOMOGENEOUS",
+        "prior_knowledge": "UNKNOWN",
+        "attention": "STANDARD",
+        "noise": "STANDARD"
+      },
+      "annotation": {
+        "knowledge_domain": "METACOGNITIVE",
+        "misconception_severity": "LOW",
+        "empirical_misconception": false,
+        "cognitive_load_index": 3,
+        "eligible_candidate_ids": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "candidate_resources": [
+          {
+            "candidate_id": "A",
+            "requirements": [
+              {
+                "resource_id": "student-kit",
+                "count": 1,
+                "basis": "PER_GROUP"
+              }
+            ]
+          },
+          {
+            "candidate_id": "B",
+            "requirements": [
+              {
+                "resource_id": "demo-kit",
+                "count": 1,
+                "basis": "CLASS"
+              }
+            ]
+          },
+          {
+            "candidate_id": "C",
+            "requirements": []
+          },
+          {
+            "candidate_id": "D",
+            "requirements": []
+          },
+          {
+            "candidate_id": "E",
+            "requirements": []
+          },
+          {
+            "candidate_id": "F",
+            "requirements": []
+          }
+        ],
+        "observation_claim_ids": [
+          "synthetic-observation"
+        ],
+        "simulation_claim_ids": [
+          "synthetic-simulation"
+        ],
+        "visual_claim_ids": [
+          "synthetic-visual"
+        ],
+        "worked_example_claim_ids": [
+          "synthetic-example"
+        ],
+        "spoken_claim_ids": [
+          "synthetic-spoken"
+        ],
+        "jigsaw_segment_ids": [
+          "segment1",
+          "segment2",
+          "segment3"
+        ]
+      },
+      "expected_primary": {
+        "candidate_id": "F",
+        "score": 330,
+        "group_sizes": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "expected_pruned": []
+    },
+    {
+      "id": "quiet-jigsaw-pruned",
+      "context": {
+        "class_size": 32,
+        "duration_minutes": 90,
+        "room_layout": "MOVABLE_DESKS",
+        "seat_blocks": [
+          32
+        ],
+        "movement_allowed": true,
+        "equipment_tier": "FULL_LAB_KITS",
+        "inventory": [
+          {
+            "resource_id": "student-kit",
+            "count": 8,
+            "unit": "kit",
+            "verified_at": "2026-09-09T00:00:00Z"
+          },
+          {
+            "resource_id": "demo-kit",
+            "count": 1,
+            "unit": "kit",
+            "verified_at": "2026-09-09T00:00:00Z"
+          }
+        ],
+        "projector": true,
+        "board": true,
+        "internet": false,
+        "offline_simulation": true,
+        "printed_sources": true,
+        "pace": "STANDARD",
+        "learner_variance": "HOMOGENEOUS",
+        "prior_knowledge": "UNKNOWN",
+        "attention": "STANDARD",
+        "noise": "QUIET_ONLY"
+      },
+      "annotation": {
+        "knowledge_domain": "METACOGNITIVE",
+        "misconception_severity": "LOW",
+        "empirical_misconception": false,
+        "cognitive_load_index": 3,
+        "eligible_candidate_ids": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "candidate_resources": [
+          {
+            "candidate_id": "A",
+            "requirements": [
+              {
+                "resource_id": "student-kit",
+                "count": 1,
+                "basis": "PER_GROUP"
+              }
+            ]
+          },
+          {
+            "candidate_id": "B",
+            "requirements": [
+              {
+                "resource_id": "demo-kit",
+                "count": 1,
+                "basis": "CLASS"
+              }
+            ]
+          },
+          {
+            "candidate_id": "C",
+            "requirements": []
+          },
+          {
+            "candidate_id": "D",
+            "requirements": []
+          },
+          {
+            "candidate_id": "E",
+            "requirements": []
+          },
+          {
+            "candidate_id": "F",
+            "requirements": []
+          }
+        ],
+        "observation_claim_ids": [
+          "synthetic-observation"
+        ],
+        "simulation_claim_ids": [
+          "synthetic-simulation"
+        ],
+        "visual_claim_ids": [
+          "synthetic-visual"
+        ],
+        "worked_example_claim_ids": [
+          "synthetic-example"
+        ],
+        "spoken_claim_ids": [
+          "synthetic-spoken"
+        ],
+        "jigsaw_segment_ids": [
+          "segment1",
+          "segment2",
+          "segment3"
+        ]
+      },
+      "expected_primary": {
+        "candidate_id": "E",
+        "score": 285,
+        "group_sizes": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "expected_pruned": [
+        "F"
+      ]
+    }
+  ]
+}

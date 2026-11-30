@@ -1,0 +1,87 @@
+{
+  "schema": "reasonix-human-scenario/v1",
+  "id": "fr003-override-persistence",
+  "feature": "audit-employee-update",
+  "requirements": [
+    "FR-003",
+    "ER-02",
+    "ER-03"
+  ],
+  "journey": "audit-employee-update-isolation",
+  "risk": "api-contract-required",
+  "given": {
+    "fixture": "audit-employee.fixture",
+    "facts": {
+      "identity_mode": "logical aliases mapped to run-owned actual IDs",
+      "client_id": 901,
+      "branch_id": 9101,
+      "group_id": 101,
+      "sibling_group_id": 102,
+      "foreign_branch_id": 9102,
+      "foreign_client_id": 902,
+      "subject_employee_id": 91001,
+      "control_employee_id": 91002,
+      "base_title": "Kỹ sư phần mềm",
+      "audit_title": "Chuyên viên vận hành",
+      "base_department_code": "TECH01",
+      "audit_department_code": "OPS01"
+    }
+  },
+  "when": [
+    "Update an existing override, create an absent override with two concurrent writers, and inject a persistence failure before commit.",
+    "Test explicit/inherited collisions, cross-group reuse, concurrent claim, code reset, membership/reactivation and subsequent HRE code change."
+  ],
+  "then": [
+    {
+      "id": "OB-FR003",
+      "requirement_ids": [
+        "FR-003"
+      ],
+      "outcome": "Exactly one override exists for branch 9101/group 101/employee 91001, with exact submitted title and department 502; same employee in group 102 remains unchanged."
+    },
+    {
+      "id": "OB-FR003-atomic",
+      "requirement_ids": [
+        "ER-02"
+      ],
+      "outcome": "A failure rolls back override, membership and related writes together; simultaneous disjoint partial updates preserve both fields, no 500/duplicate row/lost update. A same-field conflict follows the pinned policy."
+    },
+    {
+      "id": "OB-FR003-identity",
+      "requirement_ids": [
+        "ER-03"
+      ],
+      "outcome": "D01: employee code is immutable for shared employees in Audit (Invariant 1). Audit-only employees reserve their code directly in base Employee table under the unfiltered unique_client_employee constraint on (code, branch) (Invariant 2 Base Reservation). Code collisions between HRE and Audit are structurally eliminated (0% collision risk)."
+    },
+    {
+      "id": "OB-FR003-code-reset",
+      "requirement_ids": [
+        "ER-03"
+      ],
+      "outcome": "Code is immutable for shared employees in Audit (D01 Invariant 1); code cannot be updated or overridden in HraEmployeeOverride. Shared employees always inherit their code from base Employee, and HRE cannot rename an employee to an Audit-only employee code due to the base unique_client_employee constraint."
+    }
+  ],
+  "forbid": [
+    {
+      "outcome": "Success/row existence/HTTP status/probe silence without the exact changed values, scoped identity, independent consumer results and unchanged controls."
+    },
+    {
+      "outcome": "Failing to persist override in HraEmployeeOverride or saving without branch/group foreign keys"
+    }
+  ],
+  "control": {
+    "fixture": "audit-employee.control",
+    "assert": {
+      "other_group_id": 102,
+      "other_group_title": "Kiểm soát viên"
+    }
+  },
+  "evidence": {
+    "require": [
+      "api-response",
+      "database-row"
+    ]
+  },
+  "status": "active",
+  "review_required": true
+}

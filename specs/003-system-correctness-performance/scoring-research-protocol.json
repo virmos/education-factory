@@ -1,0 +1,51 @@
+{
+  "schema_version": "scoring-research-protocol-v1",
+  "status": "DECLARED_PRECONDITION_ONLY",
+  "runtime_grading_enabled": false,
+  "runtime_dispatch": "FAIL_CLOSED_WITHOUT_AUTHORIZATION",
+  "task": "HUMAN_ONLY_OPEN_PROSE",
+  "lane": "EXACT_NUMERIC",
+  "authorization": {
+    "authorized": false,
+    "authorization_receipt": null,
+    "data_authorization": null,
+    "compute_authorization": null
+  },
+  "machine_verification": {
+    "state": "AUTHORIZED_MACHINE_VERIFICATION",
+    "authorized": true,
+    "authorization_receipt": "user-direction-20260912-offline-evaluated-semantic-scoring",
+    "data_authorization": "synthetic_machine_verification_samples_permitted_authentic_provenance_separated",
+    "compute_authorization": "local_gpu_gtx_1660_super_cuda_12_8",
+    "runtime_dispatch": "DEFAULT_OFF",
+    "scope_amendment": "specs/003-system-correctness-performance/scope-amendment-20260912-model-assisted-scoring.md",
+    "evaluation_protocol": "offline_only_benchmark_scoring_dual_path_deterministic_vs_semantic",
+    "provenance": "OFFLINE_EVALUATION_ONLY_NO_RUNTIME_DISPATCH",
+    "notes": [
+      "Authorizes offline training and offline evaluation of a local semantic scorer against synthetic machine-verification samples.",
+      "Does not authorize runtime model grading, auto-approval or authoritative score emission; assessment_semantic_scoring_enabled defaults to false.",
+      "Authentic and synthetic provenance stay distinct; synthetic rows carry origin=SYNTHETIC_MACHINE_VERIFICATION and authentic=false."
+    ]
+  },
+  "corpus": {
+    "rights_cleared": false,
+    "answer_rubric_pairs": 0,
+    "holdout_role": null,
+    "independent_teachers": 0
+  },
+  "human_irr": null,
+  "uncertainty": null,
+  "exposed_corpora": [
+    {"corpus_id": "scoring_benchmark_v1", "cases": 74, "role": "EXPOSED_DIAGNOSTIC"},
+    {"corpus_id": "scoring_benchmark_holdout_v1", "cases": 58, "role": "EXPOSED_DIAGNOSTIC"},
+    {"corpus_id": "scoring_benchmark_holdout_v2", "cases": 53, "role": "EXPOSED_DIAGNOSTIC"},
+    {"corpus_id": "scoring_benchmark_holdout_v3", "cases": 63, "role": "EXPOSED_DIAGNOSTIC"}
+  ],
+  "agent_consensus_role": "PRIORITIZE_REVIEW_ONLY",
+  "notes": [
+    "This artifact declares an offline semantic-scoring research precondition; it authorizes no runtime dispatch and no grader training.",
+    "The machine_verification block explicitly authorizes offline-evaluated model-assisted scoring under the dated scope amendment while runtime dispatch remains default-off.",
+    "Exposed and consumed corpora cannot be reused as a new holdout or compared across metrics for superiority.",
+    "Synthetic agent consensus is never human inter-rater reliability and never enables runtime grading."
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "schema": "reasonix-human-scenario/v1",
+  "id": "fr005-partial-override-fallback",
+  "feature": "audit-employee-update",
+  "requirements": [
+    "FR-005",
+    "ER-04",
+    "ER-07"
+  ],
+  "journey": "partial-override-fallback-journey",
+  "risk": "browser-required",
+  "given": {
+    "fixture": "audit-employee.fixture",
+    "facts": {
+      "identity_mode": "logical aliases mapped to run-owned actual IDs",
+      "client_id": 901,
+      "branch_id": 9101,
+      "group_id": 101,
+      "sibling_group_id": 102,
+      "foreign_branch_id": 9102,
+      "foreign_client_id": 902,
+      "subject_employee_id": 91001,
+      "control_employee_id": 91002,
+      "base_title": "Kỹ sư phần mềm",
+      "audit_title": "Chuyên viên vận hành",
+      "base_department_code": "TECH01",
+      "audit_department_code": "OPS01"
+    }
+  },
+  "when": [
+    "Start with existing title, false insurance and zero seniority overrides; save another field, then reset title with null, then update an inherited HRE field and navigate afresh.",
+    "Use visible Reset to HRE, cancel/reopen and Audit delete for HRE-backed and Audit-only members; repeat resignation and verify historical readback."
+  ],
+  "then": [
+    {
+      "id": "OB-FR005",
+      "requirement_ids": [
+        "FR-005"
+      ],
+      "outcome": "Omitting title retains Chuyên viên vận hành; explicit title null resets to Kỹ sư phần mềm. using_insurance=false and seniority=0 persist and render exactly, never HRE truthy fallback."
+    },
+    {
+      "id": "OB-FR005-fallback",
+      "requirement_ids": [
+        "ER-04"
+      ],
+      "outcome": "A later HRE change updates only inherited Audit fields; explicit Audit fields and source model object remain unchanged. Empty string follows field validation and is never implicit reset."
+    },
+    {
+      "id": "OB-FR005-reset",
+      "requirement_ids": [
+        "ER-07"
+      ],
+      "outcome": "D05: Reset to HRE sends explicit null for selected override fields. Cancel sends no mutation; reopening after reset shows inherited values and preserves membership, HRE Employee and group 102 overrides. Valid blank remains explicit."
+    },
+    {
+      "id": "OB-FR005-resignation",
+      "requirement_ids": [
+        "ER-07"
+      ],
+      "outcome": "D03: visible Audit delete sets only group 101 override.status=Đã nghỉ việc. HRE deleted_at/status, group membership and group 102 overrides stay unchanged. Repeat is idempotent; fresh detail and historical report retain same employee ID with resigned status; cancel changes nothing. Exercise both HRE-backed and Audit-only members."
+    },
+    {
+      "id": "OB-FR005-dirty-transport",
+      "requirement_ids": [
+        "FR-005"
+      ],
+      "outcome": "Actual title-only and no-op browser saves omit inherited date/insurance/pregnancy keys. A later HRE update remains inherited; JSON null reset is not the string null; false/zero/blank survive typed multipart and JSON."
+    }
+  ],
+  "forbid": [
+    {
+      "outcome": "Success/row existence/HTTP status/probe silence without the exact changed values, scoped identity, independent consumer results and unchanged controls."
+    },
+    {
+      "outcome": "Returning null or blank for non-overridden fields when base Employee has valid data"
+    }
+  ],
+  "control": {
+    "fixture": "audit-employee.control",
+    "assert": {
+      "hre_using_insurance": true,
+      "hre_seniority": 7,
+      "group_102_title": "Kiểm soát viên"
+    }
+  },
+  "evidence": {
+    "require": [
+      "api-response",
+      "database-row",
+      "screenshot",
+      "browser-network",
+      "browser-console"
+    ]
+  },
+  "status": "active",
+  "review_required": true
+}

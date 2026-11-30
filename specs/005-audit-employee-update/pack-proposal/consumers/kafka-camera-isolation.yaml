@@ -1,0 +1,19 @@
+{
+  "schema": "reasonix-human-consumer/v1",
+  "id": "kafka-camera-isolation",
+  "feature": "audit-employee-update",
+  "name": "kafka-camera-isolation",
+  "surface": "worker",
+  "actor": "system side-effect consumer",
+  "purpose": "Quarantine camera hardware from compliance mutations; zero Kafka updates emitted",
+  "depends_on": [
+    "employee-update-api",
+    "employee-create-api"
+  ],
+  "checkpoints": [
+    "kafka_send_update_message_task not called during audit update",
+    "kafka_send_update_message_task not called during audit create",
+    "D04 Audit photo/embedding path bypasses Triton and every camera dispatch; a qualified HRE positive control proves observations."
+  ],
+  "status": "draft"
+}

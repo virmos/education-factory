@@ -1,0 +1,82 @@
+{
+  "schema": "reasonix-human-scenario/v1",
+  "id": "fr006-audit-employee-create",
+  "feature": "audit-employee-update",
+  "requirements": [
+    "FR-006",
+    "ER-02",
+    "ER-05"
+  ],
+  "journey": "audit-employee-create-isolation",
+  "risk": "browser-required",
+  "given": {
+    "fixture": "audit-employee.fixture",
+    "facts": {
+      "identity_mode": "logical aliases mapped to run-owned actual IDs",
+      "client_id": 901,
+      "branch_id": 9101,
+      "group_id": 101,
+      "sibling_group_id": 102,
+      "foreign_branch_id": 9102,
+      "foreign_client_id": 902,
+      "subject_employee_id": 91001,
+      "control_employee_id": 91002,
+      "base_title": "Kỹ sư phần mềm",
+      "audit_title": "Chuyên viên vận hành",
+      "base_department_code": "TECH01",
+      "audit_department_code": "OPS01"
+    }
+  },
+  "when": [
+    "Create Cường NV003 through the visible Audit form; exercise both admitted v1 and v2 entrypoints, failed membership creation and lost-response reconciliation."
+  ],
+  "then": [
+    {
+      "id": "OB-FR006",
+      "requirement_ids": [
+        "FR-006"
+      ],
+      "outcome": "Returned employee ID resolves to exactly one audit-only employee and group 101 membership; actual Audit list/detail immediately and after navigation show the submitted values."
+    },
+    {
+      "id": "OB-FR006-rollback",
+      "requirement_ids": [
+        "ER-02"
+      ],
+      "outcome": "Failure before commit leaves no employee/member/override residue. Lost response/retry reconciles the original identity under D10, never creates duplicate people."
+    },
+    {
+      "id": "OB-FR006-device",
+      "requirement_ids": [
+        "ER-05"
+      ],
+      "outcome": "D04: Audit-only creation stores embedding=null and an optional photo in standard media/S3, without Triton or camera Kafka. With Triton disconnected valid Audit creation succeeds; the supplied photo renders on authorized Audit readback, and HRE biometric controls stay unchanged."
+    }
+  ],
+  "forbid": [
+    {
+      "outcome": "Success/row existence/HTTP status/probe silence without the exact changed values, scoped identity, independent consumer results and unchanged controls."
+    },
+    {
+      "outcome": "Creating employee with is_audit_only=False or omitting AuditEmployeeGroupMember linkage"
+    }
+  ],
+  "control": {
+    "fixture": "audit-employee.control",
+    "assert": {
+      "hre_ids_before_after": "exact same set",
+      "existing_employee_id": 91001
+    }
+  },
+  "evidence": {
+    "require": [
+      "screenshot",
+      "browser-network",
+      "browser-console",
+      "api-response",
+      "database-row"
+    ]
+  },
+  "status": "active",
+  "review_required": true
+}

@@ -1,0 +1,502 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://khtn.example/contracts/lesson-plan/v1/classroom-context-profile.json",
+  "title": "Verified classroom context and resolved request v1",
+  "$ref": "#/$defs/Profile",
+  "$defs": {
+    "InventoryItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "resource_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "verified_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "resource_id",
+        "count",
+        "unit",
+        "verified_at"
+      ]
+    },
+    "Context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "class_size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 60
+        },
+        "duration_minutes": {
+          "type": "integer",
+          "enum": [
+            45,
+            90
+          ]
+        },
+        "room_layout": {
+          "type": "string",
+          "enum": [
+            "MOVABLE_DESKS",
+            "FIXED_ROWS",
+            "LAB_BENCHES"
+          ]
+        },
+        "seat_blocks": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60
+          },
+          "minItems": 1,
+          "maxItems": 60
+        },
+        "movement_allowed": {
+          "type": "boolean"
+        },
+        "equipment_tier": {
+          "type": "string",
+          "enum": [
+            "FULL_LAB_KITS",
+            "TEACHER_DEMO_ONLY",
+            "NO_EQUIPMENT_DIGITAL_ONLY"
+          ]
+        },
+        "inventory": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/InventoryItem"
+          },
+          "minItems": 0,
+          "maxItems": 100
+        },
+        "projector": {
+          "type": "boolean"
+        },
+        "board": {
+          "type": "boolean"
+        },
+        "internet": {
+          "type": "boolean"
+        },
+        "offline_simulation": {
+          "type": "boolean"
+        },
+        "printed_sources": {
+          "type": "boolean"
+        },
+        "pace": {
+          "type": "string",
+          "enum": [
+            "FAST",
+            "STANDARD",
+            "NEEDS_SUPPORT"
+          ]
+        },
+        "learner_variance": {
+          "type": "string",
+          "enum": [
+            "HOMOGENEOUS",
+            "HIGH_VARIANCE_WIDE_GAP"
+          ]
+        },
+        "prior_knowledge": {
+          "type": "string",
+          "enum": [
+            "UNKNOWN",
+            "NOVICE",
+            "FAMILIAR"
+          ]
+        },
+        "attention": {
+          "type": "string",
+          "enum": [
+            "STANDARD",
+            "SHORT_SEGMENTS"
+          ]
+        },
+        "noise": {
+          "type": "string",
+          "enum": [
+            "STANDARD",
+            "QUIET_ONLY"
+          ]
+        }
+      },
+      "required": [
+        "class_size",
+        "duration_minutes",
+        "room_layout",
+        "seat_blocks",
+        "movement_allowed",
+        "equipment_tier",
+        "inventory",
+        "projector",
+        "board",
+        "internet",
+        "offline_simulation",
+        "printed_sources",
+        "pace",
+        "learner_variance",
+        "prior_knowledge",
+        "attention",
+        "noise"
+      ]
+    },
+    "Profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "classroom-context-v1"
+        },
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "class_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "school_template_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "school_template_revision": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "REVOKED"
+          ]
+        },
+        "valid_from": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "valid_until": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "verified_by": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "verified_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "context": {
+          "$ref": "#/$defs/Context"
+        },
+        "context_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "schema_version",
+        "id",
+        "class_id",
+        "revision",
+        "school_template_id",
+        "school_template_revision",
+        "status",
+        "valid_from",
+        "valid_until",
+        "verified_by",
+        "verified_at",
+        "context",
+        "context_sha256"
+      ]
+    },
+    "Overrides": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "equipment_tier": {
+          "type": "string",
+          "enum": [
+            "FULL_LAB_KITS",
+            "TEACHER_DEMO_ONLY",
+            "NO_EQUIPMENT_DIGITAL_ONLY"
+          ]
+        },
+        "room_layout": {
+          "type": "string",
+          "enum": [
+            "MOVABLE_DESKS",
+            "FIXED_ROWS",
+            "LAB_BENCHES"
+          ]
+        },
+        "pace": {
+          "type": "string",
+          "enum": [
+            "FAST",
+            "STANDARD",
+            "NEEDS_SUPPORT"
+          ]
+        },
+        "duration_minutes": {
+          "type": "integer",
+          "enum": [
+            45,
+            90
+          ]
+        },
+        "class_size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 60
+        },
+        "learner_variance": {
+          "type": "string",
+          "enum": [
+            "HOMOGENEOUS",
+            "HIGH_VARIANCE_WIDE_GAP"
+          ]
+        },
+        "prior_knowledge": {
+          "type": "string",
+          "enum": [
+            "UNKNOWN",
+            "NOVICE",
+            "FAMILIAR"
+          ]
+        },
+        "attention": {
+          "type": "string",
+          "enum": [
+            "STANDARD",
+            "SHORT_SEGMENTS"
+          ]
+        },
+        "noise": {
+          "type": "string",
+          "enum": [
+            "STANDARD",
+            "QUIET_ONLY"
+          ]
+        },
+        "unavailable_resource_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "minItems": 0,
+          "maxItems": 100
+        }
+      },
+      "required": []
+    },
+    "ResolvedContext": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "profile_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "profile_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "profile_context_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "context_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "context": {
+          "$ref": "#/$defs/Context"
+        },
+        "overrides": {
+          "$ref": "#/$defs/Overrides"
+        },
+        "field_sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "field": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "pattern": "\\S"
+              },
+              "origin": {
+                "type": "string",
+                "enum": [
+                  "VERIFIED_CLASS_PROFILE",
+                  "EXPLICIT_OVERRIDE",
+                  "FALLBACK_DELTA"
+                ]
+              },
+              "source_revision": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2147483647
+              }
+            },
+            "required": [
+              "field",
+              "origin",
+              "source_revision"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 100
+        }
+      },
+      "required": [
+        "profile_id",
+        "profile_revision",
+        "profile_context_sha256",
+        "context_sha256",
+        "context",
+        "overrides",
+        "field_sources"
+      ]
+    },
+    "WriteProfileRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "class_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "school_template_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "school_template_revision": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "valid_from": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "valid_until": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "context": {
+          "$ref": "#/$defs/Context"
+        }
+      },
+      "required": [
+        "class_id",
+        "expected_revision",
+        "school_template_id",
+        "school_template_revision",
+        "valid_from",
+        "valid_until",
+        "context"
+      ]
+    },
+    "ProfileList": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Profile"
+          },
+          "minItems": 0,
+          "maxItems": 100
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        }
+      },
+      "required": [
+        "items",
+        "total"
+      ]
+    }
+  },
+  "x-semantics": [
+    "sum(seat_blocks)=class_size; FIXED_ROWS movement=false; IDs unique; half-open profile validity",
+    "inventory counts and capabilities never inferred from tier; overrides may restrict but never raise resources",
+    "class_size override valid only with unchanged verified seat coverage; otherwise select/update verified profile",
+    "school template ID/revision both null or both present; conceptual upstream provenance, not another mutable runtime profile",
+    "write requires administrator plus classroom_profile_manage membership; current classroom profile unique per class",
+    "context hash canonical NFC JSON; excludes server time; template never changes verified class snapshot"
+  ]
+}

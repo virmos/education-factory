@@ -1,0 +1,20 @@
+{
+  "schema": "reasonix-human-consumer/v1",
+  "id": "audit-employee-management-ui",
+  "feature": "audit-employee-update",
+  "name": "audit-employee-management-ui",
+  "surface": "browser",
+  "actor": "authorized HRA auditor",
+  "purpose": "Render active group employees with merged audit override attributes",
+  "depends_on": [
+    "employee-update-api",
+    "employee-create-api"
+  ],
+  "checkpoints": [
+    "List displays active group members with overridden attributes",
+    "Detail displays merged attributes with override indicators",
+    "Effective code/name/department filters and code/name/id order precede pagination and match export.",
+    "D03 resignation/D05 reset/D10 bulk terminal failure have exact fresh readback and bounded loading state."
+  ],
+  "status": "draft"
+}

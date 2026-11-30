@@ -1,0 +1,8 @@
+{
+  "catalog_digest": "9cb60430a9a4aaa88c90c4d28eefa6653f83ac582a9f502365a4b966982fb8b1",
+  "catalog_path": "docs/standards/spec-lint-rules.json",
+  "engine_files_digest": "3d1077c0974baf893afea62f4f7baa181ba33dd1cd51d5216975dd089eb6c028",
+  "engine_min_version": "1.0.0",
+  "engine_version": "1.0.0",
+  "schema": "spec-lint-engine-lock/v1"
+}

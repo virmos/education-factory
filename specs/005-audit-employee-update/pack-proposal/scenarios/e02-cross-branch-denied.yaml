@@ -1,0 +1,72 @@
+{
+  "schema": "reasonix-human-scenario/v1",
+  "id": "e02-cross-branch-denied",
+  "feature": "audit-employee-update",
+  "requirements": [
+    "FR-001",
+    "ER-08"
+  ],
+  "journey": "no-active-group-rejection-journey",
+  "risk": "api-contract-required",
+  "given": {
+    "fixture": "audit-employee.fixture",
+    "facts": {
+      "identity_mode": "logical aliases mapped to run-owned actual IDs",
+      "client_id": 901,
+      "branch_id": 9101,
+      "group_id": 101,
+      "sibling_group_id": 102,
+      "foreign_branch_id": 9102,
+      "foreign_client_id": 902,
+      "subject_employee_id": 91001,
+      "control_employee_id": 91002,
+      "base_title": "Kỹ sư phần mềm",
+      "audit_title": "Chuyên viên vận hành",
+      "base_department_code": "TECH01",
+      "audit_department_code": "OPS01"
+    }
+  },
+  "when": [
+    "Attempt member reads/writes, creates/uploads and department/group FK injection across sibling branch 9102 and foreign client 902, then use a valid same-scope control."
+  ],
+  "then": [
+    {
+      "id": "OB-E02",
+      "requirement_ids": [
+        "FR-001"
+      ],
+      "outcome": "Each out-of-scope operation returns its pinned denial without leaking identity/data or creating employee/override/membership/jobs. Same-branch nonmember is also denied for Audit detail/update."
+    },
+    {
+      "id": "OB-E02-positive",
+      "requirement_ids": [
+        "ER-08"
+      ],
+      "outcome": "Authorized member in branch 9101/group 101 succeeds with exact values; sibling/foreign snapshots stay byte-for-byte unchanged. A deny-all implementation fails this positive control."
+    }
+  ],
+  "forbid": [
+    {
+      "outcome": "Success/row existence/HTTP status/probe silence without the exact changed values, scoped identity, independent consumer results and unchanged controls."
+    },
+    {
+      "outcome": "Cross-branch override creation or leaking employee data across branch boundaries"
+    }
+  ],
+  "control": {
+    "fixture": "audit-employee.control",
+    "assert": {
+      "allowed_employee_id": 91001,
+      "denied_branch_id": 9102,
+      "denied_client_id": 902
+    }
+  },
+  "evidence": {
+    "require": [
+      "api-response",
+      "database-row"
+    ]
+  },
+  "status": "active",
+  "review_required": true
+}

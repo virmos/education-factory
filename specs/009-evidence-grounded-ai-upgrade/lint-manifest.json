@@ -1,0 +1,74 @@
+{
+  "schema": "spec-lint-manifest/v1",
+  "artifacts": {
+    "spec": "spec.md",
+    "plan": "plan.md",
+    "tasks": "tasks.md",
+    "acceptance_contract": "contracts/interfaces.md",
+    "enforcement_ledger": "enforcement-ledger.json",
+    "source_clause_ledger": "source-clauses.json"
+  },
+  "changedRequirementIds": [
+    "FR-001",
+    "FR-002",
+    "FR-003",
+    "FR-004",
+    "FR-005",
+    "FR-006",
+    "FR-007",
+    "FR-008",
+    "FR-009",
+    "FR-010",
+    "FR-011",
+    "FR-012",
+    "ER-001",
+    "ER-002",
+    "ER-003",
+    "NFR-001",
+    "NFR-002",
+    "NFR-003",
+    "D-001",
+    "D-002",
+    "D-003",
+    "D-004",
+    "D-005",
+    "D-006"
+  ],
+  "changeTypes": [
+    "documentation",
+    "field",
+    "schema",
+    "async",
+    "authority"
+  ],
+  "authority": {
+    "decisions": [
+      "D-001",
+      "D-002",
+      "D-003",
+      "D-004",
+      "D-005",
+      "D-006"
+    ]
+  },
+  "sourceConservation": {
+    "clauseIds": [
+      "U1",
+      "U2",
+      "U3",
+      "U4"
+    ],
+    "digests": {
+      "specs/009-evidence-grounded-ai-upgrade/source-clauses.json": "5e447da4b6f4ff83585e8de018c4c6572a1fd23c378e9048bc03502e3c58580f"
+    }
+  },
+  "gaps": [
+    "Draft only; planned evaluators do not yet exist or supply native rejection evidence.",
+    "Full machine consumer/field family mapping and semantic admission parity remain pending.",
+    "Authentic educational/provider/teacher/workload/school evaluation is not executed."
+  ],
+  "exclusions": [
+    "Workforce/HRA/Django imported examples do not describe this education application.",
+    "Reasonix external canonical tooling is optional under user Codex memory; no external acceptance claimed."
+  ]
+}

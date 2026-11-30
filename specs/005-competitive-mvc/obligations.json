@@ -1,0 +1,1704 @@
+{
+  "schema_version": "competitive-mvc-obligations-v1",
+  "readiness": "Draft",
+  "scope": "planning_only",
+  "obligations": [
+    {
+      "id": "CM01",
+      "title": "Evidence scope and AI labels",
+      "story": "US1",
+      "source_clauses": [
+        "FR-001",
+        "CT-01",
+        "CM-C01"
+      ],
+      "status": "PLANNED",
+      "owner": "AI implementation owner + independent AI verifier",
+      "evaluator_task": "T004",
+      "implementation_task": "T005",
+      "verification_task": "T006",
+      "implementation_path": "src/khtn/governance/ai_evidence.py",
+      "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm01",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_competitive_mvc.py::test_cm01"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_competitive_mvc.py",
+        "--obligation",
+        "CM01",
+        "--output",
+        "evidence/competitive-mvc/<run>/CM01.json"
+      ],
+      "command_state": "PLANNED_NOT_IMPLEMENTED",
+      "oracle": "An executed synthetic browser check may be AI_VERIFIED with actor and hashes; the same receipt cannot satisfy HUMAN or EXTERNAL_AUTHORIZED evidence",
+      "wrong_behavior": "AI receipt closes school acceptance",
+      "nearest_control": "Identical artifact with the correct synthetic scope remains admissible",
+      "boundary": "persisted API + real worker/browser/artifact as applicable; no mock-only qualification",
+      "dependencies": [],
+      "required_children": [
+        "CM01.valid_ai_receipt",
+        "CM01.human_relabel",
+        "CM01.stale_hash",
+        "CM01.builder_self_review"
+      ],
+      "current_rejection_evidence": "NOT_EXECUTED_PLAN_ONLY",
+      "verification_evidence": [],
+      "consumer_group": "C005-09"
+    },
+    {
+      "id": "CM02",
+      "title": "Scoring evaluator repair",
+      "story": "US1",
+      "source_clauses": [
+        "FR-002",
+        "CT-02",
+        "CM-C02"
+      ],
+      "status": "PLANNED",
+      "owner": "AI implementation owner + independent AI verifier",
+      "evaluator_task": "T007",
+      "implementation_task": "T008",
+      "verification_task": "T009",
+      "implementation_path": "scripts/compare_scoring_candidates.py",
+      "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm02",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_competitive_mvc.py::test_cm02"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_competitive_mvc.py",
+        "--obligation",
+        "CM02",
+        "--output",
+        "evidence/competitive-mvc/<run>/CM02.json"
+      ],
+      "command_state": "PLANNED_NOT_IMPLEMENTED",
+      "oracle": "O21 requires the exact eligible schema/status and finite ordered intervals; INVALID or missing status rejects IMPROVEMENT_POLICY_INVALID",
+      "wrong_behavior": "Favorable numbers override invalid upstream state",
+      "nearest_control": "Valid authenticated comparison and valid arithmetic-only control keep their distinct scopes",
+      "boundary": "persisted API + real worker/browser/artifact as applicable; no mock-only qualification",
+      "dependencies": [
+        "CM01"
+      ],
+      "required_children": [
+        "CM02.invalid_status",
+        "CM02.missing_status",
+        "CM02.nan_interval",
+        "CM02.reversed_interval",
+        "CM02.valid_pair"
+      ],
+      "current_rejection_evidence": "NOT_EXECUTED_PLAN_ONLY",
+      "verification_evidence": [],
+      "consumer_group": "C005-05"
+    },
+    {
+      "id": "CM03",
+      "title": "Authentic runtime workloads",
+      "story": "US1",
+      "source_clauses": [
+        "FR-003",
+        "CT-03",
+        "CM-C03"
+      ],
+      "status": "PLANNED",
+      "owner": "AI implementation owner + independent AI verifier",
+      "evaluator_task": "T010",
+      "implementation_task": "T011",
+      "verification_task": "T012",
+      "implementation_path": "scripts/benchmark_scoring_runtime.py",
+      "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm03",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_competitive_mvc.py::test_cm03"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_competitive_mvc.py",
+        "--obligation",
+        "CM03",
+        "--output",
+        "evidence/competitive-mvc/<run>/CM03.json"
+      ],
+      "command_state": "PLANNED_NOT_IMPLEMENTED",
+      "oracle": "One attempt or no warm samples cannot qualify; NaN rejects ATTEMPT_RECORD_INVALID; actual clause/criteria/concurrency inventory and all outcomes match a frozen load manifest",
+      "wrong_behavior": "Labels stand in for work or request size lowers minimum floor",
+      "nearest_control": "1000 real attempts per path with isolated cold starts and balanced workload records",
+      "boundary": "persisted API + real worker/browser/artifact as applicable; no mock-only qualification",
+      "dependencies": [
+        "CM02"
+      ],
+      "required_children": [
+        "CM03.one_attempt",
+        "CM03.nonfinite",
+        "CM03.fake_clause_count",
+        "CM03.no_concurrency",
+        "CM03.cold_restart",
+        "CM03.all_attempt_cost"
+      ],
+      "current_rejection_evidence": "NOT_EXECUTED_PLAN_ONLY",
+      "verification_evidence": [],
+      "consumer_group": "C005-09"
+    },
+    {
+      "id": "CM04",
+      "title": "Data admission and model qualification tooling",
+      "story": "US1",
+      "source_clauses": [
+        "FR-004",
+        "CT-04",
+        "CM-C04"
+      ],
+      "status": "PLANNED",
+      "owner": "AI implementation owner + independent AI verifier",
+      "evaluator_task": "T013",
+      "implementation_task": "T014",
+      "verification_task": "T015",
+      "implementation_path": "scripts/build_scoring_evaluation.py",
+      "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm04",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_competitive_mvc.py::test_cm04"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_competitive_mvc.py",
+        "--obligation",
+        "CM04",
+        "--output",
+        "evidence/competitive-mvc/<run>/CM04.json"
+      ],
+      "command_state": "PLANNED_NOT_IMPLEMENTED",
+      "oracle": "Disallowed purpose rejects before inference; source family overlaps reject; synthetic origin survives downstream comparison; feature004 O01\u2013O22 controls are inherited",
+      "wrong_behavior": "AI reviewer occupies an authentic human reviewer slot",
+      "nearest_control": "Original synthetic admitted corpus executes locally without authentic qualification",
+      "boundary": "persisted API + real worker/browser/artifact as applicable; no mock-only qualification",
+      "dependencies": [
+        "CM03"
+      ],
+      "required_children": [
+        "CM04.rights_missing",
+        "CM04.family_overlap",
+        "CM04.reviewer_alias",
+        "CM04.valid_synthetic",
+        "CM04.source_drift"
+      ],
+      "current_rejection_evidence": "NOT_EXECUTED_PLAN_ONLY",
+      "verification_evidence": [],
+      "consumer_group": "C005-01"
+    },
+    {
+      "id": "CM05",
+      "title": "Source ingestion and assessment bridge",
+      "story": "US2",
+      "source_clauses": [
+        "FR-005",
+        "CT-05",
+        "CM-C05"
+      ],
+      "status": "PLANNED",
+      "owner": "AI implementation owner + independent AI verifier",
+      "evaluator_task": "T016",
+      "implementation_task": "T017",
+      "verification_task": "T018",
+      "implementation_path": "src/khtn/application/library_assessments.py",
+      "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm05",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_competitive_mvc.py::test_cm05"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_competitive_mvc.py",
+        "--obligation",
+        "CM05",
+        "--output",
+        "evidence/competitive-mvc/<run>/CM05.json"
+      ],
+      "command_state": "PLANNED_NOT_IMPLEMENTED",
+      "oracle": "One selected library revision creates one assessment question with identical source/rubric identity; repeated import reuses it; withdrawn source blocks new use",
+      "wrong_behavior": "Copied question loses origin or source edit changes published assignment",
+      "nearest_control": "A permitted revised source makes a new version while the old assignment remains fixed",
+      "boundary": "persisted API + real worker/browser/artifact as applicable; no mock-only qualification",
+      "dependencies": [
+        "CM04"
+      ],
+      "required_children": [
+        "CM05.valid_bridge",
+        "CM05.replay",
+        "CM05.withdrawn_source",
+        "CM05.source_edit",
+        "CM05.foreign_source",
+        "CM05.pdf_ingest",
+        "CM05.docx_ingest",
+        "CM05.pptx_ingest",
+        "CM05.text_ingest",
+        "CM05.image_ingest",
+        "CM05.url_ingest",
+        "CM05.transcript_ingest",
+        "CM05.malformed_oversize",
+        "CM05.equation_preservation",
+        "CM05.source_injection"
+      ],
+      "current_rejection_evidence": "NOT_EXECUTED_PLAN_ONLY",
+      "verification_evidence": [],
+      "consumer_group": "C005-01"
+    },
+    {
+      "id": "CM06",
+      "title": "Effective search and metadata",
+      "story": "US2",
+      "source_clauses": [
+        "FR-006",
+        "CT-06",
+        "CM-C06"
+      ],
+      "status": "PLANNED",
+      "owner": "AI implementation owner + independent AI verifier",
+      "evaluator_task": "T019",
+      "implementation_task": "T020",
+      "verification_task": "T021",
+      "implementation_path": "src/khtn/api/library.py",
+      "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm06",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_competitive_mvc.py::test_cm06"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_competitive_mvc.py",
+        "--obligation",
+        "CM06",
+        "--output",
+        "evidence/competitive-mvc/<run>/CM06.json"
+      ],
+      "command_state": "PLANNED_NOT_IMPLEMENTED",
+      "oracle": "41 matching resources paginate as 40 plus 1 with exact total; accent/grade/subject/status filters and sort reflect saved metadata",
+      "wrong_behavior": "Post-page filtering drops matches or foreign resources enter count",
+      "nearest_control": "Same-name resource in another tenant remains excluded",
+      "boundary": "persisted API + real worker/browser/artifact as applicable; no mock-only qualification",
+      "dependencies": [
+        "CM05"
+      ],
+      "required_children": [
+        "CM06.search",
+        "CM06.filter",
+        "CM06.sort",
+        "CM06.count",
+        "CM06.pagination",
+        "CM06.metadata_reset"
+      ],
+      "current_rejection_evidence": "NOT_EXECUTED_PLAN_ONLY",
+      "verification_evidence": [],
+      "consumer_group": "C005-01"
+    },
+    {
+      "id": "CM07",
+      "title": "Source-grounded lesson planning",
+      "story": "US2",
+      "source_clauses": [
+        "FR-007",
+        "CT-07",
+        "CM-C07"
+      ],
+      "status": "PLANNED",
+      "owner": "AI implementation owner + independent AI verifier",
+      "evaluator_task": "T022",
+      "implementation_task": "T023",
+      "verification_task": "T024",
+      "implementation_path": "src/khtn/domain/lesson_planner.py",
+      "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm07",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_competitive_mvc.py::test_cm07"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_competitive_mvc.py",
+        "--obligation",
+        "CM07",
+        "--output",
+        "evidence/competitive-mvc/<run>/CM07.json"
+      ],
+      "command_state": "PLANNED_NOT_IMPLEMENTED",
+      "oracle": "A 45-minute plan totals 45 minutes and retains selected objective/source/assessment revisions in editor and DOCX",
+      "wrong_behavior": "Renderer drops the selected strategy or invents source support",
+      "nearest_control": "Edited draft revalidates and approved prior revision stays unchanged",
+      "boundary": "persisted API + real worker/browser/artifact as applicable; no mock-only qualification",
+      "dependencies": [
+        "CM06"
+      ],
+      "required_children": [
+        "CM07.duration",
+        "CM07.source_anchor",
+        "CM07.strategy",
+        "CM07.edit_revision",
+        "CM07.docx_parity"
+      ],
+      "current_rejection_evidence": "NOT_EXECUTED_PLAN_ONLY",
+      "verification_evidence": [],
+      "consumer_group": "C005-02"
+    },
+    {
+      "id": "CM08",
+      "title": "Question bank and blueprint",
+      "story": "US2",
+      "source_clauses": [
+        "FR-008",
+        "CT-08",
+        "CM-C08"
+      ],
+      "status": "PLANNED",
+      "owner": "AI implementation owner + independent AI verifier",
+      "evaluator_task": "T025",
+      "implementation_task": "T026",
+      "verification_task": "T027",
+      "implementation_path": "src/khtn/api/questions.py",
+      "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm08",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_competitive_mvc.py::test_cm08"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_competitive_mvc.py",
+        "--obligation",
+        "CM08",
+        "--output",
+        "evidence/competitive-mvc/<run>/CM08.json"
+      ],
+      "command_state": "PLANNED_NOT_IMPLEMENTED",
+      "oracle": "A 20-item blueprint produces exact 5/5/10 cell counts and declared item types or INCOMPLETE with missing cells",
+      "wrong_behavior": "Generator silently replaces unavailable cell types",
+      "nearest_control": "Fully available bank meets the identical blueprint",
+      "boundary": "persisted API + real worker/browser/artifact as applicable; no mock-only qualification",
+      "dependencies": [
+        "CM07"
+      ],
+      "required_children": [
+        "CM08.matrix_counts",
+        "CM08.mixed_types",
+        "CM08.deduplication",
+        "CM08.insufficient_bank",
+        "CM08.bank_copy"
+      ],
+      "current_rejection_evidence": "NOT_EXECUTED_PLAN_ONLY",
+      "verification_evidence": [],
+      "consumer_group": "C005-03"
+    },
+    {
+      "id": "CM09",
+      "title": "Structured rubric and answer key",
+      "story": "US2",
+      "source_clauses": [
+        "FR-009",
+        "CT-09",
+        "CM-C09"
+      ],
+      "status": "PLANNED",
+      "owner": "AI implementation owner + independent AI verifier",
+      "evaluator_task": "T028",
+      "implementation_task": "T029",
+      "verification_task": "T030",
+      "implementation_path": "src/khtn/domain/assessment_authoring.py",
+      "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm09",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_competitive_mvc.py::test_cm09"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_competitive_mvc.py",
+        "--obligation",
+        "CM09",
+        "--output",
+        "evidence/competitive-mvc/<run>/CM09.json"
+      ],
+      "command_state": "PLANNED_NOT_IMPLEMENTED",
+      "oracle": "Criterion maximum ticks sum to assessment maximum; 2 of 4 equal components at maximum 200 is 100; learner artifact never contains key",
+      "wrong_behavior": "Total/rubric diverges or answer key leaks",
+      "nearest_control": "Authorized teacher key export contains exact allowed ticks",
+      "boundary": "persisted API + real worker/browser/artifact as applicable; no mock-only qualification",
+      "dependencies": [
+        "CM08"
+      ],
+      "required_children": [
+        "CM09.partial_ticks",
+        "CM09.total_mismatch",
+        "CM09.key_denial",
+        "CM09.rubric_version",
+        "CM09.rubric_import_export",
+        "CM09.malformed_rubric_import"
+      ],
+      "current_rejection_evidence": "NOT_EXECUTED_PLAN_ONLY",
+      "verification_evidence": [],
+      "consumer_group": "C005-03"
+    },
+    {
+      "id": "CM10",
+      "title": "Class feedback and batch review",
+      "story": "US3",
+      "source_clauses": [
+        "FR-010",
+        "CT-10",
+        "CM-C10"
+      ],
+      "status": "PLANNED",
+      "owner": "AI implementation owner + independent AI verifier",
+      "evaluator_task": "T031",
+      "implementation_task": "T032",
+      "verification_task": "T033",
+      "implementation_path": "src/khtn/domain/evaluation_review.py",
+      "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm10",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_competitive_mvc.py::test_cm10"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_competitive_mvc.py",
+        "--obligation",
+        "CM10",
+        "--output",
+        "evidence/competitive-mvc/<run>/CM10.json"
+      ],
+      "command_state": "PLANNED_NOT_IMPLEMENTED",
+      "oracle": "Every learner receives feedback tied to their own response; mixed batch results list exact success/failure IDs and never approve invalid rows",
+      "wrong_behavior": "Bulk success banner hides rejected rows or swaps learner feedback",
+      "nearest_control": "All-valid batch yields exact requested approved IDs",
+      "boundary": "persisted API + real worker/browser/artifact as applicable; no mock-only qualification",
+      "dependencies": [
+        "CM09"
+      ],
+      "required_children": [
+        "CM10.learner_binding",
+        "CM10.batch_partial",
+        "CM10.feedback_edit",
+        "CM10.bulk_readback"
+      ],
+      "current_rejection_evidence": "NOT_EXECUTED_PLAN_ONLY",
+      "verification_evidence": [],
+      "consumer_group": "C005-05"
+    },
+    {
+      "id": "CM11",
+      "title": "Digital assignment and response lifecycle",
+      "story": "US3",
+      "source_clauses": [
+        "FR-011",
+        "CT-11",
+        "CM-C11"
+      ],
+      "status": "PLANNED",
+      "owner": "AI implementation owner + independent AI verifier",
+      "evaluator_task": "T034",
+      "implementation_task": "T035",
+      "verification_task": "T036",
+      "implementation_path": "src/khtn/domain/student_submissions.py",
+      "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm11",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_competitive_mvc.py::test_cm11"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_competitive_mvc.py",
+        "--obligation",
+        "CM11",
+        "--output",
+        "evidence/competitive-mvc/<run>/CM11.json"
+      ],
+      "command_state": "PLANNED_NOT_IMPLEMENTED",
+      "oracle": "All 20 items have persisted status; lost-response retry returns same submission; account switch clears actor-scoped drafts; actual duration replaces constant 30",
+      "wrong_behavior": "First-question-only poll or local storage leaks another actor draft",
+      "nearest_control": "Same actor reload resumes their current revision only",
+      "boundary": "persisted API + real worker/browser/artifact as applicable; no mock-only qualification",
+      "dependencies": [
+        "CM10"
+      ],
+      "required_children": [
+        "CM11.all_items",
+        "CM11.lost_response",
+        "CM11.changed_retry",
+        "CM11.actor_switch",
+        "CM11.actual_duration",
+        "CM11.schedule_close",
+        "CM11.selected_group",
+        "CM11.late_resubmit",
+        "CM11.handoff_accept",
+        "CM11.handoff_decline",
+        "CM11.handoff_contribution",
+        "CM11.assignment_switch_dirty_draft"
+      ],
+      "current_rejection_evidence": "NOT_EXECUTED_PLAN_ONLY",
+      "verification_evidence": [],
+      "consumer_group": "C005-04"
+    },
+    {
+      "id": "CM12",
+      "title": "Paper OMR and OCR review",
+      "story": "US3",
+      "source_clauses": [
+        "FR-012",
+        "CT-12",
+        "CM-C12"
+      ],
+      "status": "PLANNED",
+      "owner": "AI implementation owner + independent AI verifier",
+      "evaluator_task": "T037",
+      "implementation_task": "T038",
+      "verification_task": "T039",
+      "implementation_path": "src/khtn/application/paper_assessments.py",
+      "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm12",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_competitive_mvc.py::test_cm12"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_competitive_mvc.py",
+        "--obligation",
+        "CM12",
+        "--output",
+        "evidence/competitive-mvc/<run>/CM12.json"
+      ],
+      "command_state": "PLANNED_NOT_IMPLEMENTED",
+      "oracle": "Unsupported template, missing page, ambiguous learner or uncertain symbol yields NEEDS_REVIEW; corrected transcription retains raw hash and enters normal scoring once",
+      "wrong_behavior": "OCR guesses identity/units and writes final marks",
+      "nearest_control": "Known template with unambiguous synthetic source maps exact learner/item",
+      "boundary": "persisted API + real worker/browser/artifact as applicable; no mock-only qualification",
+      "dependencies": [
+        "CM11"
+      ],
+      "required_children": [
+        "CM12.omr_template",
+        "CM12.ocr_symbol",
+        "CM12.missing_page",
+        "CM12.duplicate_scan",
+        "CM12.identity_ambiguous",
+        "CM12.corrected_transcript"
+      ],
+      "current_rejection_evidence": "NOT_EXECUTED_PLAN_ONLY",
+      "verification_evidence": [],
+      "consumer_group": "C005-04"
+    },
+    {
+      "id": "CM13",
+      "title": "Teacher authority and criterion editor",
+      "story": "US3",
+      "source_clauses": [
+        "FR-013",
+        "CT-13",
+        "CM-C13"
+      ],
+      "status": "PLANNED",
+      "owner": "AI implementation owner + independent AI verifier",
+      "evaluator_task": "T040",
+      "implementation_task": "T041",
+      "verification_task": "T042",
+      "implementation_path": "web/teacher_review.js",
+      "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm13",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_competitive_mvc.py::test_cm13"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_competitive_mvc.py",
+        "--obligation",
+        "CM13",
+        "--output",
+        "evidence/competitive-mvc/<run>/CM13.json"
+      ],
+      "command_state": "PLANNED_NOT_IMPLEMENTED",
+      "oracle": "MODEL_DRAFT is visibly pending; teacher confirms exact criterion ticks; divergent total returns 422 with zero writes; foreign/nonmember action returns 403",
+      "wrong_behavior": "Model draft appears final or total-only override bypasses rubric",
+      "nearest_control": "Valid scoped revision confirms and survives reload",
+      "boundary": "persisted API + real worker/browser/artifact as applicable; no mock-only qualification",
+      "dependencies": [
+        "CM12"
+      ],
+      "required_children": [
+        "CM13.pending_label",
+        "CM13.criterion_edit",
+        "CM13.total_divergence",
+        "CM13.foreign_actor",
+        "CM13.late_response"
+      ],
+      "current_rejection_evidence": "NOT_EXECUTED_PLAN_ONLY",
+      "verification_evidence": [],
+      "consumer_group": "C005-05"
+    },
+    {
+      "id": "CM14",
+      "title": "Correction retraction and execution lineage",
+      "story": "US3",
+      "source_clauses": [
+        "FR-014",
+        "CT-14",
+        "CM-C14"
+      ],
+      "status": "PLANNED",
+      "owner": "AI implementation owner + independent AI verifier",
+      "evaluator_task": "T043",
+      "implementation_task": "T044",
+      "verification_task": "T045",
+      "implementation_path": "src/khtn/domain/evidence_events.py",
+      "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm14",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_competitive_mvc.py::test_cm14"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_competitive_mvc.py",
+        "--obligation",
+        "CM14",
+        "--output",
+        "evidence/competitive-mvc/<run>/CM14.json"
+      ],
+      "command_state": "PLANNED_NOT_IMPLEMENTED",
+      "oracle": "Correction/retraction append one immutable event; stale revision returns 409; actual projection replay reaches one watermark; legacy rows remain LEGACY_UNBOUND",
+      "wrong_behavior": "Retraction leaves current mastery credited or replay duplicates evidence",
+      "nearest_control": "unchanged control learner retains all marks",
+      "boundary": "persisted API + real worker/browser/artifact as applicable; no mock-only qualification",
+      "dependencies": [
+        "CM13"
+      ],
+      "required_children": [
+        "CM14.correction",
+        "CM14.retraction",
+        "CM14.stale_revision",
+        "CM14.projection_crash",
+        "CM14.legacy_receipt"
+      ],
+      "current_rejection_evidence": "NOT_EXECUTED_PLAN_ONLY",
+      "verification_evidence": [],
+      "consumer_group": "C005-05"
+    },
+    {
+      "id": "CM15",
+      "title": "Differentiated instructional variants",
+      "story": "US4",
+      "source_clauses": [
+        "FR-015",
+        "CT-15",
+        "CM-C15"
+      ],
+      "status": "PLANNED",
+      "owner": "AI implementation owner + independent AI verifier",
+      "evaluator_task": "T046",
+      "implementation_task": "T047",
+      "verification_task": "T048",
+      "implementation_path": "src/khtn/domain/pedagogical_recommendations.py",
+      "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm15",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_competitive_mvc.py::test_cm15"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_competitive_mvc.py",
+        "--obligation",
+        "CM15",
+        "--output",
+        "evidence/competitive-mvc/<run>/CM15.json"
+      ],
+      "command_state": "PLANNED_NOT_IMPLEMENTED",
+      "oracle": "Easy/standard/stretch versions preserve objective and source revision; unknown mastery asks for evidence; teacher previews/assigns selected version",
+      "wrong_behavior": "Difficulty change silently changes objective or unknown becomes zero mastery",
+      "nearest_control": "Approved evidence supports a sourced recommendation",
+      "boundary": "persisted API + real worker/browser/artifact as applicable; no mock-only qualification",
+      "dependencies": [
+        "CM14"
+      ],
+      "required_children": [
+        "CM15.three_levels",
+        "CM15.objective_preserved",
+        "CM15.unknown_mastery",
+        "CM15.accommodation",
+        "CM15.variant_assign"
+      ],
+      "current_rejection_evidence": "NOT_EXECUTED_PLAN_ONLY",
+      "verification_evidence": [],
+      "consumer_group": "C005-06"
+    },
+    {
+      "id": "CM16",
+      "title": "Class longitudinal and competency analytics",
+      "story": "US4",
+      "source_clauses": [
+        "FR-016",
+        "CT-16",
+        "CM-C16"
+      ],
+      "status": "PLANNED",
+      "owner": "AI implementation owner + independent AI verifier",
+      "evaluator_task": "T049",
+      "implementation_task": "T050",
+      "verification_task": "T051",
+      "implementation_path": "src/khtn/domain/aggregate_snapshot.py",
+      "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm16",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_competitive_mvc.py::test_cm16"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_competitive_mvc.py",
+        "--obligation",
+        "CM16",
+        "--output",
+        "evidence/competitive-mvc/<run>/CM16.json"
+      ],
+      "command_state": "PLANNED_NOT_IMPLEMENTED",
+      "oracle": "Only approved current eligible evidence contributes; correction affects current view while historical snapshot stays pinned; all filters/counts/pages agree",
+      "wrong_behavior": "Pending evidence changes heatmap or live concept edit recategorizes history",
+      "nearest_control": "Unchanged approved cohort retains exact aggregates",
+      "boundary": "persisted API + real worker/browser/artifact as applicable; no mock-only qualification",
+      "dependencies": [
+        "CM15"
+      ],
+      "required_children": [
+        "CM16.approved_only",
+        "CM16.history",
+        "CM16.concept_pin",
+        "CM16.filter_count",
+        "CM16.multi_assessment",
+        "CM16.learner_class_parity"
+      ],
+      "current_rejection_evidence": "NOT_EXECUTED_PLAN_ONLY",
+      "verification_evidence": [],
+      "consumer_group": "C005-07"
+    },
+    {
+      "id": "CM17",
+      "title": "Reports and feedback artifacts",
+      "story": "US4",
+      "source_clauses": [
+        "FR-017",
+        "CT-17",
+        "CM-C17"
+      ],
+      "status": "PLANNED",
+      "owner": "AI implementation owner + independent AI verifier",
+      "evaluator_task": "T052",
+      "implementation_task": "T053",
+      "verification_task": "T054",
+      "implementation_path": "src/khtn/application/exports.py",
+      "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm17",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_competitive_mvc.py::test_cm17"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_competitive_mvc.py",
+        "--obligation",
+        "CM17",
+        "--output",
+        "evidence/competitive-mvc/<run>/CM17.json"
+      ],
+      "command_state": "PLANNED_NOT_IMPLEMENTED",
+      "oracle": "Actual worker CSV/XLSX and bulk feedback artifact match approved learner IDs/ticks/revisions; each format is independently parsed",
+      "wrong_behavior": "Download reads stale draft or one format silently uses another query",
+      "nearest_control": "Unchanged control export retains exact manifest rows",
+      "boundary": "persisted API + real worker/browser/artifact as applicable; no mock-only qualification",
+      "dependencies": [
+        "CM16"
+      ],
+      "required_children": [
+        "CM17.csv",
+        "CM17.xlsx",
+        "CM17.bulk_feedback_pdf",
+        "CM17.docx",
+        "CM17.stale_export",
+        "CM17.key_separation"
+      ],
+      "current_rejection_evidence": "NOT_EXECUTED_PLAN_ONLY",
+      "verification_evidence": [],
+      "consumer_group": "C005-08"
+    },
+    {
+      "id": "CM18",
+      "title": "Resource collaboration and shared libraries",
+      "story": "US4",
+      "source_clauses": [
+        "FR-018",
+        "CT-18",
+        "CM-C18"
+      ],
+      "status": "PLANNED",
+      "owner": "AI implementation owner + independent AI verifier",
+      "evaluator_task": "T055",
+      "implementation_task": "T056",
+      "verification_task": "T057",
+      "implementation_path": "src/khtn/api/library.py",
+      "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm18",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_competitive_mvc.py::test_cm18"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_competitive_mvc.py",
+        "--obligation",
+        "CM18",
+        "--output",
+        "evidence/competitive-mvc/<run>/CM18.json"
+      ],
+      "command_state": "PLANNED_NOT_IMPLEMENTED",
+      "oracle": "Share/copy retains owner/version/source; revoking access blocks subsequent fetch; sharing resource grants no learner-data permission",
+      "wrong_behavior": "Resource share exposes classroom submissions",
+      "nearest_control": "Authorized collaborator reads source template without learner records",
+      "boundary": "persisted API + real worker/browser/artifact as applicable; no mock-only qualification",
+      "dependencies": [
+        "CM17"
+      ],
+      "required_children": [
+        "CM18.share",
+        "CM18.copy_lineage",
+        "CM18.revoke",
+        "CM18.foreign_tenant",
+        "CM18.learner_denial"
+      ],
+      "current_rejection_evidence": "NOT_EXECUTED_PLAN_ONLY",
+      "verification_evidence": [],
+      "consumer_group": "C005-01"
+    },
+    {
+      "id": "CM19",
+      "title": "Supported LMS and gradebook synchronization",
+      "story": "US4",
+      "source_clauses": [
+        "FR-019",
+        "CT-19",
+        "CM-C19"
+      ],
+      "status": "PLANNED",
+      "owner": "AI implementation owner + independent AI verifier",
+      "evaluator_task": "T058",
+      "implementation_task": "T059",
+      "verification_task": "T060",
+      "implementation_path": "src/khtn/application/vendor.py",
+      "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm19",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_competitive_mvc.py::test_cm19"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_competitive_mvc.py",
+        "--obligation",
+        "CM19",
+        "--output",
+        "evidence/competitive-mvc/<run>/CM19.json"
+      ],
+      "command_state": "PLANNED_NOT_IMPLEMENTED",
+      "oracle": "Supported adapter publishes approved revision with stable key; timeout-after-commit reconciles destination readback once; fixture receipt stays SYNTHETIC",
+      "wrong_behavior": "Local receiver is relabeled vendor accepted or replay duplicates grades",
+      "nearest_control": "Authorized sandbox returns independently fetched matching grade",
+      "boundary": "persisted API + real worker/browser/artifact as applicable; no mock-only qualification",
+      "dependencies": [
+        "CM18"
+      ],
+      "required_children": [
+        "CM19.roster_mapping",
+        "CM19.grade_publish",
+        "CM19.timeout_after_commit",
+        "CM19.revision_sync",
+        "CM19.fixture_boundary",
+        "CM19.native_assignment_import",
+        "CM19.native_submission_import",
+        "CM19.unsupported_external_tool"
+      ],
+      "current_rejection_evidence": "NOT_EXECUTED_PLAN_ONLY",
+      "verification_evidence": [],
+      "consumer_group": "C005-08"
+    },
+    {
+      "id": "CM20",
+      "title": "Identity and tenant administration",
+      "story": "US5",
+      "source_clauses": [
+        "FR-020",
+        "CT-20",
+        "CM-C20"
+      ],
+      "status": "PLANNED",
+      "owner": "AI implementation owner + independent AI verifier",
+      "evaluator_task": "T061",
+      "implementation_task": "T062",
+      "verification_task": "T063",
+      "implementation_path": "src/khtn/governance/authorization.py",
+      "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm20",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_competitive_mvc.py::test_cm20"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_competitive_mvc.py",
+        "--obligation",
+        "CM20",
+        "--output",
+        "evidence/competitive-mvc/<run>/CM20.json"
+      ],
+      "command_state": "PLANNED_NOT_IMPLEMENTED",
+      "oracle": "Every list/detail/mutate/poll/export enforces tenant/class/actor; role revocation fences pending writes; real production identity is separately qualified",
+      "wrong_behavior": "A scoped page hides an unscoped endpoint",
+      "nearest_control": "Authorized control actor succeeds on same entity",
+      "boundary": "persisted API + real worker/browser/artifact as applicable; no mock-only qualification",
+      "dependencies": [
+        "CM19"
+      ],
+      "required_children": [
+        "CM20.list",
+        "CM20.detail",
+        "CM20.mutate",
+        "CM20.poll",
+        "CM20.export",
+        "CM20.revoked_role"
+      ],
+      "current_rejection_evidence": "NOT_EXECUTED_PLAN_ONLY",
+      "verification_evidence": [],
+      "consumer_group": "C005-09"
+    },
+    {
+      "id": "CM21",
+      "title": "Privacy retention and rights inventory",
+      "story": "US5",
+      "source_clauses": [
+        "FR-021",
+        "CT-21",
+        "CM-C21"
+      ],
+      "status": "PLANNED",
+      "owner": "AI implementation owner + independent AI verifier",
+      "evaluator_task": "T064",
+      "implementation_task": "T065",
+      "verification_task": "T066",
+      "implementation_path": "src/khtn/library/retention.py",
+      "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm21",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_competitive_mvc.py::test_cm21"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_competitive_mvc.py",
+        "--obligation",
+        "CM21",
+        "--output",
+        "evidence/competitive-mvc/<run>/CM21.json"
+      ],
+      "command_state": "PLANNED_NOT_IMPLEMENTED",
+      "oracle": "Purpose/recipient rights are source-specific; deletion removes scoped objects/caches while retaining allowed audit metadata; expiry blocks future use",
+      "wrong_behavior": "Public URL or AI approval is treated as a license",
+      "nearest_control": "Explicit permitted original fixture is processed in synthetic scope",
+      "boundary": "persisted API + real worker/browser/artifact as applicable; no mock-only qualification",
+      "dependencies": [
+        "CM20"
+      ],
+      "required_children": [
+        "CM21.purpose",
+        "CM21.license_evidence",
+        "CM21.deletion",
+        "CM21.expiry",
+        "CM21.restore_deletion",
+        "CM21.prompt_data_minimization"
+      ],
+      "current_rejection_evidence": "NOT_EXECUTED_PLAN_ONLY",
+      "verification_evidence": [],
+      "consumer_group": "C005-09"
+    },
+    {
+      "id": "CM22",
+      "title": "Durable worker recovery",
+      "story": "US5",
+      "source_clauses": [
+        "FR-022",
+        "CT-22",
+        "CM-C22"
+      ],
+      "status": "PLANNED",
+      "owner": "AI implementation owner + independent AI verifier",
+      "evaluator_task": "T067",
+      "implementation_task": "T068",
+      "verification_task": "T069",
+      "implementation_path": "src/khtn/persistence/jobs.py",
+      "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm22",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_competitive_mvc.py::test_cm22"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_competitive_mvc.py",
+        "--obligation",
+        "CM22",
+        "--output",
+        "evidence/competitive-mvc/<run>/CM22.json"
+      ],
+      "command_state": "PLANNED_NOT_IMPLEMENTED",
+      "oracle": "Committed outbox survives process kill; lease fencing prevents old worker publication; duplicate delivery produces one domain mutation",
+      "wrong_behavior": "AI narration substitutes for worker execution or stale lease writes",
+      "nearest_control": "Healthy process completes identical workload",
+      "boundary": "persisted API + real worker/browser/artifact as applicable; no mock-only qualification",
+      "dependencies": [
+        "CM21"
+      ],
+      "required_children": [
+        "CM22.commit_publish_gap",
+        "CM22.kill_after_commit",
+        "CM22.lease_lost",
+        "CM22.cancel",
+        "CM22.retry_exhaustion",
+        "CM22.restore"
+      ],
+      "current_rejection_evidence": "NOT_EXECUTED_PLAN_ONLY",
+      "verification_evidence": [],
+      "consumer_group": "C005-04"
+    },
+    {
+      "id": "CM23",
+      "title": "Accessibility and honest teacher UX",
+      "story": "US5",
+      "source_clauses": [
+        "FR-023",
+        "CT-23",
+        "CM-C23"
+      ],
+      "status": "PLANNED",
+      "owner": "AI implementation owner + independent AI verifier",
+      "evaluator_task": "T070",
+      "implementation_task": "T071",
+      "verification_task": "T072",
+      "implementation_path": "web/workspace.js",
+      "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm23",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_competitive_mvc.py::test_cm23"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_competitive_mvc.py",
+        "--obligation",
+        "CM23",
+        "--output",
+        "evidence/competitive-mvc/<run>/CM23.json"
+      ],
+      "command_state": "PLANNED_NOT_IMPLEMENTED",
+      "oracle": "390px and 200% zoom retain controls; keyboard completes all critical tasks; states and errors are visible; account switch cancels late responses",
+      "wrong_behavior": "Screen appears usable but required control is unreachable",
+      "nearest_control": "Desktop pointer flow remains equivalent",
+      "boundary": "persisted API + real worker/browser/artifact as applicable; no mock-only qualification",
+      "dependencies": [
+        "CM22"
+      ],
+      "required_children": [
+        "CM23.mobile",
+        "CM23.zoom",
+        "CM23.keyboard",
+        "CM23.focus",
+        "CM23.late_selection",
+        "CM23.failure_messages"
+      ],
+      "current_rejection_evidence": "NOT_EXECUTED_PLAN_ONLY",
+      "verification_evidence": [],
+      "consumer_group": "C005-04"
+    },
+    {
+      "id": "CM24",
+      "title": "Usage budgets and usable-output costs",
+      "story": "US5",
+      "source_clauses": [
+        "FR-024",
+        "CT-24",
+        "CM-C24"
+      ],
+      "status": "PLANNED",
+      "owner": "AI implementation owner + independent AI verifier",
+      "evaluator_task": "T073",
+      "implementation_task": "T074",
+      "verification_task": "T075",
+      "implementation_path": "src/khtn/library/provider.py",
+      "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm24",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_competitive_mvc.py::test_cm24"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_competitive_mvc.py",
+        "--obligation",
+        "CM24",
+        "--output",
+        "evidence/competitive-mvc/<run>/CM24.json"
+      ],
+      "command_state": "PLANNED_NOT_IMPLEMENTED",
+      "oracle": "All failed/retried/invalid calls counted; quota denial makes zero provider calls; report per-attempt and per-approved-output costs with nonzero denominators",
+      "wrong_behavior": "Only successful outputs contribute cost",
+      "nearest_control": "Within-quota successful control retains exact billed usage",
+      "boundary": "persisted API + real worker/browser/artifact as applicable; no mock-only qualification",
+      "dependencies": [
+        "CM23"
+      ],
+      "required_children": [
+        "CM24.quota_zero_calls",
+        "CM24.retry_cost",
+        "CM24.invalid_cost",
+        "CM24.zero_approved",
+        "CM24.tenant_fairness",
+        "CM24.ai_workflow_timing"
+      ],
+      "current_rejection_evidence": "NOT_EXECUTED_PLAN_ONLY",
+      "verification_evidence": [],
+      "consumer_group": "C005-09"
+    },
+    {
+      "id": "CM25",
+      "title": "Competitive paired experiment",
+      "story": "US6",
+      "source_clauses": [
+        "FR-025",
+        "CT-25",
+        "CM-C25"
+      ],
+      "status": "PLANNED",
+      "owner": "AI implementation owner + independent AI verifier",
+      "evaluator_task": "T076",
+      "implementation_task": "T077",
+      "verification_task": "T078",
+      "implementation_path": "scripts/compare_competitive_workflows.py",
+      "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm25",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_competitive_mvc.py::test_cm25"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_competitive_mvc.py",
+        "--obligation",
+        "CM25",
+        "--output",
+        "evidence/competitive-mvc/<run>/CM25.json"
+      ],
+      "command_state": "PLANNED_NOT_IMPLEMENTED",
+      "oracle": "Frozen tasks/prompt/version/plan and all attempts produce per-competitor per-feature results; missing comparator is NOT_EXECUTED; synthetic timing is labeled",
+      "wrong_behavior": "Advertised feature or AI opinion becomes measured superiority",
+      "nearest_control": "Executed matched workflow receives a scoped interval and raw trace",
+      "boundary": "persisted API + real worker/browser/artifact as applicable; no mock-only qualification",
+      "dependencies": [
+        "CM24",
+        "CM26",
+        "CM27"
+      ],
+      "required_children": [
+        "CM25.manifest_freeze",
+        "CM25.missing_access",
+        "CM25.paired_inventory",
+        "CM25.quality_floor",
+        "CM25.interval_precision",
+        "CM25.multiple_comparisons"
+      ],
+      "current_rejection_evidence": "NOT_EXECUTED_PLAN_ONLY",
+      "verification_evidence": [],
+      "consumer_group": "C005-09"
+    },
+    {
+      "id": "CM26",
+      "title": "Independent AI critic panel",
+      "story": "US6",
+      "source_clauses": [
+        "FR-026",
+        "CT-26",
+        "CM-C26"
+      ],
+      "status": "PLANNED",
+      "owner": "AI implementation owner + independent AI verifier",
+      "evaluator_task": "T079",
+      "implementation_task": "T080",
+      "verification_task": "T081",
+      "implementation_path": "scripts/run_ai_review_panel.py",
+      "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm26",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_competitive_mvc.py::test_cm26"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_competitive_mvc.py",
+        "--obligation",
+        "CM26",
+        "--output",
+        "evidence/competitive-mvc/<run>/CM26.json"
+      ],
+      "command_state": "PLANNED_NOT_IMPLEMENTED",
+      "oracle": "Builder cannot approve its own output; critics retain raw blind reviews/disagreements; fixture agents cannot mutate sealed challenge or promote human status",
+      "wrong_behavior": "Three agreeing agents are presented as three teachers",
+      "nearest_control": "Independent-role AI result stays AI_VERIFIED and synthetic",
+      "boundary": "persisted API + real worker/browser/artifact as applicable; no mock-only qualification",
+      "dependencies": [
+        "CM01"
+      ],
+      "required_children": [
+        "CM26.self_review",
+        "CM26.blind_order",
+        "CM26.challenge_write",
+        "CM26.disagreement",
+        "CM26.relabel_reject",
+        "CM26.a1_preparation",
+        "CM26.a2_preparation",
+        "CM26.a3_preparation",
+        "CM26.a4_preparation",
+        "CM26.a5_preparation",
+        "CM26.a6_preparation"
+      ],
+      "current_rejection_evidence": "NOT_EXECUTED_PLAN_ONLY",
+      "verification_evidence": [],
+      "consumer_group": "C005-09"
+    },
+    {
+      "id": "CM27",
+      "title": "Monitoring rollback and local readiness",
+      "story": "US5",
+      "source_clauses": [
+        "FR-027",
+        "CT-27",
+        "CM-C27"
+      ],
+      "status": "PLANNED",
+      "owner": "AI implementation owner + independent AI verifier",
+      "evaluator_task": "T082",
+      "implementation_task": "T083",
+      "verification_task": "T084",
+      "implementation_path": "scripts/qualify_competitive_mvc.py",
+      "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm27",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_competitive_mvc.py::test_cm27"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_competitive_mvc.py",
+        "--obligation",
+        "CM27",
+        "--output",
+        "evidence/competitive-mvc/<run>/CM27.json"
+      ],
+      "command_state": "PLANNED_NOT_IMPLEMENTED",
+      "oracle": "O35 stop thresholds deliver a local alert and restore prior artifact/manual path; missing child keeps readiness false",
+      "wrong_behavior": "Dashboard rule without delivered alert closes operations",
+      "nearest_control": "Subthreshold control continues and historical evidence is preserved",
+      "boundary": "persisted API + real worker/browser/artifact as applicable; no mock-only qualification",
+      "dependencies": [
+        "CM24",
+        "CM26"
+      ],
+      "required_children": [
+        "CM27.authority_stop",
+        "CM27.failure_windows",
+        "CM27.latency_windows",
+        "CM27.insufficient_data",
+        "CM27.alert_delivery",
+        "CM27.rollback"
+      ],
+      "current_rejection_evidence": "NOT_EXECUTED_PLAN_ONLY",
+      "verification_evidence": [],
+      "consumer_group": "C005-09"
+    },
+    {
+      "id": "CM28",
+      "title": "A1 authentic AI acceptance",
+      "story": "US7",
+      "source_clauses": [
+        "FR-028",
+        "CT-28",
+        "CM-C28"
+      ],
+      "status": "PLANNED",
+      "owner": "external accountable owner with AI preparer",
+      "evaluator_task": "T085",
+      "implementation_task": "T086",
+      "verification_task": "T087",
+      "implementation_path": "scripts/verify_acceptance.py",
+      "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm28",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_competitive_mvc.py::test_cm28"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_competitive_mvc.py",
+        "--obligation",
+        "CM28",
+        "--output",
+        "evidence/competitive-mvc/<run>/CM28.json"
+      ],
+      "command_state": "PLANNED_NOT_IMPLEMENTED",
+      "oracle": "AI prepares dataset/model dossier, but A1 acceptance needs rights-qualified independently reviewed held-out improvement and actual deployed inference",
+      "wrong_behavior": "Synthetic held-out result is relabeled authentic",
+      "nearest_control": "Genuine exact-release evidence passes existing reviewer verification",
+      "boundary": "external genuine evidence for MVC acceptance; AI local preparation separate",
+      "dependencies": [
+        "CM01",
+        "CM26"
+      ],
+      "required_children": [
+        "CM28.ai_packet",
+        "CM28.missing_rights",
+        "CM28.missing_human_review",
+        "CM28.actual_deployed_inference"
+      ],
+      "current_rejection_evidence": "NOT_EXECUTED_PLAN_ONLY",
+      "verification_evidence": [],
+      "consumer_group": "C005-09"
+    },
+    {
+      "id": "CM29",
+      "title": "A2 instructional effectiveness",
+      "story": "US7",
+      "source_clauses": [
+        "FR-029",
+        "CT-29",
+        "CM-C29"
+      ],
+      "status": "PLANNED",
+      "owner": "external accountable owner with AI preparer",
+      "evaluator_task": "T088",
+      "implementation_task": "T089",
+      "verification_task": "T090",
+      "implementation_path": "src/khtn/evaluation/studies.py",
+      "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm29",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_competitive_mvc.py::test_cm29"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_competitive_mvc.py",
+        "--obligation",
+        "CM29",
+        "--output",
+        "evidence/competitive-mvc/<run>/CM29.json"
+      ],
+      "command_state": "PLANNED_NOT_IMPLEMENTED",
+      "oracle": "AI verifies study tooling and simulated power; actual A2 requires authorized learner outcomes/delayed measurement and positive prespecified result",
+      "wrong_behavior": "Simulated learning improvement is reported as student outcome",
+      "nearest_control": "Authorized real study with valid denominators is evaluated honestly",
+      "boundary": "external genuine evidence for MVC acceptance; AI local preparation separate",
+      "dependencies": [
+        "CM01",
+        "CM26"
+      ],
+      "required_children": [
+        "CM29.simulation_label",
+        "CM29.missing_authorization",
+        "CM29.attrition",
+        "CM29.delayed_outcome",
+        "CM29.inconclusive"
+      ],
+      "current_rejection_evidence": "NOT_EXECUTED_PLAN_ONLY",
+      "verification_evidence": [],
+      "consumer_group": "C005-09"
+    },
+    {
+      "id": "CM30",
+      "title": "A3 external integration acceptance",
+      "story": "US7",
+      "source_clauses": [
+        "FR-030",
+        "CT-30",
+        "CM-C30"
+      ],
+      "status": "PLANNED",
+      "owner": "external accountable owner with AI preparer",
+      "evaluator_task": "T091",
+      "implementation_task": "T092",
+      "verification_task": "T093",
+      "implementation_path": "integrations/vendor-intake.json",
+      "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm30",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_competitive_mvc.py::test_cm30"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_competitive_mvc.py",
+        "--obligation",
+        "CM30",
+        "--output",
+        "evidence/competitive-mvc/<run>/CM30.json"
+      ],
+      "command_state": "PLANNED_NOT_IMPLEMENTED",
+      "oracle": "AI validates supported adapter mechanics; A3 needs named authorized interface and independently read destination receipt",
+      "wrong_behavior": "Fixture receiver or unsupported scrape closes A3",
+      "nearest_control": "Authorized sandbox readback matches revision",
+      "boundary": "external genuine evidence for MVC acceptance; AI local preparation separate",
+      "dependencies": [
+        "CM01",
+        "CM26"
+      ],
+      "required_children": [
+        "CM30.fixture_only",
+        "CM30.unsupported_interface",
+        "CM30.actual_receipt",
+        "CM30.reconciliation"
+      ],
+      "current_rejection_evidence": "NOT_EXECUTED_PLAN_ONLY",
+      "verification_evidence": [],
+      "consumer_group": "C005-08"
+    },
+    {
+      "id": "CM31",
+      "title": "A4 production security acceptance",
+      "story": "US7",
+      "source_clauses": [
+        "FR-031",
+        "CT-31",
+        "CM-C31"
+      ],
+      "status": "PLANNED",
+      "owner": "external accountable owner with AI preparer",
+      "evaluator_task": "T094",
+      "implementation_task": "T095",
+      "verification_task": "T096",
+      "implementation_path": "docs/implementation/deployment-security-intake.json",
+      "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm31",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_competitive_mvc.py::test_cm31"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_competitive_mvc.py",
+        "--obligation",
+        "CM31",
+        "--output",
+        "evidence/competitive-mvc/<run>/CM31.json"
+      ],
+      "command_state": "PLANNED_NOT_IMPLEMENTED",
+      "oracle": "Local AI audit is technical evidence; exact deployment and independent assessment/retest with no unresolved critical/high findings remain required",
+      "wrong_behavior": "Local audit is labeled independent production assessment",
+      "nearest_control": "Genuine scoped assessor evidence bound to release is admitted",
+      "boundary": "external genuine evidence for MVC acceptance; AI local preparation separate",
+      "dependencies": [
+        "CM01",
+        "CM26"
+      ],
+      "required_children": [
+        "CM31.local_audit",
+        "CM31.deployment_binding",
+        "CM31.critical_finding",
+        "CM31.retest"
+      ],
+      "current_rejection_evidence": "NOT_EXECUTED_PLAN_ONLY",
+      "verification_evidence": [],
+      "consumer_group": "C005-09"
+    },
+    {
+      "id": "CM32",
+      "title": "A5 exact-use authorization",
+      "story": "US7",
+      "source_clauses": [
+        "FR-032",
+        "CT-32",
+        "CM-C32"
+      ],
+      "status": "PLANNED",
+      "owner": "external accountable owner with AI preparer",
+      "evaluator_task": "T097",
+      "implementation_task": "T098",
+      "verification_task": "T099",
+      "implementation_path": "docs/implementation/legal-operational-intake.json",
+      "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm32",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_competitive_mvc.py::test_cm32"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_competitive_mvc.py",
+        "--obligation",
+        "CM32",
+        "--output",
+        "evidence/competitive-mvc/<run>/CM32.json"
+      ],
+      "command_state": "PLANNED_NOT_IMPLEMENTED",
+      "oracle": "AI prepares applicability/evidence register; existing gate rejects absent/expired school/legal/product authorization for deployment/purpose/cohort",
+      "wrong_behavior": "AI-created signature or registry grants release authority",
+      "nearest_control": "Genuine current designated approval permits only its exact scope",
+      "boundary": "external genuine evidence for MVC acceptance; AI local preparation separate",
+      "dependencies": [
+        "CM01",
+        "CM26"
+      ],
+      "required_children": [
+        "CM32.missing_approval",
+        "CM32.expired_approval",
+        "CM32.purpose_change",
+        "CM32.actual_scope"
+      ],
+      "current_rejection_evidence": "NOT_EXECUTED_PLAN_ONLY",
+      "verification_evidence": [],
+      "consumer_group": "C005-09"
+    },
+    {
+      "id": "CM33",
+      "title": "A6 teacher net time and quality",
+      "story": "US7",
+      "source_clauses": [
+        "FR-033",
+        "CT-33",
+        "CM-C33"
+      ],
+      "status": "PLANNED",
+      "owner": "external accountable owner with AI preparer",
+      "evaluator_task": "T100",
+      "implementation_task": "T101",
+      "verification_task": "T102",
+      "implementation_path": "src/khtn/evaluation/studies.py",
+      "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm33",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_competitive_mvc.py::test_cm33"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_competitive_mvc.py",
+        "--obligation",
+        "CM33",
+        "--output",
+        "evidence/competitive-mvc/<run>/CM33.json"
+      ],
+      "command_state": "PLANNED_NOT_IMPLEMENTED",
+      "oracle": "Agent timings remain agent data; actual teacher paired tasks include prep/rework/abandonment and \u226530% median recurring comment-time reduction plus positive full-bundle savings",
+      "wrong_behavior": "Fast AI execution is labeled teacher savings or failed work disappears",
+      "nearest_control": "Actual counterbalanced teacher observations retain complete cost/quality",
+      "boundary": "external genuine evidence for MVC acceptance; AI local preparation separate",
+      "dependencies": [
+        "CM01",
+        "CM26"
+      ],
+      "required_children": [
+        "CM33.agent_label",
+        "CM33.abandoned_effort",
+        "CM33.prep_rework",
+        "CM33.paired_teachers",
+        "CM33.quality_guardrail"
+      ],
+      "current_rejection_evidence": "NOT_EXECUTED_PLAN_ONLY",
+      "verification_evidence": [],
+      "consumer_group": "C005-09"
+    },
+    {
+      "id": "CM34",
+      "title": "Final complete reconciliation",
+      "story": "US8",
+      "source_clauses": [
+        "FR-034",
+        "CT-34",
+        "CM-C34"
+      ],
+      "status": "PLANNED",
+      "owner": "AI implementation owner + independent AI verifier",
+      "evaluator_task": "T103",
+      "implementation_task": "T104",
+      "verification_task": "T105",
+      "implementation_path": "scripts/qualify_competitive_mvc.py",
+      "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm34",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_competitive_mvc.py::test_cm34"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_competitive_mvc.py",
+        "--obligation",
+        "CM34",
+        "--output",
+        "evidence/competitive-mvc/<run>/CM34.json"
+      ],
+      "command_state": "PLANNED_NOT_IMPLEMENTED",
+      "oracle": "Selected/executed/evidenced IDs and every mandatory child agree on current hashes; local readiness and A1\u2013A6/competitor results remain separate verdicts",
+      "wrong_behavior": "One green aggregate hides missing child or stale evidence",
+      "nearest_control": "All completed scope-specific children produce that scope only",
+      "boundary": "persisted API + real worker/browser/artifact as applicable; no mock-only qualification",
+      "dependencies": [
+        "CM01",
+        "CM02",
+        "CM03",
+        "CM04",
+        "CM05",
+        "CM06",
+        "CM07",
+        "CM08",
+        "CM09",
+        "CM10",
+        "CM11",
+        "CM12",
+        "CM13",
+        "CM14",
+        "CM15",
+        "CM16",
+        "CM17",
+        "CM18",
+        "CM19",
+        "CM20",
+        "CM21",
+        "CM22",
+        "CM23",
+        "CM24",
+        "CM26",
+        "CM27"
+      ],
+      "required_children": [
+        "CM34.missing_child",
+        "CM34.stale_manifest",
+        "CM34.scope_mix",
+        "CM34.all_local",
+        "CM34.school_rejection_control"
+      ],
+      "current_rejection_evidence": "NOT_EXECUTED_PLAN_ONLY",
+      "verification_evidence": [],
+      "consumer_group": "C005-09"
+    }
+  ]
+}

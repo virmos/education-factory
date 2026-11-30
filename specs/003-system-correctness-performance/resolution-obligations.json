@@ -1,0 +1,1133 @@
+{
+  "schema_version": "remaining-gap-obligations-v1",
+  "readiness": "Draft",
+  "scope": "SPECIFICATION_ONLY",
+  "inherited_ledger": "obligations.json",
+  "commands_are_future_deliverables": true,
+  "obligations": [
+    {
+      "id": "RG-001",
+      "source_clause": "RG-001",
+      "parent_clauses": [
+        "FR-001"
+      ],
+      "wave": "W0",
+      "title": "R02 O01\u2013O101 semantic audit",
+      "implementation_task": "RI001",
+      "evaluator_task": "RE001",
+      "verification_task": "RV001",
+      "implementation_path": "specs/002-lesson-plan-generator/tools/validate_pack.py",
+      "evaluator_selector": "tests/integration/test_remaining_gap_contracts.py::test_semantic_audit",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_remaining_gap_contracts.py::test_semantic_audit"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_remaining_gaps.py",
+        "--scenario",
+        "semantic_audit"
+      ],
+      "contract": "resolution-plan.md#2-w0--truthful-harness-and-reproducible-environment-rg-001003",
+      "oracle": "Every O01\u2013O101 has a clause/assertion/mutant/surface classification; no missing or duplicate rows",
+      "wrong_behavior": "O85 vector equality counted as latency enforcement",
+      "nearest_control": "A latency assertion rejects a deliberately over-budget sample",
+      "owner": "harness maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED",
+      "commands_status": "PROPOSED_NOT_IMPLEMENTED",
+      "cadence": "Each affected change and release candidate",
+      "refresh_trigger": "Source, fixture, contract, rights, reviewer, policy, environment, or deployment change",
+      "failure_response": "Keep affected gate unmet; preserve failed/inconclusive receipts"
+    },
+    {
+      "id": "RG-002",
+      "source_clause": "RG-002",
+      "parent_clauses": [
+        "FR-001"
+      ],
+      "wave": "W0",
+      "title": "R11 locked environment and jsonschema",
+      "implementation_task": "RI002",
+      "evaluator_task": "RE002",
+      "verification_task": "RV002",
+      "implementation_path": "pyproject.toml; uv.lock",
+      "evaluator_selector": "tests/integration/test_remaining_gap_contracts.py::test_locked_preflight",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_remaining_gap_contracts.py::test_locked_preflight"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_remaining_gaps.py",
+        "--scenario",
+        "locked_preflight"
+      ],
+      "contract": "resolution-plan.md#2-w0--truthful-harness-and-reproducible-environment-rg-001003",
+      "oracle": "Clean uv sync --locked, nonzero drift failure, import and full mapped collection succeed before runtime acceptance",
+      "wrong_behavior": "PARTIAL or zero schema checks reported green",
+      "nearest_control": "Unchanged locked environment collects all mapped validators",
+      "owner": "dependency maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED",
+      "commands_status": "PROPOSED_NOT_IMPLEMENTED",
+      "cadence": "Each affected change and release candidate",
+      "refresh_trigger": "Source, fixture, contract, rights, reviewer, policy, environment, or deployment change",
+      "failure_response": "Keep affected gate unmet; preserve failed/inconclusive receipts"
+    },
+    {
+      "id": "RG-003",
+      "source_clause": "RG-003",
+      "parent_clauses": [
+        "FR-001"
+      ],
+      "wave": "W0",
+      "title": "PRE/rubric/performance/LMS routing",
+      "implementation_task": "RI003",
+      "evaluator_task": "RE003",
+      "verification_task": "RV003",
+      "implementation_path": "feature_list.json; docs/general_harness/harness.md",
+      "evaluator_selector": "tests/integration/test_remaining_gap_contracts.py::test_remaining_routes",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_remaining_gap_contracts.py::test_remaining_routes"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_remaining_gaps.py",
+        "--scenario",
+        "remaining_routes"
+      ],
+      "contract": "resolution-plan.md#2-w0--truthful-harness-and-reproducible-environment-rg-001003",
+      "oracle": "Every required consumer has an executable route and mandatory artifact types; empty routes block",
+      "wrong_behavior": "API-only route closes browser or vendor acceptance",
+      "nearest_control": "Complete route with matching artifact hashes remains eligible",
+      "owner": "harness maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED",
+      "commands_status": "PROPOSED_NOT_IMPLEMENTED",
+      "cadence": "Each affected change and release candidate",
+      "refresh_trigger": "Source, fixture, contract, rights, reviewer, policy, environment, or deployment change",
+      "failure_response": "Keep affected gate unmet; preserve failed/inconclusive receipts"
+    },
+    {
+      "id": "RG-004",
+      "source_clause": "RG-004",
+      "parent_clauses": [
+        "FR-006",
+        "FR-007"
+      ],
+      "wave": "W2",
+      "title": "PRE card/chips/pruned reasons/Plan B",
+      "implementation_task": "RI004",
+      "evaluator_task": "RE004",
+      "verification_task": "RV004",
+      "implementation_path": "web/lesson-plans.js",
+      "evaluator_selector": "tests/integration/test_remaining_gap_contracts.py::test_pre_card",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_remaining_gap_contracts.py::test_pre_card"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_remaining_gaps.py",
+        "--scenario",
+        "pre_card_browser"
+      ],
+      "contract": "resolution-plan.md#3-w2--teacher-controls-through-delivered-artifacts-rg-004007",
+      "oracle": "V2 primary and fallback, all pruned causes and clear-to-current-default render; forced unavailable fallback422",
+      "wrong_behavior": "V1 generation or metadata-only fallback used behind card",
+      "nearest_control": "32-student B renders16 pairs and demo-only resources",
+      "owner": "teacher workflow maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED",
+      "commands_status": "PROPOSED_NOT_IMPLEMENTED",
+      "cadence": "Each affected change and release candidate",
+      "refresh_trigger": "Source, fixture, contract, rights, reviewer, policy, environment, or deployment change",
+      "failure_response": "Keep affected gate unmet; preserve failed/inconclusive receipts"
+    },
+    {
+      "id": "RG-005",
+      "source_clause": "RG-005",
+      "parent_clauses": [
+        "FR-008"
+      ],
+      "wave": "W2",
+      "title": "Context-epoch fencing",
+      "implementation_task": "RI005",
+      "evaluator_task": "RE005",
+      "verification_task": "RV005",
+      "implementation_path": "web/lesson-plans.js",
+      "evaluator_selector": "tests/integration/test_remaining_gap_contracts.py::test_context_epoch",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_remaining_gap_contracts.py::test_context_epoch"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_remaining_gaps.py",
+        "--scenario",
+        "context_epoch_browser"
+      ],
+      "contract": "resolution-plan.md#3-w2--teacher-controls-through-delivered-artifacts-rg-004007",
+      "oracle": "Old success/error/finally/poll cannot commit after class/concept/profile/clear/logout or A\u2192B\u2192A",
+      "wrong_behavior": "Abort alone permits stale same-class completion",
+      "nearest_control": "Newest active response commits; old job remains in scoped history",
+      "owner": "teacher workflow maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED",
+      "commands_status": "PROPOSED_NOT_IMPLEMENTED",
+      "cadence": "Each affected change and release candidate",
+      "refresh_trigger": "Source, fixture, contract, rights, reviewer, policy, environment, or deployment change",
+      "failure_response": "Keep affected gate unmet; preserve failed/inconclusive receipts"
+    },
+    {
+      "id": "RG-006",
+      "source_clause": "RG-006",
+      "parent_clauses": [
+        "FR-009"
+      ],
+      "wave": "W2",
+      "title": "Real independent review checkboxes",
+      "implementation_task": "RI006",
+      "evaluator_task": "RE006",
+      "verification_task": "RV006",
+      "implementation_path": "web/lesson-plans.js; src/khtn/api/lesson_plans.py",
+      "evaluator_selector": "tests/integration/test_remaining_gap_contracts.py::test_review_checkboxes",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_remaining_gap_contracts.py::test_review_checkboxes"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_remaining_gaps.py",
+        "--scenario",
+        "review_checkboxes_browser"
+      ],
+      "contract": "contracts/resolution-contracts.md#3-teacher-context-review-and-projection",
+      "oracle": "Five explicit checks bind exact content/revision; missing422, stale409, self-review403",
+      "wrong_behavior": "Prefilled booleans approve unseen edited revision",
+      "nearest_control": "Independent reviewer checks unchanged revision and approves200",
+      "owner": "review workflow maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED",
+      "commands_status": "PROPOSED_NOT_IMPLEMENTED",
+      "cadence": "Each affected change and release candidate",
+      "refresh_trigger": "Source, fixture, contract, rights, reviewer, policy, environment, or deployment change",
+      "failure_response": "Keep affected gate unmet; preserve failed/inconclusive receipts"
+    },
+    {
+      "id": "RG-007",
+      "source_clause": "RG-007",
+      "parent_clauses": [
+        "FR-010"
+      ],
+      "wave": "W2",
+      "title": "Preview/teaching/PDF/DOCX parity",
+      "implementation_task": "RI007",
+      "evaluator_task": "RE007",
+      "verification_task": "RV007",
+      "implementation_path": "src/khtn/rendering/lesson_plan.py; src/khtn/application/lesson_exports.py",
+      "evaluator_selector": "tests/integration/test_remaining_gap_contracts.py::test_projection_consumers",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_remaining_gap_contracts.py::test_projection_consumers"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_remaining_gaps.py",
+        "--scenario",
+        "projection_consumers_browser_worker"
+      ],
+      "contract": "resolution-plan.md#3-w2--teacher-controls-through-delivered-artifacts-rg-004007",
+      "oracle": "One projection hash and exact activities/tiers/4 groups/materials/PRE appendix survive browser and parsed artifacts",
+      "wrong_behavior": "DOCX bytes served as PDF or appendix omitted",
+      "nearest_control": "Prior artifact bytes unchanged after successful newer export",
+      "owner": "export maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED",
+      "commands_status": "PROPOSED_NOT_IMPLEMENTED",
+      "cadence": "Each affected change and release candidate",
+      "refresh_trigger": "Source, fixture, contract, rights, reviewer, policy, environment, or deployment change",
+      "failure_response": "Keep affected gate unmet; preserve failed/inconclusive receipts"
+    },
+    {
+      "id": "RG-008",
+      "source_clause": "RG-008",
+      "parent_clauses": [
+        "NFR-001",
+        "NFR-002",
+        "NFR-003"
+      ],
+      "wave": "W3",
+      "title": "Missing performance runners and unmeasured budgets",
+      "implementation_task": "RI008",
+      "evaluator_task": "RE008",
+      "verification_task": "RV008",
+      "implementation_path": "scripts/benchmark_pre.py; scripts/benchmark_diagnostics.py",
+      "evaluator_selector": "tests/integration/test_remaining_gap_contracts.py::test_benchmark_receipts",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_remaining_gap_contracts.py::test_benchmark_receipts"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_remaining_gaps.py",
+        "--scenario",
+        "benchmarks"
+      ],
+      "contract": "resolution-plan.md#4-w3--deterministic-algorithms-and-measured-budgets-rg-008012",
+      "oracle": "PRE/diagnostic runners retain raw cold/warm/load/query samples and reject all breached budgets",
+      "wrong_behavior": "Drop timeouts or use unit-test elapsed time as HTTP p95",
+      "nearest_control": "Fixed manifest meets exact output and latency/query oracle",
+      "owner": "performance maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED",
+      "commands_status": "PROPOSED_NOT_IMPLEMENTED",
+      "cadence": "Each affected change and release candidate",
+      "refresh_trigger": "Source, fixture, contract, rights, reviewer, policy, environment, or deployment change",
+      "failure_response": "Keep affected gate unmet; preserve failed/inconclusive receipts"
+    },
+    {
+      "id": "RG-009",
+      "source_clause": "RG-009",
+      "parent_clauses": [
+        "FR-024",
+        "NFR-002"
+      ],
+      "wave": "W3",
+      "title": "R09 pagination and bounded evidence queries",
+      "implementation_task": "RI009",
+      "evaluator_task": "RE009",
+      "verification_task": "RV009",
+      "implementation_path": "src/khtn/application/pedagogical_recommendations.py; src/khtn/domain/knowledge_diagnostics.py",
+      "evaluator_selector": "tests/integration/test_remaining_gap_contracts.py::test_bounded_queries",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_remaining_gap_contracts.py::test_bounded_queries"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_remaining_gaps.py",
+        "--scenario",
+        "bounded_queries"
+      ],
+      "contract": "resolution-plan.md#4-w3--deterministic-algorithms-and-measured-budgets-rg-008012",
+      "oracle": "26 rows page25+1, same scoped snapshot total; profiles\u22643 SELECTs and latest5 plus aggregate transfers bounded rows at100k",
+      "wrong_behavior": "Fetch all history then slice; count foreign rows",
+      "nearest_control": "Same snapshot and eligible event predicate match full oracle",
+      "owner": "persistence maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED",
+      "commands_status": "PROPOSED_NOT_IMPLEMENTED",
+      "cadence": "Each affected change and release candidate",
+      "refresh_trigger": "Source, fixture, contract, rights, reviewer, policy, environment, or deployment change",
+      "failure_response": "Keep affected gate unmet; preserve failed/inconclusive receipts"
+    },
+    {
+      "id": "RG-010",
+      "source_clause": "RG-010",
+      "parent_clauses": [
+        "FR-015"
+      ],
+      "wave": "W3",
+      "title": "R07 multi-source graph BFS",
+      "implementation_task": "RI010",
+      "evaluator_task": "RE010",
+      "verification_task": "RV010",
+      "implementation_path": "src/khtn/domain/knowledge_diagnostics.py",
+      "evaluator_selector": "tests/integration/test_remaining_gap_contracts.py::test_bfs_oracle",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_remaining_gap_contracts.py::test_bfs_oracle"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_remaining_gaps.py",
+        "--scenario",
+        "bfs_benchmark"
+      ],
+      "contract": "resolution-plan.md#4-w3--deterministic-algorithms-and-measured-budgets-rg-008012",
+      "oracle": "Permutation-invariant gaps/shortest paths, mastered gives zero deficits, UNKNOWN/truncation explicit, depth+4 query cap",
+      "wrong_behavior": "Fabricate first-node bottleneck or share destructive visited state",
+      "nearest_control": "Diamond/cycle controls match independent small-graph oracle",
+      "owner": "diagnostics maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED",
+      "commands_status": "PROPOSED_NOT_IMPLEMENTED",
+      "cadence": "Each affected change and release candidate",
+      "refresh_trigger": "Source, fixture, contract, rights, reviewer, policy, environment, or deployment change",
+      "failure_response": "Keep affected gate unmet; preserve failed/inconclusive receipts"
+    },
+    {
+      "id": "RG-011",
+      "source_clause": "RG-011",
+      "parent_clauses": [
+        "FR-016"
+      ],
+      "wave": "W3",
+      "title": "R08 attempt-aware selection",
+      "implementation_task": "RI011",
+      "evaluator_task": "RE011",
+      "verification_task": "RV011",
+      "implementation_path": "src/khtn/domain/adaptive_recommender.py",
+      "evaluator_selector": "tests/integration/test_remaining_gap_contracts.py::test_attempt_selection",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_remaining_gap_contracts.py::test_attempt_selection"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_remaining_gaps.py",
+        "--scenario",
+        "attempt_selection"
+      ],
+      "contract": "resolution-plan.md#4-w3--deterministic-algorithms-and-measured-budgets-rg-008012",
+      "oracle": "Unseen eligible secondary gaps precede avoidable completed repeats; deterministic fill/exhaustion",
+      "wrong_behavior": "Ignore student_id or let empty first gap suppress inventory",
+      "nearest_control": "Other student with no attempts receives correct independent ranking",
+      "owner": "recommendation maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED",
+      "commands_status": "PROPOSED_NOT_IMPLEMENTED",
+      "cadence": "Each affected change and release candidate",
+      "refresh_trigger": "Source, fixture, contract, rights, reviewer, policy, environment, or deployment change",
+      "failure_response": "Keep affected gate unmet; preserve failed/inconclusive receipts"
+    },
+    {
+      "id": "RG-012",
+      "source_clause": "RG-012",
+      "parent_clauses": [
+        "AR-010",
+        "FR-011"
+      ],
+      "wave": "W3",
+      "title": "Per-period integer DP",
+      "implementation_task": "RI012",
+      "evaluator_task": "RE012",
+      "verification_task": "RV012",
+      "implementation_path": "src/khtn/domain/lesson_editor.py; src/khtn/domain/execution_spec.py",
+      "evaluator_selector": "tests/integration/test_remaining_gap_contracts.py::test_period_dp_oracle",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_remaining_gap_contracts.py::test_period_dp_oracle"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_remaining_gaps.py",
+        "--scenario",
+        "period_dp"
+      ],
+      "contract": "resolution-plan.md#4-w3--deterministic-algorithms-and-measured-budgets-rg-008012",
+      "oracle": "Each period45, locked values preserved, exact squared-deviation optimum and lexical tie; infeasible422/no write",
+      "wrong_behavior": "90-minute grand total conceals a44/46 split",
+      "nearest_control": "Independent exhaustive enumeration matches optimum and legacy vector",
+      "owner": "scheduling maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED",
+      "commands_status": "PROPOSED_NOT_IMPLEMENTED",
+      "cadence": "Each affected change and release candidate",
+      "refresh_trigger": "Source, fixture, contract, rights, reviewer, policy, environment, or deployment change",
+      "failure_response": "Keep affected gate unmet; preserve failed/inconclusive receipts"
+    },
+    {
+      "id": "RG-013",
+      "source_clause": "RG-013",
+      "parent_clauses": [
+        "FR-014",
+        "AR-005"
+      ],
+      "wave": "W4",
+      "title": "Retraction/correction canonical replay and HTTP lineage",
+      "implementation_task": "RI013",
+      "evaluator_task": "RE013",
+      "verification_task": "RV013",
+      "implementation_path": "src/khtn/api/evaluations.py; src/khtn/domain/knowledge_diagnostics.py",
+      "evaluator_selector": "tests/integration/test_remaining_gap_contracts.py::test_canonical_lineage",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_remaining_gap_contracts.py::test_canonical_lineage"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_remaining_gaps.py",
+        "--scenario",
+        "canonical_lineage_browser_worker"
+      ],
+      "contract": "contracts/resolution-contracts.md#4-evidence-retraction-canonical-replay-and-lineage-api",
+      "oracle": "Duplicates/correction/retraction/racing recompute equal independent full replay; paged lineage and student readback bind current watermark",
+      "wrong_behavior": "Counter decrement ignores sixth event; old recompute overwrites newer head",
+      "nearest_control": "Unaffected student and prior immutable event unchanged",
+      "owner": "evidence maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED",
+      "commands_status": "PROPOSED_NOT_IMPLEMENTED",
+      "cadence": "Each affected change and release candidate",
+      "refresh_trigger": "Source, fixture, contract, rights, reviewer, policy, environment, or deployment change",
+      "failure_response": "Keep affected gate unmet; preserve failed/inconclusive receipts"
+    },
+    {
+      "id": "RG-014",
+      "source_clause": "RG-014",
+      "parent_clauses": [
+        "AR-002"
+      ],
+      "wave": "W4",
+      "title": "Numeric evaluator persisted-criteria wiring",
+      "implementation_task": "RI014",
+      "evaluator_task": "RE014",
+      "verification_task": "RV014",
+      "implementation_path": "src/khtn/application/assessment_scoring.py; src/khtn/domain/scoring_quality.py",
+      "evaluator_selector": "tests/integration/test_remaining_gap_contracts.py::test_persisted_numeric",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_remaining_gap_contracts.py::test_persisted_numeric"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_remaining_gaps.py",
+        "--scenario",
+        "persisted_numeric_worker"
+      ],
+      "contract": "resolution-plan.md#5-w4--canonical-evidence-replay-and-real-rubric-consumers-rg-013015",
+      "oracle": "Persisted target2m/tolerance.01 accepts200/201cm, rejects202cm/200s; changing stored tolerance changes proposal",
+      "wrong_behavior": "Call helper directly while worker still uses lexical scoring",
+      "nearest_control": "Teacher confirmation alone authorizes unchanged valid numeric proposal",
+      "owner": "rubric maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED",
+      "commands_status": "PROPOSED_NOT_IMPLEMENTED",
+      "cadence": "Each affected change and release candidate",
+      "refresh_trigger": "Source, fixture, contract, rights, reviewer, policy, environment, or deployment change",
+      "failure_response": "Keep affected gate unmet; preserve failed/inconclusive receipts"
+    },
+    {
+      "id": "RG-015",
+      "source_clause": "RG-015",
+      "parent_clauses": [
+        "AR-003",
+        "FR-013"
+      ],
+      "wave": "W4",
+      "title": "Unicode highlight and student readback",
+      "implementation_task": "RI015",
+      "evaluator_task": "RE015",
+      "verification_task": "RV015",
+      "implementation_path": "web/teacher_review.js; web/student_exam.js",
+      "evaluator_selector": "tests/integration/test_remaining_gap_contracts.py::test_unicode_readback",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_remaining_gap_contracts.py::test_unicode_readback"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_remaining_gaps.py",
+        "--scenario",
+        "unicode_readback_browser"
+      ],
+      "contract": "resolution-plan.md#5-w4--canonical-evidence-replay-and-real-rubric-consumers-rg-013015",
+      "oracle": "Exact codepoint quote renders through UTF16 conversion in teacher/student reopened pages",
+      "wrong_behavior": "Apply Python offsets directly to JS slice or render quote as HTML",
+      "nearest_control": "Emoji/decomposed accents before anchor preserve exact quote and ticks",
+      "owner": "feedback maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED",
+      "commands_status": "PROPOSED_NOT_IMPLEMENTED",
+      "cadence": "Each affected change and release candidate",
+      "refresh_trigger": "Source, fixture, contract, rights, reviewer, policy, environment, or deployment change",
+      "failure_response": "Keep affected gate unmet; preserve failed/inconclusive receipts"
+    },
+    {
+      "id": "RG-016",
+      "source_clause": "RG-016",
+      "parent_clauses": [
+        "FR-018"
+      ],
+      "wave": "W5",
+      "title": "Expert AHP pre-policy-v2 admission",
+      "implementation_task": "RI016",
+      "evaluator_task": "RE016",
+      "verification_task": "RV016",
+      "implementation_path": "src/khtn/domain/pedagogy_advisor.py",
+      "evaluator_selector": "tests/integration/test_remaining_gap_contracts.py::test_expert_policy_admission",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_remaining_gap_contracts.py::test_expert_policy_admission"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_remaining_gaps.py",
+        "--scenario",
+        "expert_policy_admission"
+      ],
+      "contract": "resolution-plan.md#6-w5--policy-evidence-and-anonymous-aggregate-bridge-rg-016018",
+      "oracle": "Real independent panel provenance and individual/combined CR<.10; immutable v1 replay",
+      "wrong_behavior": "Consistent synthetic matrix gets expert label",
+      "nearest_control": "Registered reviewed matrix with CR below boundary admits v2",
+      "owner": "policy owner",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED",
+      "commands_status": "PROPOSED_NOT_IMPLEMENTED",
+      "cadence": "Each affected change and release candidate",
+      "refresh_trigger": "Source, fixture, contract, rights, reviewer, policy, environment, or deployment change",
+      "failure_response": "Keep affected gate unmet; preserve failed/inconclusive receipts"
+    },
+    {
+      "id": "RG-017",
+      "source_clause": "RG-017",
+      "parent_clauses": [
+        "FR-019",
+        "NFR-004"
+      ],
+      "wave": "W5",
+      "title": "Independent enumeration and held-out comparison",
+      "implementation_task": "RI017",
+      "evaluator_task": "RE017",
+      "verification_task": "RV017",
+      "implementation_path": "tests/unit/test_pre_contracts.py",
+      "evaluator_selector": "tests/integration/test_remaining_gap_contracts.py::test_independent_feasibility",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_remaining_gap_contracts.py::test_independent_feasibility"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_remaining_gaps.py",
+        "--scenario",
+        "independent_policy_evaluation"
+      ],
+      "contract": "resolution-plan.md#6-w5--policy-evidence-and-anonymous-aggregate-bridge-rg-016018",
+      "oracle": "Exact feasible set/score/ties/fallback match no-production-helper oracle; family-held-out metrics and paired intervals retained",
+      "wrong_behavior": "Oracle imports production prune helper; known vectors become heldout",
+      "nearest_control": "Resource-boundary control retains all genuinely feasible choices",
+      "owner": "independent policy reviewer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED",
+      "commands_status": "PROPOSED_NOT_IMPLEMENTED",
+      "cadence": "Each affected change and release candidate",
+      "refresh_trigger": "Source, fixture, contract, rights, reviewer, policy, environment, or deployment change",
+      "failure_response": "Keep affected gate unmet; preserve failed/inconclusive receipts"
+    },
+    {
+      "id": "RG-018",
+      "source_clause": "RG-018",
+      "parent_clauses": [
+        "FR-017"
+      ],
+      "wave": "W5",
+      "title": "Classroom aggregate bridge",
+      "implementation_task": "RI018",
+      "evaluator_task": "RE018",
+      "verification_task": "RV018",
+      "implementation_path": "src/khtn/domain/classroom_context.py; src/khtn/application/pedagogical_recommendations.py",
+      "evaluator_selector": "tests/integration/test_remaining_gap_contracts.py::test_aggregate_boundaries",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_remaining_gap_contracts.py::test_aggregate_boundaries"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_remaining_gaps.py",
+        "--scenario",
+        "aggregate_bridge"
+      ],
+      "contract": "resolution-plan.md#6-w5--policy-evidence-and-anonymous-aggregate-bridge-rg-016018",
+      "oracle": "\u226510 enrolled/\u226580% eligible coverage/\u226430days per concept else UNKNOWN and exact v1; no learner IDs/text",
+      "wrong_behavior": "Page-size denominator or future evidence qualifies sparse class",
+      "nearest_control": "10 enrolled8 eligible exactly30day old qualifies; control tenant unchanged",
+      "owner": "aggregate maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED",
+      "commands_status": "PROPOSED_NOT_IMPLEMENTED",
+      "cadence": "Each affected change and release candidate",
+      "refresh_trigger": "Source, fixture, contract, rights, reviewer, policy, environment, or deployment change",
+      "failure_response": "Keep affected gate unmet; preserve failed/inconclusive receipts"
+    },
+    {
+      "id": "RG-019",
+      "source_clause": "RG-019",
+      "parent_clauses": [
+        "FR-021"
+      ],
+      "wave": "W6",
+      "title": "LTI1.3 Deep Linking sandbox",
+      "implementation_task": "RI019",
+      "evaluator_task": "RE019",
+      "verification_task": "RV019",
+      "implementation_path": "integrations/",
+      "evaluator_selector": "tests/integration/test_remaining_gap_contracts.py::test_deep_link_contract",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_remaining_gap_contracts.py::test_deep_link_contract"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_remaining_gaps.py",
+        "--scenario",
+        "lti_sandbox"
+      ],
+      "contract": "resolution-plan.md#7-w6--interoperable-and-durable-external-behavior-rg-019021",
+      "oracle": "Pinned official protocol/registration, one-use state/nonce, correct course durable link and reopened launch",
+      "wrong_behavior": "Replay or wrong deployment returns link into foreign course",
+      "nearest_control": "Authorized current sandbox launch returns exact selected content",
+      "owner": "integration owner",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED",
+      "commands_status": "PROPOSED_NOT_IMPLEMENTED",
+      "cadence": "Each affected change and release candidate",
+      "refresh_trigger": "Source, fixture, contract, rights, reviewer, policy, environment, or deployment change",
+      "failure_response": "Keep affected gate unmet; preserve failed/inconclusive receipts"
+    },
+    {
+      "id": "RG-020",
+      "source_clause": "RG-020",
+      "parent_clauses": [
+        "FR-022"
+      ],
+      "wave": "W6",
+      "title": "AGS durable reconciliation",
+      "implementation_task": "RI020",
+      "evaluator_task": "RE020",
+      "verification_task": "RV020",
+      "implementation_path": "integrations/; src/khtn/worker.py",
+      "evaluator_selector": "tests/integration/test_remaining_gap_contracts.py::test_ags_lineage",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_remaining_gap_contracts.py::test_ags_lineage"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_remaining_gaps.py",
+        "--scenario",
+        "ags_sandbox_readback"
+      ],
+      "contract": "resolution-plan.md#7-w6--interoperable-and-durable-external-behavior-rg-019021",
+      "oracle": "Confirmed revision only, timeout readback, newer revision protection and override/retraction REVIEW_REQUIRED",
+      "wrong_behavior": "HTTP200 marks success without durable readback or retraction sends zero",
+      "nearest_control": "Latest confirmed score/maximum read back at correct destination",
+      "owner": "integration owner",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED",
+      "commands_status": "PROPOSED_NOT_IMPLEMENTED",
+      "cadence": "Each affected change and release candidate",
+      "refresh_trigger": "Source, fixture, contract, rights, reviewer, policy, environment, or deployment change",
+      "failure_response": "Keep affected gate unmet; preserve failed/inconclusive receipts"
+    },
+    {
+      "id": "RG-021",
+      "source_clause": "RG-021",
+      "parent_clauses": [
+        "FR-023"
+      ],
+      "wave": "W6",
+      "title": "OneRoster stage/preview/commit/readback",
+      "implementation_task": "RI021",
+      "evaluator_task": "RE021",
+      "verification_task": "RV021",
+      "implementation_path": "integrations/",
+      "evaluator_selector": "tests/integration/test_remaining_gap_contracts.py::test_oneroster_snapshot",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_remaining_gap_contracts.py::test_oneroster_snapshot"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_remaining_gaps.py",
+        "--scenario",
+        "oneroster_sandbox"
+      ],
+      "contract": "resolution-plan.md#7-w6--interoperable-and-durable-external-behavior-rg-019021",
+      "oracle": "Version-pinned separate adapter, complete snapshot/explicit withdrawals, stable scoped external IDs and replay",
+      "wrong_behavior": "Missing page interpreted as withdrawal",
+      "nearest_control": "Name change preserves sourcedId and unrelated enrollment",
+      "owner": "integration owner",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED",
+      "commands_status": "PROPOSED_NOT_IMPLEMENTED",
+      "cadence": "Each affected change and release candidate",
+      "refresh_trigger": "Source, fixture, contract, rights, reviewer, policy, environment, or deployment change",
+      "failure_response": "Keep affected gate unmet; preserve failed/inconclusive receipts"
+    },
+    {
+      "id": "RG-022",
+      "source_clause": "RG-022",
+      "parent_clauses": [
+        "AR-012"
+      ],
+      "wave": "W7",
+      "title": "T01 shared published-content admission",
+      "implementation_task": "RI022",
+      "evaluator_task": "RE022",
+      "verification_task": "RV022",
+      "implementation_path": "ml/train.py; ml/train_embedding.py",
+      "evaluator_selector": "tests/integration/test_remaining_gap_contracts.py::test_shared_training_admission",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_remaining_gap_contracts.py::test_shared_training_admission"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_remaining_gaps.py",
+        "--scenario",
+        "training_admission"
+      ],
+      "contract": "data-program.md#7-release-evidence-and-stop-conditions",
+      "oracle": "Both trainers reject nonpublished/rights/review failure before model/tokenizer/network/output initialization",
+      "wrong_behavior": "E5 omits PUBLISHED check",
+      "nearest_control": "Same admitted reviewed published manifest admits both preflights",
+      "owner": "ML maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED",
+      "commands_status": "PROPOSED_NOT_IMPLEMENTED",
+      "cadence": "Each affected change and release candidate",
+      "refresh_trigger": "Source, fixture, contract, rights, reviewer, policy, environment, or deployment change",
+      "failure_response": "Keep affected gate unmet; preserve failed/inconclusive receipts"
+    },
+    {
+      "id": "RG-023",
+      "source_clause": "RG-023",
+      "parent_clauses": [
+        "AR-014",
+        "AR-015",
+        "AR-016",
+        "AR-018"
+      ],
+      "wave": "W7",
+      "title": "T02/T04/T05/T07 prototype/loss/selection/microbatch",
+      "implementation_task": "RI023",
+      "evaluator_task": "RE023",
+      "verification_task": "RV023",
+      "implementation_path": "ml/train_embedding.py; ml/objectives.py",
+      "evaluator_selector": "tests/integration/test_remaining_gap_contracts.py::test_training_algorithm_seams",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_remaining_gap_contracts.py::test_training_algorithm_seams"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_remaining_gaps.py",
+        "--scenario",
+        "training_algorithm_seams"
+      ],
+      "contract": "algorithms/model-training.md",
+      "oracle": "TRAIN-only cap; full serving-view selection/calibration; declared task/loss and selection rule; gradient/loss microbatch oracle plus memory diagnostics",
+      "wrong_behavior": "Select on capped prototype view or detached trainable prototype gradients",
+      "nearest_control": "Small full-gradient oracle and omitted-prototype adversary distinguish wrong path",
+      "owner": "ML maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED",
+      "commands_status": "PROPOSED_NOT_IMPLEMENTED",
+      "cadence": "Each affected change and release candidate",
+      "refresh_trigger": "Source, fixture, contract, rights, reviewer, policy, environment, or deployment change",
+      "failure_response": "Keep affected gate unmet; preserve failed/inconclusive receipts"
+    },
+    {
+      "id": "RG-024",
+      "source_clause": "RG-024",
+      "parent_clauses": [
+        "AR-013",
+        "AR-017",
+        "AR-019"
+      ],
+      "wave": "W7",
+      "title": "T03/T06 ScoreContract, partition custody, promotion registry",
+      "implementation_task": "RI024",
+      "evaluator_task": "RE024",
+      "verification_task": "RV024",
+      "implementation_path": "ml/serve.py; ml/evaluate_sealed_corpus.py",
+      "evaluator_selector": "tests/integration/test_remaining_gap_contracts.py::test_retrieval_release_contract",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_remaining_gap_contracts.py::test_retrieval_release_contract"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_remaining_gaps.py",
+        "--scenario",
+        "retrieval_release_parity"
+      ],
+      "contract": "contracts/resolution-contracts.md#7-shared-retrieval-scorecontract-and-promotion-registry",
+      "oracle": "Exact emitted IDs across sealed/serving, OOS-inclusive component isolation, actual checkpoint receipt and independent registry activation",
+      "wrong_behavior": "Prediction hash without execution or alternating-ID OOS split qualifies release",
+      "nearest_control": "Same checkpoint/full catalog/contract gives exact serving and evaluator decision",
+      "owner": "ML release custodian",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED",
+      "commands_status": "PROPOSED_NOT_IMPLEMENTED",
+      "cadence": "Each affected change and release candidate",
+      "refresh_trigger": "Source, fixture, contract, rights, reviewer, policy, environment, or deployment change",
+      "failure_response": "Keep affected gate unmet; preserve failed/inconclusive receipts"
+    },
+    {
+      "id": "RG-025",
+      "source_clause": "RG-025",
+      "parent_clauses": [
+        "AR-006",
+        "AR-011"
+      ],
+      "wave": "W1/W2",
+      "title": "Axis-7 science claims and claim digests",
+      "implementation_task": "RI025",
+      "evaluator_task": "RE025",
+      "verification_task": "RV025",
+      "implementation_path": "src/khtn/domain/lesson_contracts.py; src/khtn/library/contracts.py",
+      "evaluator_selector": "tests/integration/test_remaining_gap_contracts.py::test_scientific_grounding",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_remaining_gap_contracts.py::test_scientific_grounding"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_remaining_gaps.py",
+        "--scenario",
+        "scientific_grounding_browser_worker"
+      ],
+      "contract": "resolution-plan.md#8-w7-grounding-scoring-and-field-release-rg-022029",
+      "oracle": "Hex64 plus exact bytes; every science/safety/calculation/tier claim supported before publish and artifact approval",
+      "wrong_behavior": "Correct citation header hides unsupported tier claim; nonhex digest accepted",
+      "nearest_control": "Fully admitted evidence-bound lesson publishes with unchanged prior artifact",
+      "owner": "science/content maintainer",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED",
+      "commands_status": "PROPOSED_NOT_IMPLEMENTED",
+      "cadence": "Each affected change and release candidate",
+      "refresh_trigger": "Source, fixture, contract, rights, reviewer, policy, environment, or deployment change",
+      "failure_response": "Keep affected gate unmet; preserve failed/inconclusive receipts"
+    },
+    {
+      "id": "RG-026",
+      "source_clause": "RG-026",
+      "parent_clauses": [
+        "AR-013",
+        "AR-019"
+      ],
+      "wave": "W7",
+      "title": "Online/generated intake and distinct classifier/validator agents",
+      "implementation_task": "RI026",
+      "evaluator_task": "RE026",
+      "verification_task": "RV026",
+      "implementation_path": "ml/data_contract.py; future intake/agent orchestration adapter",
+      "evaluator_selector": "tests/integration/test_remaining_gap_contracts.py::test_data_agent_custody",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_remaining_gap_contracts.py::test_data_agent_custody"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_remaining_gaps.py",
+        "--scenario",
+        "data_agent_dry_run"
+      ],
+      "contract": "data-program.md#3-two-agent-classification-and-validation-workflow",
+      "oracle": "Read-only source receipts, distinct agents with blind validator commit, human reviews separate; generated remains diagnostic by default",
+      "wrong_behavior": "Agent consensus impersonates two humans or generated row relabeled authentic",
+      "nearest_control": "Rights-cleared independently human-reviewed adult observation admits",
+      "owner": "data custodian",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED",
+      "commands_status": "PROPOSED_NOT_IMPLEMENTED",
+      "cadence": "Each affected change and release candidate",
+      "refresh_trigger": "Source, fixture, contract, rights, reviewer, policy, environment, or deployment change",
+      "failure_response": "Keep affected gate unmet; preserve failed/inconclusive receipts"
+    },
+    {
+      "id": "RG-027",
+      "source_clause": "RG-027",
+      "parent_clauses": [
+        "AR-013",
+        "AR-019",
+        "FR-018"
+      ],
+      "wave": "W7/W5",
+      "title": "Sample sizes and three data purposes",
+      "implementation_task": "RI027",
+      "evaluator_task": "RE027",
+      "verification_task": "RV027",
+      "implementation_path": "ml/data_card.md; ml/local_acceptance_v1.json; future precision-plan validator",
+      "evaluator_selector": "tests/integration/test_remaining_gap_contracts.py::test_data_sufficiency",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_remaining_gap_contracts.py::test_data_sufficiency"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_remaining_gaps.py",
+        "--scenario",
+        "data_precision_plan"
+      ],
+      "contract": "data-program.md#1-three-distinct-purposes-and-sufficiency-gates",
+      "oracle": "Frozen design meets\u2265300 in-scope/\u2265200 OOS plus independent precision gates; L2 N/M justified; grader program separately authorized",
+      "wrong_behavior": "1200 at60/20/20 claimed to provide500 heldout; paraphrases counted independent",
+      "nearest_control": "2500 arithmetic floor labeled feasibility only and all actual role counts validated",
+      "owner": "data/statistical owner",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED",
+      "commands_status": "PROPOSED_NOT_IMPLEMENTED",
+      "cadence": "Each affected change and release candidate",
+      "refresh_trigger": "Source, fixture, contract, rights, reviewer, policy, environment, or deployment change",
+      "failure_response": "Keep affected gate unmet; preserve failed/inconclusive receipts"
+    },
+    {
+      "id": "RG-028",
+      "source_clause": "RG-028",
+      "parent_clauses": [
+        "AR-001",
+        "AR-004",
+        "NFR-004"
+      ],
+      "wave": "W4",
+      "title": "Scoring plateau and human-IRR corpus",
+      "implementation_task": "RI028",
+      "evaluator_task": "RE028",
+      "verification_task": "RV028",
+      "implementation_path": "scripts/benchmark_scoring.py; future human scoring protocol",
+      "evaluator_selector": "tests/integration/test_remaining_gap_contracts.py::test_scoring_research_boundary",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_remaining_gap_contracts.py::test_scoring_research_boundary"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_remaining_gaps.py",
+        "--scenario",
+        "scoring_human_evaluation"
+      ],
+      "contract": "data-program.md#6-human-irr-and-scoring-research-boundary",
+      "oracle": "Exposed synthetic cases diagnostic; paired task-matched human IRR and uncertainty; authoritative coverage0 before teacher confirmation",
+      "wrong_behavior": "Synthetic agent labels establish human IRR or offline semantic gain enables runtime grading",
+      "nearest_control": "Rule-verifiable proposal stays reviewable and human confirmation is explicit",
+      "owner": "scoring research owner",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED",
+      "commands_status": "PROPOSED_NOT_IMPLEMENTED",
+      "cadence": "Each affected change and release candidate",
+      "refresh_trigger": "Source, fixture, contract, rights, reviewer, policy, environment, or deployment change",
+      "failure_response": "Keep affected gate unmet; preserve failed/inconclusive receipts"
+    },
+    {
+      "id": "RG-029",
+      "source_clause": "RG-029",
+      "parent_clauses": [
+        "NFR-004",
+        "FR-021",
+        "FR-022",
+        "FR-023"
+      ],
+      "wave": "External",
+      "title": "A1\u2013A6 teacher/vendor/security/legal/deployment/independent review",
+      "implementation_task": "RI029",
+      "evaluator_task": "RE029",
+      "verification_task": "RV029",
+      "implementation_path": "docs/acceptance/; scripts/verify_acceptance.py",
+      "evaluator_selector": "tests/integration/test_remaining_gap_contracts.py::test_field_evidence_boundary",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_remaining_gap_contracts.py::test_field_evidence_boundary"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_remaining_gaps.py",
+        "--scenario",
+        "field_acceptance"
+      ],
+      "contract": "resolution-plan.md#8-w7-grounding-scoring-and-field-release-rg-022029",
+      "oracle": "Separate release-bound evidence for every A1\u2013A6; teacher pilot and paired prep-time study preserve failures/uncertainty",
+      "wrong_behavior": "Synthetic vendor/teacher/legal dossier closes external acceptance",
+      "nearest_control": "Complete designated real evidence reviewed independently while missing gate still blocks",
+      "owner": "accountable school/release owner",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED",
+      "commands_status": "PROPOSED_NOT_IMPLEMENTED",
+      "cadence": "Each affected change and release candidate",
+      "refresh_trigger": "Source, fixture, contract, rights, reviewer, policy, environment, or deployment change",
+      "failure_response": "Keep affected gate unmet; preserve failed/inconclusive receipts"
+    }
+  ]
+}

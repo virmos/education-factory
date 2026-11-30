@@ -1,0 +1,32 @@
+{
+  "feature": "audit-employee-update",
+  "name": "Cập nhật thông tin nhân viên tài khoản Audit độc lập HRE",
+  "created_at": "2026-09-07T15:43:00+07:00",
+  "sources": [
+    {
+      "id": "SRC-01",
+      "path": "sources/user-request-note.txt",
+      "sha256": "e9046c34a2abac7a1ce7cdb820fed4010830644f884296343c87ce500bf3491f",
+      "description": "User request for audit employee update and create isolation without affecting HRE employee data",
+      "status": "confirmed"
+    }
+  ],
+  "authorities": [
+    {
+      "id": "AUTH-DOMAIN-HRA",
+      "document": "docs/memory/feature-requirements.md",
+      "clause": "Data flow: HRE -> HRA (import/sync). HRA never writes back to HRE."
+    },
+    {
+      "id": "AUTH-ESC-AITIMELOG-1725",
+      "document": "docs/agent-memory/rbac-escape-knowledge.md",
+      "clause": "Audit employee edit preserves source data and reflects allowed changes; Audit employee create submits through visible form and reads back approved ownership."
+    }
+  ],
+  "review_20260907": {
+    "review_request": "Strengthen pack/specs while retaining efficient journeys",
+    "source_note_qualification": "Only Raw User Prompt section is quoted original user text; Key Domain Directives are prior synthesized intake, not independent approval of every proposed policy.",
+    "attachment_sha256": "e7d80b86f2e037fdd14fc1c4400a9ffb79133e1648b6222d6df9e34b5455dfa5",
+    "status": "knowledge-incomplete; partial required-source and frontend inventory read; decisions unresolved"
+  }
+}

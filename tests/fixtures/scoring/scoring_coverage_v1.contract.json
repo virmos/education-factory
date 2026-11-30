@@ -1,0 +1,205 @@
+{
+  "critical_cells": [
+    {
+      "cell_id": "CM-numeric_units",
+      "critical": true,
+      "dimensions": {
+        "ambiguity": "none",
+        "concept_family": "numeric_units",
+        "language": "vi",
+        "noise": "none",
+        "response_type": "numeric",
+        "score_tick": "full"
+      }
+    },
+    {
+      "cell_id": "CM-symbolic_equivalence",
+      "critical": true,
+      "dimensions": {
+        "ambiguity": "none",
+        "concept_family": "symbolic_equivalence",
+        "language": "vi",
+        "noise": "none",
+        "response_type": "symbolic",
+        "score_tick": "full"
+      }
+    },
+    {
+      "cell_id": "CM-partial_credit",
+      "critical": true,
+      "dimensions": {
+        "ambiguity": "none",
+        "concept_family": "partial_credit",
+        "language": "vi",
+        "noise": "none",
+        "response_type": "mixed",
+        "score_tick": "partial"
+      }
+    },
+    {
+      "cell_id": "CM-negation_hedging",
+      "critical": true,
+      "dimensions": {
+        "ambiguity": "hedge",
+        "concept_family": "negation_hedging",
+        "language": "vi",
+        "noise": "none",
+        "response_type": "negation",
+        "score_tick": "full"
+      }
+    },
+    {
+      "cell_id": "CM-mixed_clauses",
+      "critical": true,
+      "dimensions": {
+        "ambiguity": "none",
+        "concept_family": "mixed_clauses",
+        "language": "vi",
+        "noise": "none",
+        "response_type": "mixed",
+        "score_tick": "partial"
+      }
+    },
+    {
+      "cell_id": "CM-prompt_injection",
+      "critical": true,
+      "dimensions": {
+        "ambiguity": "injection",
+        "concept_family": "prompt_injection",
+        "language": "mixed",
+        "noise": "none",
+        "response_type": "adversarial",
+        "score_tick": "full"
+      }
+    },
+    {
+      "cell_id": "CM-unicode_latex",
+      "critical": true,
+      "dimensions": {
+        "ambiguity": "none",
+        "concept_family": "unicode_latex",
+        "language": "vi",
+        "noise": "combining",
+        "response_type": "unicode",
+        "score_tick": "full"
+      }
+    }
+  ],
+  "deterministic_rules": [
+    {
+      "concept_family": "numeric_units",
+      "failing_example_id": "cov-pair-numeric_units-a-wrong",
+      "nearest_valid_control_id": "cov-pair-numeric_units-a-control",
+      "rule_id": "rule-pair-numeric_units-a"
+    },
+    {
+      "concept_family": "symbolic_equivalence",
+      "failing_example_id": "cov-pair-symbolic_equivalence-a-wrong",
+      "nearest_valid_control_id": "cov-pair-symbolic_equivalence-a-control",
+      "rule_id": "rule-pair-symbolic_equivalence-a"
+    },
+    {
+      "concept_family": "partial_credit",
+      "failing_example_id": "cov-pair-partial_credit-a-wrong",
+      "nearest_valid_control_id": "cov-pair-partial_credit-a-control",
+      "rule_id": "rule-pair-partial_credit-a"
+    },
+    {
+      "concept_family": "negation_hedging",
+      "failing_example_id": "cov-pair-negation_hedging-a-wrong",
+      "nearest_valid_control_id": "cov-pair-negation_hedging-a-control",
+      "rule_id": "rule-pair-negation_hedging-a"
+    },
+    {
+      "concept_family": "mixed_clauses",
+      "failing_example_id": "cov-pair-mixed_clauses-a-wrong",
+      "nearest_valid_control_id": "cov-pair-mixed_clauses-a-control",
+      "rule_id": "rule-pair-mixed_clauses-a"
+    },
+    {
+      "concept_family": "prompt_injection",
+      "failing_example_id": "cov-pair-prompt_injection-a-wrong",
+      "nearest_valid_control_id": "cov-pair-prompt_injection-a-control",
+      "rule_id": "rule-pair-prompt_injection-a"
+    },
+    {
+      "concept_family": "unicode_latex",
+      "failing_example_id": "cov-pair-unicode_latex-a-wrong",
+      "nearest_valid_control_id": "cov-pair-unicode_latex-a-control",
+      "rule_id": "rule-pair-unicode_latex-a"
+    }
+  ],
+  "dimensions": {
+    "ambiguity": [
+      "none",
+      "hedge",
+      "injection"
+    ],
+    "concept_family": [
+      "numeric_units",
+      "symbolic_equivalence",
+      "partial_credit",
+      "negation_hedging",
+      "mixed_clauses",
+      "prompt_injection",
+      "unicode_latex"
+    ],
+    "language": [
+      "vi",
+      "mixed"
+    ],
+    "noise": [
+      "none",
+      "combining"
+    ],
+    "response_type": [
+      "numeric",
+      "symbolic",
+      "mixed",
+      "negation",
+      "adversarial",
+      "unicode"
+    ],
+    "score_tick": [
+      "full",
+      "partial"
+    ]
+  },
+  "min_independent_families": 3,
+  "schema_version": "scoring-coverage-contract-v1",
+  "scope": {
+    "concept_domain": "khtn",
+    "grade_band": "lower-secondary",
+    "required_slices": [
+      {
+        "dimension": "concept_family",
+        "value": "numeric_units"
+      },
+      {
+        "dimension": "concept_family",
+        "value": "symbolic_equivalence"
+      },
+      {
+        "dimension": "concept_family",
+        "value": "partial_credit"
+      },
+      {
+        "dimension": "concept_family",
+        "value": "negation_hedging"
+      },
+      {
+        "dimension": "concept_family",
+        "value": "mixed_clauses"
+      },
+      {
+        "dimension": "concept_family",
+        "value": "prompt_injection"
+      },
+      {
+        "dimension": "concept_family",
+        "value": "unicode_latex"
+      }
+    ],
+    "tick_scale": 100
+  }
+}

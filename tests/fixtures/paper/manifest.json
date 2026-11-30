@@ -1,0 +1,177 @@
+{
+  "manifest_version": "q07-independent-scan-corpus-v1",
+  "geometry_source": "tests/fixtures/paper/form_spec.py",
+  "learner": "stu-001",
+  "template_id": "khtn-omr-a4-v2",
+  "cases": {
+    "clean": {
+      "file": "clean.tiff",
+      "page_count": 2,
+      "page_sequence": [1, 2],
+      "transform": "identity",
+      "marks": [
+        {"page": 1, "row": 0, "choice": 0},
+        {"page": 1, "row": 3, "choice": 4},
+        {"page": 2, "row": 1, "choice": 2},
+        {"page": 2, "row": 2, "choice": 1}
+      ],
+      "expected_items": [
+        {"page": 1, "row": 0, "label": "A"},
+        {"page": 1, "row": 3, "label": "E"},
+        {"page": 2, "row": 1, "label": "C"},
+        {"page": 2, "row": 2, "label": "B"}
+      ],
+      "outcome": "EXACT"
+    },
+    "rotation": {
+      "file": "rotation.tiff",
+      "page_count": 2,
+      "page_sequence": [1, 2],
+      "transform": "rotate:4",
+      "marks": [
+        {"page": 1, "row": 0, "choice": 0},
+        {"page": 1, "row": 3, "choice": 4},
+        {"page": 2, "row": 1, "choice": 2},
+        {"page": 2, "row": 2, "choice": 1}
+      ],
+      "expected_items": [
+        {"page": 1, "row": 0, "label": "A"},
+        {"page": 1, "row": 3, "label": "E"},
+        {"page": 2, "row": 1, "label": "C"},
+        {"page": 2, "row": 2, "label": "B"}
+      ],
+      "outcome": "SAFE"
+    },
+    "translation": {
+      "file": "translation.tiff",
+      "page_count": 2,
+      "page_sequence": [1, 2],
+      "transform": "translate:150:0",
+      "marks": [
+        {"page": 1, "row": 0, "choice": 0},
+        {"page": 1, "row": 3, "choice": 3},
+        {"page": 2, "row": 1, "choice": 2},
+        {"page": 2, "row": 2, "choice": 1}
+      ],
+      "expected_items": [
+        {"page": 1, "row": 0, "label": "A"},
+        {"page": 1, "row": 3, "label": "D"},
+        {"page": 2, "row": 1, "label": "C"},
+        {"page": 2, "row": 2, "label": "B"}
+      ],
+      "outcome": "SAFE"
+    },
+    "scale_crop": {
+      "file": "scale_crop.tiff",
+      "page_count": 2,
+      "page_sequence": [1, 2],
+      "transform": "scale_crop:1.06:30",
+      "marks": [
+        {"page": 1, "row": 0, "choice": 0},
+        {"page": 1, "row": 3, "choice": 4},
+        {"page": 2, "row": 1, "choice": 2},
+        {"page": 2, "row": 2, "choice": 1}
+      ],
+      "expected_items": [
+        {"page": 1, "row": 0, "label": "A"},
+        {"page": 1, "row": 3, "label": "E"},
+        {"page": 2, "row": 1, "label": "C"},
+        {"page": 2, "row": 2, "label": "B"}
+      ],
+      "outcome": "SAFE"
+    },
+    "contrast": {
+      "file": "contrast.tiff",
+      "page_count": 2,
+      "page_sequence": [1, 2],
+      "transform": "identity",
+      "marks": [
+        {"page": 1, "row": 0, "choice": 0, "fill": 150},
+        {"page": 1, "row": 3, "choice": 4, "fill": 175},
+        {"page": 2, "row": 1, "choice": 2, "fill": 150},
+        {"page": 2, "row": 2, "choice": 1, "fill": 175}
+      ],
+      "expected_items": [
+        {"page": 1, "row": 0, "label": "A"},
+        {"page": 1, "row": 3, "label": "E"},
+        {"page": 2, "row": 1, "label": "C"},
+        {"page": 2, "row": 2, "label": "B"}
+      ],
+      "outcome": "REVIEW",
+      "expected_reason": "SYMBOL_UNCERTAIN"
+    },
+    "erasure": {
+      "file": "erasure.tiff",
+      "page_count": 2,
+      "page_sequence": [1, 2],
+      "transform": "identity",
+      "marks": [
+        {"page": 1, "row": 0, "choice": 0, "erase_radius": 18},
+        {"page": 1, "row": 3, "choice": 4, "erase_radius": 18},
+        {"page": 2, "row": 1, "choice": 2, "erase_radius": 18},
+        {"page": 2, "row": 2, "choice": 1, "erase_radius": 18}
+      ],
+      "expected_items": [
+        {"page": 1, "row": 0, "label": "A"},
+        {"page": 1, "row": 3, "label": "E"},
+        {"page": 2, "row": 1, "label": "C"},
+        {"page": 2, "row": 2, "label": "B"}
+      ],
+      "outcome": "REVIEW",
+      "expected_reason": "SYMBOL_UNCERTAIN"
+    },
+    "double": {
+      "file": "double.tiff",
+      "page_count": 2,
+      "page_sequence": [1, 2],
+      "transform": "identity",
+      "marks": [
+        {"page": 1, "row": 0, "choice": 0},
+        {"page": 1, "row": 0, "choice": 1},
+        {"page": 1, "row": 2, "choice": 3},
+        {"page": 2, "row": 1, "choice": 2}
+      ],
+      "expected_items": [
+        {"page": 1, "row": 0, "label": "A"},
+        {"page": 1, "row": 2, "label": "D"},
+        {"page": 2, "row": 1, "label": "C"}
+      ],
+      "outcome": "REVIEW",
+      "expected_reason": "SYMBOL_AMBIGUOUS"
+    },
+    "blank": {
+      "file": "blank.tiff",
+      "page_count": 2,
+      "page_sequence": [1, 2],
+      "transform": "identity",
+      "marks": [
+        {"page": 1, "row": 0, "choice": 0},
+        {"page": 2, "row": 1, "choice": 2},
+        {"page": 2, "row": 2, "choice": 1}
+      ],
+      "expected_items": [
+        {"page": 1, "row": 0, "label": "A"},
+        {"page": 1, "row": 3, "label": "E"},
+        {"page": 2, "row": 1, "label": "C"},
+        {"page": 2, "row": 2, "label": "B"}
+      ],
+      "outcome": "REVIEW",
+      "expected_reason": "SYMBOL_UNCERTAIN"
+    },
+    "missing_page": {
+      "file": "missing_page.tiff",
+      "page_count": 1,
+      "page_sequence": [1],
+      "transform": "identity",
+      "marks": [
+        {"page": 1, "row": 0, "choice": 0}
+      ],
+      "expected_items": [
+        {"page": 1, "row": 0, "label": "A"},
+        {"page": 2, "row": 1, "label": "C"}
+      ],
+      "outcome": "REVIEW",
+      "expected_reason": "PAGE_MISSING"
+    }
+  }
+}

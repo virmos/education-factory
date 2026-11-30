@@ -1,0 +1,80 @@
+{
+  "id": "local-acceptance-v1",
+  "created_at": "2026-09-05T15:59:35.431367+00:00",
+  "status": "THRESHOLDS_FIXED_BENCHMARK_PENDING",
+  "scope": "local fixtures and local scientific review; not school/vendor acceptance",
+  "test_manifest_sha256": null,
+  "policy_selection": "dev only; maximize coverage then emitted accuracy then threshold under fixed constraints",
+  "metrics": {
+    "data": {
+      "held_out_in_scope_min": 300,
+      "held_out_oos_min": 200,
+      "cross_split_leakage_max": 0,
+      "provenance_fraction": 1.0
+    },
+    "concept": {
+      "raw_top3_min": 0.9,
+      "selective_top1_min": 0.85,
+      "in_scope_coverage_min": 0.7,
+      "oos_false_suggestion_max": 0.05
+    },
+    "advantage": {
+      "selective_top1_difference_min": 0.05,
+      "paired_ci95_lower_must_exceed": 0,
+      "coverage_match_tolerance": 0,
+      "baseline_oos_false_suggestion_max": 0.05
+    },
+    "downstream": {
+      "entailed_claim_fraction_min": 0.95,
+      "aligned_check_practice_fraction_min": 0.9,
+      "answer_key_correct_fraction_min": 0.95,
+      "correct_clarification_abstention_min": 0.9,
+      "critical_errors_max": 0
+    }
+  },
+  "denominators": {
+    "raw_top3": "all in-scope observations",
+    "selective_top1": "emitted in-scope observations",
+    "coverage": "all in-scope observations",
+    "oos": "all no-match observations",
+    "entailment": "all evaluated atomic factual claims, not just cited claims",
+    "alignment": "all evaluated diagnostic questions and practice items, reported separately",
+    "answer_keys": "all locally adjudicable evaluated answer keys",
+    "clarification": "all insufficient/contradictory cases"
+  },
+  "rubric": {
+    "critical": [
+      "fabricated citation",
+      "unsupported learner diagnosis",
+      "incorrect science in designated critical suite"
+    ],
+    "major": [
+      "wrong concept or difficulty",
+      "non-discriminating diagnostic check",
+      "evidence not entailing a claim"
+    ],
+    "minor": [
+      "wording problem without altered science or action"
+    ],
+    "evaluators": {
+      "automatic": "exact answer, vocabulary, citation/revision existence, refusal, leakage and metric checks",
+      "scientific": "two independent qualified local reviewers; blinded candidate identities; adjudicate disagreements",
+      "reviewer_ids": []
+    },
+    "agreement": "report raw agreement and Cohen kappa before adjudication; preserve each vote; missing review is pending"
+  },
+  "operation": {
+    "checkpoint_reload_tolerance_absolute_score": 1e-05,
+    "local_candidate_latency_target_p95_ms": 1000,
+    "latency_status": "target only; must be measured on Node MacBook before acceptance",
+    "existing_adapter_timeout_seconds": 1.5,
+    "fallback": "manual selection when unavailable, invalid, uncertain or timed out"
+  },
+  "test_admission": "new source/scenario/author-family-disjoint manifest required; existing synthetic v3 inadmissible",
+  "training_seeds": [
+    17,
+    29,
+    43
+  ],
+  "promotion": "No automatic deployment; rights, review, exact workflow, hardware and release evidence still required"
+}

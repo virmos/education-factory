@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài làm học sinh</title><link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assessment.css"><script type="module" src="/student_exam.js"></script></head>
+<body><div class="layout">
+<aside class="side"><a class="brand" href="/">◈ Không gian lớp học</a><p class="label">BÀI LÀM TỰ LUẬN</p>
+<a class="active" href="/student_exam.html">✎ Bài làm của em</a><a href="/question_studio.html">＋ Soạn câu hỏi</a>
+<a href="/instructional_planner.html">▤ Kế hoạch giảng dạy</a></aside>
+<main class="content">
+<header class="top"><div><h1>Bài làm của em</h1><p class="hint">Tự động lưu nháp mỗi 15 giây. Không lo mất bài khi mạng chập chờn.</p></div><div id="identity"></div></header>
+<section id="login" hidden><div class="card"><h2>Đăng nhập học sinh</h2><label class="field">Tài khoản<select id="account"></select></label><button id="login-button" class="primary">Đăng nhập</button></div></section>
+<div id="notice" class="notice" role="status" aria-live="polite"></div>
+<div id="workspace" hidden>
+<section class="card"><div class="row" style="justify-content:space-between"><h2>Bài tập được giao</h2><span id="save-state" class="badge">Chưa có thay đổi</span></div>
+<label class="field">Chọn bài tập<select id="assignment"></select></label></section>
+<section id="questions"></section>
+</div></main></div></body></html>

@@ -1,0 +1,472 @@
+{
+  "schema": "spec-lint-manifest/v1",
+  "artifacts": {
+    "spec": "spec.md",
+    "plan": "plan.md",
+    "enforcement_ledger": "enforcement-ledger.json",
+    "source_clause_ledger": "source-clause-ledger.json",
+    "acceptance_contract": "acceptance-contract.md"
+  },
+  "canonicalFeature": "/home/ubuntu/.config/reasonix/workspaces/web-server/.reasonix/source/features/employee-bidirectional-sync/feature.yaml",
+  "changedRequirementIds": [
+    "FR-001",
+    "FR-002",
+    "FR-003",
+    "FR-004",
+    "FR-005",
+    "FR-006",
+    "FR-007",
+    "FR-008",
+    "FR-009",
+    "FR-010",
+    "FR-011",
+    "ER-001",
+    "ER-002",
+    "ER-003",
+    "ER-004",
+    "NFR-001",
+    "NFR-002",
+    "NFR-003",
+    "NFR-004",
+    "NFR-005",
+    "NFR-006",
+    "NFR-007"
+  ],
+  "changeTypes": [
+    "field",
+    "domain",
+    "migration",
+    "api"
+  ],
+  "consumers": {
+    "required": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C08",
+      "C09",
+      "C10",
+      "C11",
+      "C12",
+      "C13",
+      "C14",
+      "C15"
+    ],
+    "instances": {
+      "C01": {
+        "entrypoint": "`/employees`, search name/code, department/status filter, sort, pagination",
+        "writer": "`components/employees/list`, `store/employee/index.ts`; `views/employees.py` list → `services/employees.py`, audit profile resolver",
+        "artifact": "S15 exact sets/count/order before page; 7002/B2 controls.",
+        "independent": true
+      },
+      "C02": {
+        "entrypoint": "`/employees`, create/edit/code/date/photo/pregnancy/save/delete/restore",
+        "writer": "`components/employees/{create,edit,detail,delete,restore,form}` → v1/v2 services, audit adapter",
+        "artifact": "S01–S10 captured action/body/status, refreshed HRE/A/B dates and stable identity.",
+        "independent": true
+      },
+      "C03": {
+        "entrypoint": "`/employee-group`, `/reports`, leave/overtime employee selectors",
+        "writer": "group components/store, report components; employee/member query services",
+        "artifact": "Membership and exact renamed option set; selected ID stable; nonmember absent.",
+        "independent": true
+      },
+      "C04": {
+        "entrypoint": "Employee upload controls and progress/result toast",
+        "writer": "`bulk_employee_profiles.py` → `bulk_jobs.py`; `branch_management/tasks.py`, `tasks_v2.py` independent imports",
+        "artifact": "S07/S13, real queued rows, partial errors, no duplicated replay or ambiguous rename.",
+        "independent": true
+      },
+      "C05": {
+        "entrypoint": "GET `/api/v1/branch-management/employees/export/`",
+        "writer": "`EmployeeListExportView` → `employee_list_export`, synchronous XLSX",
+        "artifact": "S16 code/title/start-date plus email/phone/ID cells; no worker substitution.",
+        "independent": true
+      },
+      "C06": {
+        "entrypoint": "`/reports` normal Export → `/api/v1/reports/employee-aggregation/template-download/`",
+        "writer": "`apps/reports` service/task → selected optimized/Cython writer",
+        "artifact": "Independently parse identity/date, valid lifecycle period and bonus; HRA-specific dates do not leak.",
+        "independent": true
+      },
+      "C07": {
+        "entrypoint": "`/reports` tabular export → `/api/v1/reports/employee-tabular-report/` family",
+        "writer": "`apps/reports` tabular task/writer, exact registered child route to bind T001",
+        "artifact": "Separate worker/artifact and writer variant proof.",
+        "independent": true
+      },
+      "C08": {
+        "entrypoint": "POST `/api/v1/audit/report-items/download/`",
+        "writer": "`views/report_items.py` → `tasks.py` → audit aggregation writer",
+        "artifact": "Exact group-local date, new code/title and independent `Chuyên cần` cells.",
+        "independent": true
+      },
+      "C09": {
+        "entrypoint": "`/system` labor report Export → POST `.../report-items/config/download/`",
+        "writer": "config task/writer via `_build_audit_rule_truth_report_data`",
+        "artifact": "Independent artifact; preserve uploaded blank/zero and audit rule source.",
+        "independent": true
+      },
+      "C10": {
+        "entrypoint": "POST `.../report-items/tabular-report/download/`",
+        "writer": "audit tabular task/writer; deployed Python/Cython variant",
+        "artifact": "Separate artifact/version/control, no inference from C08/C09.",
+        "independent": true
+      },
+      "C11": {
+        "entrypoint": "`/history`, `/dashboard`, report previews and filters",
+        "writer": "`hra_entries.py`, `hra_read_model.py`, `apps/dashboard`, report views",
+        "artifact": "Stable ID after rename; lifecycle/date windows; visible pending generation until refresh.",
+        "independent": true
+      },
+      "C12": {
+        "entrypoint": "Employee department/pregnancy/lifecycle action",
+        "writer": "HRE assignment services, Employee signals, HRA assignment/projection builder",
+        "artifact": "S17 date-scoped effects; no raw punch or shift-rule copying; reset dependencies.",
+        "independent": true
+      },
+      "C13": {
+        "entrypoint": "Camera roster/enrollment, Kafka employee events, partner API/webhook and periodic delivery",
+        "writer": "employee tasks, `apps/api` partner paths, embedding aggregation",
+        "artifact": "Stable-ID rename and one logical lifecycle effect; old generation cannot replace new; provider failure repair.",
+        "independent": true
+      },
+      "C14": {
+        "entrypoint": "Poll/download/retry/cancel controls for each job family",
+        "writer": "v1/v2 task views, audit bulk jobs and report artifact ownership",
+        "artifact": "Foreign actor404 for every child endpoint; owner exact result; timeout/expiry cleanup.",
+        "independent": true
+      },
+      "C15": {
+        "entrypoint": "Mutation history, emailed normal/tabular/HRA report artifact",
+        "writer": "Audit change log + report email delivery, exact selected delivery path to bind T001",
+        "artifact": "Initiating actor/mode and version recorded; emailed attachment independently parsed from frozen generation.",
+        "independent": true
+      }
+    }
+  },
+  "fields": [
+    {
+      "id": "code",
+      "representations": [
+        {
+          "kind": "stored",
+          "type": "string",
+          "units": "characters",
+          "mutability": "read-write",
+          "postBack": false,
+          "errorOracle": "Exact localized field error and zero partial writes"
+        },
+        {
+          "kind": "displayed",
+          "type": "string",
+          "units": "characters",
+          "mutability": "read-write",
+          "postBack": true,
+          "errorOracle": "Exact localized field error and zero partial writes"
+        },
+        {
+          "kind": "imported",
+          "type": "string",
+          "units": "characters",
+          "mutability": "read-write",
+          "postBack": false,
+          "errorOracle": "Exact localized field error and zero partial writes"
+        }
+      ]
+    },
+    {
+      "id": "start_date",
+      "representations": [
+        {
+          "kind": "stored",
+          "type": "date",
+          "units": "calendar date",
+          "mutability": "read-write",
+          "postBack": false,
+          "errorOracle": "Exact localized field error and zero partial writes"
+        },
+        {
+          "kind": "displayed",
+          "type": "date",
+          "units": "calendar date",
+          "mutability": "read-write",
+          "postBack": true,
+          "errorOracle": "Exact localized field error and zero partial writes"
+        },
+        {
+          "kind": "imported",
+          "type": "date",
+          "units": "calendar date",
+          "mutability": "read-write",
+          "postBack": false,
+          "errorOracle": "Exact localized field error and zero partial writes"
+        }
+      ]
+    },
+    {
+      "id": "name",
+      "representations": [
+        {
+          "kind": "stored",
+          "type": "string",
+          "units": "characters",
+          "mutability": "read-write",
+          "postBack": false,
+          "errorOracle": "Exact localized field error and zero partial writes"
+        },
+        {
+          "kind": "displayed",
+          "type": "string",
+          "units": "characters",
+          "mutability": "read-write",
+          "postBack": true,
+          "errorOracle": "Exact localized field error and zero partial writes"
+        },
+        {
+          "kind": "imported",
+          "type": "string",
+          "units": "characters",
+          "mutability": "read-write",
+          "postBack": false,
+          "errorOracle": "Exact localized field error and zero partial writes"
+        }
+      ]
+    },
+    {
+      "id": "title",
+      "representations": [
+        {
+          "kind": "stored",
+          "type": "string",
+          "units": "characters",
+          "mutability": "read-write",
+          "postBack": false,
+          "errorOracle": "Exact localized field error and zero partial writes"
+        },
+        {
+          "kind": "displayed",
+          "type": "string",
+          "units": "characters",
+          "mutability": "read-write",
+          "postBack": true,
+          "errorOracle": "Exact localized field error and zero partial writes"
+        },
+        {
+          "kind": "imported",
+          "type": "string",
+          "units": "characters",
+          "mutability": "read-write",
+          "postBack": false,
+          "errorOracle": "Exact localized field error and zero partial writes"
+        }
+      ]
+    },
+    {
+      "id": "department_id",
+      "representations": [
+        {
+          "kind": "stored",
+          "type": "integer or null",
+          "units": "identity",
+          "mutability": "read-write",
+          "postBack": false,
+          "errorOracle": "Exact localized field error and zero partial writes"
+        },
+        {
+          "kind": "displayed",
+          "type": "integer or null",
+          "units": "identity",
+          "mutability": "read-write",
+          "postBack": true,
+          "errorOracle": "Exact localized field error and zero partial writes"
+        },
+        {
+          "kind": "imported",
+          "type": "integer or null",
+          "units": "identity",
+          "mutability": "read-write",
+          "postBack": false,
+          "errorOracle": "Exact localized field error and zero partial writes"
+        }
+      ]
+    },
+    {
+      "id": "pregnancy",
+      "representations": [
+        {
+          "kind": "stored",
+          "type": "array",
+          "units": "dated source facts",
+          "mutability": "read-write",
+          "postBack": false,
+          "errorOracle": "Exact localized field error and zero partial writes"
+        },
+        {
+          "kind": "displayed",
+          "type": "array",
+          "units": "dated source facts",
+          "mutability": "read-write",
+          "postBack": true,
+          "errorOracle": "Exact localized field error and zero partial writes"
+        },
+        {
+          "kind": "imported",
+          "type": "array",
+          "units": "dated source facts",
+          "mutability": "read-write",
+          "postBack": false,
+          "errorOracle": "Exact localized field error and zero partial writes"
+        }
+      ]
+    },
+    {
+      "id": "seniority",
+      "representations": [
+        {
+          "kind": "stored",
+          "type": "integer",
+          "units": "days",
+          "mutability": "read-only",
+          "postBack": false,
+          "errorOracle": "No post-back, displayed computed value"
+        },
+        {
+          "kind": "displayed",
+          "type": "localized string",
+          "units": "days",
+          "mutability": "read-only-display",
+          "postBack": false,
+          "errorOracle": "No post-back, displayed computed value"
+        },
+        {
+          "kind": "imported",
+          "type": "integer",
+          "units": "days",
+          "mutability": "read-only",
+          "postBack": false,
+          "errorOracle": "No post-back, displayed computed value"
+        }
+      ]
+    },
+    {
+      "id": "employee_revision",
+      "representations": [
+        {
+          "kind": "stored",
+          "type": "integer",
+          "units": "version",
+          "mutability": "read-only",
+          "postBack": false,
+          "errorOracle": "No post-back, displayed computed value"
+        },
+        {
+          "kind": "displayed",
+          "type": "integer",
+          "units": "version",
+          "mutability": "read-only-display",
+          "postBack": false,
+          "errorOracle": "No post-back, displayed computed value"
+        },
+        {
+          "kind": "imported",
+          "type": "integer",
+          "units": "version",
+          "mutability": "read-only",
+          "postBack": false,
+          "errorOracle": "No post-back, displayed computed value"
+        }
+      ]
+    }
+  ],
+  "failureLenses": [
+    {
+      "id": "transport",
+      "applicable": true,
+      "rationale": "Revision/context/type/file boundary",
+      "reviewer": "planning author; independent challenge pending",
+      "obligations": [
+        "OB-001",
+        "OB-003",
+        "OB-016"
+      ]
+    },
+    {
+      "id": "temporal",
+      "applicable": true,
+      "rationale": "Independent dates, lifecycle and immutable artifacts",
+      "reviewer": "planning author; independent challenge pending",
+      "obligations": [
+        "OB-001",
+        "OB-003",
+        "OB-016"
+      ]
+    },
+    {
+      "id": "cascade",
+      "applicable": true,
+      "rationale": "Department/pregnancy/media clear and dependent effects",
+      "reviewer": "planning author; independent challenge pending",
+      "obligations": [
+        "OB-001",
+        "OB-003",
+        "OB-016"
+      ]
+    },
+    {
+      "id": "query",
+      "applicable": true,
+      "rationale": "Renamed values, membership, sort/count/page",
+      "reviewer": "planning author; independent challenge pending",
+      "obligations": [
+        "OB-001",
+        "OB-003",
+        "OB-016"
+      ]
+    },
+    {
+      "id": "async",
+      "applicable": true,
+      "rationale": "Import replay, ownership, outbox and worker crash",
+      "reviewer": "planning author; independent challenge pending",
+      "obligations": [
+        "OB-001",
+        "OB-003",
+        "OB-016"
+      ]
+    }
+  ],
+  "sourceConservation": {
+    "clauseIds": [
+      "CL-001",
+      "CL-002",
+      "CL-003",
+      "CL-004",
+      "CL-005",
+      "CL-006",
+      "CL-007",
+      "CL-008",
+      "CL-009",
+      "CL-010",
+      "CL-011",
+      "CL-012",
+      "CL-013",
+      "CL-014",
+      "CL-015",
+      "CL-016",
+      "CL-017",
+      "CL-018",
+      "CL-019",
+      "CL-020",
+      "CL-021",
+      "CL-022"
+    ],
+    "digests": {
+      "specs/007-employee-bidirectional-sync/sources.md": "88f8c162cf6939489ca4227dcba36cad676c500342f3f5d4ed5f7652f69b3bae"
+    }
+  }
+}

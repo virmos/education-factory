@@ -1,0 +1,1410 @@
+[
+  {
+    "obligation_id": "OB-001",
+    "requirement_id": "FR-001",
+    "requirement_ids": [
+      "FR-001"
+    ],
+    "scenario_id": "SCN-001",
+    "consumers": [
+      "C01"
+    ],
+    "primary_assertion": "SL-INPUT-SCHEMA, exit 1",
+    "nearest_control": "Same file conforms to schema",
+    "wrong_behavior": "Unknown manifest property",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T001",
+    "planned_implementation_task": "T002",
+    "planned_verification_task": "T003",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-002",
+    "requirement_id": "FR-001",
+    "requirement_ids": [
+      "FR-001"
+    ],
+    "scenario_id": "SCN-002",
+    "consumers": [
+      "C01"
+    ],
+    "primary_assertion": "SL-INPUT-VERSION, exit 2, both eligibility flags false",
+    "nearest_control": "Supported version",
+    "wrong_behavior": "Unknown schema version",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T004",
+    "planned_implementation_task": "T005",
+    "planned_verification_task": "T006",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-003",
+    "requirement_id": "FR-002",
+    "requirement_ids": [
+      "FR-002"
+    ],
+    "scenario_id": "SCN-003",
+    "consumers": [
+      "C01"
+    ],
+    "primary_assertion": "SL-INPUT-SCHEMA, exit 1",
+    "nearest_control": "Unique typed obligations",
+    "wrong_behavior": "v1 obligation ledger root is an object rather than list",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T007",
+    "planned_implementation_task": "T008",
+    "planned_verification_task": "T009",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-004",
+    "requirement_id": "FR-003",
+    "requirement_ids": [
+      "FR-003"
+    ],
+    "scenario_id": "SCN-004",
+    "consumers": [
+      "C02"
+    ],
+    "primary_assertion": "SL-SOURCE-CONSERVATION, exit 1 against independent intake",
+    "nearest_control": "Recorded approved supersession preserves original clause",
+    "wrong_behavior": "Remove FR-002 from spec, clause ledger, tasks and acceptance",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T010",
+    "planned_implementation_task": "T011",
+    "planned_verification_task": "T012",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-005",
+    "requirement_id": "FR-003",
+    "requirement_ids": [
+      "FR-003"
+    ],
+    "scenario_id": "SCN-005",
+    "consumers": [
+      "C02"
+    ],
+    "primary_assertion": "SL-SOURCE-STALE, transition refused",
+    "nearest_control": "Identical body revision",
+    "wrong_behavior": "Keep comment ID but change material body",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T013",
+    "planned_implementation_task": "T014",
+    "planned_verification_task": "T015",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-006",
+    "requirement_id": "FR-004",
+    "requirement_ids": [
+      "FR-004"
+    ],
+    "scenario_id": "SCN-006",
+    "consumers": [
+      "C02"
+    ],
+    "primary_assertion": "SL-POLICY-COVERAGE, exit 1",
+    "nearest_control": "Synchronous-only inventory excludes worker with evidence",
+    "wrong_behavior": "Remove worker evidence obligation for inventory with async export",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T016",
+    "planned_implementation_task": "T017",
+    "planned_verification_task": "T018",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-007",
+    "requirement_id": "FR-004",
+    "requirement_ids": [
+      "FR-004"
+    ],
+    "scenario_id": "SCN-007",
+    "consumers": [
+      "C02"
+    ],
+    "primary_assertion": "SL-CONTEXT-STALE, transition refused",
+    "nearest_control": "Unrelated policy addition retains scoped validity only if dependency closure proves it",
+    "wrong_behavior": "Add mandatory applicable policy rule after intake",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T019",
+    "planned_implementation_task": "T020",
+    "planned_verification_task": "T021",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-008",
+    "requirement_id": "FR-005",
+    "requirement_ids": [
+      "FR-005"
+    ],
+    "scenario_id": "SCN-008",
+    "consumers": [
+      "C03"
+    ],
+    "primary_assertion": "SL-P4-001, exit 1",
+    "nearest_control": "Each independent instance has explicit observation and entrypoint",
+    "wrong_behavior": "Keep only required api name; no concrete instances",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T022",
+    "planned_implementation_task": "T023",
+    "planned_verification_task": "T024",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-009",
+    "requirement_id": "FR-005",
+    "requirement_ids": [
+      "FR-005"
+    ],
+    "scenario_id": "SCN-009",
+    "consumers": [
+      "C03"
+    ],
+    "primary_assertion": "SL-P4-001, exit 1",
+    "nearest_control": "All independently inventoried variants covered",
+    "wrong_behavior": "Keep generic export, omit config/tabular variant from inventory projection",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T025",
+    "planned_implementation_task": "T026",
+    "planned_verification_task": "T027",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-010",
+    "requirement_id": "FR-006",
+    "requirement_ids": [
+      "FR-006"
+    ],
+    "scenario_id": "SCN-010",
+    "consumers": [
+      "C03"
+    ],
+    "primary_assertion": "SL-P6-001, exit 1",
+    "nearest_control": "All applicable representations present",
+    "wrong_behavior": "Remove fields for inventoried amount",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T028",
+    "planned_implementation_task": "T029",
+    "planned_verification_task": "T030",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-011",
+    "requirement_id": "FR-006",
+    "requirement_ids": [
+      "FR-006"
+    ],
+    "scenario_id": "SCN-011",
+    "consumers": [
+      "C03"
+    ],
+    "primary_assertion": "SL-P6-001, exit 1",
+    "nearest_control": "False postBack and exact error oracle",
+    "wrong_behavior": "Set postBack true for read-only-display",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T031",
+    "planned_implementation_task": "T032",
+    "planned_verification_task": "T033",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-012",
+    "requirement_id": "FR-007",
+    "requirement_ids": [
+      "FR-007"
+    ],
+    "scenario_id": "SCN-012",
+    "consumers": [
+      "C04"
+    ],
+    "primary_assertion": "SL-P3-002, exit 1",
+    "nearest_control": "Shared task explicitly covers each named obligation/consumer variant",
+    "wrong_behavior": "Bind every obligation to task covering only FR-001",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T034",
+    "planned_implementation_task": "T035",
+    "planned_verification_task": "T036",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-013",
+    "requirement_id": "FR-007",
+    "requirement_ids": [
+      "FR-007"
+    ],
+    "scenario_id": "SCN-013",
+    "consumers": [
+      "C04"
+    ],
+    "primary_assertion": "SL-S2-001, exit 1 at ready",
+    "nearest_control": "Ready-stage bundle with all actual matching task bindings; separate pre-tasks fixture proves tasks may remain planned",
+    "wrong_behavior": "Implementation exists but one variant has no verification task",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T037",
+    "planned_implementation_task": "T038",
+    "planned_verification_task": "T039",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-014",
+    "requirement_id": "FR-008",
+    "requirement_ids": [
+      "FR-008"
+    ],
+    "scenario_id": "SCN-014",
+    "consumers": [
+      "C04"
+    ],
+    "primary_assertion": "SL-S1-001, exit 1",
+    "nearest_control": "Structured lens rows reference concrete scenarios",
+    "wrong_behavior": "Replace scenarios with boundary future null search tenant",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T040",
+    "planned_implementation_task": "T041",
+    "planned_verification_task": "T042",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-015",
+    "requirement_id": "FR-008",
+    "requirement_ids": [
+      "FR-008"
+    ],
+    "scenario_id": "SCN-015",
+    "consumers": [
+      "C04"
+    ],
+    "primary_assertion": "SL-EXCLUSION-UNTRUSTED, exit 1",
+    "nearest_control": "Reviewed mechanism-specific exclusions",
+    "wrong_behavior": "Mark all lenses N/A using arbitrary reviewer string",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T043",
+    "planned_implementation_task": "T044",
+    "planned_verification_task": "T045",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-016",
+    "requirement_id": "FR-009",
+    "requirement_ids": [
+      "FR-009"
+    ],
+    "scenario_id": "SCN-016",
+    "consumers": [
+      "C03"
+    ],
+    "primary_assertion": "SL-INPUT-MISSING, exit 2",
+    "nearest_control": "Canonical file available through allowed canonical root",
+    "wrong_behavior": "Point canonicalFeature to missing file for required product pack",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T046",
+    "planned_implementation_task": "T047",
+    "planned_verification_task": "T048",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-017",
+    "requirement_id": "FR-009",
+    "requirement_ids": [
+      "FR-009"
+    ],
+    "scenario_id": "SCN-017",
+    "consumers": [
+      "C03"
+    ],
+    "primary_assertion": "SL-P2-001 and SL-S4-001, exit 1",
+    "nearest_control": "Literal TBD in tutorial example does not count as an unresolved cell",
+    "wrong_behavior": "Acceptance is heading plus TBD",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T049",
+    "planned_implementation_task": "T050",
+    "planned_verification_task": "T051",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-018",
+    "requirement_id": "FR-010",
+    "requirement_ids": [
+      "FR-010"
+    ],
+    "scenario_id": "SCN-018",
+    "consumers": [
+      "C06"
+    ],
+    "primary_assertion": "SL-RECEIPT-UNTRUSTED, exit 1",
+    "nearest_control": "Trusted-provider integration receipt",
+    "wrong_behavior": "Author creates JSON with matching digests and pass verdict",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T052",
+    "planned_implementation_task": "T053",
+    "planned_verification_task": "T054",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-019",
+    "requirement_id": "FR-010",
+    "requirement_ids": [
+      "FR-010"
+    ],
+    "scenario_id": "SCN-019",
+    "consumers": [
+      "C06"
+    ],
+    "primary_assertion": "SL-RECEIPT-UNTRUSTED, exit 1",
+    "nearest_control": "Pinned provider key verifies same payload",
+    "wrong_behavior": "Receipt carries valid signature under attacker-supplied key",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T055",
+    "planned_implementation_task": "T056",
+    "planned_verification_task": "T057",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-020",
+    "requirement_id": "FR-011",
+    "requirement_ids": [
+      "FR-011"
+    ],
+    "scenario_id": "SCN-020",
+    "consumers": [
+      "C06"
+    ],
+    "primary_assertion": "SL-P7-002, exit 1, admission false",
+    "nearest_control": "Passing receipt with exact evidence set",
+    "wrong_behavior": "Trusted receipt product verdict fail",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T058",
+    "planned_implementation_task": "T059",
+    "planned_verification_task": "T060",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-021",
+    "requirement_id": "FR-011",
+    "requirement_ids": [
+      "FR-011"
+    ],
+    "scenario_id": "SCN-021",
+    "consumers": [
+      "C06"
+    ],
+    "primary_assertion": "SL-P3-003, exit 1",
+    "nearest_control": "Nonempty required set with all observations",
+    "wrong_behavior": "Trusted receipt scenarios [] and scenarioCount 0 for required scope",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T061",
+    "planned_implementation_task": "T062",
+    "planned_verification_task": "T063",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-022",
+    "requirement_id": "FR-011",
+    "requirement_ids": [
+      "FR-011"
+    ],
+    "scenario_id": "SCN-022",
+    "consumers": [
+      "C06"
+    ],
+    "primary_assertion": "SL-EXECUTION-SET, exit 1",
+    "nearest_control": "Exact sorted ID sets and all successful child observations",
+    "wrong_behavior": "Replace one completed scenario ID while preserving count",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T064",
+    "planned_implementation_task": "T065",
+    "planned_verification_task": "T066",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-023",
+    "requirement_id": "FR-012",
+    "requirement_ids": [
+      "FR-012"
+    ],
+    "scenario_id": "SCN-023",
+    "consumers": [
+      "C02"
+    ],
+    "primary_assertion": "SL-REVIEW-INVALID, exit 1",
+    "nearest_control": "Distinct trusted reviewer bound to current manifest",
+    "wrong_behavior": "Authenticated author identity equals reviewer identity",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T067",
+    "planned_implementation_task": "T068",
+    "planned_verification_task": "T069",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-024",
+    "requirement_id": "FR-013",
+    "requirement_ids": [
+      "FR-013"
+    ],
+    "scenario_id": "SCN-024",
+    "consumers": [
+      "C05"
+    ],
+    "primary_assertion": "Selection includes pack subject; missing required source is exit 2",
+    "nearest_control": "Valid linked standalone pack is evaluated",
+    "wrong_behavior": "Registry contains product pack without spec.md",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T070",
+    "planned_implementation_task": "T071",
+    "planned_verification_task": "T072",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-025",
+    "requirement_id": "FR-013",
+    "requirement_ids": [
+      "FR-013"
+    ],
+    "scenario_id": "SCN-025",
+    "consumers": [
+      "C05"
+    ],
+    "primary_assertion": "Exact old and new subject IDs selected",
+    "nearest_control": "Unrelated path returns explicit routing-only not-applicable, never lint pass",
+    "wrong_behavior": "Rename source path across two subject mappings",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T073",
+    "planned_implementation_task": "T074",
+    "planned_verification_task": "T075",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-026",
+    "requirement_id": "FR-014",
+    "requirement_ids": [
+      "FR-014"
+    ],
+    "scenario_id": "SCN-026",
+    "consumers": [
+      "C07"
+    ],
+    "primary_assertion": "SL-TRANSITION-STAGE, exit 1; no promotion",
+    "nearest_control": "Current pre-tasks report permits task generation",
+    "wrong_behavior": "Use authoring report to generate tasks or mark ready",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T076",
+    "planned_implementation_task": "T077",
+    "planned_verification_task": "T078",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-027",
+    "requirement_id": "FR-014",
+    "requirement_ids": [
+      "FR-014"
+    ],
+    "scenario_id": "SCN-027",
+    "consumers": [
+      "C08"
+    ],
+    "primary_assertion": "Required CI rejects unauthorized promotion",
+    "nearest_control": "Reviewed current full-stage promotion",
+    "wrong_behavior": "Edit status directly without fresh gate report",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T079",
+    "planned_implementation_task": "T080",
+    "planned_verification_task": "T081",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-028",
+    "requirement_id": "FR-015",
+    "requirement_ids": [
+      "FR-015"
+    ],
+    "scenario_id": "SCN-028",
+    "consumers": [
+      "C07"
+    ],
+    "primary_assertion": "Mandatory adapter still runs; injected nonzero stays blocked",
+    "nearest_control": "Non-applicable adapter has derived exclusion",
+    "wrong_behavior": "Omit --run-adapters for applicable doc gate",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T082",
+    "planned_implementation_task": "T083",
+    "planned_verification_task": "T084",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-029",
+    "requirement_id": "FR-016",
+    "requirement_ids": [
+      "FR-016"
+    ],
+    "scenario_id": "SCN-029",
+    "consumers": [
+      "C08"
+    ],
+    "primary_assertion": "Provision reviewed bundle, verify exact digests, execute control corpus",
+    "nearest_control": "Corrupted bundle gives exit 2 and no stage grant",
+    "wrong_behavior": "Clean checkout lacks user-local engine directory",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T085",
+    "planned_implementation_task": "T086",
+    "planned_verification_task": "T087",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-030",
+    "requirement_id": "FR-017",
+    "requirement_ids": [
+      "FR-017"
+    ],
+    "scenario_id": "SCN-030",
+    "consumers": [
+      "C05"
+    ],
+    "primary_assertion": "Underlying blocking finding visible, exit 1",
+    "nearest_control": "Untouched eligible legacy debt is reported without promotion",
+    "wrong_behavior": "Expiry reached for a legacy baseline entry",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T088",
+    "planned_implementation_task": "T089",
+    "planned_verification_task": "T090",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-031",
+    "requirement_id": "FR-018",
+    "requirement_ids": [
+      "FR-018"
+    ],
+    "scenario_id": "SCN-031",
+    "consumers": [
+      "C09"
+    ],
+    "primary_assertion": "Coverage reports missing; doc claim validation fails",
+    "nearest_control": "Implemented rule has matching evaluator, control and receipt",
+    "wrong_behavior": "Catalog claims enforced rule without rejection evidence",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T091",
+    "planned_implementation_task": "T092",
+    "planned_verification_task": "T093",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-032",
+    "requirement_id": "ER-001",
+    "requirement_ids": [
+      "ER-001"
+    ],
+    "scenario_id": "SCN-032",
+    "consumers": [
+      "C07"
+    ],
+    "primary_assertion": "SL-INPUT-CHANGED, exit 2, both eligibility flags false; candidate not published",
+    "nearest_control": "Unchanged digest snapshot commits atomically",
+    "wrong_behavior": "Mutate source bytes while immutable candidate snapshot is being captured",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T094",
+    "planned_implementation_task": "T095",
+    "planned_verification_task": "T096",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-033",
+    "requirement_id": "ER-001",
+    "requirement_ids": [
+      "ER-001"
+    ],
+    "scenario_id": "SCN-033",
+    "consumers": [
+      "C07"
+    ],
+    "primary_assertion": "Previous report cannot authorize changed input; no partial grant",
+    "nearest_control": "Normal atomic completion",
+    "wrong_behavior": "Kill writer before rename or before stage advance",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T097",
+    "planned_implementation_task": "T098",
+    "planned_verification_task": "T099",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-034",
+    "requirement_id": "ER-002",
+    "requirement_ids": [
+      "ER-002"
+    ],
+    "scenario_id": "SCN-034",
+    "consumers": [
+      "C06"
+    ],
+    "primary_assertion": "SL-RECEIPT-STALE, exit 1",
+    "nearest_control": "One instant before expiry is valid if all other gates hold",
+    "wrong_behavior": "Receipt date is 2000 outside acceptance window",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T100",
+    "planned_implementation_task": "T101",
+    "planned_verification_task": "T102",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-035",
+    "requirement_id": "ER-002",
+    "requirement_ids": [
+      "ER-002"
+    ],
+    "scenario_id": "SCN-035",
+    "consumers": [
+      "C06"
+    ],
+    "primary_assertion": "SL-ADAPTER-TIMEOUT, exit 2; process group terminated",
+    "nearest_control": "Reply just before deadline validated",
+    "wrong_behavior": "Provider stalls beyond deadline",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T103",
+    "planned_implementation_task": "T104",
+    "planned_verification_task": "T105",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-036",
+    "requirement_id": "ER-003",
+    "requirement_ids": [
+      "ER-003"
+    ],
+    "scenario_id": "SCN-036",
+    "consumers": [
+      "C06"
+    ],
+    "primary_assertion": "SL-RECEIPT-SCOPE, exit 1",
+    "nearest_control": "Same expected trusted subject/context",
+    "wrong_behavior": "Correct trusted receipt for another project/subject",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T106",
+    "planned_implementation_task": "T107",
+    "planned_verification_task": "T108",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-037",
+    "requirement_id": "ER-004",
+    "requirement_ids": [
+      "ER-004"
+    ],
+    "scenario_id": "SCN-037",
+    "consumers": [
+      "C01"
+    ],
+    "primary_assertion": "SL-INPUT-PATH, exit 1",
+    "nearest_control": "Contained registered canonical-root reference",
+    "wrong_behavior": "Path traverses outside registered root",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T109",
+    "planned_implementation_task": "T110",
+    "planned_verification_task": "T111",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-038",
+    "requirement_id": "NFR-001",
+    "requirement_ids": [
+      "NFR-001"
+    ],
+    "scenario_id": "SCN-038",
+    "consumers": [
+      "C01"
+    ],
+    "primary_assertion": "Identical normalized diagnostics, digest and selection",
+    "nearest_control": "Stable source IDs distinguish same-basename files",
+    "wrong_behavior": "Shuffle inputs and change checkout path",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T112",
+    "planned_implementation_task": "T113",
+    "planned_verification_task": "T114",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-039",
+    "requirement_id": "NFR-002",
+    "requirement_ids": [
+      "NFR-002"
+    ],
+    "scenario_id": "SCN-039",
+    "consumers": [
+      "C05"
+    ],
+    "primary_assertion": "Record p95 and peak memory; over-budget blocks rollout, no dropped checks",
+    "nearest_control": "Small complete synchronous fixture stays inexpensive",
+    "wrong_behavior": "Representative full registry and resource-limit boundaries",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T115",
+    "planned_implementation_task": "T116",
+    "planned_verification_task": "T117",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-040",
+    "requirement_id": "NFR-003",
+    "requirement_ids": [
+      "NFR-003"
+    ],
+    "scenario_id": "SCN-040",
+    "consumers": [
+      "C08"
+    ],
+    "primary_assertion": "Ownership evaluator rejects executable duplication",
+    "nearest_control": "Repo thin launcher plus external versioned source",
+    "wrong_behavior": "Attempt repo scripts/harness implementation copy",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T118",
+    "planned_implementation_task": "T119",
+    "planned_verification_task": "T120",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-041",
+    "requirement_id": "NFR-004",
+    "requirement_ids": [
+      "NFR-004"
+    ],
+    "scenario_id": "SCN-041",
+    "consumers": [
+      "C08"
+    ],
+    "primary_assertion": "Exact fixture results and stage exits reproduced",
+    "nearest_control": "Missing dependency yields explicit exit 2",
+    "wrong_behavior": "Run outside author home on clean checkout",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T121",
+    "planned_implementation_task": "T122",
+    "planned_verification_task": "T123",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-042",
+    "requirement_id": "FR-001",
+    "requirement_ids": [
+      "FR-001"
+    ],
+    "scenario_id": "SCN-042",
+    "consumers": [
+      "C01"
+    ],
+    "primary_assertion": "SL-INPUT-SCHEMA, exit 1",
+    "nearest_control": "Same file conforms to schema",
+    "wrong_behavior": "fields is a string rather than array",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T124",
+    "planned_implementation_task": "T125",
+    "planned_verification_task": "T126",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-043",
+    "requirement_id": "FR-002",
+    "requirement_ids": [
+      "FR-002"
+    ],
+    "scenario_id": "SCN-043",
+    "consumers": [
+      "C01"
+    ],
+    "primary_assertion": "SL-ID-DUPLICATE, exit 1",
+    "nearest_control": "Unique typed obligations",
+    "wrong_behavior": "Duplicate obligation IDs",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T127",
+    "planned_implementation_task": "T128",
+    "planned_verification_task": "T129",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-044",
+    "requirement_id": "FR-011",
+    "requirement_ids": [
+      "FR-011"
+    ],
+    "scenario_id": "SCN-044",
+    "consumers": [
+      "C06"
+    ],
+    "primary_assertion": "SL-EXECUTION-SET, exit 1",
+    "nearest_control": "Exact sorted ID sets and all successful child observations",
+    "wrong_behavior": "Skip one required assertion with all parent scenarios present",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T130",
+    "planned_implementation_task": "T131",
+    "planned_verification_task": "T132",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-045",
+    "requirement_id": "FR-012",
+    "requirement_ids": [
+      "FR-012"
+    ],
+    "scenario_id": "SCN-045",
+    "consumers": [
+      "C02"
+    ],
+    "primary_assertion": "SL-REVIEW-INVALID, exit 1",
+    "nearest_control": "Distinct trusted reviewer bound to current manifest",
+    "wrong_behavior": "Independent review binds an older graph digest",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T133",
+    "planned_implementation_task": "T134",
+    "planned_verification_task": "T135",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-046",
+    "requirement_id": "FR-013",
+    "requirement_ids": [
+      "FR-013"
+    ],
+    "scenario_id": "SCN-046",
+    "consumers": [
+      "C05"
+    ],
+    "primary_assertion": "SL-INPUT-MISSING, exit 2 and affected subject selected",
+    "nearest_control": "Unrelated path returns explicit routing-only not-applicable, never lint pass",
+    "wrong_behavior": "Delete mapped canonical source file",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T136",
+    "planned_implementation_task": "T137",
+    "planned_verification_task": "T138",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-047",
+    "requirement_id": "FR-013",
+    "requirement_ids": [
+      "FR-013"
+    ],
+    "scenario_id": "SCN-047",
+    "consumers": [
+      "C05"
+    ],
+    "primary_assertion": "All reverse-dependent subject IDs selected",
+    "nearest_control": "Unrelated path returns explicit routing-only not-applicable, never lint pass",
+    "wrong_behavior": "Change shared enforced policy",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T139",
+    "planned_implementation_task": "T140",
+    "planned_verification_task": "T141",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-048",
+    "requirement_id": "FR-017",
+    "requirement_ids": [
+      "FR-017"
+    ],
+    "scenario_id": "SCN-048",
+    "consumers": [
+      "C05"
+    ],
+    "primary_assertion": "Underlying blocking finding visible, exit 1",
+    "nearest_control": "Untouched eligible legacy debt is reported without promotion",
+    "wrong_behavior": "Touch the exact legacy baselined obligation",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T142",
+    "planned_implementation_task": "T143",
+    "planned_verification_task": "T144",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-049",
+    "requirement_id": "FR-017",
+    "requirement_ids": [
+      "FR-017"
+    ],
+    "scenario_id": "SCN-049",
+    "consumers": [
+      "C05"
+    ],
+    "primary_assertion": "Underlying blocking finding visible, exit 1",
+    "nearest_control": "Untouched eligible legacy debt is reported without promotion",
+    "wrong_behavior": "Promote subject with existing legacy baseline debt",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T145",
+    "planned_implementation_task": "T146",
+    "planned_verification_task": "T147",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-050",
+    "requirement_id": "ER-002",
+    "requirement_ids": [
+      "ER-002"
+    ],
+    "scenario_id": "SCN-050",
+    "consumers": [
+      "C06"
+    ],
+    "primary_assertion": "SL-RECEIPT-STALE, exit 1",
+    "nearest_control": "One instant before expiry is valid if all other gates hold",
+    "wrong_behavior": "Trusted now equals expiresAt exactly",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T148",
+    "planned_implementation_task": "T149",
+    "planned_verification_task": "T150",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-051",
+    "requirement_id": "ER-002",
+    "requirement_ids": [
+      "ER-002"
+    ],
+    "scenario_id": "SCN-051",
+    "consumers": [
+      "C06"
+    ],
+    "primary_assertion": "SL-RECEIPT-STALE, exit 1",
+    "nearest_control": "One instant before expiry is valid if all other gates hold",
+    "wrong_behavior": "completedAt exceeds protected future skew bound",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T151",
+    "planned_implementation_task": "T152",
+    "planned_verification_task": "T153",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-052",
+    "requirement_id": "ER-003",
+    "requirement_ids": [
+      "ER-003"
+    ],
+    "scenario_id": "SCN-052",
+    "consumers": [
+      "C06"
+    ],
+    "primary_assertion": "SL-RECEIPT-SCOPE, exit 1",
+    "nearest_control": "Same expected trusted subject/context",
+    "wrong_behavior": "Correct trusted receipt for another environment",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T154",
+    "planned_implementation_task": "T155",
+    "planned_verification_task": "T156",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-053",
+    "requirement_id": "ER-003",
+    "requirement_ids": [
+      "ER-003"
+    ],
+    "scenario_id": "SCN-053",
+    "consumers": [
+      "C06"
+    ],
+    "primary_assertion": "SL-RECEIPT-UNTRUSTED, exit 1",
+    "nearest_control": "Same expected trusted subject/context",
+    "wrong_behavior": "Receipt issuer key revoked",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T157",
+    "planned_implementation_task": "T158",
+    "planned_verification_task": "T159",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-054",
+    "requirement_id": "ER-004",
+    "requirement_ids": [
+      "ER-004"
+    ],
+    "scenario_id": "SCN-054",
+    "consumers": [
+      "C01"
+    ],
+    "primary_assertion": "SL-INPUT-PATH, exit 1",
+    "nearest_control": "Contained registered canonical-root reference",
+    "wrong_behavior": "Symlink resolves outside registered root",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T160",
+    "planned_implementation_task": "T161",
+    "planned_verification_task": "T162",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-055",
+    "requirement_id": "ER-004",
+    "requirement_ids": [
+      "ER-004"
+    ],
+    "scenario_id": "SCN-055",
+    "consumers": [
+      "C01"
+    ],
+    "primary_assertion": "SL-INPUT-SCHEMA, exit 1",
+    "nearest_control": "Contained registered canonical-root reference",
+    "wrong_behavior": "Duplicate JSON key would overwrite a field",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T163",
+    "planned_implementation_task": "T164",
+    "planned_verification_task": "T165",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-056",
+    "requirement_id": "ER-004",
+    "requirement_ids": [
+      "ER-004"
+    ],
+    "scenario_id": "SCN-056",
+    "consumers": [
+      "C01"
+    ],
+    "primary_assertion": "SL-INPUT-SCHEMA, exit 1",
+    "nearest_control": "Contained registered canonical-root reference",
+    "wrong_behavior": "Duplicate YAML key would overwrite a field",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T166",
+    "planned_implementation_task": "T167",
+    "planned_verification_task": "T168",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-057",
+    "requirement_id": "ER-004",
+    "requirement_ids": [
+      "ER-004"
+    ],
+    "scenario_id": "SCN-057",
+    "consumers": [
+      "C01"
+    ],
+    "primary_assertion": "SL-INPUT-SCHEMA, exit 1",
+    "nearest_control": "Contained registered canonical-root reference",
+    "wrong_behavior": "Schema requests remote reference resolution",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T169",
+    "planned_implementation_task": "T170",
+    "planned_verification_task": "T171",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-058",
+    "requirement_id": "ER-001",
+    "requirement_ids": [
+      "ER-001"
+    ],
+    "scenario_id": "SCN-058",
+    "consumers": [
+      "C07"
+    ],
+    "primary_assertion": "Action consumes unchanged immutable candidate digest; refuses applying/promoting output to changed checkout",
+    "nearest_control": "Unchanged checkout consumes and applies same candidate",
+    "wrong_behavior": "Mutate checkout after final compare but before downstream action reads",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T172",
+    "planned_implementation_task": "T173",
+    "planned_verification_task": "T174",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-059",
+    "requirement_id": "FR-012",
+    "requirement_ids": [
+      "FR-012"
+    ],
+    "scenario_id": "SCN-059",
+    "consumers": [
+      "C02"
+    ],
+    "primary_assertion": "SL-REVIEW-DEPENDENCY, exit 2",
+    "nearest_control": "Same ready-stage subject with trusted current review provider",
+    "wrong_behavior": "Required trusted review provider not configured",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T175",
+    "planned_implementation_task": "T176",
+    "planned_verification_task": "T177",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-060",
+    "requirement_id": "FR-012",
+    "requirement_ids": [
+      "FR-012"
+    ],
+    "scenario_id": "SCN-060",
+    "consumers": [
+      "C02"
+    ],
+    "primary_assertion": "SL-REVIEW-INVALID, exit 1",
+    "nearest_control": "Currently authorized independent reviewer",
+    "wrong_behavior": "Reviewer authorization revoked after review was issued",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T178",
+    "planned_implementation_task": "T179",
+    "planned_verification_task": "T180",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-061",
+    "requirement_id": "FR-011",
+    "requirement_ids": [
+      "FR-011"
+    ],
+    "scenario_id": "SCN-061",
+    "consumers": [
+      "C06"
+    ],
+    "primary_assertion": "SL-EXECUTION-CLEANUP, exit 1",
+    "nearest_control": "Same receipt with observed cleanup complete",
+    "wrong_behavior": "Complete passing receipt but cleanup failed",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T181",
+    "planned_implementation_task": "T182",
+    "planned_verification_task": "T183",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-062",
+    "requirement_id": "FR-010",
+    "requirement_ids": [
+      "FR-010"
+    ],
+    "scenario_id": "SCN-062",
+    "consumers": [
+      "C06"
+    ],
+    "primary_assertion": "SL-RECEIPT-UNTRUSTED, exit 1",
+    "nearest_control": "Trusted current integration receipt; diagnostic fixture mode never grants admission",
+    "wrong_behavior": "Submit valid diagnostic fixture receipt to real admission operation",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T184",
+    "planned_implementation_task": "T185",
+    "planned_verification_task": "T186",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-063",
+    "requirement_id": "FR-010",
+    "requirement_ids": [
+      "FR-010"
+    ],
+    "scenario_id": "SCN-063",
+    "consumers": [
+      "C06"
+    ],
+    "primary_assertion": "SL-RECEIPT-DIGEST, exit 1",
+    "nearest_control": "Identical manifest digest and required scope",
+    "wrong_behavior": "Modify lint manifest consumer scope after receipt",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T187",
+    "planned_implementation_task": "T188",
+    "planned_verification_task": "T189",
+    "rejection_evidence": null
+  },
+  {
+    "obligation_id": "OB-064",
+    "requirement_id": "FR-010",
+    "requirement_ids": [
+      "FR-010"
+    ],
+    "scenario_id": "SCN-064",
+    "consumers": [
+      "C06"
+    ],
+    "primary_assertion": "SL-RECEIPT-DIGEST, exit 1",
+    "nearest_control": "Identical semantic registry routing digest",
+    "wrong_behavior": "Modify semantic registry routing after receipt",
+    "owner": "harness-maintainer",
+    "enforcement_state": "written-only",
+    "evaluator": null,
+    "planned_evaluator_kind": "same-stage subprocess contract evaluator; trusted integration where required",
+    "planned_evaluator_task": "T190",
+    "planned_implementation_task": "T191",
+    "planned_verification_task": "T192",
+    "rejection_evidence": null
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "schema_version": "competitive-ai-claim-v1",
+  "run_id": "example-unexecuted",
+  "obligation_id": "CM11",
+  "child_id": "CM11.actor_switch",
+  "actor_kind": "AI",
+  "actor_id": "browser-operator",
+  "verifier_id": "scope-challenger",
+  "claim_scope": "LOCAL_SYNTHETIC",
+  "dataset_origin": "SYNTHETIC",
+  "result": "PLANNED",
+  "artifacts": [],
+  "authentic_qualified": false,
+  "serving_authorized": false,
+  "superiority_claim": false
+}

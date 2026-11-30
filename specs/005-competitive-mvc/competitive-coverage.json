@@ -1,0 +1,146 @@
+{
+  "schema_version": "competitive-coverage-v1",
+  "capabilities": {
+    "CP01": [
+      "CM07"
+    ],
+    "CP02": [
+      "CM05",
+      "CM06"
+    ],
+    "CP03": [
+      "CM08",
+      "CM11"
+    ],
+    "CP04": [
+      "CM09"
+    ],
+    "CP05": [
+      "CM10",
+      "CM13",
+      "CM14"
+    ],
+    "CP06": [
+      "CM15"
+    ],
+    "CP07": [
+      "CM16"
+    ],
+    "CP08": [
+      "CM11",
+      "CM18"
+    ],
+    "CP09": [
+      "CM17",
+      "CM19"
+    ],
+    "CP10": [
+      "CM20",
+      "CM21",
+      "CM22",
+      "CM27"
+    ],
+    "CP11": [
+      "CM23",
+      "CM24"
+    ],
+    "CP12": [
+      "CM06",
+      "CM18"
+    ],
+    "CP13": [
+      "CM08"
+    ],
+    "CP14": [
+      "CM12",
+      "CM17"
+    ],
+    "CP15": [
+      "CM19"
+    ],
+    "CP16": [
+      "CM10",
+      "CM17"
+    ],
+    "CP17": [
+      "CM07",
+      "CM13",
+      "CM14",
+      "CM15",
+      "CM16",
+      "CM17"
+    ]
+  },
+  "mandatory": [
+    "CP01",
+    "CP02",
+    "CP03",
+    "CP04",
+    "CP05",
+    "CP06",
+    "CP07",
+    "CP08",
+    "CP09",
+    "CP10",
+    "CP11",
+    "CP12",
+    "CP13",
+    "CP14",
+    "CP15",
+    "CP16"
+  ],
+  "proposed_advantage": "CP17",
+  "workflow_families": {
+    "WF01": [
+      "source intake",
+      "B1"
+    ],
+    "WF02": [
+      "lesson authoring",
+      "B1"
+    ],
+    "WF03": [
+      "blueprint/rubric",
+      "B1",
+      "B2"
+    ],
+    "WF04": [
+      "digital assignment",
+      "B2"
+    ],
+    "WF05": [
+      "criterion grading",
+      "B3"
+    ],
+    "WF06": [
+      "differentiation",
+      "B4"
+    ],
+    "WF07": [
+      "paper grading",
+      "B5"
+    ],
+    "WF08": [
+      "analytics/correction",
+      "B4",
+      "B6"
+    ],
+    "WF09": [
+      "bulk artifacts",
+      "B6"
+    ],
+    "WF10": [
+      "native LMS sync",
+      "B6"
+    ],
+    "WF11": [
+      "team/shared library",
+      "B7"
+    ],
+    "WF12": [
+      "admin/accessibility/cost/recovery",
+      "B8"
+    ]
+  },
+  "cases_per_family": 30
+}

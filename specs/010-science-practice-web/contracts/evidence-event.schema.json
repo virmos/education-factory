@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chamhoctomo.vn/schemas/evidence-event.json",
+  "title": "FormativeEvidenceEvent",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["evidence_id", "track", "tenant_id", "learner_id", "concept_id", "response_id", "weight", "correct", "scorer_type", "recorded_at"],
+  "properties": {
+    "evidence_id": {"type": "string", "format": "uuid"},
+    "track": {"const": "FORMATIVE"},
+    "tenant_id": {"type": "string", "format": "uuid"},
+    "learner_id": {"type": "string", "format": "uuid"},
+    "concept_id": {"type": "string", "format": "uuid"},
+    "response_id": {"type": "string", "format": "uuid"},
+    "weight": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+    "correct": {"type": "boolean"},
+    "scorer_type": {"enum": ["deterministic", "rubric_model", "teacher"]},
+    "observed_at": {"type": "string", "format": "date-time"},
+    "recorded_at": {"type": "string", "format": "date-time"},
+    "supersedes_id": {"type": ["string", "null"], "format": "uuid"},
+    "policy_version": {"type": "string"}
+  }
+}

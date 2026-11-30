@@ -1,0 +1,16 @@
+{
+  "schema_version": "competitive-fixture-manifest-v1",
+  "dataset_origin": "SYNTHETIC",
+  "contains_real_learner_data": false,
+  "contains_sealed_challenge": false,
+  "note": "Original synthetic fixtures only. Any add/mutation invalidates prior local receipts.",
+  "fixtures": {
+    "tests/fixtures/competitive/browser-receipt.json": "9e6aeb0966dbf58da80f91c4fb31b472fd6fe72683ead0850d7e76b137d9910e",
+    "tests/fixtures/competitive/critic-candidates.json": "ffa63a630a6eb6768fd08d7b439140fcf495b07e01c9477a6b07362ebe8261b2",
+    "tests/fixtures/scoring/scoring_benchmark_v1.disputes.json": "c57f84f374ae8971afa71ef5900bdc1074d08853de6602ff5c81459807886a8f",
+    "tests/fixtures/scoring/scoring_benchmark_v1.families.json": "46270fad14f1c48ccaa87e44d0e35e0cd9bb254bcddbedd2c525fd012af527e1",
+    "tests/fixtures/scoring/scoring_benchmark_v1.jsonl": "a207e426ceafeee2201b284737e50cff84730937dd1fdeb04faca7a80301a4a6",
+    "tests/fixtures/scoring/scoring_benchmark_v1.manifest.json": "b1c5000c0cc6d19a12403ac4c34da041a3f8ea1866783e2e5046397d92ce4c26",
+    "tests/fixtures/scoring/v2/README.md": "c07e38888e79938fae999503032efa99ce1113831f108c4c92018ec51dd89072"
+  }
+}

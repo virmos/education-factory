@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rà soát bản giấy</title><link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assessment.css"><script type="module" src="/paper_review.js"></script></head>
+<body><div class="layout">
+<aside class="side"><a class="brand" href="/">◈ Không gian lớp học</a><p class="label">RÀ SOÁT BẢN GIẤY</p>
+<a href="/question_studio.html">＋ Soạn câu hỏi</a><a href="/teacher_review.html">✓ Duyệt điểm</a>
+<a href="/student_exam.html">✎ Bài làm học sinh</a><a class="active" href="/paper_review.html">▤ Rà soát bản giấy</a></aside>
+<main class="content">
+<header class="top"><div><h1>Rà soát bản giấy</h1><p class="hint">Tải bản quét, đối chiếu vùng trả lời với bản trích xuất thô rồi xác nhận trước khi nộp.</p></div><div id="identity"></div></header>
+<section id="login" hidden><div class="card"><h2>Đăng nhập giáo viên</h2><label class="field">Tài khoản<select id="account"></select></label><button id="login-button" class="primary">Đăng nhập</button></div></section>
+<div id="notice" class="notice" role="status" aria-live="polite"></div>
+<div id="workspace" hidden>
+<section class="card"><h2>1. Chọn lớp, bài tập và học sinh</h2>
+<div class="row"><label class="field">Lớp<select id="class-select"></select></label>
+<label class="field">Bài tập<select id="assignment-select"></select></label>
+<label class="field">Học sinh<select id="learner-select"></select></label>
+<label class="field">Mẫu phiếu<select id="template-select"><option value="khtn-omr-a4-v2">khtn-omr-a4-v2 (2 trang)</option><option value="khtn-omr-a4-v3">khtn-omr-a4-v3 (3 trang)</option></select></label></div>
+<p class="hint">Học sinh chỉ hiện trong lớp được phân quyền; bài tập phải thuộc đúng lớp đã chọn.</p></section>
+<section class="card"><h2>2. Tải bản quét</h2>
+<label class="field">Tệp bản quét<input id="scan-file" type="file" accept="image/png,image/jpeg,image/webp,image/tiff,application/pdf"></label>
+<button id="upload-button" class="primary">Tải bản quét lên</button>
+<p id="upload-status" role="status" aria-live="polite"></p>
+<p id="upload-guidance" class="hint"></p>
+<pre id="upload-meta" class="muted"></pre></section>
+<section class="card"><h2>3. Gán câu hỏi vào vùng trả lời</h2>
+<p class="hint">Mỗi câu ứng với một trang và hàng trên phiếu; điều chỉnh trước khi trích xuất.</p>
+<div class="mvc-table-scroll"><table class="mvc-table" id="mapping"></table></div>
+<button id="admit-button" class="primary" disabled>Bắt đầu trích xuất</button>
+<p id="admit-status" role="status" aria-live="polite"></p></section>
+<section class="card" id="review" hidden><h2>4. Đối chiếu và xác nhận</h2>
+<p id="review-status" role="status" aria-live="polite"></p>
+<p id="recovery" class="notice" role="alert"></p>
+<button id="refresh-button">Kiểm tra trạng thái trích xuất</button>
+<div id="conflict" class="notice" role="alert" hidden></div>
+<button id="reload-button" hidden>Tải lại bản hiện tại</button>
+<div id="raw-pages"></div>
+<p id="unresolved-count" role="status" aria-live="polite"></p>
+<div id="transcription"></div>
+<button id="save-revision" class="primary">Lưu bản hiệu chỉnh</button>
+<p id="save-status" role="status" aria-live="polite"></p>
+<button id="submit-button" class="primary">Nộp bài đã xác nhận</button>
+<p id="submit-status" role="status" aria-live="polite"></p>
+<button id="check-result" hidden>Xem kết quả đã chấm</button>
+<div id="result" hidden></div></section>
+</div></main></div></body></html>

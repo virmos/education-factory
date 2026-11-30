@@ -1,0 +1,21 @@
+{
+  "schema_version": "scoring-qualification-v2",
+  "scope": "serving",
+  "run_id": "EXAMPLE_BLOCKED",
+  "status": "BLOCKED",
+  "exit_code": 4,
+  "manifest_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "selected_ids": [
+    "O34"
+  ],
+  "executed_ids": [],
+  "evidenced_ids": [],
+  "failures": [
+    {
+      "obligation_id": "O34",
+      "reason_code": "AUTHORIZATION_MISSING",
+      "receipt_sha256": null
+    }
+  ],
+  "serving_authorized": false
+}

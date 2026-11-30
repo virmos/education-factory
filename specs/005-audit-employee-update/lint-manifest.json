@@ -1,0 +1,626 @@
+{
+  "schema": "spec-lint-manifest/v1",
+  "artifacts": {
+    "spec": "spec.md",
+    "plan": "plan.md",
+    "tasks": "tasks.md",
+    "acceptance_contract": "acceptance-contract.md",
+    "enforcement_ledger": "enforcement-ledger.json",
+    "source_clause_ledger": "source-clause-ledger.json"
+  },
+  "canonicalFeature": "/home/ubuntu/.config/reasonix/workspaces/web-server/.reasonix/source/features/audit-employee-update/feature.yaml",
+  "changedRequirementIds": [
+    "FR-016",
+    "ER-09",
+    "NFR-01",
+    "NFR-02",
+    "NFR-03",
+    "NFR-04",
+    "NFR-05",
+    "NFR-06"
+  ],
+  "consumers": {
+    "required": [
+      "HRA-generic-workbook",
+      "HRA-config-workbook",
+      "HRA-tabular-workbook",
+      "HRE-workbook",
+      "L-CBNV-list-export"
+    ],
+    "instances": {
+      "HRA-generic-workbook": {
+        "entrypoint": "POST /api/v1/audit/report-items/download/",
+        "writer": "apps/audit/tasks.py HRA generic workbook writer",
+        "artifact": "HRA generic report download workbook",
+        "independent": true
+      },
+      "HRA-config-workbook": {
+        "entrypoint": "POST /api/v1/audit/report-items/config/download/",
+        "writer": "apps/audit/tasks.py HRA config workbook writer",
+        "artifact": "HRA config report download workbook",
+        "independent": true
+      },
+      "HRA-tabular-workbook": {
+        "entrypoint": "POST /api/v1/audit/report-items/tabular-report/download/",
+        "writer": "apps/reports/excel_optimized.py audit tabular workbook writer",
+        "artifact": "HRA tabular report download workbook",
+        "independent": true
+      },
+      "HRE-workbook": {
+        "entrypoint": "POST /api/v1/reports/employee-aggregation/template-download/",
+        "writer": "apps/reports/tasks.py HRE employee aggregation workbook writer",
+        "artifact": "HRE employee aggregation workbook",
+        "independent": true
+      },
+      "L-CBNV-list-export": {
+        "entrypoint": "GET /api/v1/branch-management/employees/export/",
+        "writer": "apps/branch_management/services/employees.py employee_list_export",
+        "artifact": "CBNV employee list Excel export",
+        "independent": true
+      }
+    }
+  },
+  "fields": [
+    {
+      "id": "code",
+      "representations": [
+        {
+          "kind": "stored",
+          "type": "string",
+          "units": "characters",
+          "mutability": "read-only",
+          "postBack": false
+        },
+        {
+          "kind": "displayed",
+          "type": "string",
+          "units": "characters",
+          "mutability": "read-only-display",
+          "postBack": false,
+          "errorOracle": "rendered code cell; a write attempt returns a safe code-field error, never a 500"
+        }
+      ]
+    },
+    {
+      "id": "name",
+      "representations": [
+        {
+          "kind": "stored",
+          "type": "string",
+          "units": "characters",
+          "mutability": "read-write",
+          "postBack": false
+        },
+        {
+          "kind": "displayed",
+          "type": "string",
+          "units": "characters",
+          "mutability": "read-write",
+          "postBack": true,
+          "errorOracle": "rendered field-level validation message naming the name column"
+        },
+        {
+          "kind": "imported",
+          "type": "string",
+          "units": "characters",
+          "mutability": "read-write",
+          "postBack": false
+        }
+      ]
+    },
+    {
+      "id": "title",
+      "representations": [
+        {
+          "kind": "stored",
+          "type": "string",
+          "units": "characters",
+          "mutability": "read-write",
+          "postBack": false
+        },
+        {
+          "kind": "displayed",
+          "type": "string",
+          "units": "characters",
+          "mutability": "read-write",
+          "postBack": true,
+          "errorOracle": "rendered field-level validation message naming the title column"
+        },
+        {
+          "kind": "imported",
+          "type": "string",
+          "units": "characters",
+          "mutability": "read-write",
+          "postBack": false
+        }
+      ]
+    },
+    {
+      "id": "gender",
+      "representations": [
+        {
+          "kind": "stored",
+          "type": "string",
+          "units": "enumeration",
+          "mutability": "read-write",
+          "postBack": false
+        },
+        {
+          "kind": "displayed",
+          "type": "string",
+          "units": "localized enumeration label",
+          "mutability": "read-write",
+          "postBack": true,
+          "errorOracle": "rendered gender control error for an invalid option"
+        }
+      ]
+    },
+    {
+      "id": "department",
+      "representations": [
+        {
+          "kind": "stored",
+          "type": "integer",
+          "units": "department id",
+          "mutability": "read-write",
+          "postBack": false
+        },
+        {
+          "kind": "displayed",
+          "type": "string",
+          "units": "localized department name",
+          "mutability": "read-write",
+          "postBack": true,
+          "errorOracle": "rendered department picker error for an out-of-scope or unknown department"
+        },
+        {
+          "kind": "imported",
+          "type": "string",
+          "units": "department code or name",
+          "mutability": "read-write",
+          "postBack": false
+        }
+      ]
+    },
+    {
+      "id": "start_date",
+      "representations": [
+        {
+          "kind": "stored",
+          "type": "date",
+          "units": "ISO-8601 date",
+          "mutability": "read-write",
+          "postBack": false
+        },
+        {
+          "kind": "displayed",
+          "type": "string",
+          "units": "localized date (DD/MM/YYYY)",
+          "mutability": "read-write",
+          "postBack": true,
+          "errorOracle": "rendered date-field error for a malformed or out-of-range date"
+        },
+        {
+          "kind": "imported",
+          "type": "string",
+          "units": "localized or ISO-8601 date",
+          "mutability": "read-write",
+          "postBack": false
+        }
+      ]
+    },
+    {
+      "id": "rejoin_date",
+      "representations": [
+        {
+          "kind": "stored",
+          "type": "date",
+          "units": "ISO-8601 date",
+          "mutability": "read-write",
+          "postBack": false
+        },
+        {
+          "kind": "displayed",
+          "type": "string",
+          "units": "localized date (DD/MM/YYYY)",
+          "mutability": "read-write",
+          "postBack": true,
+          "errorOracle": "rendered date-field error for a malformed or out-of-range rejoin date"
+        },
+        {
+          "kind": "imported",
+          "type": "string",
+          "units": "localized or ISO-8601 date",
+          "mutability": "read-write",
+          "postBack": false
+        }
+      ]
+    },
+    {
+      "id": "status",
+      "representations": [
+        {
+          "kind": "stored",
+          "type": "string",
+          "units": "enumeration including Da nghi viec",
+          "mutability": "read-write",
+          "postBack": false
+        },
+        {
+          "kind": "displayed",
+          "type": "string",
+          "units": "localized status label",
+          "mutability": "read-write",
+          "postBack": true,
+          "errorOracle": "rendered status control error for an unsupported status value"
+        }
+      ]
+    },
+    {
+      "id": "seniority",
+      "representations": [
+        {
+          "kind": "stored",
+          "type": "integer",
+          "units": "days",
+          "mutability": "read-only",
+          "postBack": false
+        },
+        {
+          "kind": "displayed",
+          "type": "string",
+          "units": "localized months and days (dimensionless)",
+          "mutability": "read-only-display",
+          "postBack": false,
+          "errorOracle": "rendered localized seniority label; a posted formatted string is ignored/normalized and never surfaced as an English integer type error"
+        }
+      ]
+    },
+    {
+      "id": "email",
+      "representations": [
+        {
+          "kind": "stored",
+          "type": "string",
+          "units": "characters",
+          "mutability": "read-write",
+          "postBack": false
+        },
+        {
+          "kind": "displayed",
+          "type": "string",
+          "units": "characters",
+          "mutability": "read-write",
+          "postBack": true,
+          "errorOracle": "rendered email-field error naming the email column"
+        },
+        {
+          "kind": "imported",
+          "type": "string",
+          "units": "characters",
+          "mutability": "read-write",
+          "postBack": false
+        }
+      ]
+    },
+    {
+      "id": "government_id",
+      "representations": [
+        {
+          "kind": "stored",
+          "type": "string",
+          "units": "characters",
+          "mutability": "read-write",
+          "postBack": false
+        },
+        {
+          "kind": "displayed",
+          "type": "string",
+          "units": "characters",
+          "mutability": "read-write",
+          "postBack": true,
+          "errorOracle": "rendered government-id field error naming the CCCD column"
+        },
+        {
+          "kind": "imported",
+          "type": "string",
+          "units": "characters",
+          "mutability": "read-write",
+          "postBack": false
+        }
+      ]
+    },
+    {
+      "id": "phone_number",
+      "representations": [
+        {
+          "kind": "stored",
+          "type": "string",
+          "units": "characters",
+          "mutability": "read-write",
+          "postBack": false
+        },
+        {
+          "kind": "displayed",
+          "type": "string",
+          "units": "characters",
+          "mutability": "read-write",
+          "postBack": true,
+          "errorOracle": "rendered phone-field error naming the phone column"
+        }
+      ]
+    },
+    {
+      "id": "birth_date",
+      "representations": [
+        {
+          "kind": "stored",
+          "type": "date",
+          "units": "ISO-8601 date",
+          "mutability": "read-write",
+          "postBack": false
+        },
+        {
+          "kind": "displayed",
+          "type": "string",
+          "units": "localized date (DD/MM/YYYY)",
+          "mutability": "read-write",
+          "postBack": true,
+          "errorOracle": "rendered date-field error naming the birth-date column"
+        },
+        {
+          "kind": "imported",
+          "type": "string",
+          "units": "localized or ISO-8601 date",
+          "mutability": "read-write",
+          "postBack": false
+        }
+      ]
+    },
+    {
+      "id": "contract_type",
+      "representations": [
+        {
+          "kind": "stored",
+          "type": "string",
+          "units": "enumeration",
+          "mutability": "read-write",
+          "postBack": false
+        },
+        {
+          "kind": "displayed",
+          "type": "string",
+          "units": "localized contract-type label",
+          "mutability": "read-write",
+          "postBack": true,
+          "errorOracle": "rendered contract-type control error for an invalid option"
+        }
+      ]
+    },
+    {
+      "id": "using_insurance",
+      "representations": [
+        {
+          "kind": "stored",
+          "type": "boolean",
+          "units": "boolean (true/false)",
+          "mutability": "read-write",
+          "postBack": false
+        },
+        {
+          "kind": "displayed",
+          "type": "boolean",
+          "units": "boolean (true/false)",
+          "mutability": "read-write",
+          "postBack": true,
+          "errorOracle": "rendered insurance checkbox error for an invalid value; false is explicit, not omitted"
+        }
+      ]
+    },
+    {
+      "id": "insurance_start_date",
+      "representations": [
+        {
+          "kind": "stored",
+          "type": "date",
+          "units": "ISO-8601 date",
+          "mutability": "read-write",
+          "postBack": false
+        },
+        {
+          "kind": "displayed",
+          "type": "string",
+          "units": "localized date (DD/MM/YYYY)",
+          "mutability": "read-write",
+          "postBack": true,
+          "errorOracle": "rendered date-field error naming the insurance-start column"
+        }
+      ]
+    },
+    {
+      "id": "insurance_end_date",
+      "representations": [
+        {
+          "kind": "stored",
+          "type": "date",
+          "units": "ISO-8601 date",
+          "mutability": "read-write",
+          "postBack": false
+        },
+        {
+          "kind": "displayed",
+          "type": "string",
+          "units": "localized date (DD/MM/YYYY)",
+          "mutability": "read-write",
+          "postBack": true,
+          "errorOracle": "rendered date-field error naming the insurance-end column"
+        }
+      ]
+    },
+    {
+      "id": "pregnancy",
+      "representations": [
+        {
+          "kind": "stored",
+          "type": "array",
+          "units": "maternity episode list",
+          "mutability": "read-write",
+          "postBack": false
+        },
+        {
+          "kind": "displayed",
+          "type": "array",
+          "units": "localized maternity episode list",
+          "mutability": "read-write",
+          "postBack": true,
+          "errorOracle": "rendered episode validation error naming the failing episode and field"
+        },
+        {
+          "kind": "imported",
+          "type": "array",
+          "units": "maternity episode list",
+          "mutability": "read-write",
+          "postBack": false
+        }
+      ]
+    },
+    {
+      "id": "photo",
+      "representations": [
+        {
+          "kind": "stored",
+          "type": "string",
+          "units": "group-owned file reference",
+          "mutability": "read-write",
+          "postBack": false
+        },
+        {
+          "kind": "displayed",
+          "type": "string",
+          "units": "rendered image URL",
+          "mutability": "read-write",
+          "postBack": true,
+          "errorOracle": "rendered upload error for MIME or size rejection; no Triton embedding is generated"
+        }
+      ]
+    }
+  ],
+  "failureLenses": [
+    {
+      "id": "transport",
+      "applicable": true,
+      "rationale": "Employee update/create and bulk file inputs accept omitted, blank, malformed and out-of-scope values that must fail closed with an exact 4xx and a rendered message.",
+      "reviewer": "feature-005-harness-maintainer",
+      "obligations": [
+        "OB-E01",
+        "OB-FR004-validation",
+        "OB-FR015",
+        "OB-FR015-readback",
+        "OB-ER09"
+      ]
+    },
+    {
+      "id": "temporal",
+      "applicable": true,
+      "rationale": "Audit override effective dates, rejoin dates and historical report windows must not let future facts alter historical calculations.",
+      "reviewer": "feature-005-harness-maintainer",
+      "obligations": [
+        "OB-FR014-history",
+        "OB-FR014-generation",
+        "OB-FR016"
+      ]
+    },
+    {
+      "id": "cascade",
+      "applicable": true,
+      "rationale": "Resetting an override to null must restore HRE inheritance; department changes must not orphan or silently retain stale HRA shift assignment.",
+      "reviewer": "feature-005-harness-maintainer",
+      "obligations": [
+        "OB-FR005-reset",
+        "OB-FR005-fallback",
+        "OB-FR012-hra"
+      ]
+    },
+    {
+      "id": "query",
+      "applicable": true,
+      "rationale": "HRA lists and workbook rows must apply effective-profile resolution, scope and code/name/id ordering before search, filter, page and export.",
+      "reviewer": "feature-005-harness-maintainer",
+      "obligations": [
+        "OB-FR007",
+        "OB-FR009",
+        "OB-FR009-pagination",
+        "OB-NFR02",
+        "OB-NFR03"
+      ]
+    },
+    {
+      "id": "async",
+      "applicable": true,
+      "rationale": "Bulk file and workbook download tasks must terminate cleanly, verify tenant/branch/actor ownership of the task id, and leave no spinner, poll or artifact behind.",
+      "reviewer": "feature-005-harness-maintainer",
+      "obligations": [
+        "OB-FR015-terminal",
+        "OB-FR015-durable-terminal",
+        "OB-NFR05",
+        "OB-NFR06"
+      ]
+    }
+  ],
+  "authority": {
+    "decisions": [
+      "AL-AUDIT-SENIORITY-01",
+      "AL-AUDIT-DUALROLE-01",
+      "AL-AUDIT-BULKERR-01",
+      "AL-ATT-BONUS-03"
+    ]
+  },
+  "sourceConservation": {
+    "clauseIds": [
+      "CL-01",
+      "CL-02",
+      "CL-03",
+      "CL-04",
+      "CL-05",
+      "CL-06",
+      "CL-07",
+      "CL-08",
+      "CL-D01",
+      "CL-D02",
+      "CL-D03",
+      "CL-D04",
+      "CL-D05",
+      "CL-D06",
+      "CL-D07",
+      "CL-D08",
+      "CL-D09",
+      "CL-D10",
+      "CL-16",
+      "CL-17",
+      "CL-18",
+      "CL-19",
+      "CL-20",
+      "CL-21",
+      "CL-22",
+      "CL-23"
+    ],
+    "digests": {
+      "specs/005-audit-employee-update/spec.md": "f204eb4133089c7706ffd79ce704f0ab744af68f25d77a490ef5f922289e8b1c",
+      "specs/005-audit-employee-update/source-clause-ledger.json": "9f310d414947d3302fff1a58f0bde64c55d9fed10a0301895d608ca295d7856d"
+    }
+  },
+  "placeholders": [
+    {
+      "artifact": "spec.md",
+      "pattern": "\\bTODO\\b"
+    },
+    {
+      "artifact": "plan.md",
+      "pattern": "\\bTBD\\b"
+    },
+    {
+      "artifact": "acceptance-contract.md",
+      "pattern": "\\bTODO\\b"
+    }
+  ]
+}

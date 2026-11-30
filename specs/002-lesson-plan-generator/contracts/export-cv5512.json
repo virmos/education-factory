@@ -1,0 +1,678 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://khtn.example/contracts/lesson-plan/v1/export-cv5512.json",
+  "title": "CV5512 Appendix IV projection v1",
+  "$ref": "#/$defs/ExportProjection",
+  "$defs": {
+    "Section": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "section": {
+          "type": "string",
+          "enum": [
+            "OPENING",
+            "NEW_KNOWLEDGE",
+            "PRACTICE",
+            "APPLICATION"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "activity_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "minItems": 1,
+          "maxItems": 18
+        },
+        "objective": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "pattern": "\\S"
+          },
+          "minItems": 1,
+          "maxItems": 20
+        },
+        "content": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "pattern": "\\S"
+          },
+          "minItems": 1,
+          "maxItems": 30
+        },
+        "expected_product": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "pattern": "\\S"
+          },
+          "minItems": 1,
+          "maxItems": 30
+        },
+        "implementation": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "step": {
+                "type": "string",
+                "enum": [
+                  "ASSIGN",
+                  "EXECUTE",
+                  "REPORT",
+                  "CONCLUDE"
+                ]
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "step",
+              "text"
+            ]
+          },
+          "minItems": 4,
+          "maxItems": 4
+        }
+      },
+      "required": [
+        "section",
+        "title",
+        "activity_ids",
+        "objective",
+        "content",
+        "expected_product",
+        "implementation"
+      ]
+    },
+    "ExportProjection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "cv5512-v1"
+        },
+        "plan_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "content_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "review_state_at_request": {
+          "type": "string",
+          "enum": [
+            "DRAFT",
+            "IN_REVIEW",
+            "APPROVED",
+            "ARCHIVED"
+          ]
+        },
+        "watermark": {
+          "type": "string",
+          "enum": [
+            "BẢN NHÁP",
+            "ĐÃ DUYỆT",
+            "BẢN LƯU TRỮ"
+          ]
+        },
+        "header": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "school": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "pattern": "\\S"
+            },
+            "department": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "pattern": "\\S"
+            },
+            "teacher": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "pattern": "\\S"
+            },
+            "lesson_title": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "pattern": "\\S"
+            },
+            "subject": {
+              "const": "KHTN"
+            },
+            "class_label": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "pattern": "\\S"
+            },
+            "period_count": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2
+            }
+          },
+          "required": [
+            "school",
+            "department",
+            "teacher",
+            "lesson_title",
+            "subject",
+            "class_label",
+            "period_count"
+          ]
+        },
+        "objectives": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "knowledge": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000,
+                "pattern": "\\S"
+              },
+              "minItems": 1,
+              "maxItems": 20
+            },
+            "competencies": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000,
+                "pattern": "\\S"
+              },
+              "minItems": 1,
+              "maxItems": 20
+            },
+            "qualities": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000,
+                "pattern": "\\S"
+              },
+              "minItems": 1,
+              "maxItems": 20
+            }
+          },
+          "required": [
+            "knowledge",
+            "competencies",
+            "qualities"
+          ]
+        },
+        "equipment_and_materials": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "pattern": "\\S"
+          },
+          "minItems": 1,
+          "maxItems": 50
+        },
+        "teaching_process": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Section"
+          },
+          "minItems": 4,
+          "maxItems": 4,
+          "allOf": [
+            {
+              "contains": {
+                "properties": {
+                  "section": {
+                    "const": "OPENING"
+                  }
+                },
+                "required": [
+                  "section"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "section": {
+                    "const": "NEW_KNOWLEDGE"
+                  }
+                },
+                "required": [
+                  "section"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "section": {
+                    "const": "PRACTICE"
+                  }
+                },
+                "required": [
+                  "section"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "section": {
+                    "const": "APPLICATION"
+                  }
+                },
+                "required": [
+                  "section"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          ]
+        },
+        "in_class_minutes": {
+          "type": "integer",
+          "enum": [
+            45,
+            90
+          ]
+        },
+        "outside_class_minutes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 810
+        },
+        "execution_activities": {
+          "type": "array",
+          "items": {
+            "$ref": "activity-contract.json"
+          },
+          "minItems": 4,
+          "maxItems": 18
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "activity-contract.json#/$defs/ClaimRef"
+          },
+          "minItems": 1,
+          "maxItems": 100
+        }
+      },
+      "required": [
+        "schema_version",
+        "plan_id",
+        "revision",
+        "content_sha256",
+        "review_state_at_request",
+        "watermark",
+        "header",
+        "objectives",
+        "equipment_and_materials",
+        "teaching_process",
+        "in_class_minutes",
+        "outside_class_minutes",
+        "execution_activities",
+        "source_refs"
+      ]
+    },
+    "ExportProjectionV2": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "cv5512-v2"
+        },
+        "plan_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "content_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "review_state_at_request": {
+          "type": "string",
+          "enum": [
+            "DRAFT",
+            "IN_REVIEW",
+            "APPROVED",
+            "ARCHIVED"
+          ]
+        },
+        "watermark": {
+          "type": "string",
+          "enum": [
+            "BẢN NHÁP",
+            "ĐÃ DUYỆT",
+            "BẢN LƯU TRỮ"
+          ]
+        },
+        "header": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "school": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "pattern": "\\S"
+            },
+            "department": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "pattern": "\\S"
+            },
+            "teacher": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "pattern": "\\S"
+            },
+            "lesson_title": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "pattern": "\\S"
+            },
+            "subject": {
+              "const": "KHTN"
+            },
+            "class_label": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "pattern": "\\S"
+            },
+            "period_count": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2
+            }
+          },
+          "required": [
+            "school",
+            "department",
+            "teacher",
+            "lesson_title",
+            "subject",
+            "class_label",
+            "period_count"
+          ]
+        },
+        "objectives": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "knowledge": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000,
+                "pattern": "\\S"
+              },
+              "minItems": 1,
+              "maxItems": 20
+            },
+            "competencies": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000,
+                "pattern": "\\S"
+              },
+              "minItems": 1,
+              "maxItems": 20
+            },
+            "qualities": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000,
+                "pattern": "\\S"
+              },
+              "minItems": 1,
+              "maxItems": 20
+            }
+          },
+          "required": [
+            "knowledge",
+            "competencies",
+            "qualities"
+          ]
+        },
+        "equipment_and_materials": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "pattern": "\\S"
+          },
+          "minItems": 1,
+          "maxItems": 50
+        },
+        "teaching_process": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Section"
+          },
+          "minItems": 4,
+          "maxItems": 4,
+          "allOf": [
+            {
+              "contains": {
+                "properties": {
+                  "section": {
+                    "const": "OPENING"
+                  }
+                },
+                "required": [
+                  "section"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "section": {
+                    "const": "NEW_KNOWLEDGE"
+                  }
+                },
+                "required": [
+                  "section"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "section": {
+                    "const": "PRACTICE"
+                  }
+                },
+                "required": [
+                  "section"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "section": {
+                    "const": "APPLICATION"
+                  }
+                },
+                "required": [
+                  "section"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          ]
+        },
+        "in_class_minutes": {
+          "type": "integer",
+          "enum": [
+            45,
+            90
+          ]
+        },
+        "outside_class_minutes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 810
+        },
+        "execution_activities": {
+          "type": "array",
+          "items": {
+            "$ref": "activity-contract.json#/$defs/LearningActivityV2"
+          },
+          "minItems": 4,
+          "maxItems": 18
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "activity-contract.json#/$defs/ClaimRef"
+          },
+          "minItems": 1,
+          "maxItems": 100
+        },
+        "recommendation_metadata": {
+          "$ref": "pedagogical-recommendation.json#/$defs/Metadata"
+        }
+      },
+      "required": [
+        "schema_version",
+        "plan_id",
+        "revision",
+        "content_sha256",
+        "review_state_at_request",
+        "watermark",
+        "header",
+        "objectives",
+        "equipment_and_materials",
+        "teaching_process",
+        "in_class_minutes",
+        "outside_class_minutes",
+        "execution_activities",
+        "source_refs",
+        "recommendation_metadata"
+      ]
+    }
+  },
+  "x-template-policy": {
+    "profile": "CV5512 AppendixIV school-hosted2020; school must confirm applicability",
+    "sections": [
+      "I. Mục tiêu",
+      "II. Thiết bị dạy học và học liệu",
+      "III. Tiến trình dạy học"
+    ],
+    "activity_subsections": [
+      "a) Mục tiêu",
+      "b) Nội dung",
+      "c) Sản phẩm",
+      "d) Tổ chức thực hiện"
+    ],
+    "mapping": {
+      "OPENING": [
+        "ENGAGE",
+        "ATTENTION",
+        "OBJECTIVES"
+      ],
+      "NEW_KNOWLEDGE": [
+        "EXPLORE",
+        "EXPLAIN",
+        "PRESENT",
+        "GUIDANCE"
+      ],
+      "PRACTICE": [
+        "ELABORATE",
+        "EVALUATE",
+        "RECALL",
+        "PRACTICE",
+        "FEEDBACK",
+        "ASSESS"
+      ],
+      "APPLICATION": [
+        "ELABORATE",
+        "TRANSFER"
+      ]
+    },
+    "mapping_note": "Actual explicit cv5512_section wins; stages can repeat across groups; OUTSIDE_CLASS application is excluded from 45/90 total.",
+    "format_profile": "A4; Times New Roman14pt with embedded/packaged licensed Vietnamese-capable font; margins top/bottom20mm,left30mm,right20mm are product defaults, not legal claims",
+    "annex": "all activity IDs, minutes, grouping, equipment, cues, tiers, claim refs; preserve body sections"
+  },
+  "x-semantic-validation": [
+    "section IDs unique, in fixed order; all activity IDs exactly once across sections",
+    "projection text and equipment derived from pinned revision, no independent generation",
+    "exact totals and source refs match revision",
+    "four unique implementation steps in each section",
+    "watermark corresponds to frozen review state; historical export visibly identified in UI",
+    "DOCX/PDF parse equality and raster layout checks mandatory"
+  ]
+}

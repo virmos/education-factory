@@ -1,0 +1,3375 @@
+{
+  "schema_version": 1,
+  "features": [
+    {
+      "id": "E01",
+      "owner": "local engineering; reviewer unassigned",
+      "review_findings": [
+        "R07"
+      ],
+      "requirements": [],
+      "positive_control": "Import corrected 164-row file; 164 current results/evidence; unchanged repeat replays",
+      "negative_control": "163 valid + 1 error writes zero results; malformed headers actionable; changed payload/same key 409; duplicate/reordered file cannot double logical rows; injected transaction failure rolls back; uploaded filename remains literal text without injected elements; Vietnamese CSV and legacy CSV normalize identically without duplicate results; ambiguous outcome aliases rejected; malformed row cannot lose extra cells through correction; downloaded template headers parsed independently; delayed actual correction/commit response cannot repopulate another class, completion event names original class while committed rows remain authoritative; same-class commit must refresh rendered assessment coverage and all four skill counts without reload; pre-commit projection stays unchanged; overview hides raw question IDs and unsupported read-confirmation claims; Vietnamese file picker works by keyboard and treats selected filename as text",
+      "fixtures": [
+        "mvc-v1"
+      ],
+      "commands": [
+        [
+          ".venv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/integration/test_import_transactions.py",
+          "tests/unit/test_csv_language.py"
+        ],
+        [
+          "$PYTHON",
+          "scripts/rehearse_import_matrix.py",
+          "--local"
+        ],
+        [
+          "$PYTHON",
+          "scripts/rehearse_import_browser.py",
+          "--local"
+        ],
+        [
+          "$PYTHON",
+          "scripts/rehearse_import_context_browser.py",
+          "--local"
+        ]
+      ],
+      "expected_artifacts": "Parser/unit, API/DB counts, browser preview/correction/commit and follow-up matrix",
+      "implementation_status": "IMPLEMENTED",
+      "release_blocking": true,
+      "failure_response": "Keep scenario and mapped acceptance requirement unmet",
+      "refresh_trigger": "Affected source, schema, fixture, policy, environment or authorization changes",
+      "cadence": "Each affected change and release",
+      "unverified_surfaces": "Fresh isolated browser replay now covers all 164 rows, correction with pager retention, teacher confirmation, commit/readback and unchanged roster; API matrix covers rollback and conflicts. Local evidence only; A1\u2013A6 remain unmet.",
+      "evidence": [
+        "tests/integration/test_import_transactions.py",
+        "evidence/codex-mvc-20260905-implementation-01/full-suite-20260905-final.log",
+        "evidence/codex-mvc-20260905-implementation-01/import-browser-capture.json",
+        "evidence/codex-mvc-20260905-implementation-01/import-browser-network.log",
+        "evidence/codex-mvc-20260905-implementation-01/full-suite-20260905-final4.log",
+        "evidence/codex-mvc-20260905-implementation-01/frontend-syntax-20260905-final4.log",
+        "evidence/codex-mvc-20260905-implementation-01/ruff-changed-final4.log",
+        "evidence/codex-mvc-20260905-verification-08/checks.json",
+        "evidence/codex-mvc-20260905-verification-09/checks.json",
+        "evidence/codex-mvc-20260905-implementation-01/verify-mvc-20260905-1105.out",
+        "evidence/codex-mvc-20260905-implementation-01/demo-import-playwright-164-network-invalid.yml",
+        "evidence/codex-mvc-20260905-implementation-01/demo-import-playwright-164-network-corrected.yml",
+        "evidence/codex-mvc-20260905-implementation-01/demo-import-playwright-164-network-before-correction.txt",
+        "evidence/codex-mvc-20260905-implementation-01/demo-import-playwright-164-network-after-correction.txt",
+        "evidence/codex-mvc-20260905-implementation-01/import-browser-postchange-valid.yml",
+        "evidence/codex-mvc-20260905-implementation-01/import-browser-postchange-commit.yml",
+        "evidence/codex-mvc-20260905-implementation-01/import-browser-postchange-commit-network.txt",
+        "evidence/codex-mvc-20260905-implementation-01/import-browser-postchange-replay.yml",
+        "evidence/codex-mvc-20260905-implementation-01/import-browser-postchange-replay-network.txt",
+        "scripts/rehearse_import_matrix.py",
+        "evidence/codex-mvc-20260905-implementation-01/import-negative-matrix-20260905.json",
+        "evidence/codex-mvc-20260905-implementation-01/import-negative-matrix-20260905-run.log"
+      ]
+    },
+    {
+      "id": "E02",
+      "owner": "local engineering; reviewer unassigned",
+      "review_findings": [
+        "R08"
+      ],
+      "requirements": [],
+      "positive_control": "Class matrix: q3 11/42, q1 3/42, overlap 2, union 12, q4 38/42",
+      "negative_control": "Missing never becomes failure; second class zero observations; multiple items do not inflate learner count; corrected source invalidates proposed group; briefing must use distinct union and cell denominators; delayed same-scope response cannot replace newer results; source drawer must offer a same-learner continuation; presentation mode must hide operational measurement and restore it; logout clears overview",
+      "fixtures": [
+        "mvc-v1"
+      ],
+      "commands": [
+        [
+          ".venv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/integration/test_import_transactions.py"
+        ],
+        [
+          "$PYTHON",
+          "scripts/rehearse_trends_browser.py",
+          "--local"
+        ],
+        [
+          "$PYTHON",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/unit/test_overview_projection.py"
+        ],
+        [
+          "$PYTHON",
+          "scripts/rehearse_overview_browser.py",
+          "--local"
+        ]
+      ],
+      "expected_artifacts": "Shared query oracle, API, browser cell/drill-down/group list, source-to-learner readback",
+      "implementation_status": "IMPLEMENTED",
+      "release_blocking": true,
+      "failure_response": "Keep scenario and mapped acceptance requirement unmet",
+      "refresh_trigger": "Affected source, schema, fixture, policy, environment or authorization changes",
+      "cadence": "Each affected change and release",
+      "unverified_surfaces": "A fresh local browser rehearsal covers bounded distinct projection, an empty second-class projection, q3 group/source readback, same-learner continuation, presentation-mode focus/restoration and the assignment boundary. The matrix uses fictional local fixtures and demonstrates projection mechanics only; curriculum review and external A1/A2 evidence remain open.",
+      "evidence": [
+        "tests/integration/test_import_transactions.py",
+        "evidence/codex-mvc-20260905-implementation-01/full-suite-20260905-final.log",
+        "evidence/codex-mvc-20260905-implementation-01/full-suite-20260905-final4.log",
+        "evidence/codex-mvc-20260905-implementation-01/frontend-syntax-20260905-final4.log",
+        "evidence/codex-mvc-20260905-implementation-01/ruff-changed-final4.log",
+        "evidence/codex-mvc-20260905-verification-08/checks.json",
+        "evidence/codex-mvc-20260905-verification-09/checks.json",
+        "evidence/codex-mvc-20260905-implementation-01/verify-mvc-20260905-1105.out",
+        "scripts/rehearse_trends_browser.py",
+        "evidence/codex-mvc-20260905-implementation-01/trends-e02-rehearsal.json",
+        "evidence/codex-mvc-20260905-implementation-01/trends-e02-rehearsal.png",
+        "scripts/rehearse_overview_browser.py",
+        "evidence/codex-demo-gauntlet-20260906-03-overview-final/overview.json",
+        "evidence/codex-demo-gauntlet-20260906-03-overview-final/briefing-presentation.png"
+      ]
+    },
+    {
+      "id": "E03",
+      "owner": "local engineering; reviewer unassigned",
+      "review_findings": [
+        "R01",
+        "R10",
+        "R16"
+      ],
+      "requirements": [],
+      "positive_control": "Independently load Minh, An and sparse learner; correct source drawer and history",
+      "negative_control": "Run Minh then open An; delayed response/rapid switches; no borrowed hypothesis, comment or action target; other class/tenant denied; refresh preserves selection",
+      "fixtures": [
+        "mvc-v1"
+      ],
+      "commands": [
+        [
+          "$PYTHON",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/integration/test_scope_foundation.py",
+          "tests/integration/test_application_boundary.py",
+          "tests/unit/test_boundaries.py"
+        ],
+        [
+          "$PYTHON",
+          "scripts/rehearse_scope_browser.py",
+          "--local"
+        ]
+      ],
+      "expected_artifacts": "Two sessions, browser screenshot/text, targeted request/readback, unaffected control learner",
+      "implementation_status": "IMPLEMENTED",
+      "release_blocking": true,
+      "failure_response": "Keep scenario and mapped acceptance requirement unmet",
+      "refresh_trigger": "Affected source, schema, fixture, policy, environment or authorization changes",
+      "cadence": "Each affected change and release",
+      "unverified_surfaces": "A fresh local Playwright rehearsal covers synthetic learner identity switching, refresh persistence, foreign class/student denial and authoritative read traces. This does not substitute for production identity, tenant authorization review or external A4 evidence.",
+      "evidence": [
+        "tests/integration/test_scope_foundation.py",
+        "tests/integration/test_application_boundary.py",
+        "tests/unit/test_boundaries.py",
+        "evidence/codex-mvc-20260905-implementation-01/full-suite-20260905-final.log",
+        "evidence/codex-mvc-20260905-implementation-01/full-suite-20260905-final4.log",
+        "evidence/codex-mvc-20260905-implementation-01/frontend-syntax-20260905-final4.log",
+        "evidence/codex-mvc-20260905-implementation-01/ruff-changed-final4.log",
+        "evidence/codex-mvc-20260905-verification-08/checks.json",
+        "evidence/codex-mvc-20260905-verification-09/checks.json",
+        "evidence/codex-mvc-20260905-implementation-01/verify-mvc-20260905-1105.out",
+        "scripts/rehearse_scope_browser.py",
+        "evidence/codex-mvc-20260905-implementation-01/scope-e03-rehearsal.json",
+        "evidence/codex-mvc-20260905-implementation-01/scope-e03-rehearsal.png"
+      ]
+    },
+    {
+      "id": "E04",
+      "owner": "local engineering; reviewer unassigned",
+      "review_findings": [
+        "R09"
+      ],
+      "requirements": [],
+      "positive_control": "11-member task assigned to Math, accepted and returned with evidence",
+      "negative_control": "Unassigned/expired grant denied; declined task not completed; nonmember result rejected; revised source does not rewrite administered membership",
+      "fixtures": [
+        "mvc-v1"
+      ],
+      "commands": [
+        [
+          "$PYTHON",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/integration/test_collaboration.py"
+        ],
+        [
+          "$PYTHON",
+          "scripts/rehearse_handoff_isolated.py",
+          "--local"
+        ]
+      ],
+      "expected_artifacts": "API state, two browser sessions, actor/action audit, task ownership",
+      "implementation_status": "IMPLEMENTED",
+      "release_blocking": true,
+      "failure_response": "Keep scenario and mapped acceptance requirement unmet",
+      "refresh_trigger": "Affected source, schema, fixture, policy, environment or authorization changes",
+      "cadence": "Each affected change and release",
+      "unverified_surfaces": "A fresh seeded loopback browser rehearsal covers the exact 11-member assignment, KHTN requester, shared Math acceptance and complete return, requester readback, unassigned denial and audit successes. It is synthetic local coordination evidence only; production identity, named school/vendor authorization and A3/A4 evidence remain open.",
+      "evidence": [
+        "tests/integration/test_collaboration.py",
+        "evidence/codex-mvc-20260905-implementation-01/full-suite-20260905-final.log",
+        "evidence/codex-mvc-20260905-implementation-01/full-suite-20260905-final4.log",
+        "evidence/codex-mvc-20260905-implementation-01/frontend-syntax-20260905-final4.log",
+        "evidence/codex-mvc-20260905-implementation-01/ruff-changed-final4.log",
+        "evidence/codex-mvc-20260905-verification-08/checks.json",
+        "evidence/codex-mvc-20260905-verification-09/checks.json",
+        "evidence/codex-mvc-20260905-implementation-01/verify-mvc-20260905-1105.out",
+        "scripts/rehearse_handoff_browser.py",
+        "scripts/rehearse_handoff_isolated.py",
+        "evidence/codex-mvc-20260905-implementation-01/handoff-e04-rehearsal.json",
+        "evidence/codex-mvc-20260905-implementation-01/handoff-e04-rehearsal.png",
+        "evidence/codex-mvc-20260905-implementation-01/handoff-e04-isolated-run.log"
+      ]
+    },
+    {
+      "id": "E05",
+      "owner": "local engineering; reviewer unassigned",
+      "review_findings": [
+        "R11",
+        "R12"
+      ],
+      "requirements": [],
+      "positive_control": "Published path \u2192 complete appropriate check \u2192 reviewed item results \u2192 supported focus \u2192 practice \u2192 separate exit; approved check downloads pinned-content student sheet and separate teacher key from browser",
+      "negative_control": "Sparse/conflict/stale/unpublished/cycle cases abstain or show limits; wrong candidate/template rejected; missing chemistry context blocks approval; absent learner not improved; draft, old version, unauthorized, revoked content and stale-source worksheet denied; student sheet contains no answers; download cannot administer; teacher-facing candidate cards must not expose graph IDs or raw state codes; insufficient items grouped without selection buttons",
+      "fixtures": [
+        "mvc-v1"
+      ],
+      "commands": [
+        [
+          ".venv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/unit/test_content_contract.py",
+          "tests/unit/test_content_publication.py",
+          "tests/unit/test_curriculum_reasoning.py",
+          "tests/unit/test_worksheet_rendering.py",
+          "tests/integration/test_content_release_path.py",
+          "tests/integration/test_instructional_workflows.py",
+          "tests/integration/test_check_worksheets.py",
+          "tests/unit/test_teacher_language.py"
+        ],
+        [
+          "$PYTHON",
+          "scripts/rehearse_instructional_browser.py",
+          "--local",
+          "--isolated"
+        ]
+      ],
+      "expected_artifacts": "Unit/content validators, teacher labels, UI/key/student print, result/API/audit",
+      "implementation_status": "IMPLEMENTED",
+      "evidence": [
+        "tests/unit/test_curriculum_reasoning.py",
+        "tests/integration/test_instructional_workflows.py",
+        "evidence/codex-mvc-20260905-implementation-01/full-suite-20260905-final4.log",
+        "evidence/codex-mvc-20260905-implementation-01/frontend-syntax-20260905-final4.log",
+        "evidence/codex-mvc-20260905-implementation-01/ruff-changed-final4.log",
+        "evidence/codex-mvc-20260905-verification-08/checks.json",
+        "evidence/codex-mvc-20260905-verification-09/checks.json",
+        "evidence/codex-mvc-20260905-implementation-01/verify-mvc-20260905-1105.out",
+        "scripts/rehearse_instructional_browser.py",
+        "evidence/codex-mvc-20260905-implementation-01/instructional-e05-browser.json",
+        "evidence/codex-mvc-20260905-implementation-01/full-suite-20260905-final6.log",
+        "evidence/codex-mvc-20260905-implementation-01/frontend-syntax-20260905-final6.log",
+        "evidence/codex-mvc-20260905-implementation-01/ruff-local-scripts-20260905-final6.log",
+        "evidence/codex-mvc-20260905-implementation-01/instruction-workflow-capture.json",
+        "evidence/codex-mvc-20260905-implementation-01/instruction-workflow-reviewed.png",
+        "evidence/codex-mvc-20260905-implementation-01/print-artifact-parse-20260905.log"
+      ],
+      "release_blocking": true,
+      "failure_response": "Keep scenario and mapped acceptance requirement unmet",
+      "refresh_trigger": "Affected source, schema, fixture, policy, environment or authorization changes",
+      "cadence": "Each affected change and release",
+      "unverified_surfaces": "A fresh local Playwright rehearsal now covers candidate selection, exploratory check draft/approve/administer/review, teacher support, a separate TARGETED_PRACTICE check, targeted review with support hidden, and exit-ticket POST plus authoritative GET readback. The rehearsal records endpoint/status metadata and rendered state without request bodies. Curriculum review, independent labels and external A1/A2 evidence remain open; this is synthetic local evidence only."
+    },
+    {
+      "id": "E06",
+      "owner": "local engineering; reviewer unassigned",
+      "review_findings": [
+        "R02",
+        "R03",
+        "R04",
+        "R15"
+      ],
+      "requirements": [],
+      "positive_control": "Positive-only, difficulty-only and comparable before/after produce only permitted clauses",
+      "negative_control": "Unknown predicate, unrelated concept, reversed/identical time, same source duplicated, incompatible rubric/conditions, unsupported step claim, score/rank/sensitive addition rejected; all edited clauses revalidated",
+      "fixtures": [
+        "mvc-v1"
+      ],
+      "commands": [
+        [
+          ".venv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/integration/test_reporting.py"
+        ],
+        [
+          "$PYTHON",
+          "scripts/rehearse_reporting_isolated.py",
+          "--local"
+        ]
+      ],
+      "expected_artifacts": "Claim fixtures, actual application evaluator, browser structured edit/source drawer/approval",
+      "implementation_status": "IMPLEMENTED",
+      "release_blocking": true,
+      "failure_response": "Keep scenario and mapped acceptance requirement unmet",
+      "refresh_trigger": "Affected source, schema, fixture, policy, environment or authorization changes",
+      "cadence": "Each affected change and release",
+      "unverified_surfaces": "A fresh loopback browser rehearsal covers bounded claim drafting, source drawer readback, one safe clause edit with reapproval, an unsupported predicate rejection without revision mutation, and authoritative comment reads. It is synthetic local evidence only; complete content-review coverage, named reviewers and A1/A2 acceptance evidence remain open.",
+      "evidence": [
+        "tests/integration/test_reporting.py",
+        "evidence/codex-mvc-20260905-implementation-01/full-suite-20260905-final.log",
+        "evidence/codex-mvc-20260905-implementation-01/full-suite-20260905-final4.log",
+        "evidence/codex-mvc-20260905-implementation-01/frontend-syntax-20260905-final4.log",
+        "evidence/codex-mvc-20260905-implementation-01/ruff-changed-final4.log",
+        "evidence/codex-mvc-20260905-verification-08/checks.json",
+        "evidence/codex-mvc-20260905-verification-09/checks.json",
+        "evidence/codex-mvc-20260905-implementation-01/verify-mvc-20260905-1105.out",
+        "evidence/codex-mvc-20260905-implementation-01/reporting-tests-20260905.log",
+        "evidence/codex-mvc-20260905-implementation-01/reporting-e06-e07-browser.json",
+        "evidence/codex-mvc-20260905-implementation-01/reporting-e06-e07-run.log",
+        "web/reporting.js",
+        "scripts/rehearse_reporting_browser.py"
+      ]
+    },
+    {
+      "id": "E07",
+      "owner": "local engineering; reviewer unassigned",
+      "review_findings": [
+        "R04",
+        "R05"
+      ],
+      "requirements": [],
+      "positive_control": "Selected approved current comments exported to both formats; exact row projection",
+      "negative_control": "DRAFT/LOW/STALE/other class/other period absent; newer unapproved revision excludes learner; empty ready selection produces no fake report; formula-like values controlled",
+      "fixtures": [
+        "mvc-v1"
+      ],
+      "commands": [
+        [
+          ".venv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/integration/test_reporting.py",
+          "tests/integration/test_export_worker.py",
+          "tests/unit/test_export_application_boundary.py"
+        ],
+        [
+          "$PYTHON",
+          "scripts/rehearse_reporting_isolated.py",
+          "--local"
+        ]
+      ],
+      "expected_artifacts": "Browser download/network, independently parsed CSV/XLSX and validation manifest",
+      "implementation_status": "IMPLEMENTED",
+      "release_blocking": true,
+      "failure_response": "Keep scenario and mapped acceptance requirement unmet",
+      "refresh_trigger": "Affected source, schema, fixture, policy, environment or authorization changes",
+      "cadence": "Each affected change and release",
+      "unverified_surfaces": "A fresh loopback browser rehearsal creates one approved current comment, waits for the durable worker, reads the validation manifest, downloads CSV and XLSX, and parses both independently with matching hashes, columns and string cells. The profile is explicitly internal synthetic example only; vendor-approved format, destination receipt/readback and A3 evidence remain open.",
+      "evidence": [
+        "tests/integration/test_reporting.py",
+        "tests/integration/test_export_worker.py",
+        "evidence/codex-mvc-20260905-implementation-01/full-suite-20260905-final.log",
+        "evidence/codex-mvc-20260905-implementation-01/full-suite-20260905-final4.log",
+        "evidence/codex-mvc-20260905-implementation-01/frontend-syntax-20260905-final4.log",
+        "evidence/codex-mvc-20260905-implementation-01/ruff-changed-final4.log",
+        "evidence/codex-mvc-20260905-verification-08/checks.json",
+        "evidence/codex-mvc-20260905-verification-09/checks.json",
+        "evidence/codex-mvc-20260905-implementation-01/verify-mvc-20260905-1105.out",
+        "evidence/codex-mvc-20260905-implementation-01/reporting-tests-20260905.log",
+        "evidence/codex-mvc-20260905-implementation-01/reporting-e06-e07-browser.json",
+        "evidence/codex-mvc-20260905-implementation-01/reporting-e07-parsed.json",
+        "evidence/codex-mvc-20260905-implementation-01/reporting-e07.csv",
+        "evidence/codex-mvc-20260905-implementation-01/reporting-e07.xlsx",
+        "evidence/codex-mvc-20260905-implementation-01/reporting-e06-e07-run.log",
+        "scripts/rehearse_reporting_browser.py"
+      ]
+    },
+    {
+      "id": "E08",
+      "owner": "local engineering; reviewer unassigned",
+      "review_findings": [
+        "R06",
+        "R10"
+      ],
+      "requirements": [],
+      "positive_control": "Valid transitions and replay preserve same IDs and one audit success",
+      "negative_control": "Nonexistent approve fails; draft\u2192review or approved\u2192exit fails; concurrent reviewer gets 409; correction stales dependents; deleted/revoked source blocks new download; unchanged control stays valid; selecting another concept clears comparison context; no implicit task choice; named source preserves exact family and rubric through approval/readback; custom correction cannot overwrite historical revision; explicit keep-original retains source pair; class and import assessment labels agree without raw version codes; confirmed observation hides correction form until explicit edit; cancel discards draft with no write and reopens saved text; result outcome/history labels use authoritative direction mapping without raw enum; correction preserves prior revision and untouched student; imported source display uses revision-linked result payload in detail/history/inbox/timeline without mutating raw text; foreign tenant cannot read payload; free-text observations never parsed as results",
+      "fixtures": [
+        "mvc-v1"
+      ],
+      "commands": [
+        [
+          ".venv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/integration/test_evidence.py",
+          "tests/integration/test_reporting.py",
+          "tests/integration/test_export_worker.py",
+          "tests/unit/test_teacher_language.py"
+        ],
+        [
+          "$PYTHON",
+          "scripts/rehearse_reporting_isolated.py",
+          "--local"
+        ],
+        [
+          "$PYTHON",
+          "scripts/rehearse_instructional_browser.py",
+          "--local",
+          "--isolated"
+        ],
+        [
+          "$PYTHON",
+          "scripts/rehearse_review_form_browser.py",
+          "--local"
+        ],
+        [
+          "$PYTHON",
+          "scripts/rehearse_result_language_browser.py",
+          "--local"
+        ]
+      ],
+      "expected_artifacts": "API/transaction tests plus browser mutation\u2192read\u2192render and control detail",
+      "implementation_status": "IMPLEMENTED",
+      "release_blocking": true,
+      "failure_response": "Keep scenario and mapped acceptance requirement unmet",
+      "refresh_trigger": "Affected source, schema, fixture, policy, environment or authorization changes",
+      "cadence": "Each affected change and release",
+      "unverified_surfaces": "Integration tests cover valid/replay transitions, concurrent/version conflicts, correction staleness, revoked-source publication blocks and unaffected controls; fresh browser routes cover mutation\u2192read\u2192render for reporting and instructional state transitions. Evidence is local synthetic only and does not establish external authorization.",
+      "evidence": [
+        "tests/integration/test_evidence.py",
+        "tests/integration/test_reporting.py",
+        "tests/integration/test_export_worker.py",
+        "evidence/codex-mvc-20260905-implementation-01/full-suite-20260905-final.log",
+        "evidence/codex-mvc-20260905-implementation-01/full-suite-20260905-final4.log",
+        "evidence/codex-mvc-20260905-implementation-01/frontend-syntax-20260905-final4.log",
+        "evidence/codex-mvc-20260905-implementation-01/ruff-changed-final4.log",
+        "evidence/codex-mvc-20260905-verification-08/checks.json",
+        "evidence/codex-mvc-20260905-verification-09/checks.json",
+        "evidence/codex-mvc-20260905-implementation-01/verify-mvc-20260905-1105.out",
+        "tests/integration/test_instructional_workflows.py",
+        "evidence/codex-mvc-20260905-implementation-01/reporting-e06-e07-browser.json",
+        "evidence/codex-mvc-20260905-implementation-01/instructional-e05-browser.json",
+        "evidence/codex-mvc-20260905-implementation-01/reporting-e06-e07-run.log",
+        "scripts/rehearse_reporting_browser.py",
+        "scripts/rehearse_instructional_browser.py"
+      ]
+    },
+    {
+      "id": "E09",
+      "owner": "local engineering; reviewer unassigned",
+      "review_findings": [
+        "R14"
+      ],
+      "requirements": [],
+      "positive_control": "Permitted synthetic input, fixture file and scoped session work",
+      "negative_control": "Cross-tenant/class IDs, actor spoof, path traversal, oversized request, invalid enums, unauthorized reset and sensitive text across every input path rejected/quarantined; no raw content in telemetry",
+      "fixtures": [
+        "mvc-v1"
+      ],
+      "commands": [
+        [
+          "$PYTHON",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/integration/test_scope_foundation.py",
+          "tests/integration/test_application_boundary.py",
+          "tests/unit/test_boundaries.py"
+        ],
+        [
+          "$PYTHON",
+          "scripts/rehearse_scope_browser.py",
+          "--local"
+        ]
+      ],
+      "expected_artifacts": "Security API tests and browser denied/redaction behavior; scrubbed logs",
+      "implementation_status": "IMPLEMENTED",
+      "release_blocking": true,
+      "failure_response": "Keep scenario and mapped acceptance requirement unmet",
+      "refresh_trigger": "Affected source, schema, fixture, policy, environment or authorization changes",
+      "cadence": "Each affected change and release",
+      "evidence": [
+        "tests/integration/test_scope_foundation.py",
+        "tests/integration/test_application_boundary.py",
+        "tests/unit/test_boundaries.py",
+        "evidence/codex-mvc-20260905-implementation-01/full-suite-20260905-final.log",
+        "evidence/codex-mvc-20260905-implementation-01/full-suite-20260905-final4.log",
+        "evidence/codex-mvc-20260905-implementation-01/frontend-syntax-20260905-final4.log",
+        "evidence/codex-mvc-20260905-implementation-01/ruff-changed-final4.log",
+        "evidence/codex-mvc-20260905-verification-08/checks.json",
+        "evidence/codex-mvc-20260905-verification-09/checks.json",
+        "evidence/codex-mvc-20260905-implementation-01/verify-mvc-20260905-1105.out",
+        "tests/integration/test_telemetry.py",
+        "evidence/codex-mvc-20260905-implementation-01/scope-e03-rehearsal.json",
+        "evidence/codex-mvc-20260905-implementation-01/scope-e03-rehearsal.png",
+        "scripts/rehearse_scope_browser.py"
+      ],
+      "unverified_surfaces": "Boundary and scope integration tests cover origin/CSRF, bounded schemas, path traversal, oversized/request content handling, actor spoof, sensitive telemetry and cross-tenant/class denial; a fresh browser route verifies identity readback, refresh persistence and foreign class/student denial. Production deployment controls and independent A4 assessment remain open."
+    },
+    {
+      "id": "E10",
+      "owner": "local engineering; reviewer unassigned",
+      "review_findings": [
+        "R15"
+      ],
+      "requirements": [],
+      "positive_control": "Trained model suggests only bounded concepts and deterministic renderer emits permitted claims; actual trained checkpoint in owned loopback service through teacher browser",
+      "negative_control": "Timeout, invalid output, unsupported ID or prompt-like source cannot add facts/change authority; manual fallback visibly labeled; real owned model process termination clears suggestions and returns manual mode, restart restores pinned model; catalog identity mismatch refused",
+      "fixtures": [
+        "mvc-v1"
+      ],
+      "commands": [
+        [
+          "$PYTHON",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/unit/test_ranker_boundary.py",
+          "tests/integration/test_inference_path.py"
+        ],
+        [
+          "$PYTHON",
+          "scripts/rehearse_teacher_ai_browser.py",
+          "--local"
+        ]
+      ],
+      "expected_artifacts": "Runtime model/renderer tests and browser; required model checks cannot be N/A",
+      "implementation_status": "PARTIAL",
+      "release_blocking": true,
+      "failure_response": "Keep scenario and mapped acceptance requirement unmet",
+      "refresh_trigger": "Affected source, schema, fixture, policy, environment or authorization changes",
+      "cadence": "Each affected change and release",
+      "evidence": [
+        "tests/unit/test_ranker_boundary.py",
+        "tests/integration/test_inference_path.py",
+        "evidence/codex-mvc-20260905-implementation-01/full-suite-20260905-final.log",
+        "evidence/codex-mvc-20260905-implementation-01/full-suite-20260905-final4.log",
+        "evidence/codex-mvc-20260905-implementation-01/frontend-syntax-20260905-final4.log",
+        "evidence/codex-mvc-20260905-implementation-01/ruff-changed-final4.log",
+        "evidence/codex-mvc-20260905-verification-08/checks.json",
+        "evidence/codex-mvc-20260905-verification-09/checks.json",
+        "evidence/codex-mvc-20260905-implementation-01/verify-mvc-20260905-1105.out",
+        "evidence/codex-mvc-20260905-implementation-01/inference-e10-fallback-browser.json",
+        "evidence/codex-mvc-20260905-implementation-01/inference-e10-fallback-browser-run.log",
+        "scripts/rehearse_inference_fallback_browser.py"
+      ],
+      "unverified_surfaces": "Actual pinned experimental checkpoint, browser inference/abstention and owned-process outage/recovery verified locally. Independent reviewed training/evaluation data, held-out school validation and model acceptance remain unmet; E10/A1 stay partial. Browser fixture is an engineering regression, not scientific validation."
+    },
+    {
+      "id": "E11",
+      "owner": "local engineering; reviewer unassigned",
+      "review_findings": [],
+      "requirements": [],
+      "positive_control": "Fresh launch/migration/restore restores expected business state",
+      "negative_control": "Interrupt process during mutation; restart shows committed once or not committed, never partial; corrupt/unsupported fixture rejected; browser cache cannot recreate cleared learner data",
+      "fixtures": [
+        "mvc-v1"
+      ],
+      "commands": [
+        [
+          ".venv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/integration/test_export_worker.py"
+        ],
+        [
+          "$PYTHON",
+          "scripts/rehearse_recovery.py",
+          "--local"
+        ],
+        [
+          "$PYTHON",
+          "scripts/rehearse_restart_boundary.py",
+          "--local"
+        ],
+        [
+          "$PYTHON",
+          "scripts/rehearse_accessibility.py",
+          "--local",
+          "--no-screenshot"
+        ],
+        [
+          "$PYTHON",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/unit/test_demo_readiness.py",
+          "tests/unit/test_harness_evidence.py",
+          "tests/integration/test_migration_concurrency.py"
+        ]
+      ],
+      "expected_artifacts": "Actual acceptance-stack app/worker/database, restore log, rerun API + browser route",
+      "implementation_status": "IMPLEMENTED",
+      "release_blocking": true,
+      "failure_response": "Keep scenario and mapped acceptance requirement unmet",
+      "refresh_trigger": "Affected source, schema, fixture, policy, environment or authorization changes",
+      "cadence": "Each affected change and release",
+      "unverified_surfaces": "The local synthetic route now covers disposable restore/checksum/corrupt-dump rejection, leased worker interruption/restart with old-lease fencing and one manifest, and logout/reload cache clearing in the browser. Deployment-qualified recovery and independent production assessment remain external.",
+      "evidence": [
+        "tests/integration/test_export_worker.py",
+        "scripts/rehearse_recovery.py",
+        "evidence/codex-mvc-20260905-implementation-01/recovery-rehearsal-20260905.json",
+        "evidence/codex-mvc-20260905-implementation-01/full-suite-20260905-final.log",
+        "evidence/codex-mvc-20260905-implementation-01/full-suite-20260905-final4.log",
+        "evidence/codex-mvc-20260905-implementation-01/frontend-syntax-20260905-final4.log",
+        "evidence/codex-mvc-20260905-implementation-01/ruff-changed-final4.log",
+        "evidence/codex-mvc-20260905-verification-08/checks.json",
+        "evidence/codex-mvc-20260905-implementation-01/recovery-rehearsal-20260905-final3.json",
+        "evidence/codex-mvc-20260905-implementation-01/recovery-rehearsal-20260905-final3.log",
+        "evidence/codex-mvc-20260905-verification-09/checks.json",
+        "evidence/codex-mvc-20260905-implementation-01/verify-mvc-20260905-1105.out",
+        "scripts/rehearse_restart_boundary.py",
+        "scripts/rehearse_accessibility.py",
+        "evidence/codex-mvc-20260905-implementation-01/restart-boundary-20260905.json",
+        "evidence/codex-mvc-20260905-implementation-01/restart-boundary-20260905-run.log",
+        "evidence/codex-mvc-20260905-implementation-01/ruff-restart-boundary-20260905.log",
+        "evidence/codex-mvc-20260905-implementation-01/accessibility-e12-rehearsal.json"
+      ]
+    },
+    {
+      "id": "E12",
+      "owner": "local engineering; reviewer unassigned",
+      "review_findings": [
+        "R16"
+      ],
+      "requirements": [],
+      "positive_control": "Desktop, 390 px mobile, 200% zoom and keyboard-only critical flow",
+      "negative_control": "Dialog cannot lose focus to background; labels, errors and source drawer usable; no clipped print content; key never printed on student page",
+      "fixtures": [
+        "mvc-v1"
+      ],
+      "commands": [
+        [
+          "$PYTHON",
+          "scripts/rehearse_accessibility.py",
+          "--local"
+        ],
+        [
+          "$PYTHON",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/unit/test_worksheet_rendering.py"
+        ],
+        [
+          "$PYTHON",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/integration/test_check_worksheets.py"
+        ]
+      ],
+      "expected_artifacts": "Browser screenshots/accessibility checks and rendered print artifact",
+      "implementation_status": "IMPLEMENTED",
+      "release_blocking": true,
+      "failure_response": "Keep scenario and mapped acceptance requirement unmet",
+      "refresh_trigger": "Affected source, schema, fixture, policy, environment or authorization changes",
+      "cadence": "Each affected change and release",
+      "evidence": [
+        "evidence/codex-mvc-20260905-implementation-01/import-browser-mobile.png",
+        "evidence/codex-mvc-20260905-implementation-01/import-browser-capture.json",
+        "evidence/codex-mvc-20260905-implementation-01/frontend-syntax-20260905-final.log",
+        "evidence/codex-mvc-20260905-implementation-01/full-suite-20260905-final4.log",
+        "evidence/codex-mvc-20260905-implementation-01/frontend-syntax-20260905-final4.log",
+        "evidence/codex-mvc-20260905-implementation-01/ruff-changed-final4.log",
+        "evidence/codex-mvc-20260905-verification-08/checks.json",
+        "evidence/codex-mvc-20260905-verification-09/checks.json",
+        "evidence/codex-mvc-20260905-implementation-01/verify-mvc-20260905-1105.out",
+        "scripts/rehearse_accessibility.py",
+        "evidence/codex-mvc-20260905-implementation-01/accessibility-e12-rehearsal.json",
+        "evidence/codex-mvc-20260905-implementation-01/accessibility-e12-rehearsal.png",
+        "evidence/codex-mvc-20260905-implementation-01/accessibility-e12-rehearsal-run.log",
+        "evidence/codex-mvc-20260905-implementation-01/ruff-accessibility-20260905.log"
+      ],
+      "unverified_surfaces": "The local modular workspace now has a repeatable desktop, 200% zoom, 390 px mobile and keyboard/dialog focus rehearsal with screenshot and expected-console classification; print rendering remains covered by the mapped worksheet test. This is local synthetic evidence only."
+    },
+    {
+      "id": "E13",
+      "owner": "local engineering; reviewer unassigned",
+      "review_findings": [
+        "R13"
+      ],
+      "requirements": [],
+      "positive_control": "Paired manual/app session report computes actual time and quality",
+      "negative_control": "No baseline means unavailable; failed/abandoned attempts retained; repeated click metrics deduplicated; synthetic demo usage never reported as school adoption; failed/abandoned/unmatched workflow effort blocks savings criterion even when complete pairs show a benefit; repeated failed rows rejected",
+      "fixtures": [
+        "mvc-v1"
+      ],
+      "commands": [
+        [
+          "$PYTHON",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/unit/test_study_analysis.py",
+          "tests/integration/test_telemetry.py"
+        ],
+        [
+          "$PYTHON",
+          "scripts/rehearse_task_timing_browser.py",
+          "--local"
+        ]
+      ],
+      "expected_artifacts": "Seeded metric oracle, browser task event log with timed abandonment, and actual teacher-session report",
+      "implementation_status": "PARTIAL",
+      "evidence": [
+        "tests/unit/test_study_analysis.py",
+        "tests/integration/test_telemetry.py",
+        "evidence/codex-mvc-20260905-implementation-01/full-suite-20260905-final.log",
+        "evidence/codex-mvc-20260905-implementation-01/full-suite-20260905-final4.log",
+        "evidence/codex-mvc-20260905-implementation-01/frontend-syntax-20260905-final4.log",
+        "evidence/codex-mvc-20260905-implementation-01/ruff-changed-final4.log",
+        "evidence/codex-mvc-20260905-verification-08/checks.json",
+        "evidence/codex-mvc-20260905-verification-09/checks.json",
+        "evidence/codex-mvc-20260905-implementation-01/verify-mvc-20260905-1105.out",
+        "scripts/rehearse_task_timing_browser.py",
+        "evidence/codex-demo-gauntlet-20260906-03-final3/E13-1-artifacts/task-timing.json",
+        "evidence/codex-demo-gauntlet-20260906-03-final2/E13-1-artifacts/task-timing.json"
+      ],
+      "release_blocking": true,
+      "failure_response": "Keep scenario and mapped acceptance requirement unmet",
+      "refresh_trigger": "Affected source, schema, fixture, policy, environment or authorization changes",
+      "cadence": "Each affected change and release"
+    },
+    {
+      "id": "E14",
+      "owner": "local engineering; reviewer unassigned",
+      "review_findings": [],
+      "requirements": [
+        "A1"
+      ],
+      "positive_control": "Actual supervised training and held-out baseline improvement; deployed checkpoint handles unseen observation",
+      "negative_control": "Split/template leakage rejected; worse model not promoted; fallback alone cannot close A1; split-renamed generator rejected; all-abstain metrics defined; unmatched-coverage superiority rejected; multi-label/OOS ranking gradients checked; calibration must use cosine for dense baseline; infeasible policies have null thresholds; E5 query/passage preprocessing fixed; sealed test rows rejected before model loading; retrieval cache reload parity checked; raw-cosine versus bounded-serving score-space parity checked; high-precision scope gate blocks administrative, unrelated, unsupported-topic, insufficient-evidence and prompt-injection notes before emission; hash-bound training handoff excludes calibration; atomic sealed ledger rejects renamed output and concurrent reuse; constant-prior training loss cannot be treated as learned ranking; training fit diagnostics exclude held-out splits, preserve fixed checkpoint/data hashes, and never authorize promotion",
+      "fixtures": [
+        "mvc-v1"
+      ],
+      "commands": [
+        [
+          "$PYTHON",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/unit/test_ml_data_contract.py",
+          "tests/unit/test_ml_metrics.py",
+          "tests/unit/test_ml_review.py",
+          "tests/unit/test_retrieval_strategy.py",
+          "tests/unit/test_curriculum_source_derived_dataset.py",
+          "tests/unit/test_vietnamese_embedding_diagnostic.py",
+          "tests/unit/test_split_policy_transfer.py",
+          "tests/unit/test_ranker_boundary.py",
+          "tests/unit/test_ml_release_controls.py",
+          "tests/unit/test_training_fit.py"
+        ],
+        [
+          "$PYTHON",
+          "scripts/diagnose_ranker_fit.py"
+        ]
+      ],
+      "expected_artifacts": "Training/data/model cards, checkpoint/hash, sealed results, scope-gated inference request and teacher UI",
+      "implementation_status": "PARTIAL",
+      "release_blocking": true,
+      "failure_response": "Keep scenario and mapped acceptance requirement unmet",
+      "refresh_trigger": "Affected source, schema, fixture, policy, environment or authorization changes",
+      "cadence": "Each affected change and release",
+      "unverified_surfaces": "Actual independent held-out improvement and approved deployed model absent; experimental promotion rejected.",
+      "evidence": [
+        "tests/unit/test_ml_data_contract.py",
+        "tests/unit/test_ml_metrics.py",
+        "tests/unit/test_ml_review.py",
+        "tests/unit/test_retrieval_strategy.py",
+        "ml/embedding_retriever.py",
+        "tests/unit/test_curriculum_source_derived_dataset.py",
+        "tests/unit/test_vietnamese_embedding_diagnostic.py",
+        "ml/objectives.py",
+        "ml/metrics.py",
+        "ml/selection.py",
+        "ml/train_embedding.py",
+        "ml/serve.py",
+        "scripts/check_score_space_parity.py",
+        "ml/scope_gate.py",
+        "scripts/evaluate_vietnamese_embedding.py",
+        "scripts/evaluate_split_policy_transfer.py",
+        "scripts/evaluate_weighted_rrf_diagnostic.py",
+        "ml/retrieval.py",
+        "tests/unit/test_split_policy_transfer.py",
+        "src/khtn/ai/scope_gate.py",
+        "scripts/acquire_wikimedia_curriculum_sources.py",
+        "scripts/merge_source_register_candidates.py",
+        "scripts/build_curriculum_source_derived_dataset.py",
+        "scripts/verify_curriculum_source_bundle.py",
+        "scripts/admit_curriculum_ontology.py",
+        "tests/unit/test_curriculum_source_derived_dataset.py",
+        "evidence/codex-retrieval-strategy-20260906-curriculum/khtn8-curriculum-source-derived-v4-validation.json",
+        "evidence/codex-retrieval-strategy-20260906-curriculum/E14-0-20260906-40.log",
+        "evidence/codex-retrieval-strategy-20260906-curriculum/source-derived-v4-evidence.json",
+        "evidence/codex-retrieval-strategy-20260906-curriculum/khtn8-curriculum-source-derived-v4-validation.json",
+        ".local/ml-data/khtn8-source-register-candidate-v2-20260906.json",
+        ".local/ml-data/khtn8-curriculum-source-derived-v4-20260906.manifest.json",
+        "evidence/codex-retrieval-strategy-20260906-curriculum/ontology-admission-current.json",
+        "scripts/admit_prototype_catalog.py",
+        "evidence/codex-retrieval-strategy-20260906-curriculum/prototype-admission-current.json",
+        "evidence/codex-retrieval-strategy-20260906-curriculum/prototype-review-batch-v1.jsonl",
+        "evidence/codex-retrieval-strategy-20260906-curriculum/prototype-reviewers-current.json",
+        "evidence/codex-retrieval-strategy-20260906-curriculum/prototype-rights-current.json",
+        "evidence/codex-retrieval-strategy-20260906-curriculum/prototype-admission-current.log",
+        "evidence/codex-retrieval-strategy-verify-20260906-41/checks.json",
+        "evidence/codex-retrieval-strategy-20260906-curriculum/E14-0-20260906-36.log",
+        "evidence/codex-retrieval-strategy-20260906-curriculum/full-suite-ml-prototype-admission-v2.log",
+        "evidence/codex-retrieval-strategy-20260906-curriculum/E14-0-20260906-40.log",
+        "evidence/codex-retrieval-strategy-20260906-curriculum/full-suite-ml-source-derived-v2.log",
+        "evidence/codex-retrieval-strategy-20260906-curriculum/scope-integration-source-derived-v1.log",
+        "evidence/codex-retrieval-strategy-20260906-curriculum/source-derived-v4-evidence.json",
+        "evidence/codex-retrieval-strategy-20260906-curriculum/khtn8-v4-dev-retrieval-comparison.json",
+        "evidence/codex-retrieval-strategy-20260906-curriculum/khtn8-v4-vietnamese-model-comparison.json",
+        "scripts/check_scope_serving.py",
+        "evidence/codex-retrieval-strategy-20260906-curriculum/hard-negative-e5-comparison.json",
+        "evidence/codex-retrieval-strategy-20260906-curriculum/hardneg-conformal-serving-policy-v1.json",
+        "evidence/codex-retrieval-strategy-20260906-curriculum/hardneg-conformal-scope-serving-check.json",
+        "evidence/codex-retrieval-strategy-20260906-curriculum/hard-negative-training-seed43-retry.log",
+        "evidence/codex-retrieval-strategy-20260906-curriculum/hard-negative-eval.log",
+        "evidence/codex-retrieval-strategy-20260906-curriculum/hard-negative-retired-eval.log",
+        "evidence/codex-retrieval-strategy-20260905/contrastive-serving-policy-seed-43-v1.json",
+        "scripts/evaluate_margin_policy_dev.py",
+        "evidence/codex-retrieval-strategy-20260905/benchmark-scope-v3/result.json",
+        "evidence/codex-retrieval-strategy-20260905/stress-scope-v3/result.json",
+        "evidence/codex-retrieval-strategy-20260905/ranknet-data-validation-v2.json",
+        "evidence/codex-retrieval-strategy-20260905/listnet-evaluation-summary-v1.json",
+        "evidence/codex-retrieval-strategy-20260905/contrastive-evaluation-summary-v1.json",
+        "evidence/codex-retrieval-strategy-20260905/contrastive-scope-serving-seed-43-v3.json",
+        "evidence/codex-retrieval-strategy-20260905/focused-contrastive.log",
+        "evidence/codex-retrieval-strategy-20260905/contrastive-margin-policy-stress-seed-43.json",
+        "evidence/codex-retrieval-strategy-20260905/contrastive-margin-transfer-benchmark-seed-43.json",
+        "evidence/codex-retrieval-strategy-20260905/scope-serving-check-v2.json",
+        "evidence/codex-retrieval-strategy-20260905/run.json",
+        "evidence/codex-retrieval-strategy-20260905/full-suite-final-v6.log",
+        "evidence/codex-mvc-20260905-implementation-01/full-suite-20260905-final.log",
+        "evidence/codex-mvc-20260905-implementation-01/full-suite-20260905-final4.log",
+        "evidence/codex-mvc-20260905-implementation-01/frontend-syntax-20260905-final4.log",
+        "evidence/codex-mvc-20260905-implementation-01/ruff-changed-final4.log",
+        "evidence/codex-mvc-20260905-verification-08/checks.json",
+        "evidence/codex-mvc-20260905-verification-09/checks.json",
+        "evidence/codex-mvc-20260905-implementation-01/verify-mvc-20260905-1105.out",
+        "scripts/evaluate_temperature_calibration.py",
+        ".local/ml-data/khtn8-curriculum-v4-dev-hardneg-temperature-calibration-v2/result.json",
+        "evidence/codex-retrieval-strategy-20260906-curriculum/full-suite-temperature-calibration-v2.log",
+        "evidence/codex-retrieval-strategy-20260906-curriculum/E14-temperature-calibration-v1.log",
+        "evidence/codex-retrieval-strategy-20260906-curriculum/E14-score-space-v1.log",
+        "evidence/codex-retrieval-strategy-20260906-curriculum/score-space-focused-v1.log",
+        ".local/ml-data/khtn8-curriculum-v4-dev-hardneg-score-space-parity-v1/result.json",
+        "evidence/codex-retrieval-strategy-20260906-curriculum/hardneg-conformal-scope-serving-check-v4.json",
+        "evidence/codex-ml-school-review-20260906/run.json",
+        "docs/implementation/ml-school-review-20260906.md",
+        "ml/release_controls.py",
+        "scripts/prepare_ml_partition_handoff.py",
+        "tests/unit/test_ml_release_controls.py",
+        "ml/promotion_registry.py",
+        "scripts/check_candidate_serving_stress.py"
+      ]
+    },
+    {
+      "id": "E15",
+      "owner": "local engineering; reviewer unassigned",
+      "review_findings": [],
+      "requirements": [
+        "A2"
+      ],
+      "positive_control": "Prespecified authorized comparative study meets its educational-effect criterion",
+      "negative_control": "Synthetic/pre-post-only examples insufficient; clustered assignment analyzed correctly; missing/negative/inconclusive results retained",
+      "fixtures": [
+        "mvc-v1"
+      ],
+      "commands": [],
+      "expected_artifacts": "Protocol/power/allocation, scored actual outcomes, delayed assessment, reproducible effect/uncertainty report",
+      "implementation_status": "PLANNED",
+      "release_blocking": true,
+      "failure_response": "Keep scenario and mapped acceptance requirement unmet",
+      "refresh_trigger": "Affected source, schema, fixture, policy, environment or authorization changes",
+      "cadence": "Each affected change and release",
+      "evidence": [
+        "evidence/codex-mvc-20260905-implementation-01/full-suite-20260905-final4.log",
+        "evidence/codex-mvc-20260905-implementation-01/frontend-syntax-20260905-final4.log",
+        "evidence/codex-mvc-20260905-implementation-01/ruff-changed-final4.log",
+        "evidence/codex-mvc-20260905-verification-08/checks.json",
+        "docs/implementation/evaluation-intake.json",
+        "evidence/codex-mvc-20260905-verification-09/checks.json",
+        "evidence/codex-mvc-20260905-implementation-01/verify-mvc-20260905-1105.out"
+      ]
+    },
+    {
+      "id": "E16",
+      "owner": "local engineering; reviewer unassigned",
+      "review_findings": [],
+      "requirements": [
+        "A3"
+      ],
+      "positive_control": "Named vendor supported interface accepts exact approved records; readback/receipt reconciles",
+      "negative_control": "Expired token, partial rejection, rate limit, timeout-after-commit and duplicate retry handled without corrupting destination",
+      "fixtures": [
+        "mvc-v1"
+      ],
+      "commands": [
+        [
+          "$PYTHON",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/integration/test_vendor_delivery.py"
+        ]
+      ],
+      "expected_artifacts": "Authorized vendor environment, sanitized request/response, actual destination state and school acceptance",
+      "implementation_status": "PARTIAL",
+      "evidence": [
+        "tests/integration/test_vendor_delivery.py",
+        "evidence/codex-mvc-20260905-implementation-01/full-suite-20260905-final.log",
+        "evidence/codex-mvc-20260905-implementation-01/full-suite-20260905-final4.log",
+        "evidence/codex-mvc-20260905-implementation-01/frontend-syntax-20260905-final4.log",
+        "evidence/codex-mvc-20260905-implementation-01/ruff-changed-final4.log",
+        "evidence/codex-mvc-20260905-verification-08/checks.json",
+        "integrations/vendor-intake.json",
+        "evidence/codex-mvc-20260905-verification-09/checks.json",
+        "evidence/codex-mvc-20260905-implementation-01/verify-mvc-20260905-1105.out"
+      ],
+      "release_blocking": true,
+      "failure_response": "Keep scenario and mapped acceptance requirement unmet",
+      "refresh_trigger": "Affected source, schema, fixture, policy, environment or authorization changes",
+      "cadence": "Each affected change and release",
+      "unverified_surfaces": "Only local-synthetic-receiver is available; named school/vendor, supported interface, authorized account and actual destination readback remain missing."
+    },
+    {
+      "id": "E17",
+      "owner": "local engineering; reviewer unassigned",
+      "review_findings": [],
+      "requirements": [
+        "A4"
+      ],
+      "positive_control": "Exact production deployment controls and independent security/recovery checks verified",
+      "negative_control": "Cross-scope/credential/publication defects block; no unresolved critical/high issues; prior-version report cannot cover changed attack surface automatically",
+      "fixtures": [
+        "mvc-v1"
+      ],
+      "commands": [
+        [
+          "$PYTHON",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/integration/test_scope_foundation.py",
+          "tests/integration/test_application_boundary.py",
+          "tests/unit/test_boundaries.py"
+        ]
+      ],
+      "expected_artifacts": "Control matrix, assessor/retest, build/config, role/session/DB tests, deletion/restore/incident exercises",
+      "implementation_status": "PARTIAL",
+      "release_blocking": true,
+      "failure_response": "Keep scenario and mapped acceptance requirement unmet",
+      "refresh_trigger": "Affected source, schema, fixture, policy, environment or authorization changes",
+      "cadence": "Each affected change and release",
+      "evidence": [
+        "tests/integration/test_authorization_gate.py",
+        "tests/integration/test_scope_foundation.py",
+        "tests/integration/test_application_boundary.py",
+        "evidence/codex-mvc-20260905-implementation-01/full-suite-20260905-final.log",
+        "evidence/codex-mvc-20260905-implementation-01/full-suite-20260905-final4.log",
+        "evidence/codex-mvc-20260905-implementation-01/frontend-syntax-20260905-final4.log",
+        "evidence/codex-mvc-20260905-implementation-01/ruff-changed-final4.log",
+        "evidence/codex-mvc-20260905-verification-08/checks.json",
+        "docs/implementation/security-control-matrix.md",
+        "evidence/codex-mvc-20260905-verification-09/checks.json",
+        "evidence/codex-mvc-20260905-implementation-01/verify-mvc-20260905-1105.out"
+      ]
+    },
+    {
+      "id": "E18",
+      "owner": "local engineering; reviewer unassigned",
+      "review_findings": [],
+      "requirements": [
+        "A5"
+      ],
+      "positive_control": "Applicable legal duties completed; dated authorized purposes/cohort/deployment enforced in backend",
+      "negative_control": "Expired, mismatched, revoked or unapproved purpose/vendor/model/region blocks processing",
+      "fixtures": [
+        "mvc-v1"
+      ],
+      "commands": [
+        [
+          "$PYTHON",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/unit/test_acceptance.py",
+          "tests/integration/test_authorization_gate.py"
+        ]
+      ],
+      "expected_artifacts": "Applicability register, executed required documents, gate records, operational rights/retention tests and reviewer authorization",
+      "implementation_status": "PARTIAL",
+      "release_blocking": true,
+      "failure_response": "Keep scenario and mapped acceptance requirement unmet",
+      "refresh_trigger": "Affected source, schema, fixture, policy, environment or authorization changes",
+      "cadence": "Each affected change and release",
+      "evidence": [
+        "tests/integration/test_authorization_gate.py",
+        "evidence/codex-mvc-20260905-implementation-01/full-suite-20260905-final.log",
+        "evidence/codex-mvc-20260905-implementation-01/full-suite-20260905-final4.log",
+        "evidence/codex-mvc-20260905-implementation-01/frontend-syntax-20260905-final4.log",
+        "evidence/codex-mvc-20260905-implementation-01/ruff-changed-final4.log",
+        "evidence/codex-mvc-20260905-verification-08/checks.json",
+        "docs/implementation/legal-operational-intake.json",
+        "evidence/codex-mvc-20260905-verification-09/checks.json",
+        "evidence/codex-mvc-20260905-implementation-01/verify-mvc-20260905-1105.out"
+      ]
+    },
+    {
+      "id": "E19",
+      "owner": "local engineering; reviewer unassigned",
+      "review_findings": [],
+      "requirements": [
+        "A6"
+      ],
+      "positive_control": "Actual paired teacher measurements meet savings and quality criteria",
+      "negative_control": "Prep/rework/failed tasks not omitted; fabricated/default percentages rejected; inadequate quality or uncertainty does not close gate",
+      "fixtures": [
+        "mvc-v1"
+      ],
+      "commands": [],
+      "expected_artifacts": "Raw paired task times, denominators, analysis/uncertainty, quality review and published result scope",
+      "implementation_status": "PLANNED",
+      "release_blocking": true,
+      "failure_response": "Keep scenario and mapped acceptance requirement unmet",
+      "refresh_trigger": "Affected source, schema, fixture, policy, environment or authorization changes",
+      "cadence": "Each affected change and release",
+      "evidence": [
+        "tests/unit/test_study_analysis.py",
+        "evidence/codex-mvc-20260905-implementation-01/full-suite-20260905-final.log",
+        "evidence/codex-mvc-20260905-implementation-01/full-suite-20260905-final4.log",
+        "evidence/codex-mvc-20260905-implementation-01/frontend-syntax-20260905-final4.log",
+        "evidence/codex-mvc-20260905-implementation-01/ruff-changed-final4.log",
+        "evidence/codex-mvc-20260905-verification-08/checks.json",
+        "docs/implementation/evaluation-intake.json",
+        "evidence/codex-mvc-20260905-verification-09/checks.json",
+        "evidence/codex-mvc-20260905-implementation-01/verify-mvc-20260905-1105.out"
+      ]
+    },
+    {
+      "id": "E20",
+      "owner": "local engineering; reviewer unassigned",
+      "requirements": [],
+      "review_findings": [],
+      "positive_control": "Source-confirmed exact quotation; score and SQL row parity; shortest graph paths; connected replica readback",
+      "negative_control": "Model disagreement cannot auto-create an excerpt; changing source/query clears confirmation; no answer for curated unknown; CP refuses isolated reads; AP displays staleness; old-source reports rejected; failed measurement fetch hides numbers but leaves live inference usable; report recovery preserves typed query; no horizontal mobile overflow; live text edits invalidate in-flight results, teacher can reject all suggestions, unauthenticated/oversized/production requests denied, busy model rejects new inference; live lexical/neural/combined switch must show corresponding exact API-ranked source IDs and quotes without new inference, clear old confirmation, RRF uses tied ranks not raw score magnitudes, lexical index reused until corpus hash changes; semantic map uses corpus-only PCA of actual E5 vectors, reports retained variance, never changes ranking, source selection quotes exact text without another inference; simultaneous CP/AP reads share the same snapshot; CP rejects isolated read even before another write; AP old-version detection survives identical displayed labels; heal/reset converge; CAP controls make no server calls",
+      "fixtures": [
+        "algorithm-lab-original-synthetic-v1"
+      ],
+      "commands": [
+        [
+          "$PYTHON",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/unit/test_algorithm_lab.py",
+          "tests/unit/test_retrieval_strategy.py",
+          "tests/unit/test_curriculum_reasoning.py",
+          "tests/integration/test_application_boundary.py",
+          "tests/unit/test_demo_retriever.py",
+          "tests/integration/test_live_demo_retrieval.py",
+          "tests/unit/test_embedding_projection.py"
+        ],
+        [
+          "$PYTHON",
+          "scripts/benchmark_algorithm_lab.py",
+          "--local",
+          "--neural"
+        ],
+        [
+          "$PYTHON",
+          "scripts/rehearse_algorithm_lab_browser.py",
+          "--local"
+        ],
+        [
+          "$PYTHON",
+          "scripts/rehearse_live_ai_browser.py",
+          "--local"
+        ]
+      ],
+      "expected_artifacts": "Current-source benchmark with model hashes, exact PostgreSQL plans and rows, scan/index score parity; browser action/readback/screenshots/console/network; 7776 bounded CAP schedules",
+      "implementation_status": "IMPLEMENTED",
+      "release_blocking": true,
+      "failure_response": "Block algorithm-observatory demo claims and fix the failed oracle or surface; retain failed evidence",
+      "refresh_trigger": "Algorithm, corpus, UI, model, schema or runtime change",
+      "cadence": "Each affected change and local demo release",
+      "unverified_surfaces": "Synthetic diagnostics only. CAP is a single-writer two-replica model; no real partition experiment. Four authored retrieval queries are not model evaluation. No unrestricted generative RAG, teacher outcome or competitor superiority claim.",
+      "evidence": [
+        "evidence/codex-demo-gauntlet-20260906-04-algorithms/run.json"
+      ]
+    },
+    {
+      "id": "E21",
+      "owner": "local engineering; hosted operator qualification pending",
+      "requirements": [],
+      "review_findings": [],
+      "positive_control": "Teacher-owned upload via real browser and independent sandboxed worker, exact version/page/paragraph source, conservative generated draft, confirmed mapping, edited revalidation and explicit approval survives reload; general provider question and semantic mapping via separate batch support assessment, corrected edit revalidated before approval; browser deletion with retained source preview and source-free question readback; actual backup predating deletion restored off traffic, trusted current ledger CLI replay scrubs originals and derived content while retaining control; actual S3-compatible staging/handoff/readback/cleanup workers including replacement of an immutable version and cleanup of every remote version; old PostgreSQL originals migrate via separately committed operator intents; database plus copied remote originals restored and deletion ledger removes restored objects; per-call durable usage before result validation, immutable dispatched rate snapshot and exact decimal cost estimate; actual HTTPS verifier503 retries without losing earlier generation usage",
+      "negative_control": "Private/cross-school sources absent; unsupported question/answer or invented version denied; no-match explicit; empty/scanned/malformed content not indexed; duplicate and revision conflicts; retry and cancellation; revoked/changed sources cannot publish; deletion purges active originals/passages/derived text; parser network/filesystem inaccessible; provider cannot cite selected-but-unsent context, wrong page/hash rejected; metadata reconstructed from sent packet and packet manifest persists; legacy stored validation does not override current citation integrity; concurrent school/teacher rolling admission cannot overspend, cancelled jobs count, replay is free, expired window recovers, other tenant and reads unaffected; provider global and school in-flight caps, rolling call/token windows, daily reservation and ten-call envelope deny over-cap dispatch; UTC day boundaries stay stable under non-UTC database sessions; fair waiting school gets the next released slot, unknown result holds capacity until expiry, capacity waits preserve attempts and reuse saved generation output; semantic assessment bound to exact content/settings, missing/forged verifier evidence denied, material edits require new async support check, superseded edits fence out old checks; Responses refusal/incomplete/tool output/missing usage/fake model-authored usage rejected, structured schemas closed, no stored conversation or tools, regenerate excludes protocol provenance; older backup resurrection baseline; wrong ledger hash/installation, stale/missing trusted ledger head and malformed/duplicate/event-id-collision events rejected before mutations; replay rejects a restored target newer than the trusted head; runtime cannot export partial all-school ledger; strict checkpoint verification exits nonzero for every non-FRESH status; immutable tenant-scoped tombstones and legacy receipt scrub; remote corruption and namespace/config mismatch fail closed; successful PUT with lost acknowledgement retains staging and retries conditionally; cleanup outage persists intent, five failures stop, operator repair resumes; due PENDING deletion intents run before DONE daily rechecks; daily check removes late uploads; bucket versioning denied to prevent hidden retained originals; timeout/crash-start receipts remain unknown rather than zero, native refusal retains envelope usage, unexpected model unpriced, cancellation/source deletion preserve costs, unrelated teachers/schools absent and administrator sees school totals",
+      "fixtures": [
+        "teacher-library-original-v1"
+      ],
+      "commands": [
+        [
+          "$PYTHON",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/integration/test_teacher_library.py",
+          "tests/unit/test_library_extraction.py",
+          "tests/unit/test_library_grounding.py",
+          "tests/unit/test_library_provider.py",
+          "tests/unit/test_library_semantic.py",
+          "tests/unit/test_library_responses.py",
+          "tests/unit/test_library_objects.py",
+          "tests/unit/test_library_retention.py",
+          "tests/integration/test_library_objects.py",
+          "tests/integration/test_library_accounting.py",
+          "tests/integration/test_library_provider_admission.py"
+        ],
+        [
+          "$PYTHON",
+          "scripts/rehearse_library_browser.py",
+          "--local"
+        ],
+        [
+          "$PYTHON",
+          "scripts/rehearse_library_browser.py",
+          "--local",
+          "--external-fixture"
+        ],
+        [
+          "$PYTHON",
+          "scripts/rehearse_library_browser.py",
+          "--local",
+          "--external-fixture",
+          "--native-responses"
+        ],
+        [
+          "$PYTHON",
+          "scripts/benchmark_teacher_library.py",
+          "--local"
+        ],
+        [
+          "$PYTHON",
+          "scripts/rehearse_library_retention.py",
+          "--local"
+        ],
+        [
+          "$PYTHON",
+          "scripts/rehearse_library_browser.py",
+          "--local",
+          "--s3-fixture"
+        ],
+        [
+          "$PYTHON",
+          "scripts/rehearse_library_retention.py",
+          "--local",
+          "--s3-fixture"
+        ]
+      ],
+      "expected_artifacts": "Fresh browser action/response/readback/control/screenshots/console, real worker process logs, 100k passage two-tenant local concurrency benchmark with durable sequential and controlled two-tenant burst queue-wait measurements plus explicit provider/environment limits; owned synthetic HTTPS-provider browser with correct citation control and wrong-page rejection; retention baseline/replay JSON with parsed storage counts, trusted checkpoint hash and monotonic head, atomically published mode0600 ledger/latest manifest, read-only freshness status, control download hash and measured local restore duration; owned digest-pinned object service/browser download SHA256, replacement-version remote hashes, actual cleanup worker result, copied object snapshot hashes and replay removal",
+      "implementation_status": "PARTIAL",
+      "release_blocking": true,
+      "failure_response": "Keep full SaaS/library acceptance unmet; fix affected regression before any bounded completion claim",
+      "refresh_trigger": "Library UI/API/schema/worker/provider/storage/policy or fixture changes",
+      "cadence": "Every affected change and release",
+      "unverified_surfaces": "S3-compatible adapter/local object service, replacement-version handoff and all-version cleanup are covered by owned local tests and paired restore; shared provider admission and UTC/cleanup lifecycle controls are covered by bounded local coordination tests; a controlled two-tenant burst queue check is measured locally, while hosted durability/retention/failover/scale, hosted independent deletion-journal durability/monitoring and alert delivery, hosted peak/burst queue-wait qualification, live provider account and real model evaluation, sustained peak/burst fairness and remaining lifecycle/operations qualification are pending.",
+      "evidence": [
+        "evidence/codex-library-20260907-01/run.json",
+        "evidence/codex-library-20260907-09-provider-admission/run.json",
+        "evidence/codex-library-20260907-10-lifecycle/run.json",
+        "evidence/codex-library-20260907-11-journal/run.json",
+        "evidence/codex-library-20260907-14-burst/run.json",
+        "evidence/codex-library-20260907-admission-route05/checks.json",
+        "evidence/codex-library-20260907-journal-route07/checks.json"
+      ]
+    },
+    {
+      "requirements": [],
+      "review_findings": [],
+      "release_blocking": true,
+      "id": "E22",
+      "consumer": "pre_api",
+      "owner": "harness maintainer",
+      "source_obligations": [
+        "RG-003"
+      ],
+      "implementation_id": "RI003",
+      "evaluator_id": "RE003",
+      "verification_id": "RV003",
+      "positive_control": "PRE contract fixtures return the pinned recommendation fields with 409/422 controls",
+      "negative_control": "Wrong revision or forged hash cannot switch strategy; no-feasible stores nothing",
+      "fixtures": [
+        "pre-context-v1",
+        "pre-vectors-v1"
+      ],
+      "commands": [
+        [
+          ".venv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/integration/test_pre_schema.py",
+          "tests/integration/test_pre_contracts.py",
+          "tests/integration/test_pre_projection.py",
+          "tests/integration/test_pedagogical_recommendations.py"
+        ]
+      ],
+      "artifact_types": [
+        "pytest-junit-xml",
+        "harness-checks-json",
+        "contract-validation-log"
+      ],
+      "scope": "PRE API contract, schema, projection and recommendation routes",
+      "expected_artifacts": "PRE API contract/status-code matrix and harness checks.json",
+      "implementation_status": "IMPLEMENTED",
+      "readiness": "READY",
+      "cadence": "Each affected PRE, schema or authorization change",
+      "refresh_triggers": [
+        "PRE source, schema, fixture or policy change"
+      ],
+      "failure_response": "Keep PRE API surface unmet; retain failing contract receipts",
+      "unverified_surfaces": "Local synthetic fixtures only; no field or live provider evidence.",
+      "evidence": [
+        "specs/003-system-correctness-performance/resolution-plan.md"
+      ]
+    },
+    {
+      "requirements": [],
+      "review_findings": [],
+      "release_blocking": true,
+      "id": "E23",
+      "consumer": "pre_worker",
+      "owner": "harness maintainer",
+      "source_obligations": [
+        "RG-003",
+        "RG-013"
+      ],
+      "implementation_id": "RI003",
+      "evaluator_id": "RE003",
+      "verification_id": "RV003",
+      "positive_control": "Durable worker commits one revision and consume replay returns the same job",
+      "negative_control": "Revoked membership blocks the worker; lease loss cannot republish",
+      "fixtures": [
+        "mvc-v1"
+      ],
+      "commands": [
+        [
+          ".venv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/integration/test_lesson_worker.py",
+          "tests/integration/test_pre_projection.py"
+        ]
+      ],
+      "artifact_types": [
+        "pytest-junit-xml",
+        "harness-checks-json",
+        "worker-receipt-log"
+      ],
+      "scope": "PRE/lesson durable worker, consume and projection replay",
+      "expected_artifacts": "Worker terminal-state and replay receipts",
+      "implementation_status": "IMPLEMENTED",
+      "readiness": "READY",
+      "cadence": "Each affected worker, lease or projection change",
+      "refresh_triggers": [
+        "Worker, queue, lease or projection change"
+      ],
+      "failure_response": "Keep worker route unmet; retain failing terminal receipts",
+      "unverified_surfaces": "Local worker only; no hosted queue or peak-capacity evidence.",
+      "evidence": [
+        "specs/003-system-correctness-performance/resolution-plan.md"
+      ]
+    },
+    {
+      "requirements": [],
+      "review_findings": [],
+      "release_blocking": true,
+      "id": "E24",
+      "consumer": "pre_browser",
+      "owner": "harness maintainer",
+      "source_obligations": [
+        "RG-003",
+        "RG-004",
+        "RG-005"
+      ],
+      "implementation_id": "RI004",
+      "evaluator_id": "RE004",
+      "verification_id": "RV005",
+      "positive_control": "Real browser renders the PRE card, chips, pruned reasons and Plan B and reads back a stored selection",
+      "negative_control": "Late same-class response cannot replace the active epoch card; stale card disables actions",
+      "fixtures": [
+        "pre-context-v1"
+      ],
+      "commands": [
+        [
+          ".venv/bin/python",
+          "scripts/rehearse_lesson_plan_browser.py",
+          "--local"
+        ],
+        [
+          ".venv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/integration/test_pre_contracts.py"
+        ]
+      ],
+      "artifact_types": [
+        "browser-screenshot",
+        "browser-network-log",
+        "rendered-dom",
+        "harness-checks-json"
+      ],
+      "scope": "PRE browser card, context-epoch fencing and real-page readback",
+      "expected_artifacts": "Browser screenshot, captured requests and authoritative readback",
+      "implementation_status": "PLANNED",
+      "readiness": "PLANNED",
+      "cadence": "Each affected PRE UI or context change",
+      "refresh_triggers": [
+        "web PRE surface or context-epoch change"
+      ],
+      "failure_response": "Do not close the browser surface from TestClient evidence alone",
+      "unverified_surfaces": "Real-browser rehearsal pending; TestClient cannot substitute for the browser route.",
+      "evidence": [
+        "specs/003-system-correctness-performance/resolution-plan.md"
+      ]
+    },
+    {
+      "requirements": [],
+      "review_findings": [],
+      "release_blocking": true,
+      "id": "E25",
+      "consumer": "pre_export",
+      "owner": "harness maintainer",
+      "source_obligations": [
+        "RG-003",
+        "RG-007"
+      ],
+      "implementation_id": "RI007",
+      "evaluator_id": "RE007",
+      "verification_id": "RV007",
+      "positive_control": "DOCX/PDF export of a frozen revision parses all activities, tiers and PRE appendix",
+      "negative_control": "Changed source after enqueue cannot relabel a historical artifact; failed conversion is not READY",
+      "fixtures": [
+        "lesson-45-v1"
+      ],
+      "commands": [
+        [
+          ".venv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/integration/test_lesson_export.py"
+        ],
+        [
+          ".venv/bin/python",
+          "scripts/rehearse_lesson_export_browser.py",
+          "--local"
+        ]
+      ],
+      "artifact_types": [
+        "parsed-docx",
+        "parsed-pdf",
+        "export-receipt-json",
+        "browser-download-hash"
+      ],
+      "scope": "PRE projection parity across preview, teaching, DOCX and PDF",
+      "expected_artifacts": "Independently parsed DOCX/PDF and projection hash readback",
+      "implementation_status": "PLANNED",
+      "readiness": "PLANNED",
+      "cadence": "Each affected rendering or export change",
+      "refresh_triggers": [
+        "Rendering, converter or projection change"
+      ],
+      "failure_response": "Keep export parity unmet; never label a failed conversion READY",
+      "unverified_surfaces": "Independent artifact parsing pending.",
+      "evidence": [
+        "specs/003-system-correctness-performance/resolution-plan.md"
+      ]
+    },
+    {
+      "requirements": [],
+      "review_findings": [],
+      "release_blocking": true,
+      "id": "E26",
+      "consumer": "rubric_retraction_readback",
+      "owner": "harness maintainer",
+      "source_obligations": [
+        "RG-003",
+        "RG-013",
+        "RG-014"
+      ],
+      "implementation_id": "RI013",
+      "evaluator_id": "RE013",
+      "verification_id": "RV013",
+      "positive_control": "Canonical replay and incremental projection agree; retraction uncovers the sixth-oldest event",
+      "negative_control": "Unadmitted learning events cannot enter trusted mastery; pending projection is visibly stale",
+      "fixtures": [
+        "evidence-lineage-v1"
+      ],
+      "commands": [
+        [
+          ".venv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/integration/test_trusted_evidence.py",
+          "tests/integration/test_result_correction.py"
+        ],
+        [
+          ".venv/bin/python",
+          "scripts/rehearse_lineage_browser.py",
+          "--local"
+        ]
+      ],
+      "artifact_types": [
+        "lineage-readback-json",
+        "replay-oracle-json",
+        "browser-screenshot",
+        "harness-checks-json"
+      ],
+      "scope": "Rubric retraction, correction readback and canonical evidence lineage",
+      "expected_artifacts": "Lineage readback, canonical replay hash and student/teacher scoped views",
+      "implementation_status": "PLANNED",
+      "readiness": "PLANNED",
+      "cadence": "Each affected evidence lifecycle change",
+      "refresh_triggers": [
+        "Evidence lifecycle, lineage or projection change"
+      ],
+      "failure_response": "Keep lineage gate unmet until readback and replay agree",
+      "unverified_surfaces": "HTTP lineage route and canonical replay verifier pending.",
+      "evidence": [
+        "specs/003-system-correctness-performance/resolution-plan.md"
+      ]
+    },
+    {
+      "requirements": [],
+      "review_findings": [],
+      "release_blocking": true,
+      "id": "E27",
+      "consumer": "performance_runners",
+      "owner": "performance maintainer",
+      "source_obligations": [
+        "RG-003",
+        "RG-008",
+        "RG-009"
+      ],
+      "implementation_id": "RI008",
+      "evaluator_id": "RE008",
+      "verification_id": "RV008",
+      "positive_control": "Isolated-fixture runners emit BenchmarkReceipt v1 with raw samples and budget decisions",
+      "negative_control": "Budget violation, wrong output or missing samples exits nonzero and is INVALID not PASS",
+      "fixtures": [
+        "benchmark-isolated-v1"
+      ],
+      "commands": [
+        [
+          ".venv/bin/python",
+          "scripts/benchmark_pre.py",
+          "--local"
+        ],
+        [
+          ".venv/bin/python",
+          "scripts/benchmark_diagnostics.py",
+          "--local"
+        ]
+      ],
+      "artifact_types": [
+        "benchmark-json",
+        "raw-latency-samples",
+        "sql-counts-json",
+        "harness-checks-json"
+      ],
+      "scope": "PRE and diagnostics performance budgets with raw samples",
+      "expected_artifacts": "BenchmarkReceipt v1 with SQL, pool, solve and HTTP metrics",
+      "implementation_status": "PLANNED",
+      "readiness": "PLANNED",
+      "cadence": "Each affected performance or algorithm change",
+      "refresh_triggers": [
+        "Algorithm, fixture, hardware or budget change"
+      ],
+      "failure_response": "Keep the budget NOT_MEASURED; historical test durations cannot fill it",
+      "unverified_surfaces": "Runners are proposed; no measured budget is claimed.",
+      "evidence": [
+        "specs/003-system-correctness-performance/performance-and-evaluation.md"
+      ]
+    },
+    {
+      "requirements": [],
+      "review_findings": [],
+      "release_blocking": true,
+      "id": "E28",
+      "consumer": "lms_lti_deep_link",
+      "owner": "integration maintainer",
+      "source_obligations": [
+        "RG-003",
+        "RG-019"
+      ],
+      "implementation_id": "RI019",
+      "evaluator_id": "RE019",
+      "verification_id": "RV019",
+      "positive_control": "Offline fixture completes OIDC launch, scoped picker and deep-link return to the original course",
+      "negative_control": "Expired token, nonce replay, wrong deployment or foreign tenant mapping is rejected before writes",
+      "fixtures": [
+        "lti-offline-v1"
+      ],
+      "commands": [
+        [
+          ".venv/bin/python",
+          "scripts/rehearse_lti_launch.py",
+          "--offline-fixture"
+        ]
+      ],
+      "artifact_types": [
+        "lti-launch-json",
+        "deep-link-readback-json",
+        "browser-network-log",
+        "sandbox-receipt"
+      ],
+      "scope": "LTI 1.3 launch and Deep Linking against an offline fixture and later sandbox",
+      "expected_artifacts": "Offline fixture receipts; a real platform sandbox receipt is still required",
+      "implementation_status": "PLANNED",
+      "readiness": "BLOCKED_EXTERNAL",
+      "cadence": "Each platform registration or adapter change",
+      "refresh_triggers": [
+        "Platform capability, key or registration change"
+      ],
+      "failure_response": "Keep LTI qualification BLOCKED_EXTERNAL until a sandbox receipt exists",
+      "unverified_surfaces": "No real LMS sandbox receipt; offline fixture proves mechanics only.",
+      "evidence": [
+        "specs/003-system-correctness-performance/resolution-plan.md"
+      ]
+    },
+    {
+      "requirements": [],
+      "review_findings": [],
+      "release_blocking": true,
+      "id": "E29",
+      "consumer": "lms_ags",
+      "owner": "integration maintainer",
+      "source_obligations": [
+        "RG-003",
+        "RG-020"
+      ],
+      "implementation_id": "RI020",
+      "evaluator_id": "RE020",
+      "verification_id": "RV020",
+      "positive_control": "Confirmed revision creates one durable delivery with timeout reconciliation and remote readback",
+      "negative_control": "Older queued revision cannot overwrite newer; instructor override becomes REVIEW_REQUIRED",
+      "fixtures": [
+        "ags-offline-v1"
+      ],
+      "commands": [
+        [
+          ".venv/bin/python",
+          "scripts/rehearse_ags_delivery.py",
+          "--offline-fixture"
+        ]
+      ],
+      "artifact_types": [
+        "ags-delivery-json",
+        "remote-readback-json",
+        "sandbox-receipt"
+      ],
+      "scope": "AGS score delivery, readback and override reconciliation",
+      "expected_artifacts": "Offline delivery/readback receipts; a real sandbox receipt is still required",
+      "implementation_status": "PLANNED",
+      "readiness": "BLOCKED_EXTERNAL",
+      "cadence": "Each AGS adapter or platform capability change",
+      "refresh_triggers": [
+        "Platform AGS capability or credential change"
+      ],
+      "failure_response": "Do not treat HTTP 200 or an offline fixture as durable grade acceptance",
+      "unverified_surfaces": "No real platform AGS roundtrip; offline fixture only.",
+      "evidence": [
+        "specs/003-system-correctness-performance/resolution-plan.md"
+      ]
+    },
+    {
+      "requirements": [],
+      "review_findings": [],
+      "release_blocking": true,
+      "id": "E30",
+      "consumer": "lms_oneroster",
+      "owner": "integration maintainer",
+      "source_obligations": [
+        "RG-003",
+        "RG-021"
+      ],
+      "implementation_id": "RI021",
+      "evaluator_id": "RE021",
+      "verification_id": "RV021",
+      "positive_control": "Staged roster snapshot previews inserts/updates/withdrawals and commits under an expected revision",
+      "negative_control": "Missing partial row is not a withdrawal; duplicate cross-class sourcedId or foreign ownership rejected",
+      "fixtures": [
+        "oneroster-offline-v1"
+      ],
+      "commands": [
+        [
+          ".venv/bin/python",
+          "scripts/rehearse_oneroster.py",
+          "--offline-fixture"
+        ]
+      ],
+      "artifact_types": [
+        "oneroster-preview-json",
+        "roster-readback-json",
+        "sandbox-receipt"
+      ],
+      "scope": "OneRoster staged import, mapping, preview, commit and readback",
+      "expected_artifacts": "Offline staged roster receipts; a real sandbox receipt is still required",
+      "implementation_status": "PLANNED",
+      "readiness": "BLOCKED_EXTERNAL",
+      "cadence": "Each OneRoster adapter or roster exchange change",
+      "refresh_triggers": [
+        "Roster source, schema or mapping change"
+      ],
+      "failure_response": "Keep OneRoster a separate BLOCKED_EXTERNAL adapter, never implied by LTI",
+      "unverified_surfaces": "No real authorized OneRoster sandbox; offline fixture only.",
+      "evidence": [
+        "specs/003-system-correctness-performance/resolution-plan.md"
+      ]
+    }
+  ],
+  "feature005_routes": {
+    "schema_version": "competitive-mvc-routes-v1",
+    "dispatcher": "scripts/verify_competitive_mvc.py",
+    "scope_selection": {
+      "LOCAL": "CM01-CM24,CM26,CM27,CM34",
+      "COMPETITIVE": "LOCAL + CM25",
+      "SCHOOL": "COMPETITIVE + CM28-CM33"
+    },
+    "inherited": "E01-E30 and parent004 O01-O36 remain authoritative; CM01-CM34 add explicit scoped checks.",
+    "serving_authorized": false,
+    "routes": [
+      {
+        "obligation_id": "CM01",
+        "title": "Evidence scope and AI labels",
+        "consumer_group": "C005-09",
+        "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm01",
+        "verification_command": [
+          ".venv/bin/python",
+          "scripts/verify_competitive_mvc.py",
+          "--obligation",
+          "CM01",
+          "--output",
+          "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM01.json"
+        ],
+        "receipt": "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM01.json",
+        "required_children": [
+          "CM01.valid_ai_receipt",
+          "CM01.human_relabel",
+          "CM01.stale_hash",
+          "CM01.builder_self_review"
+        ],
+        "scope": "LOCAL",
+        "readiness": "AI_ENGINEERING_READY",
+        "authentic_qualified": false,
+        "serving_authorized": false,
+        "superiority_claim": false
+      },
+      {
+        "obligation_id": "CM02",
+        "title": "Scoring evaluator repair",
+        "consumer_group": "C005-05",
+        "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm02",
+        "verification_command": [
+          ".venv/bin/python",
+          "scripts/verify_competitive_mvc.py",
+          "--obligation",
+          "CM02",
+          "--output",
+          "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM02.json"
+        ],
+        "receipt": "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM02.json",
+        "required_children": [
+          "CM02.invalid_status",
+          "CM02.missing_status",
+          "CM02.nan_interval",
+          "CM02.reversed_interval",
+          "CM02.valid_pair"
+        ],
+        "scope": "LOCAL",
+        "readiness": "AI_ENGINEERING_READY",
+        "authentic_qualified": false,
+        "serving_authorized": false,
+        "superiority_claim": false
+      },
+      {
+        "obligation_id": "CM03",
+        "title": "Authentic runtime workloads",
+        "consumer_group": "C005-09",
+        "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm03",
+        "verification_command": [
+          ".venv/bin/python",
+          "scripts/verify_competitive_mvc.py",
+          "--obligation",
+          "CM03",
+          "--output",
+          "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM03.json"
+        ],
+        "receipt": "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM03.json",
+        "required_children": [
+          "CM03.one_attempt",
+          "CM03.nonfinite",
+          "CM03.fake_clause_count",
+          "CM03.no_concurrency",
+          "CM03.cold_restart",
+          "CM03.all_attempt_cost"
+        ],
+        "scope": "LOCAL",
+        "readiness": "AI_ENGINEERING_READY",
+        "authentic_qualified": false,
+        "serving_authorized": false,
+        "superiority_claim": false
+      },
+      {
+        "obligation_id": "CM04",
+        "title": "Data admission and model qualification tooling",
+        "consumer_group": "C005-01",
+        "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm04",
+        "verification_command": [
+          ".venv/bin/python",
+          "scripts/verify_competitive_mvc.py",
+          "--obligation",
+          "CM04",
+          "--output",
+          "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM04.json"
+        ],
+        "receipt": "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM04.json",
+        "required_children": [
+          "CM04.rights_missing",
+          "CM04.family_overlap",
+          "CM04.reviewer_alias",
+          "CM04.valid_synthetic",
+          "CM04.source_drift"
+        ],
+        "scope": "LOCAL",
+        "readiness": "AI_ENGINEERING_READY",
+        "authentic_qualified": false,
+        "serving_authorized": false,
+        "superiority_claim": false
+      },
+      {
+        "obligation_id": "CM05",
+        "title": "Source ingestion and assessment bridge",
+        "consumer_group": "C005-01",
+        "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm05",
+        "verification_command": [
+          ".venv/bin/python",
+          "scripts/verify_competitive_mvc.py",
+          "--obligation",
+          "CM05",
+          "--output",
+          "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM05.json"
+        ],
+        "receipt": "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM05.json",
+        "required_children": [
+          "CM05.valid_bridge",
+          "CM05.replay",
+          "CM05.withdrawn_source",
+          "CM05.source_edit",
+          "CM05.foreign_source",
+          "CM05.pdf_ingest",
+          "CM05.docx_ingest",
+          "CM05.pptx_ingest",
+          "CM05.text_ingest",
+          "CM05.image_ingest",
+          "CM05.url_ingest",
+          "CM05.transcript_ingest",
+          "CM05.malformed_oversize",
+          "CM05.equation_preservation",
+          "CM05.source_injection"
+        ],
+        "scope": "LOCAL",
+        "readiness": "AI_ENGINEERING_READY",
+        "authentic_qualified": false,
+        "serving_authorized": false,
+        "superiority_claim": false
+      },
+      {
+        "obligation_id": "CM06",
+        "title": "Effective search and metadata",
+        "consumer_group": "C005-01",
+        "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm06",
+        "verification_command": [
+          ".venv/bin/python",
+          "scripts/verify_competitive_mvc.py",
+          "--obligation",
+          "CM06",
+          "--output",
+          "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM06.json"
+        ],
+        "receipt": "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM06.json",
+        "required_children": [
+          "CM06.search",
+          "CM06.filter",
+          "CM06.sort",
+          "CM06.count",
+          "CM06.pagination",
+          "CM06.metadata_reset"
+        ],
+        "scope": "LOCAL",
+        "readiness": "AI_ENGINEERING_READY",
+        "authentic_qualified": false,
+        "serving_authorized": false,
+        "superiority_claim": false
+      },
+      {
+        "obligation_id": "CM07",
+        "title": "Source-grounded lesson planning",
+        "consumer_group": "C005-02",
+        "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm07",
+        "verification_command": [
+          ".venv/bin/python",
+          "scripts/verify_competitive_mvc.py",
+          "--obligation",
+          "CM07",
+          "--output",
+          "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM07.json"
+        ],
+        "receipt": "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM07.json",
+        "required_children": [
+          "CM07.duration",
+          "CM07.source_anchor",
+          "CM07.strategy",
+          "CM07.edit_revision",
+          "CM07.docx_parity"
+        ],
+        "scope": "LOCAL",
+        "readiness": "AI_ENGINEERING_READY",
+        "authentic_qualified": false,
+        "serving_authorized": false,
+        "superiority_claim": false
+      },
+      {
+        "obligation_id": "CM08",
+        "title": "Question bank and blueprint",
+        "consumer_group": "C005-03",
+        "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm08",
+        "verification_command": [
+          ".venv/bin/python",
+          "scripts/verify_competitive_mvc.py",
+          "--obligation",
+          "CM08",
+          "--output",
+          "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM08.json"
+        ],
+        "receipt": "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM08.json",
+        "required_children": [
+          "CM08.matrix_counts",
+          "CM08.mixed_types",
+          "CM08.deduplication",
+          "CM08.insufficient_bank",
+          "CM08.bank_copy"
+        ],
+        "scope": "LOCAL",
+        "readiness": "AI_ENGINEERING_READY",
+        "authentic_qualified": false,
+        "serving_authorized": false,
+        "superiority_claim": false
+      },
+      {
+        "obligation_id": "CM09",
+        "title": "Structured rubric and answer key",
+        "consumer_group": "C005-03",
+        "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm09",
+        "verification_command": [
+          ".venv/bin/python",
+          "scripts/verify_competitive_mvc.py",
+          "--obligation",
+          "CM09",
+          "--output",
+          "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM09.json"
+        ],
+        "receipt": "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM09.json",
+        "required_children": [
+          "CM09.partial_ticks",
+          "CM09.total_mismatch",
+          "CM09.key_denial",
+          "CM09.rubric_version",
+          "CM09.rubric_import_export",
+          "CM09.malformed_rubric_import"
+        ],
+        "scope": "LOCAL",
+        "readiness": "AI_ENGINEERING_READY",
+        "authentic_qualified": false,
+        "serving_authorized": false,
+        "superiority_claim": false
+      },
+      {
+        "obligation_id": "CM10",
+        "title": "Class feedback and batch review",
+        "consumer_group": "C005-05",
+        "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm10",
+        "verification_command": [
+          ".venv/bin/python",
+          "scripts/verify_competitive_mvc.py",
+          "--obligation",
+          "CM10",
+          "--output",
+          "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM10.json"
+        ],
+        "receipt": "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM10.json",
+        "required_children": [
+          "CM10.learner_binding",
+          "CM10.batch_partial",
+          "CM10.feedback_edit",
+          "CM10.bulk_readback"
+        ],
+        "scope": "LOCAL",
+        "readiness": "AI_ENGINEERING_READY",
+        "authentic_qualified": false,
+        "serving_authorized": false,
+        "superiority_claim": false
+      },
+      {
+        "obligation_id": "CM11",
+        "title": "Digital assignment and response lifecycle",
+        "consumer_group": "C005-04",
+        "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm11",
+        "verification_command": [
+          ".venv/bin/python",
+          "scripts/verify_competitive_mvc.py",
+          "--obligation",
+          "CM11",
+          "--output",
+          "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM11.json"
+        ],
+        "receipt": "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM11.json",
+        "required_children": [
+          "CM11.all_items",
+          "CM11.lost_response",
+          "CM11.changed_retry",
+          "CM11.actor_switch",
+          "CM11.actual_duration",
+          "CM11.schedule_close",
+          "CM11.selected_group",
+          "CM11.late_resubmit",
+          "CM11.handoff_accept",
+          "CM11.handoff_decline",
+          "CM11.handoff_contribution",
+          "CM11.assignment_switch_dirty_draft"
+        ],
+        "scope": "LOCAL",
+        "readiness": "AI_ENGINEERING_READY",
+        "authentic_qualified": false,
+        "serving_authorized": false,
+        "superiority_claim": false
+      },
+      {
+        "obligation_id": "CM12",
+        "title": "Paper OMR and OCR review",
+        "consumer_group": "C005-04",
+        "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm12",
+        "verification_command": [
+          ".venv/bin/python",
+          "scripts/verify_competitive_mvc.py",
+          "--obligation",
+          "CM12",
+          "--output",
+          "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM12.json"
+        ],
+        "receipt": "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM12.json",
+        "required_children": [
+          "CM12.omr_template",
+          "CM12.ocr_symbol",
+          "CM12.missing_page",
+          "CM12.duplicate_scan",
+          "CM12.identity_ambiguous",
+          "CM12.corrected_transcript"
+        ],
+        "scope": "LOCAL",
+        "readiness": "AI_ENGINEERING_READY",
+        "authentic_qualified": false,
+        "serving_authorized": false,
+        "superiority_claim": false
+      },
+      {
+        "obligation_id": "CM13",
+        "title": "Teacher authority and criterion editor",
+        "consumer_group": "C005-05",
+        "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm13",
+        "verification_command": [
+          ".venv/bin/python",
+          "scripts/verify_competitive_mvc.py",
+          "--obligation",
+          "CM13",
+          "--output",
+          "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM13.json"
+        ],
+        "receipt": "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM13.json",
+        "required_children": [
+          "CM13.pending_label",
+          "CM13.criterion_edit",
+          "CM13.total_divergence",
+          "CM13.foreign_actor",
+          "CM13.late_response"
+        ],
+        "scope": "LOCAL",
+        "readiness": "AI_ENGINEERING_READY",
+        "authentic_qualified": false,
+        "serving_authorized": false,
+        "superiority_claim": false
+      },
+      {
+        "obligation_id": "CM14",
+        "title": "Correction retraction and execution lineage",
+        "consumer_group": "C005-05",
+        "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm14",
+        "verification_command": [
+          ".venv/bin/python",
+          "scripts/verify_competitive_mvc.py",
+          "--obligation",
+          "CM14",
+          "--output",
+          "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM14.json"
+        ],
+        "receipt": "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM14.json",
+        "required_children": [
+          "CM14.correction",
+          "CM14.retraction",
+          "CM14.stale_revision",
+          "CM14.projection_crash",
+          "CM14.legacy_receipt"
+        ],
+        "scope": "LOCAL",
+        "readiness": "AI_ENGINEERING_READY",
+        "authentic_qualified": false,
+        "serving_authorized": false,
+        "superiority_claim": false
+      },
+      {
+        "obligation_id": "CM15",
+        "title": "Differentiated instructional variants",
+        "consumer_group": "C005-06",
+        "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm15",
+        "verification_command": [
+          ".venv/bin/python",
+          "scripts/verify_competitive_mvc.py",
+          "--obligation",
+          "CM15",
+          "--output",
+          "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM15.json"
+        ],
+        "receipt": "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM15.json",
+        "required_children": [
+          "CM15.three_levels",
+          "CM15.objective_preserved",
+          "CM15.unknown_mastery",
+          "CM15.accommodation",
+          "CM15.variant_assign"
+        ],
+        "scope": "LOCAL",
+        "readiness": "AI_ENGINEERING_READY",
+        "authentic_qualified": false,
+        "serving_authorized": false,
+        "superiority_claim": false
+      },
+      {
+        "obligation_id": "CM16",
+        "title": "Class longitudinal and competency analytics",
+        "consumer_group": "C005-07",
+        "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm16",
+        "verification_command": [
+          ".venv/bin/python",
+          "scripts/verify_competitive_mvc.py",
+          "--obligation",
+          "CM16",
+          "--output",
+          "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM16.json"
+        ],
+        "receipt": "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM16.json",
+        "required_children": [
+          "CM16.approved_only",
+          "CM16.history",
+          "CM16.concept_pin",
+          "CM16.filter_count",
+          "CM16.multi_assessment",
+          "CM16.learner_class_parity"
+        ],
+        "scope": "LOCAL",
+        "readiness": "AI_ENGINEERING_READY",
+        "authentic_qualified": false,
+        "serving_authorized": false,
+        "superiority_claim": false
+      },
+      {
+        "obligation_id": "CM17",
+        "title": "Reports and feedback artifacts",
+        "consumer_group": "C005-08",
+        "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm17",
+        "verification_command": [
+          ".venv/bin/python",
+          "scripts/verify_competitive_mvc.py",
+          "--obligation",
+          "CM17",
+          "--output",
+          "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM17.json"
+        ],
+        "receipt": "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM17.json",
+        "required_children": [
+          "CM17.csv",
+          "CM17.xlsx",
+          "CM17.bulk_feedback_pdf",
+          "CM17.docx",
+          "CM17.stale_export",
+          "CM17.key_separation"
+        ],
+        "scope": "LOCAL",
+        "readiness": "AI_ENGINEERING_READY",
+        "authentic_qualified": false,
+        "serving_authorized": false,
+        "superiority_claim": false
+      },
+      {
+        "obligation_id": "CM18",
+        "title": "Resource collaboration and shared libraries",
+        "consumer_group": "C005-01",
+        "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm18",
+        "verification_command": [
+          ".venv/bin/python",
+          "scripts/verify_competitive_mvc.py",
+          "--obligation",
+          "CM18",
+          "--output",
+          "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM18.json"
+        ],
+        "receipt": "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM18.json",
+        "required_children": [
+          "CM18.share",
+          "CM18.copy_lineage",
+          "CM18.revoke",
+          "CM18.foreign_tenant",
+          "CM18.learner_denial"
+        ],
+        "scope": "LOCAL",
+        "readiness": "AI_ENGINEERING_READY",
+        "authentic_qualified": false,
+        "serving_authorized": false,
+        "superiority_claim": false
+      },
+      {
+        "obligation_id": "CM19",
+        "title": "Supported LMS and gradebook synchronization",
+        "consumer_group": "C005-08",
+        "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm19",
+        "verification_command": [
+          ".venv/bin/python",
+          "scripts/verify_competitive_mvc.py",
+          "--obligation",
+          "CM19",
+          "--output",
+          "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM19.json"
+        ],
+        "receipt": "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM19.json",
+        "required_children": [
+          "CM19.roster_mapping",
+          "CM19.grade_publish",
+          "CM19.timeout_after_commit",
+          "CM19.revision_sync",
+          "CM19.fixture_boundary",
+          "CM19.native_assignment_import",
+          "CM19.native_submission_import",
+          "CM19.unsupported_external_tool"
+        ],
+        "scope": "LOCAL",
+        "readiness": "AI_ENGINEERING_READY",
+        "authentic_qualified": false,
+        "serving_authorized": false,
+        "superiority_claim": false
+      },
+      {
+        "obligation_id": "CM20",
+        "title": "Identity and tenant administration",
+        "consumer_group": "C005-09",
+        "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm20",
+        "verification_command": [
+          ".venv/bin/python",
+          "scripts/verify_competitive_mvc.py",
+          "--obligation",
+          "CM20",
+          "--output",
+          "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM20.json"
+        ],
+        "receipt": "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM20.json",
+        "required_children": [
+          "CM20.list",
+          "CM20.detail",
+          "CM20.mutate",
+          "CM20.poll",
+          "CM20.export",
+          "CM20.revoked_role"
+        ],
+        "scope": "LOCAL",
+        "readiness": "AI_ENGINEERING_READY",
+        "authentic_qualified": false,
+        "serving_authorized": false,
+        "superiority_claim": false
+      },
+      {
+        "obligation_id": "CM21",
+        "title": "Privacy retention and rights inventory",
+        "consumer_group": "C005-09",
+        "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm21",
+        "verification_command": [
+          ".venv/bin/python",
+          "scripts/verify_competitive_mvc.py",
+          "--obligation",
+          "CM21",
+          "--output",
+          "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM21.json"
+        ],
+        "receipt": "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM21.json",
+        "required_children": [
+          "CM21.purpose",
+          "CM21.license_evidence",
+          "CM21.deletion",
+          "CM21.expiry",
+          "CM21.restore_deletion",
+          "CM21.prompt_data_minimization"
+        ],
+        "scope": "LOCAL",
+        "readiness": "AI_ENGINEERING_READY",
+        "authentic_qualified": false,
+        "serving_authorized": false,
+        "superiority_claim": false
+      },
+      {
+        "obligation_id": "CM22",
+        "title": "Durable worker recovery",
+        "consumer_group": "C005-04",
+        "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm22",
+        "verification_command": [
+          ".venv/bin/python",
+          "scripts/verify_competitive_mvc.py",
+          "--obligation",
+          "CM22",
+          "--output",
+          "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM22.json"
+        ],
+        "receipt": "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM22.json",
+        "required_children": [
+          "CM22.commit_publish_gap",
+          "CM22.kill_after_commit",
+          "CM22.lease_lost",
+          "CM22.cancel",
+          "CM22.retry_exhaustion",
+          "CM22.restore"
+        ],
+        "scope": "LOCAL",
+        "readiness": "AI_ENGINEERING_READY",
+        "authentic_qualified": false,
+        "serving_authorized": false,
+        "superiority_claim": false
+      },
+      {
+        "obligation_id": "CM23",
+        "title": "Accessibility and honest teacher UX",
+        "consumer_group": "C005-04",
+        "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm23",
+        "verification_command": [
+          ".venv/bin/python",
+          "scripts/verify_competitive_mvc.py",
+          "--obligation",
+          "CM23",
+          "--output",
+          "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM23.json"
+        ],
+        "receipt": "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM23.json",
+        "required_children": [
+          "CM23.mobile",
+          "CM23.zoom",
+          "CM23.keyboard",
+          "CM23.focus",
+          "CM23.late_selection",
+          "CM23.failure_messages"
+        ],
+        "scope": "LOCAL",
+        "readiness": "AI_ENGINEERING_READY",
+        "authentic_qualified": false,
+        "serving_authorized": false,
+        "superiority_claim": false
+      },
+      {
+        "obligation_id": "CM24",
+        "title": "Usage budgets and usable-output costs",
+        "consumer_group": "C005-09",
+        "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm24",
+        "verification_command": [
+          ".venv/bin/python",
+          "scripts/verify_competitive_mvc.py",
+          "--obligation",
+          "CM24",
+          "--output",
+          "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM24.json"
+        ],
+        "receipt": "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM24.json",
+        "required_children": [
+          "CM24.quota_zero_calls",
+          "CM24.retry_cost",
+          "CM24.invalid_cost",
+          "CM24.zero_approved",
+          "CM24.tenant_fairness",
+          "CM24.ai_workflow_timing"
+        ],
+        "scope": "LOCAL",
+        "readiness": "AI_ENGINEERING_READY",
+        "authentic_qualified": false,
+        "serving_authorized": false,
+        "superiority_claim": false
+      },
+      {
+        "obligation_id": "CM25",
+        "title": "Competitive paired experiment",
+        "consumer_group": "C005-09",
+        "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm25",
+        "verification_command": [
+          ".venv/bin/python",
+          "scripts/verify_competitive_mvc.py",
+          "--obligation",
+          "CM25",
+          "--output",
+          "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM25.json"
+        ],
+        "receipt": "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM25.json",
+        "required_children": [
+          "CM25.manifest_freeze",
+          "CM25.missing_access",
+          "CM25.paired_inventory",
+          "CM25.quality_floor",
+          "CM25.interval_precision",
+          "CM25.multiple_comparisons"
+        ],
+        "scope": "COMPETITIVE",
+        "readiness": "BLOCKED_EXTERNAL",
+        "authentic_qualified": false,
+        "serving_authorized": false,
+        "superiority_claim": false
+      },
+      {
+        "obligation_id": "CM26",
+        "title": "Independent AI critic panel",
+        "consumer_group": "C005-09",
+        "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm26",
+        "verification_command": [
+          ".venv/bin/python",
+          "scripts/verify_competitive_mvc.py",
+          "--obligation",
+          "CM26",
+          "--output",
+          "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM26.json"
+        ],
+        "receipt": "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM26.json",
+        "required_children": [
+          "CM26.self_review",
+          "CM26.blind_order",
+          "CM26.challenge_write",
+          "CM26.disagreement",
+          "CM26.relabel_reject",
+          "CM26.a1_preparation",
+          "CM26.a2_preparation",
+          "CM26.a3_preparation",
+          "CM26.a4_preparation",
+          "CM26.a5_preparation",
+          "CM26.a6_preparation"
+        ],
+        "scope": "LOCAL",
+        "readiness": "AI_ENGINEERING_READY",
+        "authentic_qualified": false,
+        "serving_authorized": false,
+        "superiority_claim": false
+      },
+      {
+        "obligation_id": "CM27",
+        "title": "Monitoring rollback and local readiness",
+        "consumer_group": "C005-09",
+        "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm27",
+        "verification_command": [
+          ".venv/bin/python",
+          "scripts/verify_competitive_mvc.py",
+          "--obligation",
+          "CM27",
+          "--output",
+          "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM27.json"
+        ],
+        "receipt": "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM27.json",
+        "required_children": [
+          "CM27.authority_stop",
+          "CM27.failure_windows",
+          "CM27.latency_windows",
+          "CM27.insufficient_data",
+          "CM27.alert_delivery",
+          "CM27.rollback"
+        ],
+        "scope": "LOCAL",
+        "readiness": "AI_ENGINEERING_READY",
+        "authentic_qualified": false,
+        "serving_authorized": false,
+        "superiority_claim": false
+      },
+      {
+        "obligation_id": "CM28",
+        "title": "A1 authentic AI acceptance",
+        "consumer_group": "C005-09",
+        "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm28",
+        "verification_command": [
+          ".venv/bin/python",
+          "scripts/verify_competitive_mvc.py",
+          "--obligation",
+          "CM28",
+          "--output",
+          "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM28.json"
+        ],
+        "receipt": "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM28.json",
+        "required_children": [
+          "CM28.ai_packet",
+          "CM28.missing_rights",
+          "CM28.missing_human_review",
+          "CM28.actual_deployed_inference"
+        ],
+        "scope": "SCHOOL",
+        "readiness": "BLOCKED_EXTERNAL",
+        "authentic_qualified": false,
+        "serving_authorized": false,
+        "superiority_claim": false
+      },
+      {
+        "obligation_id": "CM29",
+        "title": "A2 instructional effectiveness",
+        "consumer_group": "C005-09",
+        "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm29",
+        "verification_command": [
+          ".venv/bin/python",
+          "scripts/verify_competitive_mvc.py",
+          "--obligation",
+          "CM29",
+          "--output",
+          "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM29.json"
+        ],
+        "receipt": "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM29.json",
+        "required_children": [
+          "CM29.simulation_label",
+          "CM29.missing_authorization",
+          "CM29.attrition",
+          "CM29.delayed_outcome",
+          "CM29.inconclusive"
+        ],
+        "scope": "SCHOOL",
+        "readiness": "BLOCKED_EXTERNAL",
+        "authentic_qualified": false,
+        "serving_authorized": false,
+        "superiority_claim": false
+      },
+      {
+        "obligation_id": "CM30",
+        "title": "A3 external integration acceptance",
+        "consumer_group": "C005-08",
+        "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm30",
+        "verification_command": [
+          ".venv/bin/python",
+          "scripts/verify_competitive_mvc.py",
+          "--obligation",
+          "CM30",
+          "--output",
+          "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM30.json"
+        ],
+        "receipt": "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM30.json",
+        "required_children": [
+          "CM30.fixture_only",
+          "CM30.unsupported_interface",
+          "CM30.actual_receipt",
+          "CM30.reconciliation"
+        ],
+        "scope": "SCHOOL",
+        "readiness": "BLOCKED_EXTERNAL",
+        "authentic_qualified": false,
+        "serving_authorized": false,
+        "superiority_claim": false
+      },
+      {
+        "obligation_id": "CM31",
+        "title": "A4 production security acceptance",
+        "consumer_group": "C005-09",
+        "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm31",
+        "verification_command": [
+          ".venv/bin/python",
+          "scripts/verify_competitive_mvc.py",
+          "--obligation",
+          "CM31",
+          "--output",
+          "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM31.json"
+        ],
+        "receipt": "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM31.json",
+        "required_children": [
+          "CM31.local_audit",
+          "CM31.deployment_binding",
+          "CM31.critical_finding",
+          "CM31.retest"
+        ],
+        "scope": "SCHOOL",
+        "readiness": "BLOCKED_EXTERNAL",
+        "authentic_qualified": false,
+        "serving_authorized": false,
+        "superiority_claim": false
+      },
+      {
+        "obligation_id": "CM32",
+        "title": "A5 exact-use authorization",
+        "consumer_group": "C005-09",
+        "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm32",
+        "verification_command": [
+          ".venv/bin/python",
+          "scripts/verify_competitive_mvc.py",
+          "--obligation",
+          "CM32",
+          "--output",
+          "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM32.json"
+        ],
+        "receipt": "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM32.json",
+        "required_children": [
+          "CM32.missing_approval",
+          "CM32.expired_approval",
+          "CM32.purpose_change",
+          "CM32.actual_scope"
+        ],
+        "scope": "SCHOOL",
+        "readiness": "BLOCKED_EXTERNAL",
+        "authentic_qualified": false,
+        "serving_authorized": false,
+        "superiority_claim": false
+      },
+      {
+        "obligation_id": "CM33",
+        "title": "A6 teacher net time and quality",
+        "consumer_group": "C005-09",
+        "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm33",
+        "verification_command": [
+          ".venv/bin/python",
+          "scripts/verify_competitive_mvc.py",
+          "--obligation",
+          "CM33",
+          "--output",
+          "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM33.json"
+        ],
+        "receipt": "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM33.json",
+        "required_children": [
+          "CM33.agent_label",
+          "CM33.abandoned_effort",
+          "CM33.prep_rework",
+          "CM33.paired_teachers",
+          "CM33.quality_guardrail"
+        ],
+        "scope": "SCHOOL",
+        "readiness": "BLOCKED_EXTERNAL",
+        "authentic_qualified": false,
+        "serving_authorized": false,
+        "superiority_claim": false
+      },
+      {
+        "obligation_id": "CM34",
+        "title": "Final complete reconciliation",
+        "consumer_group": "C005-09",
+        "evaluator_selector": "tests/integration/test_competitive_mvc.py::test_cm34",
+        "verification_command": [
+          ".venv/bin/python",
+          "scripts/verify_competitive_mvc.py",
+          "--obligation",
+          "CM34",
+          "--output",
+          "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM34.json"
+        ],
+        "receipt": "evidence/competitive-mvc/codex-competitive-mvc-impl-20260913/CM34.json",
+        "required_children": [
+          "CM34.missing_child",
+          "CM34.stale_manifest",
+          "CM34.scope_mix",
+          "CM34.all_local",
+          "CM34.school_rejection_control"
+        ],
+        "scope": "LOCAL",
+        "readiness": "AI_ENGINEERING_READY",
+        "authentic_qualified": false,
+        "serving_authorized": false,
+        "superiority_claim": false
+      }
+    ]
+  },
+  "feature006_routes": {
+    "schema_version": "data-correctness-usability-routes-v1",
+    "dispatcher": "scripts/verify_data_correctness_usability.py",
+    "scope_selection": {
+      "LOCAL": "Q01-Q19,Q21",
+      "FINAL": "LOCAL + Q20"
+    },
+    "inherited": "E01-E30, O01-O36, CM01-CM34 and RM01-RM16 remain authoritative; Q01-Q21 add explicit scoped checks.",
+    "serving_authorized": false,
+    "routes": [
+      {
+        "obligation_id": "Q01",
+        "title": "Truthful status overlay",
+        "story": "US1",
+        "wave": "W0",
+        "owner": "quality/backend engineer",
+        "evaluator_selector": "tests/integration/test_data_correctness_usability.py::test_status_overlay",
+        "verification_command": [
+          ".venv/bin/python",
+          "scripts/verify_data_correctness_usability.py",
+          "--obligation",
+          "Q01",
+          "--run-id",
+          "UNIQUE_RUN_ID"
+        ],
+        "required_children": [
+          "Q01.subset_parent",
+          "Q01.historical_overlay",
+          "Q01.scope_selection",
+          "Q01.valid_complete"
+        ],
+        "scope": "LOCAL",
+        "readiness": "AI_ENGINEERING_READY",
+        "profile": "CLI",
+        "failure_response": "Keep affected obligation unqualified; retain failing artifact, repair and rerun exact scenario plus nearest control.",
+        "authentic_qualified": false,
+        "serving_authorized": false,
+        "superiority_claim": false
+      },
+      {
+        "obligation_id": "Q02",
+        "title": "Strict boundary and final-consumer validation",
+        "story": "US1",
+        "wave": "W0",
+        "owner": "quality/backend engineer",
+        "evaluator_selector": "tests/integration/test_data_correctness_usability.py::test_evidence_consumption",
+        "verification_command": [
+          ".venv/bin/python",
+          "scripts/verify_data_correctness_usability.py",
+          "--obligation",
+          "Q02",
+          "--run-id",
+          "UNIQUE_RUN_ID"
+        ],
+        "required_children": [
+          "Q02.label_only",
+          "Q02.manifest_bypass",
+          "Q02.empty_all",
+          "Q02.unknown_profile",
+          "Q02.forged_receipts",
+          "Q02.missing_child",
+          "Q02.skipped_child",
+          "Q02.failed_child",
+          "Q02.stale_hash",
+          "Q02.wrong_nonce",
+          "Q02.sibling_artifact",
+          "Q02.native_valid"
+        ],
+        "scope": "LOCAL",
+        "readiness": "AI_ENGINEERING_READY",
+        "profile": "CLI+SUBPROCESS+BROWSER",
+        "failure_response": "Keep affected obligation unqualified; retain failing artifact, repair and rerun exact scenario plus nearest control.",
+        "authentic_qualified": false,
+        "serving_authorized": false,
+        "superiority_claim": false
+      },
+      {
+        "obligation_id": "Q03",
+        "title": "Dataset and exposure inventory",
+        "story": "US1",
+        "wave": "W0",
+        "owner": "data/ML engineer",
+        "evaluator_selector": "tests/integration/test_data_correctness_usability.py::test_dataset_inventory",
+        "verification_command": [
+          ".venv/bin/python",
+          "scripts/verify_data_correctness_usability.py",
+          "--obligation",
+          "Q03",
+          "--run-id",
+          "UNIQUE_RUN_ID"
+        ],
+        "required_children": [
+          "Q03.origin_purpose",
+          "Q03.family_leak",
+          "Q03.exposed_resplit",
+          "Q03.missing_metadata",
+          "Q03.new_family_seal"
+        ],
+        "scope": "LOCAL",
+        "readiness": "AI_ENGINEERING_READY",
+        "profile": "CLI",
+        "failure_response": "Keep affected obligation unqualified; retain failing artifact, repair and rerun exact scenario plus nearest control.",
+        "authentic_qualified": false,
+        "serving_authorized": false,
+        "superiority_claim": false
+      },
+      {
+        "obligation_id": "Q04",
+        "title": "Blind label workflow",
+        "story": "US1",
+        "wave": "W1",
+        "owner": "data/ML engineer",
+        "evaluator_selector": "tests/integration/test_data_correctness_usability.py::test_blind_label_roundtrip",
+        "verification_command": [
+          ".venv/bin/python",
+          "scripts/verify_data_correctness_usability.py",
+          "--obligation",
+          "Q04",
+          "--run-id",
+          "UNIQUE_RUN_ID"
+        ],
+        "required_children": [
+          "Q04.blind_two_reviewers",
+          "Q04.model_suggestion_hidden",
+          "Q04.other_vote_hidden",
+          "Q04.autosave_resume",
+          "Q04.author_alias",
+          "Q04.revoked_reviewer",
+          "Q04.adjudicate_retains_votes"
+        ],
+        "scope": "LOCAL",
+        "readiness": "AI_ENGINEERING_READY",
+        "profile": "API_DB+BROWSER",
+        "failure_response": "Keep affected obligation unqualified; retain failing artifact, repair and rerun exact scenario plus nearest control.",
+        "authentic_qualified": false,
+        "serving_authorized": false,
+        "superiority_claim": false
+      },
+      {
+        "obligation_id": "Q05",
+        "title": "Coverage and independent scoring oracles",
+        "story": "US1",
+        "wave": "W1",
+        "owner": "data/ML engineer",
+        "evaluator_selector": "tests/integration/test_data_correctness_usability.py::test_coverage_oracles",
+        "verification_command": [
+          ".venv/bin/python",
+          "scripts/verify_data_correctness_usability.py",
+          "--obligation",
+          "Q05",
+          "--run-id",
+          "UNIQUE_RUN_ID"
+        ],
+        "required_children": [
+          "Q05.numeric_units",
+          "Q05.symbolic_equivalence",
+          "Q05.partial_credit",
+          "Q05.negation_hedging",
+          "Q05.mixed_clauses",
+          "Q05.prompt_injection",
+          "Q05.unicode_latex",
+          "Q05.missing_slice",
+          "Q05.nearest_valid_pairs"
+        ],
+        "scope": "LOCAL",
+        "readiness": "AI_ENGINEERING_READY",
+        "profile": "CLI+API_DB",
+        "failure_response": "Keep affected obligation unqualified; retain failing artifact, repair and rerun exact scenario plus nearest control.",
+        "authentic_qualified": false,
+        "serving_authorized": false,
+        "superiority_claim": false
+      },
+      {
+        "obligation_id": "Q06",
+        "title": "Agreement and partial-credit evaluation",
+        "story": "US1",
+        "wave": "W1",
+        "owner": "data/ML engineer",
+        "evaluator_selector": "tests/integration/test_data_correctness_usability.py::test_label_agreement",
+        "verification_command": [
+          ".venv/bin/python",
+          "scripts/verify_data_correctness_usability.py",
+          "--obligation",
+          "Q06",
+          "--run-id",
+          "UNIQUE_RUN_ID"
+        ],
+        "required_children": [
+          "Q06.exact_agreement",
+          "Q06.weighted_agreement",
+          "Q06.normalized_error",
+          "Q06.pre_adjudication",
+          "Q06.sparse_undefined",
+          "Q06.independent_control"
+        ],
+        "scope": "LOCAL",
+        "readiness": "AI_ENGINEERING_READY",
+        "profile": "CLI",
+        "failure_response": "Keep affected obligation unqualified; retain failing artifact, repair and rerun exact scenario plus nearest control.",
+        "authentic_qualified": false,
+        "serving_authorized": false,
+        "superiority_claim": false
+      },
+      {
+        "obligation_id": "Q07",
+        "title": "Independent scan corpus and safe extraction",
+        "story": "US2",
+        "wave": "W1",
+        "owner": "quality/backend engineer",
+        "evaluator_selector": "tests/integration/test_data_correctness_usability.py::test_scan_robustness",
+        "verification_command": [
+          ".venv/bin/python",
+          "scripts/verify_data_correctness_usability.py",
+          "--obligation",
+          "Q07",
+          "--run-id",
+          "UNIQUE_RUN_ID"
+        ],
+        "required_children": [
+          "Q07.independent_clean",
+          "Q07.rotation",
+          "Q07.translation",
+          "Q07.scale_crop",
+          "Q07.contrast_erasure",
+          "Q07.double_blank",
+          "Q07.missing_duplicate_page",
+          "Q07.unsupported_format",
+          "Q07.identity_mapping"
+        ],
+        "scope": "LOCAL",
+        "readiness": "AI_ENGINEERING_READY",
+        "profile": "API_DB+WORKER",
+        "failure_response": "Keep affected obligation unqualified; retain failing artifact, repair and rerun exact scenario plus nearest control.",
+        "authentic_qualified": false,
+        "serving_authorized": false,
+        "superiority_claim": false
+      },
+      {
+        "obligation_id": "Q08",
+        "title": "Exact scoring across dispatch paths",
+        "story": "US2",
+        "wave": "W2",
+        "owner": "quality/backend engineer",
+        "evaluator_selector": "tests/integration/test_data_correctness_usability.py::test_scoring_paths",
+        "verification_command": [
+          ".venv/bin/python",
+          "scripts/verify_data_correctness_usability.py",
+          "--obligation",
+          "Q08",
+          "--run-id",
+          "UNIQUE_RUN_ID"
+        ],
+        "required_children": [
+          "Q08.deterministic",
+          "Q08.local_semantic",
+          "Q08.provider_fixture",
+          "Q08.nonfinite_bounds",
+          "Q08.evidence_spans",
+          "Q08.uncertain_review",
+          "Q08.scale20_quarter",
+          "Q08.scale100",
+          "Q08.ties_lower",
+          "Q08.valid_control"
+        ],
+        "scope": "LOCAL",
+        "readiness": "AI_ENGINEERING_READY",
+        "profile": "API_DB+WORKER",
+        "failure_response": "Keep affected obligation unqualified; retain failing artifact, repair and rerun exact scenario plus nearest control.",
+        "authentic_qualified": false,
+        "serving_authorized": false,
+        "superiority_claim": false
+      },
+      {
+        "obligation_id": "Q09",
+        "title": "Correction and retraction parity",
+        "story": "US2",
+        "wave": "W2",
+        "owner": "quality/backend engineer",
+        "evaluator_selector": "tests/integration/test_data_correctness_usability.py::test_revision_parity",
+        "verification_command": [
+          ".venv/bin/python",
+          "scripts/verify_data_correctness_usability.py",
+          "--obligation",
+          "Q09",
+          "--run-id",
+          "UNIQUE_RUN_ID"
+        ],
+        "required_children": [
+          "Q09.teacher_correction",
+          "Q09.learner_readback",
+          "Q09.aggregate",
+          "Q09.csv",
+          "Q09.xlsx",
+          "Q09.pdf",
+          "Q09.docx",
+          "Q09.retraction",
+          "Q09.legacy_empty_snapshot",
+          "Q09.unchanged_control"
+        ],
+        "scope": "LOCAL",
+        "readiness": "AI_ENGINEERING_READY",
+        "profile": "API_DB+WORKER+BROWSER+DOWNLOAD",
+        "failure_response": "Keep affected obligation unqualified; retain failing artifact, repair and rerun exact scenario plus nearest control.",
+        "authentic_qualified": false,
+        "serving_authorized": false,
+        "superiority_claim": false
+      },
+      {
+        "obligation_id": "Q10",
+        "title": "Submission and worker failure schedules",
+        "story": "US2",
+        "wave": "W2",
+        "owner": "quality/backend engineer",
+        "evaluator_selector": "tests/integration/test_data_correctness_usability.py::test_failure_schedules",
+        "verification_command": [
+          ".venv/bin/python",
+          "scripts/verify_data_correctness_usability.py",
+          "--obligation",
+          "Q10",
+          "--run-id",
+          "UNIQUE_RUN_ID"
+        ],
+        "required_children": [
+          "Q10.lost_response_retry",
+          "Q10.duplicate_changed_body",
+          "Q10.crash_before_commit",
+          "Q10.expired_lease",
+          "Q10.provider_failure",
+          "Q10.distinct_control"
+        ],
+        "scope": "LOCAL",
+        "readiness": "AI_ENGINEERING_READY",
+        "profile": "API_DB+WORKER+BROWSER",
+        "failure_response": "Keep affected obligation unqualified; retain failing artifact, repair and rerun exact scenario plus nearest control.",
+        "authentic_qualified": false,
+        "serving_authorized": false,
+        "superiority_claim": false
+      },
+      {
+        "obligation_id": "Q11",
+        "title": "Review count, filter and paging completeness",
+        "story": "US3",
+        "wave": "W2",
+        "owner": "frontend/backend engineer",
+        "evaluator_selector": "tests/integration/test_data_correctness_usability.py::test_review_pagination",
+        "verification_command": [
+          ".venv/bin/python",
+          "scripts/verify_data_correctness_usability.py",
+          "--obligation",
+          "Q11",
+          "--run-id",
+          "UNIQUE_RUN_ID"
+        ],
+        "required_children": [
+          "Q11.pages_50_50_1",
+          "Q11.total_filter",
+          "Q11.stable_ties",
+          "Q11.class_reset",
+          "Q11.post_mutation",
+          "Q11.concurrent_page_policy",
+          "Q11.empty_control"
+        ],
+        "scope": "LOCAL",
+        "readiness": "AI_ENGINEERING_READY",
+        "profile": "API_DB+BROWSER",
+        "failure_response": "Keep affected obligation unqualified; retain failing artifact, repair and rerun exact scenario plus nearest control.",
+        "authentic_qualified": false,
+        "serving_authorized": false,
+        "superiority_claim": false
+      },
+      {
+        "obligation_id": "Q12",
+        "title": "Paper upload and correction journey",
+        "story": "US3",
+        "wave": "W3",
+        "owner": "frontend/backend engineer",
+        "evaluator_selector": "tests/integration/test_data_correctness_usability.py::test_paper_journey",
+        "verification_command": [
+          ".venv/bin/python",
+          "scripts/verify_data_correctness_usability.py",
+          "--obligation",
+          "Q12",
+          "--run-id",
+          "UNIQUE_RUN_ID"
+        ],
+        "required_children": [
+          "Q12.upload_crop",
+          "Q12.resolve_learner",
+          "Q12.correct_confirm_submit",
+          "Q12.revision_conflict",
+          "Q12.unsupported_oversize",
+          "Q12.retry_recovery",
+          "Q12.scored_readback"
+        ],
+        "scope": "LOCAL",
+        "readiness": "AI_ENGINEERING_READY",
+        "profile": "API_DB+WORKER+BROWSER",
+        "failure_response": "Keep affected obligation unqualified; retain failing artifact, repair and rerun exact scenario plus nearest control.",
+        "authentic_qualified": false,
+        "serving_authorized": false,
+        "superiority_claim": false
+      },
+      {
+        "obligation_id": "Q13",
+        "title": "Blueprint publication journey",
+        "story": "US3",
+        "wave": "W3",
+        "owner": "frontend/backend engineer",
+        "evaluator_selector": "tests/integration/test_data_correctness_usability.py::test_blueprint_journey",
+        "verification_command": [
+          ".venv/bin/python",
+          "scripts/verify_data_correctness_usability.py",
+          "--obligation",
+          "Q13",
+          "--run-id",
+          "UNIQUE_RUN_ID"
+        ],
+        "required_children": [
+          "Q13.mix_5_5_10",
+          "Q13.shortfall",
+          "Q13.no_duplicates",
+          "Q13.pinned_versions",
+          "Q13.clone_control",
+          "Q13.ordinary_student_read"
+        ],
+        "scope": "LOCAL",
+        "readiness": "AI_ENGINEERING_READY",
+        "profile": "API_DB+BROWSER",
+        "failure_response": "Keep affected obligation unqualified; retain failing artifact, repair and rerun exact scenario plus nearest control.",
+        "authentic_qualified": false,
+        "serving_authorized": false,
+        "superiority_claim": false
+      },
+      {
+        "obligation_id": "Q14",
+        "title": "Variant preview to learner assignment",
+        "story": "US3",
+        "wave": "W3",
+        "owner": "frontend/backend engineer",
+        "evaluator_selector": "tests/integration/test_data_correctness_usability.py::test_variant_journey",
+        "verification_command": [
+          ".venv/bin/python",
+          "scripts/verify_data_correctness_usability.py",
+          "--obligation",
+          "Q14",
+          "--run-id",
+          "UNIQUE_RUN_ID"
+        ],
+        "required_children": [
+          "Q14.preview_delivery",
+          "Q14.membership",
+          "Q14.reset_accommodation",
+          "Q14.class_switch",
+          "Q14.own_student_control"
+        ],
+        "scope": "LOCAL",
+        "readiness": "AI_ENGINEERING_READY",
+        "profile": "API_DB+BROWSER",
+        "failure_response": "Keep affected obligation unqualified; retain failing artifact, repair and rerun exact scenario plus nearest control.",
+        "authentic_qualified": false,
+        "serving_authorized": false,
+        "superiority_claim": false
+      },
+      {
+        "obligation_id": "Q15",
+        "title": "Feedback create/poll/download journey",
+        "story": "US3",
+        "wave": "W3",
+        "owner": "frontend/backend engineer",
+        "evaluator_selector": "tests/integration/test_data_correctness_usability.py::test_feedback_journey",
+        "verification_command": [
+          ".venv/bin/python",
+          "scripts/verify_data_correctness_usability.py",
+          "--obligation",
+          "Q15",
+          "--run-id",
+          "UNIQUE_RUN_ID"
+        ],
+        "required_children": [
+          "Q15.inclusion_exclusion",
+          "Q15.worker_poll",
+          "Q15.csv_formula",
+          "Q15.xlsx_literal",
+          "Q15.pdf_visible_render",
+          "Q15.docx_visible_render",
+          "Q15.stale_race",
+          "Q15.teacher_key_denial",
+          "Q15.current_control"
+        ],
+        "scope": "LOCAL",
+        "readiness": "AI_ENGINEERING_READY",
+        "profile": "API_DB+WORKER+BROWSER+DOWNLOAD+INDEPENDENT_PARSE+RENDER",
+        "failure_response": "Keep affected obligation unqualified; retain failing artifact, repair and rerun exact scenario plus nearest control.",
+        "authentic_qualified": false,
+        "serving_authorized": false,
+        "superiority_claim": false
+      },
+      {
+        "obligation_id": "Q16",
+        "title": "Recovery and accessibility",
+        "story": "US3",
+        "wave": "W3",
+        "owner": "frontend/backend engineer",
+        "evaluator_selector": "tests/integration/test_data_correctness_usability.py::test_accessible_recovery",
+        "verification_command": [
+          ".venv/bin/python",
+          "scripts/verify_data_correctness_usability.py",
+          "--obligation",
+          "Q16",
+          "--run-id",
+          "UNIQUE_RUN_ID"
+        ],
+        "required_children": [
+          "Q16.J1_keyboard",
+          "Q16.J2_keyboard",
+          "Q16.J3_keyboard",
+          "Q16.J4_keyboard",
+          "Q16.J5_keyboard",
+          "Q16.viewport390",
+          "Q16.zoom200",
+          "Q16.draft_recovery",
+          "Q16.error_empty_conflict",
+          "Q16.human_protocol_scope"
+        ],
+        "scope": "LOCAL",
+        "readiness": "AI_ENGINEERING_READY",
+        "profile": "BROWSER",
+        "failure_response": "Keep affected obligation unqualified; retain failing artifact, repair and rerun exact scenario plus nearest control.",
+        "authentic_qualified": false,
+        "serving_authorized": false,
+        "superiority_claim": false
+      },
+      {
+        "obligation_id": "Q17",
+        "title": "Authority and context transitions",
+        "story": "US2",
+        "wave": "W2",
+        "owner": "frontend/backend engineer",
+        "evaluator_selector": "tests/integration/test_data_correctness_usability.py::test_context_authority",
+        "verification_command": [
+          ".venv/bin/python",
+          "scripts/verify_data_correctness_usability.py",
+          "--obligation",
+          "Q17",
+          "--run-id",
+          "UNIQUE_RUN_ID"
+        ],
+        "required_children": [
+          "Q17.foreign_read",
+          "Q17.foreign_mutation",
+          "Q17.foreign_download",
+          "Q17.revoke_inflight",
+          "Q17.delayed_class_response",
+          "Q17.cross_actor_draft",
+          "Q17.authorized_control"
+        ],
+        "scope": "LOCAL",
+        "readiness": "AI_ENGINEERING_READY",
+        "profile": "API_DB+WORKER+BROWSER",
+        "failure_response": "Keep affected obligation unqualified; retain failing artifact, repair and rerun exact scenario plus nearest control.",
+        "authentic_qualified": false,
+        "serving_authorized": false,
+        "superiority_claim": false
+      },
+      {
+        "obligation_id": "Q18",
+        "title": "Prospective comparison and promotion gate",
+        "story": "US4",
+        "wave": "W4",
+        "owner": "data/ML engineer",
+        "evaluator_selector": "tests/integration/test_data_correctness_usability.py::test_prospective_comparison",
+        "verification_command": [
+          ".venv/bin/python",
+          "scripts/verify_data_correctness_usability.py",
+          "--obligation",
+          "Q18",
+          "--run-id",
+          "UNIQUE_RUN_ID"
+        ],
+        "required_children": [
+          "Q18.frozen_pairs",
+          "Q18.all_attempts",
+          "Q18.family_intervals",
+          "Q18.consumed_holdout",
+          "Q18.source_drift",
+          "Q18.sparse_inconclusive",
+          "Q18.eligible_control"
+        ],
+        "scope": "LOCAL",
+        "readiness": "AI_ENGINEERING_READY",
+        "profile": "CLI+WORKER",
+        "failure_response": "Keep affected obligation unqualified; retain failing artifact, repair and rerun exact scenario plus nearest control.",
+        "authentic_qualified": false,
+        "serving_authorized": false,
+        "superiority_claim": false
+      },
+      {
+        "obligation_id": "Q19",
+        "title": "Actionable CI and mapped checks",
+        "story": "US1",
+        "wave": "W4",
+        "owner": "quality/backend engineer",
+        "evaluator_selector": "tests/integration/test_data_correctness_usability.py::test_gate_routing",
+        "verification_command": [
+          ".venv/bin/python",
+          "scripts/verify_data_correctness_usability.py",
+          "--obligation",
+          "Q19",
+          "--run-id",
+          "UNIQUE_RUN_ID"
+        ],
+        "required_children": [
+          "Q19.route_inventory",
+          "Q19.missing_selector",
+          "Q19.quarantined_critical",
+          "Q19.first_failure_retained",
+          "Q19.owner_response",
+          "Q19.complete_control"
+        ],
+        "scope": "LOCAL",
+        "readiness": "AI_ENGINEERING_READY",
+        "profile": "CLI+SUBPROCESS",
+        "failure_response": "Keep affected obligation unqualified; retain failing artifact, repair and rerun exact scenario plus nearest control.",
+        "authentic_qualified": false,
+        "serving_authorized": false,
+        "superiority_claim": false
+      },
+      {
+        "obligation_id": "Q20",
+        "title": "Frozen inherited and workflow qualification",
+        "story": "US4",
+        "wave": "W4",
+        "owner": "quality/backend engineer",
+        "evaluator_selector": "tests/integration/test_data_correctness_usability.py::test_frozen_qualification",
+        "verification_command": [
+          ".venv/bin/python",
+          "scripts/verify_data_correctness_usability.py",
+          "--obligation",
+          "Q20",
+          "--run-id",
+          "UNIQUE_RUN_ID"
+        ],
+        "required_children": [
+          "Q20.E_O_CM_RM_audit",
+          "Q20.all_Q_children",
+          "Q20.native_local_complete",
+          "Q20.missing_parent",
+          "Q20.scope_separation",
+          "Q20.manifest_drift",
+          "Q20.external_remains_blocked"
+        ],
+        "scope": "FINAL",
+        "readiness": "AI_ENGINEERING_READY",
+        "profile": "ALL_DECLARED_PROFILES",
+        "failure_response": "Keep affected obligation unqualified; retain failing artifact, repair and rerun exact scenario plus nearest control.",
+        "authentic_qualified": false,
+        "serving_authorized": false,
+        "superiority_claim": false
+      },
+      {
+        "obligation_id": "Q21",
+        "title": "Withdrawal, retention and label revisions",
+        "story": "US1",
+        "wave": "W1",
+        "owner": "data/ML engineer",
+        "evaluator_selector": "tests/integration/test_data_correctness_usability.py::test_label_withdrawal",
+        "verification_command": [
+          ".venv/bin/python",
+          "scripts/verify_data_correctness_usability.py",
+          "--obligation",
+          "Q21",
+          "--run-id",
+          "UNIQUE_RUN_ID"
+        ],
+        "required_children": [
+          "Q21.withdraw_future_admission",
+          "Q21.label_correction",
+          "Q21.derived_model_calibration",
+          "Q21.evaluation_qualification",
+          "Q21.inflight_withdraw_publish",
+          "Q21.minimized_history",
+          "Q21.unchanged_source"
+        ],
+        "scope": "LOCAL",
+        "readiness": "AI_ENGINEERING_READY",
+        "profile": "CLI+API_DB+BROWSER",
+        "failure_response": "Keep affected obligation unqualified; retain failing artifact, repair and rerun exact scenario plus nearest control.",
+        "authentic_qualified": false,
+        "serving_authorized": false,
+        "superiority_claim": false
+      }
+    ]
+  },
+  "feature008_routes": {
+    "source": "specs/008-system-boundary-remediation/obligations.json",
+    "scenario_inventory": "specs/008-system-boundary-remediation/scenario-variants.json",
+    "dispatcher": "scripts/qualify_boundary.py",
+    "manifest_builder": "scripts/boundary_release.py manifest",
+    "rollout_gate": "scripts/boundary_release.py decision",
+    "activation_maintenance": "scripts/boundary_activation.py",
+    "migration_rehearsal": "scripts/rehearse_boundary_migrations.py",
+    "rollback_rehearsal": "scripts/rehearse_boundary_rollback.py",
+  "taxonomy_crosswalk": "src/khtn/domain/taxonomy_crosswalk.py",
+  "taxonomy_crosswalk_api": "/api/v1/curriculum-graph/taxonomy-crosswalk",
+  "book_graph_worker": "src/khtn/library/graph.py",
+  "book_graph_queue_api": "/api/v1/curriculum-graph/proposals/queue",
+  "book_graph_job_api": "/api/v1/curriculum-graph/proposals/jobs/{job_id}",
+    "required_manifest_fields": [
+      "schema_version",
+      "run_id",
+      "environment",
+      "children",
+      "source_hashes",
+      "postgres_version",
+      "runtime_role",
+      "transaction_isolation",
+      "fixture_provenance",
+      "rollout_rehearsal"
+    ],
+    "scope": "LOCAL_SYNTHETIC",
+    "release_blocking": true,
+    "profile": "ALL_DECLARED_PROFILES",
+    "required_native_proof": {
+      "OB-001": ["api", "browser"],
+      "OB-002": ["api", "browser"],
+      "OB-003": ["api", "browser"],
+      "OB-004": ["worker", "database"],
+      "OB-005": ["worker", "artifact", "render"],
+      "OB-006": ["api", "browser"],
+      "OB-007": ["api", "browser"],
+      "OB-008": ["api", "browser"],
+      "OB-009": ["api"],
+      "OB-010": ["api", "browser"],
+      "OB-011": ["api", "database"],
+      "OB-012": ["api", "database"],
+      "OB-013": ["api", "browser"],
+      "OB-014": ["api", "browser"],
+      "OB-015": ["database"],
+      "OB-016": ["database"],
+      "OB-017": ["worker", "api"],
+      "OB-018": ["api", "database"],
+      "OB-019": ["migration", "database"],
+      "OB-020": ["api", "browser", "artifact"],
+      "OB-021": ["api", "browser"],
+      "OB-022": ["migration", "worker", "database"]
+    },
+    "failure_response": "Keep the affected obligation unqualified, preserve the first failing native artifact, repair, and rerun the exact scenario with its control.",
+    "authentic_qualified": false,
+    "serving_authorized": false,
+    "superiority_claim": false
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "reasonix-human-consumer/v1",
+  "id": "employee-bulk-create-file",
+  "feature": "audit-employee-update",
+  "name": "employee-bulk-create-file",
+  "surface": "worker",
+  "actor": "authorized HRA auditor",
+  "purpose": "Process bulk Excel employee creation in Audit mode, flagging rows as is_audit_only=True and skipping camera Kafka sync",
+  "depends_on": [
+    "employee-create-api",
+    "kafka-camera-isolation"
+  ],
+  "checkpoints": [
+    "Async task creates employees with is_audit_only=True",
+    "Added to AuditEmployeeGroupMember for captured invocation group",
+    "Zero Kafka messages emitted to camera devices",
+    "D07 membership uses captured invocation group with deactivation notification.",
+    "D10 row-atomic partial results, duplicate/limit checks, timeout and replay-safe transient DB retry."
+  ],
+  "status": "draft"
+}

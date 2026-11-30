@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LearningPathAnalyticsAPI",
+  "description": "API contracts for student knowledge gap diagnostics, adaptive question recommendations, and teacher instructional planning heatmaps",
+  "definitions": {
+    "ConceptMastery": {
+      "type": "object",
+      "required": ["concept_id", "concept_name", "mastery_score", "evidence_band", "is_bottleneck"],
+      "properties": {
+        "concept_id": { "type": "string" },
+        "concept_name": { "type": "string" },
+        "mastery_score": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "evidence_band": { "type": "string", "enum": ["INSUFFICIENT", "PRELIMINARY", "CORROBORATED", "CONFLICTED"] },
+        "is_bottleneck": { "type": "boolean" },
+        "prerequisite_path": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "StudentLearningPathResponse": {
+      "type": "object",
+      "required": ["student_id", "overall_progress", "diagnosed_gaps", "recommended_questions"],
+      "properties": {
+        "student_id": { "type": "string", "format": "uuid" },
+        "overall_progress": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "diagnosed_gaps": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/ConceptMastery" }
+        },
+        "recommended_questions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["question_id", "title", "concept_id", "purpose"],
+            "properties": {
+              "question_id": { "type": "string", "format": "uuid" },
+              "title": { "type": "string" },
+              "concept_id": { "type": "string" },
+              "purpose": { "type": "string", "enum": ["REMEDIAL_PREREQUISITE", "TARGETED_PRACTICE", "ADVANCED_EXTENSION"] }
+            }
+          }
+        }
+      }
+    },
+    "ClassMasteryHeatmapResponse": {
+      "type": "object",
+      "required": ["class_id", "student_count", "concept_mastery_summary", "top_deficiencies", "recommended_instructional_actions"],
+      "properties": {
+        "class_id": { "type": "string", "format": "uuid" },
+        "student_count": { "type": "integer", "minimum": 0 },
+        "concept_mastery_summary": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["concept_id", "concept_name", "average_mastery", "struggling_student_count"],
+            "properties": {
+              "concept_id": { "type": "string" },
+              "concept_name": { "type": "string" },
+              "average_mastery": { "type": "number" },
+              "struggling_student_count": { "type": "integer" }
+            }
+          }
+        },
+        "top_deficiencies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["concept_id", "gap_severity", "impacted_percentage"],
+            "properties": {
+              "concept_id": { "type": "string" },
+              "gap_severity": { "type": "string", "enum": ["LOW", "MODERATE", "CRITICAL"] },
+              "impacted_percentage": { "type": "number" }
+            }
+          }
+        },
+        "recommended_instructional_actions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["concept_id", "intervention_type", "summary", "suggested_duration_minutes"],
+            "properties": {
+              "concept_id": { "type": "string" },
+              "intervention_type": { "type": "string", "enum": ["WHOLE_CLASS_MINI_LESSON", "SMALL_GROUP_REMEDIATION", "PEER_ASSISTED_REVIEW"] },
+              "summary": { "type": "string" },
+              "suggested_duration_minutes": { "type": "integer" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

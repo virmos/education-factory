@@ -1,0 +1,48 @@
+{
+  "schema_version": "classroom-context-v1",
+  "id": "20000000-0000-4000-8000-000000000001",
+  "class_id": "30000000-0000-4000-8000-000000000001",
+  "revision": 1,
+  "school_template_id": null,
+  "school_template_revision": null,
+  "status": "VERIFIED",
+  "valid_from": "2026-09-09T00:00:00Z",
+  "valid_until": "2026-10-09T00:00:00Z",
+  "verified_by": "40000000-0000-4000-8000-000000000001",
+  "verified_at": "2026-09-09T00:00:00Z",
+  "context": {
+    "class_size": 32,
+    "duration_minutes": 45,
+    "room_layout": "MOVABLE_DESKS",
+    "seat_blocks": [
+      32
+    ],
+    "movement_allowed": true,
+    "equipment_tier": "FULL_LAB_KITS",
+    "inventory": [
+      {
+        "resource_id": "student-kit",
+        "count": 8,
+        "unit": "kit",
+        "verified_at": "2026-09-09T00:00:00Z"
+      },
+      {
+        "resource_id": "demo-kit",
+        "count": 1,
+        "unit": "kit",
+        "verified_at": "2026-09-09T00:00:00Z"
+      }
+    ],
+    "projector": true,
+    "board": true,
+    "internet": false,
+    "offline_simulation": true,
+    "printed_sources": true,
+    "pace": "STANDARD",
+    "learner_variance": "HOMOGENEOUS",
+    "prior_knowledge": "UNKNOWN",
+    "attention": "STANDARD",
+    "noise": "STANDARD"
+  },
+  "context_sha256": "fa1fbcf5f43254e5bf890528768768767eacc741df68e32af8678740753d22ca"
+}

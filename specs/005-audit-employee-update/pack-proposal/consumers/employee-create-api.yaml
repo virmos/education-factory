@@ -1,0 +1,18 @@
+{
+  "schema": "reasonix-human-consumer/v1",
+  "id": "employee-create-api",
+  "feature": "audit-employee-update",
+  "name": "employee-create-api",
+  "surface": "api",
+  "actor": "authorized HRA auditor",
+  "purpose": "Create net-new audit-only employee, add to active audit group, hide from HRE",
+  "depends_on": [],
+  "checkpoints": [
+    "Employee created with is_audit_only=True",
+    "Employee added to AuditEmployeeGroupMember for active group",
+    "HRE employee list and detail queries exclude the employee",
+    "D04 nullable embedding and stored photo bypass Triton/Kafka; failure rolls back employee/member/override.",
+    "D01 Base Reservation preserves unfiltered unique_client_employee constraint on (code, branch), reserving code against HRE."
+  ],
+  "status": "draft"
+}

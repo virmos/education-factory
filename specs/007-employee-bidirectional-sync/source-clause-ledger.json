@@ -1,0 +1,200 @@
+[
+  {
+    "clause_id": "CL-001",
+    "requirement_id": "FR-001",
+    "clause_text": "Every supported employee mutation entrypoint in HRE and HRA MUST apply supplied shared-field changes to the employee and every linked audit-group employee profile as one successful operation. Source mode must not determine whether shared fields propagate.",
+    "text_kind": "interpreted requirement; original user clauses conserved in sources.md",
+    "source": "sources.md",
+    "source_anchor": "U01-U10 and engineering constraints in research.md",
+    "disposition": "accepted-for-planning"
+  },
+  {
+    "clause_id": "CL-002",
+    "requirement_id": "FR-002",
+    "clause_text": "HRA employee data MUST remain persisted separately and independently addressable per `(branch, group, employee)`; HRA reads MUST use that profile after cutover, not a virtual HRE-only alias.",
+    "text_kind": "interpreted requirement; original user clauses conserved in sources.md",
+    "source": "sources.md",
+    "source_anchor": "U01-U10 and engineering constraints in research.md",
+    "disposition": "accepted-for-planning"
+  },
+  {
+    "clause_id": "CL-003",
+    "requirement_id": "FR-003",
+    "clause_text": "`start_date` (“ngày bắt đầu vào làm”, current UI label “Ngày gia nhập công ty”) MUST be local to HRE or the selected HRA group. Updates, resets, retries, restores and synchronization MUST NOT alter another profile's date. Creation/member initialization seeds a date once; no ongoing fallback is allowed.",
+    "text_kind": "interpreted requirement; original user clauses conserved in sources.md",
+    "source": "sources.md",
+    "source_anchor": "U01-U10 and engineering constraints in research.md",
+    "disposition": "accepted-for-planning"
+  },
+  {
+    "clause_id": "CL-004",
+    "requirement_id": "FR-004",
+    "clause_text": "Authorized HRA editors MUST be able to change employee code. Code remains unique across employee identities within a branch, including deleted identities; stable employee identity and historical references MUST survive rename.",
+    "text_kind": "interpreted requirement; original user clauses conserved in sources.md",
+    "source": "sources.md",
+    "source_anchor": "U01-U10 and engineering constraints in research.md",
+    "disposition": "accepted-for-planning"
+  },
+  {
+    "clause_id": "CL-005",
+    "requirement_id": "FR-005",
+    "clause_text": "Creation in either system MUST create one operational employee identity. HRA creation MUST be visible in HRE. Group membership remains an explicit scope; synchronization MUST NOT enroll employees in unrelated groups.",
+    "text_kind": "interpreted requirement; original user clauses conserved in sources.md",
+    "source": "sources.md",
+    "source_anchor": "U01-U10 and engineering constraints in research.md",
+    "disposition": "accepted-for-planning"
+  },
+  {
+    "clause_id": "CL-006",
+    "requirement_id": "FR-006",
+    "clause_text": "Resignation, soft deletion and restoration MUST propagate to every linked profile, retain history and identity, and preserve independent start dates. Hard deletion/purge is excluded from normal employee actions.",
+    "text_kind": "interpreted requirement; original user clauses conserved in sources.md",
+    "source": "sources.md",
+    "source_anchor": "U01-U10 and engineering constraints in research.md",
+    "disposition": "accepted-for-planning"
+  },
+  {
+    "clause_id": "CL-007",
+    "requirement_id": "FR-007",
+    "clause_text": "Omitted fields MUST stay unchanged; explicit null MUST clear nullable shared fields rather than restore 005 inheritance. Invalid null/blank values MUST be rejected atomically. Derived/biometric/internal fields MUST NOT become user-writable.",
+    "text_kind": "interpreted requirement; original user clauses conserved in sources.md",
+    "source": "sources.md",
+    "source_anchor": "U01-U10 and engineering constraints in research.md",
+    "disposition": "accepted-for-planning"
+  },
+  {
+    "clause_id": "CL-008",
+    "requirement_id": "FR-008",
+    "clause_text": "Single, bulk, v1/v2, partner/admin and worker entrypoints MUST share mutation semantics or explicitly reject unsupported operations safely. File rename MUST identify the original employee independently from the new code.",
+    "text_kind": "interpreted requirement; original user clauses conserved in sources.md",
+    "source": "sources.md",
+    "source_anchor": "U01-U10 and engineering constraints in research.md",
+    "disposition": "accepted-for-planning"
+  },
+  {
+    "clause_id": "CL-009",
+    "requirement_id": "FR-009",
+    "clause_text": "Each independent reader, selector, report and delivery consumer MUST observe the committed shared values with the appropriate local start date and authorized membership/date scope.",
+    "text_kind": "interpreted requirement; original user clauses conserved in sources.md",
+    "source": "sources.md",
+    "source_anchor": "U01-U10 and engineering constraints in research.md",
+    "disposition": "accepted-for-planning"
+  },
+  {
+    "clause_id": "CL-010",
+    "requirement_id": "FR-010",
+    "clause_text": "A shared employee-data change MUST durably request applicable operational and audit dependent updates exactly once logically. HRA shift definitions, uploaded attendance values and audit report rules MUST remain isolated.",
+    "text_kind": "interpreted requirement; original user clauses conserved in sources.md",
+    "source": "sources.md",
+    "source_anchor": "U01-U10 and engineering constraints in research.md",
+    "disposition": "accepted-for-planning"
+  },
+  {
+    "clause_id": "CL-011",
+    "requirement_id": "FR-011",
+    "clause_text": "Migration MUST preserve every prior profile and start date in recoverable history, explicitly resolve conflicting shared values, and never silently overwrite a legacy audit-only record or divergent field during backfill.",
+    "text_kind": "interpreted requirement; original user clauses conserved in sources.md",
+    "source": "sources.md",
+    "source_anchor": "U01-U10 and engineering constraints in research.md",
+    "disposition": "accepted-for-planning"
+  },
+  {
+    "clause_id": "CL-012",
+    "requirement_id": "ER-001",
+    "clause_text": "Concurrent commands MUST prevent silent lost updates using version conflicts and preserve atomicity across profile rows, result receipts and durable downstream intentions.",
+    "text_kind": "interpreted requirement; original user clauses conserved in sources.md",
+    "source": "sources.md",
+    "source_anchor": "U01-U10 and engineering constraints in research.md",
+    "disposition": "accepted-for-planning"
+  },
+  {
+    "clause_id": "CL-013",
+    "requirement_id": "ER-002",
+    "clause_text": "Duplicate commands with the same identity/content MUST return the original durable result; different content under the same identity MUST conflict. Import rows MUST have atomic mutation/result receipts.",
+    "text_kind": "interpreted requirement; original user clauses conserved in sources.md",
+    "source": "sources.md",
+    "source_anchor": "U01-U10 and engineering constraints in research.md",
+    "disposition": "accepted-for-planning"
+  },
+  {
+    "clause_id": "CL-014",
+    "requirement_id": "ER-003",
+    "clause_text": "Asynchronous work MUST freeze requested patch, employee IDs, expected versions, source/group context and effective dates; replay MUST not re-resolve mutable codes or silently use a new group. Permissions MUST be rechecked at execution.",
+    "text_kind": "interpreted requirement; original user clauses conserved in sources.md",
+    "source": "sources.md",
+    "source_anchor": "U01-U10 and engineering constraints in research.md",
+    "disposition": "accepted-for-planning"
+  },
+  {
+    "clause_id": "CL-015",
+    "requirement_id": "ER-004",
+    "clause_text": "Failures before commit MUST leave neither side changed; failures after commit MUST preserve recoverable downstream intentions. Jobs/pollers MUST reach success, partial failure, failure, cancellation or timeout with exact row accounting.",
+    "text_kind": "interpreted requirement; original user clauses conserved in sources.md",
+    "source": "sources.md",
+    "source_anchor": "U01-U10 and engineering constraints in research.md",
+    "disposition": "accepted-for-planning"
+  },
+  {
+    "clause_id": "CL-016",
+    "requirement_id": "NFR-001",
+    "clause_text": "No deadlock may occur in supported employee mutation, membership/activation, dependent writer and opposite-order batch interleavings. Admission requires lock-order review plus real concurrent-session evidence with zero deadlock detections; retrying a deadlock does not satisfy this requirement.",
+    "text_kind": "interpreted requirement; original user clauses conserved in sources.md",
+    "source": "sources.md",
+    "source_anchor": "U01-U10 and engineering constraints in research.md",
+    "disposition": "accepted-for-planning"
+  },
+  {
+    "clause_id": "CL-017",
+    "requirement_id": "NFR-002",
+    "clause_text": "Every command MUST enforce tenant/branch/action authority and HRA context/member scope before mutation. Pure HRA, pure HRE, mixed-role, superuser, branchless and foreign-scope identities each need explicit positive/negative cases.",
+    "text_kind": "interpreted requirement; original user clauses conserved in sources.md",
+    "source": "sources.md",
+    "source_anchor": "U01-U10 and engineering constraints in research.md",
+    "disposition": "accepted-for-planning"
+  },
+  {
+    "clause_id": "CL-018",
+    "requirement_id": "NFR-003",
+    "clause_text": "Critical readback MUST return committed primary data. Lists MUST sort stably by code/name/ID; immutable artifacts MUST retain submission snapshot semantics.",
+    "text_kind": "interpreted requirement; original user clauses conserved in sources.md",
+    "source": "sources.md",
+    "source_anchor": "U01-U10 and engineering constraints in research.md",
+    "disposition": "accepted-for-planning"
+  },
+  {
+    "clause_id": "CL-019",
+    "requirement_id": "NFR-004",
+    "clause_text": "Commands MUST have bounded lock waits and total duration; file limits and terminal deadlines are in contracts/interfaces.md. No external provider/network call may lengthen a held employee transaction.",
+    "text_kind": "interpreted requirement; original user clauses conserved in sources.md",
+    "source": "sources.md",
+    "source_anchor": "U01-U10 and engineering constraints in research.md",
+    "disposition": "accepted-for-planning"
+  },
+  {
+    "clause_id": "CL-020",
+    "requirement_id": "NFR-005",
+    "clause_text": "Audit records MUST identify initiating actor/mode/group, immutable employee ID, changed fields, before/after revisions and outcome. No sensitive profile values in general metrics/log labels. Drift, deadlock and overdue intent alerts need an operator repair path.",
+    "text_kind": "interpreted requirement; original user clauses conserved in sources.md",
+    "source": "sources.md",
+    "source_anchor": "U01-U10 and engineering constraints in research.md",
+    "disposition": "accepted-for-planning"
+  },
+  {
+    "clause_id": "CL-021",
+    "requirement_id": "NFR-006",
+    "clause_text": "Forms MUST enable code edits for authorized HRA users, preserve dirty-field transport, show localized field/conflict errors, stop spinners on every terminal path, and invalidate stale responses after group switches. Existing success envelopes remain compatible as documented.",
+    "text_kind": "interpreted requirement; original user clauses conserved in sources.md",
+    "source": "sources.md",
+    "source_anchor": "U01-U10 and engineering constraints in research.md",
+    "disposition": "accepted-for-planning"
+  },
+  {
+    "clause_id": "CL-022",
+    "requirement_id": "NFR-007",
+    "clause_text": "Migration/cutover MUST prevent old and new writers from running concurrently against the same branch; rollback MUST preserve changes accepted after cutover. No speculative historical attendance rewrite is allowed.",
+    "text_kind": "interpreted requirement; original user clauses conserved in sources.md",
+    "source": "sources.md",
+    "source_anchor": "U01-U10 and engineering constraints in research.md",
+    "disposition": "accepted-for-planning"
+  }
+]

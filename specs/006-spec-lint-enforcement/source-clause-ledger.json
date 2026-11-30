@@ -1,0 +1,262 @@
+[
+  {
+    "clause_id": "CL-001",
+    "requirement_id": "FR-001",
+    "clause_text": "Reject schema-invalid manifests before graph evaluation, including unknown properties, wrong nested types and unsupported versions.",
+    "text_kind": "interpreted requirement derived from reviewed findings and linked policy; not verbatim external SRS",
+    "source": "evidence/review.md",
+    "source_anchor": "Findings and Recommended sequence",
+    "disposition": "accepted-for-planning",
+    "work_package": "W02"
+  },
+  {
+    "clause_id": "CL-002",
+    "requirement_id": "FR-002",
+    "clause_text": "Validate clause, obligation, scenario, task-binding and exclusion sidecars with explicit supported schemas; reject ambiguous keys and unresolved references.",
+    "text_kind": "interpreted requirement derived from reviewed findings and linked policy; not verbatim external SRS",
+    "source": "evidence/review.md",
+    "source_anchor": "Findings and Recommended sequence",
+    "disposition": "accepted-for-planning",
+    "work_package": "W02"
+  },
+  {
+    "clause_id": "CL-003",
+    "requirement_id": "FR-003",
+    "clause_text": "Conserve independently captured source clauses and comment-body revisions across refresh; coordinated removal from generated documents requires reviewed supersession.",
+    "text_kind": "interpreted requirement derived from reviewed findings and linked policy; not verbatim external SRS",
+    "source": "evidence/review.md",
+    "source_anchor": "Findings and Recommended sequence",
+    "disposition": "accepted-for-planning",
+    "work_package": "W04"
+  },
+  {
+    "clause_id": "CL-004",
+    "requirement_id": "FR-004",
+    "clause_text": "Derive a required context and risk-profile inventory from protected policy routing and selected source scope; missing applicable harness rules block dependent stage advancement.",
+    "text_kind": "interpreted requirement derived from reviewed findings and linked policy; not verbatim external SRS",
+    "source": "evidence/review.md",
+    "source_anchor": "Findings and Recommended sequence",
+    "disposition": "accepted-for-planning",
+    "work_package": "W04"
+  },
+  {
+    "clause_id": "CL-005",
+    "requirement_id": "FR-005",
+    "clause_text": "Require every independently scoped consumer instance from the inventory to have its own entrypoint and applicable writer/parser and observation; a family label is insufficient.",
+    "text_kind": "interpreted requirement derived from reviewed findings and linked policy; not verbatim external SRS",
+    "source": "evidence/review.md",
+    "source_anchor": "Findings and Recommended sequence",
+    "disposition": "accepted-for-planning",
+    "work_package": "W05"
+  },
+  {
+    "clause_id": "CL-006",
+    "requirement_id": "FR-006",
+    "clause_text": "Require all inventoried changed fields and applicable representations to carry type, units, mutability, post-back and surface-appropriate error contracts.",
+    "text_kind": "interpreted requirement derived from reviewed findings and linked policy; not verbatim external SRS",
+    "source": "evidence/review.md",
+    "source_anchor": "Findings and Recommended sequence",
+    "disposition": "accepted-for-planning",
+    "work_package": "W05"
+  },
+  {
+    "clause_id": "CL-007",
+    "requirement_id": "FR-007",
+    "clause_text": "Resolve clause-to-fact-to-requirement-to-obligation-to-scenario-to-consumer-to-task edges, including matching implementation, evaluator and verification coverage per variant.",
+    "text_kind": "interpreted requirement derived from reviewed findings and linked policy; not verbatim external SRS",
+    "source": "evidence/review.md",
+    "source_anchor": "Findings and Recommended sequence",
+    "disposition": "accepted-for-planning",
+    "work_package": "W05"
+  },
+  {
+    "clause_id": "CL-008",
+    "requirement_id": "FR-008",
+    "clause_text": "Require structured applicability for all five failure lenses and conditional profiles; applicable rows link concrete scenarios and controls, and exclusions carry independent review.",
+    "text_kind": "interpreted requirement derived from reviewed findings and linked policy; not verbatim external SRS",
+    "source": "evidence/review.md",
+    "source_anchor": "Findings and Recommended sequence",
+    "disposition": "accepted-for-planning",
+    "work_package": "W05"
+  },
+  {
+    "clause_id": "CL-009",
+    "requirement_id": "FR-009",
+    "clause_text": "Block stage-required missing canonical/artifact inputs and missing mandatory requirement parity; unresolved mandatory placeholders cannot be downgraded to warnings.",
+    "text_kind": "interpreted requirement derived from reviewed findings and linked policy; not verbatim external SRS",
+    "source": "evidence/review.md",
+    "source_anchor": "Findings and Recommended sequence",
+    "disposition": "accepted-for-planning",
+    "work_package": "W02"
+  },
+  {
+    "clause_id": "CL-010",
+    "requirement_id": "FR-010",
+    "clause_text": "Admit only independently trusted controller evidence for the requested subject, environment and manifest; editable local evidence manifests cannot establish authority.",
+    "text_kind": "interpreted requirement derived from reviewed findings and linked policy; not verbatim external SRS",
+    "source": "evidence/review.md",
+    "source_anchor": "Findings and Recommended sequence",
+    "disposition": "accepted-for-planning",
+    "work_package": "W03"
+  },
+  {
+    "clause_id": "CL-011",
+    "requirement_id": "FR-011",
+    "clause_text": "Require exact selected, collected, completed, evidenced and receipted scenario/obligation/assertion sets, passing verdicts, executable binding provenance and cleanup.",
+    "text_kind": "interpreted requirement derived from reviewed findings and linked policy; not verbatim external SRS",
+    "source": "evidence/review.md",
+    "source_anchor": "Findings and Recommended sequence",
+    "disposition": "accepted-for-planning",
+    "work_package": "W03"
+  },
+  {
+    "clause_id": "CL-012",
+    "requirement_id": "FR-012",
+    "clause_text": "Require an independently reviewed source/scope/oracle manifest for readiness and a current semantic/adversarial challenge for admission; changed inputs invalidate review.",
+    "text_kind": "interpreted requirement derived from reviewed findings and linked policy; not verbatim external SRS",
+    "source": "evidence/review.md",
+    "source_anchor": "Findings and Recommended sequence",
+    "disposition": "accepted-for-planning",
+    "work_package": "W04"
+  },
+  {
+    "clause_id": "CL-013",
+    "requirement_id": "FR-013",
+    "clause_text": "Select all affected specs and registered feature packs through explicit registry links and reverse dependencies, including standalone packs, renames and deletions.",
+    "text_kind": "interpreted requirement derived from reviewed findings and linked policy; not verbatim external SRS",
+    "source": "evidence/review.md",
+    "source_anchor": "Findings and Recommended sequence",
+    "disposition": "accepted-for-planning",
+    "work_package": "W06"
+  },
+  {
+    "clause_id": "CL-014",
+    "requirement_id": "FR-014",
+    "clause_text": "Require stage-specific validation before downstream generation or promotion; stale reports or an earlier-stage pass cannot authorize a later transition.",
+    "text_kind": "interpreted requirement derived from reviewed findings and linked policy; not verbatim external SRS",
+    "source": "evidence/review.md",
+    "source_anchor": "Findings and Recommended sequence",
+    "disposition": "accepted-for-planning",
+    "work_package": "W07"
+  },
+  {
+    "clause_id": "CL-015",
+    "requirement_id": "FR-015",
+    "clause_text": "Run applicable authoring and receipt adapters as mandatory checks through trusted registrations; no optional flag may disable an applicable gate.",
+    "text_kind": "interpreted requirement derived from reviewed findings and linked policy; not verbatim external SRS",
+    "source": "evidence/review.md",
+    "source_anchor": "Findings and Recommended sequence",
+    "disposition": "accepted-for-planning",
+    "work_package": "W07"
+  },
+  {
+    "clause_id": "CL-016",
+    "requirement_id": "FR-016",
+    "clause_text": "Provision an immutable engine, schemas, policy and canonical bundle in clean CI, preserve failure exits and verify the required merge check before claiming enforcement.",
+    "text_kind": "interpreted requirement derived from reviewed findings and linked policy; not verbatim external SRS",
+    "source": "evidence/review.md",
+    "source_anchor": "Findings and Recommended sequence",
+    "disposition": "accepted-for-planning",
+    "work_package": "W08"
+  },
+  {
+    "clause_id": "CL-017",
+    "requirement_id": "FR-017",
+    "clause_text": "Migrate existing artifacts with reviewable dry-run changes and narrow expiring debt; new/touched obligations and promotions must satisfy their complete gate.",
+    "text_kind": "interpreted requirement derived from reviewed findings and linked policy; not verbatim external SRS",
+    "source": "evidence/review.md",
+    "source_anchor": "Findings and Recommended sequence",
+    "disposition": "accepted-for-planning",
+    "work_package": "W09"
+  },
+  {
+    "clause_id": "CL-018",
+    "requirement_id": "FR-018",
+    "clause_text": "Report the actual policy coverage, stage eligibility, blockers and source digests, and keep README/template/coverage documentation aligned with executed checks.",
+    "text_kind": "interpreted requirement derived from reviewed findings and linked policy; not verbatim external SRS",
+    "source": "evidence/review.md",
+    "source_anchor": "Findings and Recommended sequence",
+    "disposition": "accepted-for-planning",
+    "work_package": "W10"
+  },
+  {
+    "clause_id": "CL-019",
+    "requirement_id": "ER-001",
+    "clause_text": "Invalidate results if any input, source, trust configuration or policy changes during evaluation or between validation and transition; interrupted publication leaves no eligible partial report.",
+    "text_kind": "interpreted requirement derived from reviewed findings and linked policy; not verbatim external SRS",
+    "source": "evidence/review.md",
+    "source_anchor": "Findings and Recommended sequence",
+    "disposition": "accepted-for-planning",
+    "work_package": "W07"
+  },
+  {
+    "clause_id": "CL-020",
+    "requirement_id": "ER-002",
+    "clause_text": "Enforce receipt/review expiry, future-clock bounds, adapter timeouts and terminal failure; retries do not convert missing required evidence into acceptance.",
+    "text_kind": "interpreted requirement derived from reviewed findings and linked policy; not verbatim external SRS",
+    "source": "evidence/review.md",
+    "source_anchor": "Findings and Recommended sequence",
+    "disposition": "accepted-for-planning",
+    "work_package": "W03"
+  },
+  {
+    "clause_id": "CL-021",
+    "requirement_id": "ER-003",
+    "clause_text": "Reject revoked, foreign-project, foreign-environment or self-signed evidence/reviews and expired/superseded exclusions; identity strings alone do not establish authority.",
+    "text_kind": "interpreted requirement derived from reviewed findings and linked policy; not verbatim external SRS",
+    "source": "evidence/review.md",
+    "source_anchor": "Findings and Recommended sequence",
+    "disposition": "accepted-for-planning",
+    "work_package": "W03"
+  },
+  {
+    "clause_id": "CL-022",
+    "requirement_id": "ER-004",
+    "clause_text": "Reject unsafe paths, symlink escapes, oversized inputs, duplicate JSON/YAML keys and unexpected remote schema references without executing document content.",
+    "text_kind": "interpreted requirement derived from reviewed findings and linked policy; not verbatim external SRS",
+    "source": "evidence/review.md",
+    "source_anchor": "Findings and Recommended sequence",
+    "disposition": "accepted-for-planning",
+    "work_package": "W02"
+  },
+  {
+    "clause_id": "CL-023",
+    "requirement_id": "NFR-001",
+    "clause_text": "Produce identical semantic diagnostics and selection for identical inputs independent of ordering and local absolute checkout paths.",
+    "text_kind": "interpreted requirement derived from reviewed findings and linked policy; not verbatim external SRS",
+    "source": "evidence/review.md",
+    "source_anchor": "Findings and Recommended sequence",
+    "disposition": "accepted-for-planning",
+    "work_package": "W06"
+  },
+  {
+    "clause_id": "CL-024",
+    "requirement_id": "NFR-002",
+    "clause_text": "Measure static p95 under 5 seconds per representative spec and under 60 seconds for the full registered corpus, excluding external execution; report limits and timeouts.",
+    "text_kind": "interpreted requirement derived from reviewed findings and linked policy; not verbatim external SRS",
+    "source": "evidence/review.md",
+    "source_anchor": "Findings and Recommended sequence",
+    "disposition": "accepted-for-planning",
+    "work_package": "W10"
+  },
+  {
+    "clause_id": "CL-025",
+    "requirement_id": "NFR-003",
+    "clause_text": "Keep validators, fixtures and adapters in the external harness workspace; repo code remains thin launchers and product policy/schema/templates.",
+    "text_kind": "interpreted requirement derived from reviewed findings and linked policy; not verbatim external SRS",
+    "source": "evidence/review.md",
+    "source_anchor": "Findings and Recommended sequence",
+    "disposition": "accepted-for-planning",
+    "work_package": "W01"
+  },
+  {
+    "clause_id": "CL-026",
+    "requirement_id": "NFR-004",
+    "clause_text": "Reproduce schema/graph/CLI and workflow controls from a clean checkout with pinned dependencies, no user-local skills and no application runtime startup.",
+    "text_kind": "interpreted requirement derived from reviewed findings and linked policy; not verbatim external SRS",
+    "source": "evidence/review.md",
+    "source_anchor": "Findings and Recommended sequence",
+    "disposition": "accepted-for-planning",
+    "work_package": "W08"
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "schema": "reasonix-human-consumer/v1",
+  "id": "downstream-audit-reports",
+  "feature": "audit-employee-update",
+  "name": "downstream-audit-reports",
+  "surface": "api",
+  "actor": "authorized HRA auditor",
+  "purpose": "Resolve effective employee metadata with inherited immutable codes in group-scoped compliance reports",
+  "depends_on": [
+    "employee-update-api"
+  ],
+  "checkpoints": [
+    "AuditReportItem rows show overridden employee name and the reserved base code",
+    "HraEntryProjection displays overridden employee metadata",
+    "D02 default/sync shift cascade preserves manual HRA and all HRE assignments.",
+    "D08 pregnancy reaches every HRA history/report/maternity consumer; D03 historical report retains resigned status."
+  ],
+  "status": "draft"
+}

@@ -1,0 +1,1842 @@
+{
+  "schema": "spec-lint-planning-scenarios/v1",
+  "status": "design-only",
+  "scenarios": [
+    {
+      "scenario_id": "SCN-001",
+      "obligation_id": "OB-001",
+      "requirement_id": "FR-001",
+      "name": "schema-invalid",
+      "trigger": "Unknown manifest property",
+      "oracle": "SL-INPUT-SCHEMA, exit 1",
+      "nearest_control": "Same file conforms to schema",
+      "consumer": "C01",
+      "source_probe": "schema_invalid",
+      "implementation_task": "T002",
+      "evaluator_task": "T001",
+      "verification_task": "T003",
+      "state": "planned-unexecuted",
+      "stage": "ready",
+      "related_ids": {
+        "scenario": "SCN-001",
+        "obligation": "OB-001",
+        "requirement": "FR-001",
+        "consumer": "C01"
+      },
+      "expected_exit": 1,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "ready",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-002",
+      "obligation_id": "OB-002",
+      "requirement_id": "FR-001",
+      "name": "version-unsupported",
+      "trigger": "Unknown schema version",
+      "oracle": "SL-INPUT-VERSION, exit 2, both eligibility flags false",
+      "nearest_control": "Supported version",
+      "consumer": "C01",
+      "source_probe": null,
+      "implementation_task": "T005",
+      "evaluator_task": "T004",
+      "verification_task": "T006",
+      "state": "planned-unexecuted",
+      "stage": "ready",
+      "related_ids": {
+        "scenario": "SCN-002",
+        "obligation": "OB-002",
+        "requirement": "FR-001",
+        "consumer": "C01"
+      },
+      "expected_exit": 2,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "ready",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-003",
+      "obligation_id": "OB-003",
+      "requirement_id": "FR-002",
+      "name": "ledger-malformed",
+      "trigger": "v1 obligation ledger root is an object rather than list",
+      "oracle": "SL-INPUT-SCHEMA, exit 1",
+      "nearest_control": "Unique typed obligations",
+      "consumer": "C01",
+      "source_probe": null,
+      "implementation_task": "T008",
+      "evaluator_task": "T007",
+      "verification_task": "T009",
+      "state": "planned-unexecuted",
+      "stage": "ready",
+      "related_ids": {
+        "scenario": "SCN-003",
+        "obligation": "OB-003",
+        "requirement": "FR-002",
+        "consumer": "C01"
+      },
+      "expected_exit": 1,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "ready",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-004",
+      "obligation_id": "OB-004",
+      "requirement_id": "FR-003",
+      "name": "clause-coordinated-delete",
+      "trigger": "Remove FR-002 from spec, clause ledger, tasks and acceptance",
+      "oracle": "SL-SOURCE-CONSERVATION, exit 1 against independent intake",
+      "nearest_control": "Recorded approved supersession preserves original clause",
+      "consumer": "C02",
+      "source_probe": "source_clause_deleted_everywhere",
+      "implementation_task": "T011",
+      "evaluator_task": "T010",
+      "verification_task": "T012",
+      "state": "planned-unexecuted",
+      "stage": "pre-tasks",
+      "related_ids": {
+        "scenario": "SCN-004",
+        "obligation": "OB-004",
+        "requirement": "FR-003",
+        "consumer": "C02"
+      },
+      "expected_exit": 1,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "pre-tasks",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-005",
+      "obligation_id": "OB-005",
+      "requirement_id": "FR-003",
+      "name": "comment-body-edited",
+      "trigger": "Keep comment ID but change material body",
+      "oracle": "SL-SOURCE-STALE, transition refused",
+      "nearest_control": "Identical body revision",
+      "consumer": "C02",
+      "source_probe": null,
+      "implementation_task": "T014",
+      "evaluator_task": "T013",
+      "verification_task": "T015",
+      "state": "planned-unexecuted",
+      "stage": "pre-tasks",
+      "related_ids": {
+        "scenario": "SCN-005",
+        "obligation": "OB-005",
+        "requirement": "FR-003",
+        "consumer": "C02"
+      },
+      "expected_exit": 1,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "pre-tasks",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-006",
+      "obligation_id": "OB-006",
+      "requirement_id": "FR-004",
+      "name": "harness-rule-omitted",
+      "trigger": "Remove worker evidence obligation for inventory with async export",
+      "oracle": "SL-POLICY-COVERAGE, exit 1",
+      "nearest_control": "Synchronous-only inventory excludes worker with evidence",
+      "consumer": "C02",
+      "source_probe": null,
+      "implementation_task": "T017",
+      "evaluator_task": "T016",
+      "verification_task": "T018",
+      "state": "planned-unexecuted",
+      "stage": "pre-tasks",
+      "related_ids": {
+        "scenario": "SCN-006",
+        "obligation": "OB-006",
+        "requirement": "FR-004",
+        "consumer": "C02"
+      },
+      "expected_exit": 1,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "pre-tasks",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-007",
+      "obligation_id": "OB-007",
+      "requirement_id": "FR-004",
+      "name": "policy-added",
+      "trigger": "Add mandatory applicable policy rule after intake",
+      "oracle": "SL-CONTEXT-STALE, transition refused",
+      "nearest_control": "Unrelated policy addition retains scoped validity only if dependency closure proves it",
+      "consumer": "C02",
+      "source_probe": null,
+      "implementation_task": "T020",
+      "evaluator_task": "T019",
+      "verification_task": "T021",
+      "state": "planned-unexecuted",
+      "stage": "pre-tasks",
+      "related_ids": {
+        "scenario": "SCN-007",
+        "obligation": "OB-007",
+        "requirement": "FR-004",
+        "consumer": "C02"
+      },
+      "expected_exit": 1,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "pre-tasks",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-008",
+      "obligation_id": "OB-008",
+      "requirement_id": "FR-005",
+      "name": "consumer-details-missing",
+      "trigger": "Keep only required api name; no concrete instances",
+      "oracle": "SL-P4-001, exit 1",
+      "nearest_control": "Each independent instance has explicit observation and entrypoint",
+      "consumer": "C03",
+      "source_probe": "consumer_instances_missing",
+      "implementation_task": "T023",
+      "evaluator_task": "T022",
+      "verification_task": "T024",
+      "state": "planned-unexecuted",
+      "stage": "ready",
+      "related_ids": {
+        "scenario": "SCN-008",
+        "obligation": "OB-008",
+        "requirement": "FR-005",
+        "consumer": "C03"
+      },
+      "expected_exit": 1,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "ready",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-009",
+      "obligation_id": "OB-009",
+      "requirement_id": "FR-005",
+      "name": "sibling-export-omitted",
+      "trigger": "Keep generic export, omit config/tabular variant from inventory projection",
+      "oracle": "SL-P4-001, exit 1",
+      "nearest_control": "All independently inventoried variants covered",
+      "consumer": "C03",
+      "source_probe": null,
+      "implementation_task": "T026",
+      "evaluator_task": "T025",
+      "verification_task": "T027",
+      "state": "planned-unexecuted",
+      "stage": "ready",
+      "related_ids": {
+        "scenario": "SCN-009",
+        "obligation": "OB-009",
+        "requirement": "FR-005",
+        "consumer": "C03"
+      },
+      "expected_exit": 1,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "ready",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-010",
+      "obligation_id": "OB-010",
+      "requirement_id": "FR-006",
+      "name": "field-contracts-omitted",
+      "trigger": "Remove fields for inventoried amount",
+      "oracle": "SL-P6-001, exit 1",
+      "nearest_control": "All applicable representations present",
+      "consumer": "C03",
+      "source_probe": "field_contracts_omitted",
+      "implementation_task": "T029",
+      "evaluator_task": "T028",
+      "verification_task": "T030",
+      "state": "planned-unexecuted",
+      "stage": "ready",
+      "related_ids": {
+        "scenario": "SCN-010",
+        "obligation": "OB-010",
+        "requirement": "FR-006",
+        "consumer": "C03"
+      },
+      "expected_exit": 1,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "ready",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-011",
+      "obligation_id": "OB-011",
+      "requirement_id": "FR-006",
+      "name": "readonly-postback",
+      "trigger": "Set postBack true for read-only-display",
+      "oracle": "SL-P6-001, exit 1",
+      "nearest_control": "False postBack and exact error oracle",
+      "consumer": "C03",
+      "source_probe": null,
+      "implementation_task": "T032",
+      "evaluator_task": "T031",
+      "verification_task": "T033",
+      "state": "planned-unexecuted",
+      "stage": "ready",
+      "related_ids": {
+        "scenario": "SCN-011",
+        "obligation": "OB-011",
+        "requirement": "FR-006",
+        "consumer": "C03"
+      },
+      "expected_exit": 1,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "ready",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-012",
+      "obligation_id": "OB-012",
+      "requirement_id": "FR-007",
+      "name": "wrong-task-binding",
+      "trigger": "Bind every obligation to task covering only FR-001",
+      "oracle": "SL-P3-002, exit 1",
+      "nearest_control": "Shared task explicitly covers each named obligation/consumer variant",
+      "consumer": "C04",
+      "source_probe": "wrong_requirement_evaluator",
+      "implementation_task": "T035",
+      "evaluator_task": "T034",
+      "verification_task": "T036",
+      "state": "planned-unexecuted",
+      "stage": "ready",
+      "related_ids": {
+        "scenario": "SCN-012",
+        "obligation": "OB-012",
+        "requirement": "FR-007",
+        "consumer": "C04"
+      },
+      "expected_exit": 1,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "ready",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-013",
+      "obligation_id": "OB-013",
+      "requirement_id": "FR-007",
+      "name": "verification-missing",
+      "trigger": "Implementation exists but one variant has no verification task",
+      "oracle": "SL-S2-001, exit 1 at ready",
+      "nearest_control": "Ready-stage bundle with all actual matching task bindings; separate pre-tasks fixture proves tasks may remain planned",
+      "consumer": "C04",
+      "source_probe": null,
+      "implementation_task": "T038",
+      "evaluator_task": "T037",
+      "verification_task": "T039",
+      "state": "planned-unexecuted",
+      "stage": "ready",
+      "related_ids": {
+        "scenario": "SCN-013",
+        "obligation": "OB-013",
+        "requirement": "FR-007",
+        "consumer": "C04"
+      },
+      "expected_exit": 1,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "ready",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-014",
+      "obligation_id": "OB-014",
+      "requirement_id": "FR-008",
+      "name": "keyword-only-lenses",
+      "trigger": "Replace scenarios with boundary future null search tenant",
+      "oracle": "SL-S1-001, exit 1",
+      "nearest_control": "Structured lens rows reference concrete scenarios",
+      "consumer": "C04",
+      "source_probe": "lenses_keywords_only",
+      "implementation_task": "T041",
+      "evaluator_task": "T040",
+      "verification_task": "T042",
+      "state": "planned-unexecuted",
+      "stage": "pre-tasks",
+      "related_ids": {
+        "scenario": "SCN-014",
+        "obligation": "OB-014",
+        "requirement": "FR-008",
+        "consumer": "C04"
+      },
+      "expected_exit": 1,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "pre-tasks",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-015",
+      "obligation_id": "OB-015",
+      "requirement_id": "FR-008",
+      "name": "unreviewed-na",
+      "trigger": "Mark all lenses N/A using arbitrary reviewer string",
+      "oracle": "SL-EXCLUSION-UNTRUSTED, exit 1",
+      "nearest_control": "Reviewed mechanism-specific exclusions",
+      "consumer": "C04",
+      "source_probe": null,
+      "implementation_task": "T044",
+      "evaluator_task": "T043",
+      "verification_task": "T045",
+      "state": "planned-unexecuted",
+      "stage": "pre-tasks",
+      "related_ids": {
+        "scenario": "SCN-015",
+        "obligation": "OB-015",
+        "requirement": "FR-008",
+        "consumer": "C04"
+      },
+      "expected_exit": 1,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "pre-tasks",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-016",
+      "obligation_id": "OB-016",
+      "requirement_id": "FR-009",
+      "name": "canonical-missing",
+      "trigger": "Point canonicalFeature to missing file for required product pack",
+      "oracle": "SL-INPUT-MISSING, exit 2",
+      "nearest_control": "Canonical file available through allowed canonical root",
+      "consumer": "C03",
+      "source_probe": "canonical_missing",
+      "implementation_task": "T047",
+      "evaluator_task": "T046",
+      "verification_task": "T048",
+      "state": "planned-unexecuted",
+      "stage": "ready",
+      "related_ids": {
+        "scenario": "SCN-016",
+        "obligation": "OB-016",
+        "requirement": "FR-009",
+        "consumer": "C03"
+      },
+      "expected_exit": 2,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "ready",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-017",
+      "obligation_id": "OB-017",
+      "requirement_id": "FR-009",
+      "name": "acceptance-tbd",
+      "trigger": "Acceptance is heading plus TBD",
+      "oracle": "SL-P2-001 and SL-S4-001, exit 1",
+      "nearest_control": "Literal TBD in tutorial example does not count as an unresolved cell",
+      "consumer": "C03",
+      "source_probe": "acceptance_tbd",
+      "implementation_task": "T050",
+      "evaluator_task": "T049",
+      "verification_task": "T051",
+      "state": "planned-unexecuted",
+      "stage": "ready",
+      "related_ids": {
+        "scenario": "SCN-017",
+        "obligation": "OB-017",
+        "requirement": "FR-009",
+        "consumer": "C03"
+      },
+      "expected_exit": 1,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "ready",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-018",
+      "obligation_id": "OB-018",
+      "requirement_id": "FR-010",
+      "name": "untrusted-receipt",
+      "trigger": "Author creates JSON with matching digests and pass verdict",
+      "oracle": "SL-RECEIPT-UNTRUSTED, exit 1",
+      "nearest_control": "Trusted-provider integration receipt",
+      "consumer": "C06",
+      "source_probe": null,
+      "implementation_task": "T053",
+      "evaluator_task": "T052",
+      "verification_task": "T054",
+      "state": "planned-unexecuted",
+      "stage": "admission",
+      "related_ids": {
+        "scenario": "SCN-018",
+        "obligation": "OB-018",
+        "requirement": "FR-010",
+        "consumer": "C06"
+      },
+      "expected_exit": 1,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "admission",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-019",
+      "obligation_id": "OB-019",
+      "requirement_id": "FR-010",
+      "name": "self-signed-receipt",
+      "trigger": "Receipt carries valid signature under attacker-supplied key",
+      "oracle": "SL-RECEIPT-UNTRUSTED, exit 1",
+      "nearest_control": "Pinned provider key verifies same payload",
+      "consumer": "C06",
+      "source_probe": null,
+      "implementation_task": "T056",
+      "evaluator_task": "T055",
+      "verification_task": "T057",
+      "state": "planned-unexecuted",
+      "stage": "admission",
+      "related_ids": {
+        "scenario": "SCN-019",
+        "obligation": "OB-019",
+        "requirement": "FR-010",
+        "consumer": "C06"
+      },
+      "expected_exit": 1,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "admission",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-020",
+      "obligation_id": "OB-020",
+      "requirement_id": "FR-011",
+      "name": "failed-verdict",
+      "trigger": "Trusted receipt product verdict fail",
+      "oracle": "SL-P7-002, exit 1, admission false",
+      "nearest_control": "Passing receipt with exact evidence set",
+      "consumer": "C06",
+      "source_probe": "admission_failed_stale",
+      "implementation_task": "T059",
+      "evaluator_task": "T058",
+      "verification_task": "T060",
+      "state": "planned-unexecuted",
+      "stage": "admission",
+      "related_ids": {
+        "scenario": "SCN-020",
+        "obligation": "OB-020",
+        "requirement": "FR-011",
+        "consumer": "C06"
+      },
+      "expected_exit": 1,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "admission",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-021",
+      "obligation_id": "OB-021",
+      "requirement_id": "FR-011",
+      "name": "zero-scenarios",
+      "trigger": "Trusted receipt scenarios [] and scenarioCount 0 for required scope",
+      "oracle": "SL-P3-003, exit 1",
+      "nearest_control": "Nonempty required set with all observations",
+      "consumer": "C06",
+      "source_probe": "admission_failed_stale",
+      "implementation_task": "T062",
+      "evaluator_task": "T061",
+      "verification_task": "T063",
+      "state": "planned-unexecuted",
+      "stage": "admission",
+      "related_ids": {
+        "scenario": "SCN-021",
+        "obligation": "OB-021",
+        "requirement": "FR-011",
+        "consumer": "C06"
+      },
+      "expected_exit": 1,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "admission",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-022",
+      "obligation_id": "OB-022",
+      "requirement_id": "FR-011",
+      "name": "skipped-child",
+      "trigger": "Replace one completed scenario ID while preserving count",
+      "oracle": "SL-EXECUTION-SET, exit 1",
+      "nearest_control": "Exact sorted ID sets and all successful child observations",
+      "consumer": "C06",
+      "source_probe": null,
+      "implementation_task": "T065",
+      "evaluator_task": "T064",
+      "verification_task": "T066",
+      "state": "planned-unexecuted",
+      "stage": "admission",
+      "related_ids": {
+        "scenario": "SCN-022",
+        "obligation": "OB-022",
+        "requirement": "FR-011",
+        "consumer": "C06"
+      },
+      "expected_exit": 1,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "admission",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-023",
+      "obligation_id": "OB-023",
+      "requirement_id": "FR-012",
+      "name": "self-review",
+      "trigger": "Authenticated author identity equals reviewer identity",
+      "oracle": "SL-REVIEW-INVALID, exit 1",
+      "nearest_control": "Distinct trusted reviewer bound to current manifest",
+      "consumer": "C02",
+      "source_probe": null,
+      "implementation_task": "T068",
+      "evaluator_task": "T067",
+      "verification_task": "T069",
+      "state": "planned-unexecuted",
+      "stage": "ready",
+      "related_ids": {
+        "scenario": "SCN-023",
+        "obligation": "OB-023",
+        "requirement": "FR-012",
+        "consumer": "C02"
+      },
+      "expected_exit": 1,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "ready",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-024",
+      "obligation_id": "OB-024",
+      "requirement_id": "FR-013",
+      "name": "standalone-pack",
+      "trigger": "Registry contains product pack without spec.md",
+      "oracle": "Selection includes pack subject; missing required source is exit 2",
+      "nearest_control": "Valid linked standalone pack is evaluated",
+      "consumer": "C05",
+      "source_probe": null,
+      "implementation_task": "T071",
+      "evaluator_task": "T070",
+      "verification_task": "T072",
+      "state": "planned-unexecuted",
+      "stage": "ready",
+      "related_ids": {
+        "scenario": "SCN-024",
+        "obligation": "OB-024",
+        "requirement": "FR-013",
+        "consumer": "C05"
+      },
+      "expected_exit": 2,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "ready",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-025",
+      "obligation_id": "OB-025",
+      "requirement_id": "FR-013",
+      "name": "selection-rename-delete",
+      "trigger": "Rename source path across two subject mappings",
+      "oracle": "Exact old and new subject IDs selected",
+      "nearest_control": "Unrelated path returns explicit routing-only not-applicable, never lint pass",
+      "consumer": "C05",
+      "source_probe": null,
+      "implementation_task": "T074",
+      "evaluator_task": "T073",
+      "verification_task": "T075",
+      "state": "planned-unexecuted",
+      "stage": "ready",
+      "related_ids": {
+        "scenario": "SCN-025",
+        "obligation": "OB-025",
+        "requirement": "FR-013",
+        "consumer": "C05"
+      },
+      "expected_exit": null,
+      "expected_eligibility": "assert operation-specific outcome and no unsupported stage advancement",
+      "control_stage": "ready",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-026",
+      "obligation_id": "OB-026",
+      "requirement_id": "FR-014",
+      "name": "skip-stage",
+      "trigger": "Use authoring report to generate tasks or mark ready",
+      "oracle": "SL-TRANSITION-STAGE, exit 1; no promotion",
+      "nearest_control": "Current pre-tasks report permits task generation",
+      "consumer": "C07",
+      "source_probe": null,
+      "implementation_task": "T077",
+      "evaluator_task": "T076",
+      "verification_task": "T078",
+      "state": "planned-unexecuted",
+      "stage": "pre-tasks",
+      "related_ids": {
+        "scenario": "SCN-026",
+        "obligation": "OB-026",
+        "requirement": "FR-014",
+        "consumer": "C07"
+      },
+      "expected_exit": 1,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "pre-tasks",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-027",
+      "obligation_id": "OB-027",
+      "requirement_id": "FR-014",
+      "name": "manual-promotion",
+      "trigger": "Edit status directly without fresh gate report",
+      "oracle": "Required CI rejects unauthorized promotion",
+      "nearest_control": "Reviewed current full-stage promotion",
+      "consumer": "C08",
+      "source_probe": null,
+      "implementation_task": "T080",
+      "evaluator_task": "T079",
+      "verification_task": "T081",
+      "state": "planned-unexecuted",
+      "stage": "ready",
+      "related_ids": {
+        "scenario": "SCN-027",
+        "obligation": "OB-027",
+        "requirement": "FR-014",
+        "consumer": "C08"
+      },
+      "expected_exit": 1,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "ready",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-028",
+      "obligation_id": "OB-028",
+      "requirement_id": "FR-015",
+      "name": "adapter-skipped",
+      "trigger": "Omit --run-adapters for applicable doc gate",
+      "oracle": "Mandatory adapter still runs; injected nonzero stays blocked",
+      "nearest_control": "Non-applicable adapter has derived exclusion",
+      "consumer": "C07",
+      "source_probe": null,
+      "implementation_task": "T083",
+      "evaluator_task": "T082",
+      "verification_task": "T084",
+      "state": "planned-unexecuted",
+      "stage": "ready",
+      "related_ids": {
+        "scenario": "SCN-028",
+        "obligation": "OB-028",
+        "requirement": "FR-015",
+        "consumer": "C07"
+      },
+      "expected_exit": 1,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "ready",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-029",
+      "obligation_id": "OB-029",
+      "requirement_id": "FR-016",
+      "name": "clean-ci",
+      "trigger": "Clean checkout lacks user-local engine directory",
+      "oracle": "Provision reviewed bundle, verify exact digests, execute control corpus",
+      "nearest_control": "Corrupted bundle gives exit 2 and no stage grant",
+      "consumer": "C08",
+      "source_probe": null,
+      "implementation_task": "T086",
+      "evaluator_task": "T085",
+      "verification_task": "T087",
+      "state": "planned-unexecuted",
+      "stage": "ready",
+      "related_ids": {
+        "scenario": "SCN-029",
+        "obligation": "OB-029",
+        "requirement": "FR-016",
+        "consumer": "C08"
+      },
+      "expected_exit": null,
+      "expected_eligibility": "assert operation-specific outcome and no unsupported stage advancement",
+      "control_stage": "ready",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-030",
+      "obligation_id": "OB-030",
+      "requirement_id": "FR-017",
+      "name": "baseline-abuse",
+      "trigger": "Expiry reached for a legacy baseline entry",
+      "oracle": "Underlying blocking finding visible, exit 1",
+      "nearest_control": "Untouched eligible legacy debt is reported without promotion",
+      "consumer": "C05",
+      "source_probe": null,
+      "implementation_task": "T089",
+      "evaluator_task": "T088",
+      "verification_task": "T090",
+      "state": "planned-unexecuted",
+      "stage": "ready",
+      "related_ids": {
+        "scenario": "SCN-030",
+        "obligation": "OB-030",
+        "requirement": "FR-017",
+        "consumer": "C05"
+      },
+      "expected_exit": 1,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "ready",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-031",
+      "obligation_id": "OB-031",
+      "requirement_id": "FR-018",
+      "name": "docs-claims",
+      "trigger": "Catalog claims enforced rule without rejection evidence",
+      "oracle": "Coverage reports missing; doc claim validation fails",
+      "nearest_control": "Implemented rule has matching evaluator, control and receipt",
+      "consumer": "C09",
+      "source_probe": null,
+      "implementation_task": "T092",
+      "evaluator_task": "T091",
+      "verification_task": "T093",
+      "state": "planned-unexecuted",
+      "stage": "ready",
+      "related_ids": {
+        "scenario": "SCN-031",
+        "obligation": "OB-031",
+        "requirement": "FR-018",
+        "consumer": "C09"
+      },
+      "expected_exit": 1,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "ready",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-032",
+      "obligation_id": "OB-032",
+      "requirement_id": "ER-001",
+      "name": "input-race",
+      "trigger": "Mutate source bytes while immutable candidate snapshot is being captured",
+      "oracle": "SL-INPUT-CHANGED, exit 2, both eligibility flags false; candidate not published",
+      "nearest_control": "Unchanged digest snapshot commits atomically",
+      "consumer": "C07",
+      "source_probe": null,
+      "implementation_task": "T095",
+      "evaluator_task": "T094",
+      "verification_task": "T096",
+      "state": "planned-unexecuted",
+      "stage": "ready",
+      "related_ids": {
+        "scenario": "SCN-032",
+        "obligation": "OB-032",
+        "requirement": "ER-001",
+        "consumer": "C07"
+      },
+      "expected_exit": 2,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "ready",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-033",
+      "obligation_id": "OB-033",
+      "requirement_id": "ER-001",
+      "name": "crash-report",
+      "trigger": "Kill writer before rename or before stage advance",
+      "oracle": "Previous report cannot authorize changed input; no partial grant",
+      "nearest_control": "Normal atomic completion",
+      "consumer": "C07",
+      "source_probe": null,
+      "implementation_task": "T098",
+      "evaluator_task": "T097",
+      "verification_task": "T099",
+      "state": "planned-unexecuted",
+      "stage": "ready",
+      "related_ids": {
+        "scenario": "SCN-033",
+        "obligation": "OB-033",
+        "requirement": "ER-001",
+        "consumer": "C07"
+      },
+      "expected_exit": 1,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "ready",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-034",
+      "obligation_id": "OB-034",
+      "requirement_id": "ER-002",
+      "name": "stale-clock",
+      "trigger": "Receipt date is 2000 outside acceptance window",
+      "oracle": "SL-RECEIPT-STALE, exit 1",
+      "nearest_control": "One instant before expiry is valid if all other gates hold",
+      "consumer": "C06",
+      "source_probe": "admission_failed_stale",
+      "implementation_task": "T101",
+      "evaluator_task": "T100",
+      "verification_task": "T102",
+      "state": "planned-unexecuted",
+      "stage": "admission",
+      "related_ids": {
+        "scenario": "SCN-034",
+        "obligation": "OB-034",
+        "requirement": "ER-002",
+        "consumer": "C06"
+      },
+      "expected_exit": 1,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "admission",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-035",
+      "obligation_id": "OB-035",
+      "requirement_id": "ER-002",
+      "name": "adapter-timeout",
+      "trigger": "Provider stalls beyond deadline",
+      "oracle": "SL-ADAPTER-TIMEOUT, exit 2; process group terminated",
+      "nearest_control": "Reply just before deadline validated",
+      "consumer": "C06",
+      "source_probe": null,
+      "implementation_task": "T104",
+      "evaluator_task": "T103",
+      "verification_task": "T105",
+      "state": "planned-unexecuted",
+      "stage": "admission",
+      "related_ids": {
+        "scenario": "SCN-035",
+        "obligation": "OB-035",
+        "requirement": "ER-002",
+        "consumer": "C06"
+      },
+      "expected_exit": 2,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "admission",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-036",
+      "obligation_id": "OB-036",
+      "requirement_id": "ER-003",
+      "name": "foreign-scope",
+      "trigger": "Correct trusted receipt for another project/subject",
+      "oracle": "SL-RECEIPT-SCOPE, exit 1",
+      "nearest_control": "Same expected trusted subject/context",
+      "consumer": "C06",
+      "source_probe": null,
+      "implementation_task": "T107",
+      "evaluator_task": "T106",
+      "verification_task": "T108",
+      "state": "planned-unexecuted",
+      "stage": "admission",
+      "related_ids": {
+        "scenario": "SCN-036",
+        "obligation": "OB-036",
+        "requirement": "ER-003",
+        "consumer": "C06"
+      },
+      "expected_exit": 1,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "admission",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-037",
+      "obligation_id": "OB-037",
+      "requirement_id": "ER-004",
+      "name": "parser-path",
+      "trigger": "Path traverses outside registered root",
+      "oracle": "SL-INPUT-PATH, exit 1",
+      "nearest_control": "Contained registered canonical-root reference",
+      "consumer": "C01",
+      "source_probe": null,
+      "implementation_task": "T110",
+      "evaluator_task": "T109",
+      "verification_task": "T111",
+      "state": "planned-unexecuted",
+      "stage": "ready",
+      "related_ids": {
+        "scenario": "SCN-037",
+        "obligation": "OB-037",
+        "requirement": "ER-004",
+        "consumer": "C01"
+      },
+      "expected_exit": 1,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "ready",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-038",
+      "obligation_id": "OB-038",
+      "requirement_id": "NFR-001",
+      "name": "determinism",
+      "trigger": "Shuffle inputs and change checkout path",
+      "oracle": "Identical normalized diagnostics, digest and selection",
+      "nearest_control": "Stable source IDs distinguish same-basename files",
+      "consumer": "C01",
+      "source_probe": null,
+      "implementation_task": "T113",
+      "evaluator_task": "T112",
+      "verification_task": "T114",
+      "state": "planned-unexecuted",
+      "stage": "ready",
+      "related_ids": {
+        "scenario": "SCN-038",
+        "obligation": "OB-038",
+        "requirement": "NFR-001",
+        "consumer": "C01"
+      },
+      "expected_exit": null,
+      "expected_eligibility": "assert operation-specific outcome and no unsupported stage advancement",
+      "control_stage": "ready",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-039",
+      "obligation_id": "OB-039",
+      "requirement_id": "NFR-002",
+      "name": "bounded-scale",
+      "trigger": "Representative full registry and resource-limit boundaries",
+      "oracle": "Record p95 and peak memory; over-budget blocks rollout, no dropped checks",
+      "nearest_control": "Small complete synchronous fixture stays inexpensive",
+      "consumer": "C05",
+      "source_probe": null,
+      "implementation_task": "T116",
+      "evaluator_task": "T115",
+      "verification_task": "T117",
+      "state": "planned-unexecuted",
+      "stage": "ready",
+      "related_ids": {
+        "scenario": "SCN-039",
+        "obligation": "OB-039",
+        "requirement": "NFR-002",
+        "consumer": "C05"
+      },
+      "expected_exit": null,
+      "expected_eligibility": "assert operation-specific outcome and no unsupported stage advancement",
+      "control_stage": "ready",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-040",
+      "obligation_id": "OB-040",
+      "requirement_id": "NFR-003",
+      "name": "ownership",
+      "trigger": "Attempt repo scripts/harness implementation copy",
+      "oracle": "Ownership evaluator rejects executable duplication",
+      "nearest_control": "Repo thin launcher plus external versioned source",
+      "consumer": "C08",
+      "source_probe": null,
+      "implementation_task": "T119",
+      "evaluator_task": "T118",
+      "verification_task": "T120",
+      "state": "planned-unexecuted",
+      "stage": "ready",
+      "related_ids": {
+        "scenario": "SCN-040",
+        "obligation": "OB-040",
+        "requirement": "NFR-003",
+        "consumer": "C08"
+      },
+      "expected_exit": 1,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "ready",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-041",
+      "obligation_id": "OB-041",
+      "requirement_id": "NFR-004",
+      "name": "fresh-install",
+      "trigger": "Run outside author home on clean checkout",
+      "oracle": "Exact fixture results and stage exits reproduced",
+      "nearest_control": "Missing dependency yields explicit exit 2",
+      "consumer": "C08",
+      "source_probe": null,
+      "implementation_task": "T122",
+      "evaluator_task": "T121",
+      "verification_task": "T123",
+      "state": "planned-unexecuted",
+      "stage": "ready",
+      "related_ids": {
+        "scenario": "SCN-041",
+        "obligation": "OB-041",
+        "requirement": "NFR-004",
+        "consumer": "C08"
+      },
+      "expected_exit": null,
+      "expected_eligibility": "assert operation-specific outcome and no unsupported stage advancement",
+      "control_stage": "ready",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-042",
+      "obligation_id": "OB-042",
+      "requirement_id": "FR-001",
+      "name": "schema-invalid-variant-2",
+      "trigger": "fields is a string rather than array",
+      "oracle": "SL-INPUT-SCHEMA, exit 1",
+      "nearest_control": "Same file conforms to schema",
+      "consumer": "C01",
+      "source_probe": "schema_invalid",
+      "implementation_task": "T125",
+      "evaluator_task": "T124",
+      "verification_task": "T126",
+      "state": "planned-unexecuted",
+      "stage": "ready",
+      "related_ids": {
+        "scenario": "SCN-042",
+        "obligation": "OB-042",
+        "requirement": "FR-001",
+        "consumer": "C01"
+      },
+      "expected_exit": 1,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "ready",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-043",
+      "obligation_id": "OB-043",
+      "requirement_id": "FR-002",
+      "name": "ledger-malformed-variant-2",
+      "trigger": "Duplicate obligation IDs",
+      "oracle": "SL-ID-DUPLICATE, exit 1",
+      "nearest_control": "Unique typed obligations",
+      "consumer": "C01",
+      "source_probe": null,
+      "implementation_task": "T128",
+      "evaluator_task": "T127",
+      "verification_task": "T129",
+      "state": "planned-unexecuted",
+      "stage": "ready",
+      "related_ids": {
+        "scenario": "SCN-043",
+        "obligation": "OB-043",
+        "requirement": "FR-002",
+        "consumer": "C01"
+      },
+      "expected_exit": 1,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "ready",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-044",
+      "obligation_id": "OB-044",
+      "requirement_id": "FR-011",
+      "name": "skipped-child-variant-2",
+      "trigger": "Skip one required assertion with all parent scenarios present",
+      "oracle": "SL-EXECUTION-SET, exit 1",
+      "nearest_control": "Exact sorted ID sets and all successful child observations",
+      "consumer": "C06",
+      "source_probe": null,
+      "implementation_task": "T131",
+      "evaluator_task": "T130",
+      "verification_task": "T132",
+      "state": "planned-unexecuted",
+      "stage": "admission",
+      "related_ids": {
+        "scenario": "SCN-044",
+        "obligation": "OB-044",
+        "requirement": "FR-011",
+        "consumer": "C06"
+      },
+      "expected_exit": 1,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "admission",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-045",
+      "obligation_id": "OB-045",
+      "requirement_id": "FR-012",
+      "name": "self-review-variant-2",
+      "trigger": "Independent review binds an older graph digest",
+      "oracle": "SL-REVIEW-INVALID, exit 1",
+      "nearest_control": "Distinct trusted reviewer bound to current manifest",
+      "consumer": "C02",
+      "source_probe": null,
+      "implementation_task": "T134",
+      "evaluator_task": "T133",
+      "verification_task": "T135",
+      "state": "planned-unexecuted",
+      "stage": "ready",
+      "related_ids": {
+        "scenario": "SCN-045",
+        "obligation": "OB-045",
+        "requirement": "FR-012",
+        "consumer": "C02"
+      },
+      "expected_exit": 1,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "ready",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-046",
+      "obligation_id": "OB-046",
+      "requirement_id": "FR-013",
+      "name": "selection-rename-delete-variant-2",
+      "trigger": "Delete mapped canonical source file",
+      "oracle": "SL-INPUT-MISSING, exit 2 and affected subject selected",
+      "nearest_control": "Unrelated path returns explicit routing-only not-applicable, never lint pass",
+      "consumer": "C05",
+      "source_probe": null,
+      "implementation_task": "T137",
+      "evaluator_task": "T136",
+      "verification_task": "T138",
+      "state": "planned-unexecuted",
+      "stage": "ready",
+      "related_ids": {
+        "scenario": "SCN-046",
+        "obligation": "OB-046",
+        "requirement": "FR-013",
+        "consumer": "C05"
+      },
+      "expected_exit": 2,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "ready",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-047",
+      "obligation_id": "OB-047",
+      "requirement_id": "FR-013",
+      "name": "selection-rename-delete-variant-3",
+      "trigger": "Change shared enforced policy",
+      "oracle": "All reverse-dependent subject IDs selected",
+      "nearest_control": "Unrelated path returns explicit routing-only not-applicable, never lint pass",
+      "consumer": "C05",
+      "source_probe": null,
+      "implementation_task": "T140",
+      "evaluator_task": "T139",
+      "verification_task": "T141",
+      "state": "planned-unexecuted",
+      "stage": "ready",
+      "related_ids": {
+        "scenario": "SCN-047",
+        "obligation": "OB-047",
+        "requirement": "FR-013",
+        "consumer": "C05"
+      },
+      "expected_exit": null,
+      "expected_eligibility": "assert operation-specific outcome and no unsupported stage advancement",
+      "control_stage": "ready",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-048",
+      "obligation_id": "OB-048",
+      "requirement_id": "FR-017",
+      "name": "baseline-abuse-variant-2",
+      "trigger": "Touch the exact legacy baselined obligation",
+      "oracle": "Underlying blocking finding visible, exit 1",
+      "nearest_control": "Untouched eligible legacy debt is reported without promotion",
+      "consumer": "C05",
+      "source_probe": null,
+      "implementation_task": "T143",
+      "evaluator_task": "T142",
+      "verification_task": "T144",
+      "state": "planned-unexecuted",
+      "stage": "ready",
+      "related_ids": {
+        "scenario": "SCN-048",
+        "obligation": "OB-048",
+        "requirement": "FR-017",
+        "consumer": "C05"
+      },
+      "expected_exit": 1,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "ready",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-049",
+      "obligation_id": "OB-049",
+      "requirement_id": "FR-017",
+      "name": "baseline-abuse-variant-3",
+      "trigger": "Promote subject with existing legacy baseline debt",
+      "oracle": "Underlying blocking finding visible, exit 1",
+      "nearest_control": "Untouched eligible legacy debt is reported without promotion",
+      "consumer": "C05",
+      "source_probe": null,
+      "implementation_task": "T146",
+      "evaluator_task": "T145",
+      "verification_task": "T147",
+      "state": "planned-unexecuted",
+      "stage": "ready",
+      "related_ids": {
+        "scenario": "SCN-049",
+        "obligation": "OB-049",
+        "requirement": "FR-017",
+        "consumer": "C05"
+      },
+      "expected_exit": 1,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "ready",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-050",
+      "obligation_id": "OB-050",
+      "requirement_id": "ER-002",
+      "name": "stale-clock-variant-2",
+      "trigger": "Trusted now equals expiresAt exactly",
+      "oracle": "SL-RECEIPT-STALE, exit 1",
+      "nearest_control": "One instant before expiry is valid if all other gates hold",
+      "consumer": "C06",
+      "source_probe": "admission_failed_stale",
+      "implementation_task": "T149",
+      "evaluator_task": "T148",
+      "verification_task": "T150",
+      "state": "planned-unexecuted",
+      "stage": "admission",
+      "related_ids": {
+        "scenario": "SCN-050",
+        "obligation": "OB-050",
+        "requirement": "ER-002",
+        "consumer": "C06"
+      },
+      "expected_exit": 1,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "admission",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-051",
+      "obligation_id": "OB-051",
+      "requirement_id": "ER-002",
+      "name": "stale-clock-variant-3",
+      "trigger": "completedAt exceeds protected future skew bound",
+      "oracle": "SL-RECEIPT-STALE, exit 1",
+      "nearest_control": "One instant before expiry is valid if all other gates hold",
+      "consumer": "C06",
+      "source_probe": "admission_failed_stale",
+      "implementation_task": "T152",
+      "evaluator_task": "T151",
+      "verification_task": "T153",
+      "state": "planned-unexecuted",
+      "stage": "admission",
+      "related_ids": {
+        "scenario": "SCN-051",
+        "obligation": "OB-051",
+        "requirement": "ER-002",
+        "consumer": "C06"
+      },
+      "expected_exit": 1,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "admission",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-052",
+      "obligation_id": "OB-052",
+      "requirement_id": "ER-003",
+      "name": "foreign-scope-variant-2",
+      "trigger": "Correct trusted receipt for another environment",
+      "oracle": "SL-RECEIPT-SCOPE, exit 1",
+      "nearest_control": "Same expected trusted subject/context",
+      "consumer": "C06",
+      "source_probe": null,
+      "implementation_task": "T155",
+      "evaluator_task": "T154",
+      "verification_task": "T156",
+      "state": "planned-unexecuted",
+      "stage": "admission",
+      "related_ids": {
+        "scenario": "SCN-052",
+        "obligation": "OB-052",
+        "requirement": "ER-003",
+        "consumer": "C06"
+      },
+      "expected_exit": 1,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "admission",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-053",
+      "obligation_id": "OB-053",
+      "requirement_id": "ER-003",
+      "name": "foreign-scope-variant-3",
+      "trigger": "Receipt issuer key revoked",
+      "oracle": "SL-RECEIPT-UNTRUSTED, exit 1",
+      "nearest_control": "Same expected trusted subject/context",
+      "consumer": "C06",
+      "source_probe": null,
+      "implementation_task": "T158",
+      "evaluator_task": "T157",
+      "verification_task": "T159",
+      "state": "planned-unexecuted",
+      "stage": "admission",
+      "related_ids": {
+        "scenario": "SCN-053",
+        "obligation": "OB-053",
+        "requirement": "ER-003",
+        "consumer": "C06"
+      },
+      "expected_exit": 1,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "admission",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-054",
+      "obligation_id": "OB-054",
+      "requirement_id": "ER-004",
+      "name": "parser-path-variant-2",
+      "trigger": "Symlink resolves outside registered root",
+      "oracle": "SL-INPUT-PATH, exit 1",
+      "nearest_control": "Contained registered canonical-root reference",
+      "consumer": "C01",
+      "source_probe": null,
+      "implementation_task": "T161",
+      "evaluator_task": "T160",
+      "verification_task": "T162",
+      "state": "planned-unexecuted",
+      "stage": "ready",
+      "related_ids": {
+        "scenario": "SCN-054",
+        "obligation": "OB-054",
+        "requirement": "ER-004",
+        "consumer": "C01"
+      },
+      "expected_exit": 1,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "ready",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-055",
+      "obligation_id": "OB-055",
+      "requirement_id": "ER-004",
+      "name": "parser-path-variant-3",
+      "trigger": "Duplicate JSON key would overwrite a field",
+      "oracle": "SL-INPUT-SCHEMA, exit 1",
+      "nearest_control": "Contained registered canonical-root reference",
+      "consumer": "C01",
+      "source_probe": null,
+      "implementation_task": "T164",
+      "evaluator_task": "T163",
+      "verification_task": "T165",
+      "state": "planned-unexecuted",
+      "stage": "ready",
+      "related_ids": {
+        "scenario": "SCN-055",
+        "obligation": "OB-055",
+        "requirement": "ER-004",
+        "consumer": "C01"
+      },
+      "expected_exit": 1,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "ready",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-056",
+      "obligation_id": "OB-056",
+      "requirement_id": "ER-004",
+      "name": "parser-path-variant-4",
+      "trigger": "Duplicate YAML key would overwrite a field",
+      "oracle": "SL-INPUT-SCHEMA, exit 1",
+      "nearest_control": "Contained registered canonical-root reference",
+      "consumer": "C01",
+      "source_probe": null,
+      "implementation_task": "T167",
+      "evaluator_task": "T166",
+      "verification_task": "T168",
+      "state": "planned-unexecuted",
+      "stage": "ready",
+      "related_ids": {
+        "scenario": "SCN-056",
+        "obligation": "OB-056",
+        "requirement": "ER-004",
+        "consumer": "C01"
+      },
+      "expected_exit": 1,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "ready",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-057",
+      "obligation_id": "OB-057",
+      "requirement_id": "ER-004",
+      "name": "parser-path-variant-5",
+      "trigger": "Schema requests remote reference resolution",
+      "oracle": "SL-INPUT-SCHEMA, exit 1",
+      "nearest_control": "Contained registered canonical-root reference",
+      "consumer": "C01",
+      "source_probe": null,
+      "implementation_task": "T170",
+      "evaluator_task": "T169",
+      "verification_task": "T171",
+      "state": "planned-unexecuted",
+      "stage": "ready",
+      "related_ids": {
+        "scenario": "SCN-057",
+        "obligation": "OB-057",
+        "requirement": "ER-004",
+        "consumer": "C01"
+      },
+      "expected_exit": 1,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "ready",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-058",
+      "obligation_id": "OB-058",
+      "requirement_id": "ER-001",
+      "name": "post-compare-race",
+      "trigger": "Mutate checkout after final compare but before downstream action reads",
+      "oracle": "Action consumes unchanged immutable candidate digest; refuses applying/promoting output to changed checkout",
+      "nearest_control": "Unchanged checkout consumes and applies same candidate",
+      "consumer": "C07",
+      "source_probe": null,
+      "state": "planned-unexecuted",
+      "implementation_task": "T173",
+      "evaluator_task": "T172",
+      "verification_task": "T174",
+      "stage": "ready",
+      "related_ids": {
+        "scenario": "SCN-058",
+        "obligation": "OB-058",
+        "requirement": "ER-001",
+        "consumer": "C07"
+      },
+      "expected_exit": null,
+      "expected_eligibility": "assert operation-specific outcome and no unsupported stage advancement",
+      "control_stage": "ready",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-059",
+      "obligation_id": "OB-059",
+      "requirement_id": "FR-012",
+      "name": "review-provider-missing",
+      "trigger": "Required trusted review provider not configured",
+      "oracle": "SL-REVIEW-DEPENDENCY, exit 2",
+      "nearest_control": "Same ready-stage subject with trusted current review provider",
+      "consumer": "C02",
+      "source_probe": null,
+      "state": "planned-unexecuted",
+      "implementation_task": "T176",
+      "evaluator_task": "T175",
+      "verification_task": "T177",
+      "stage": "ready",
+      "related_ids": {
+        "scenario": "SCN-059",
+        "obligation": "OB-059",
+        "requirement": "FR-012",
+        "consumer": "C02"
+      },
+      "expected_exit": 2,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "ready",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-060",
+      "obligation_id": "OB-060",
+      "requirement_id": "FR-012",
+      "name": "review-revoked",
+      "trigger": "Reviewer authorization revoked after review was issued",
+      "oracle": "SL-REVIEW-INVALID, exit 1",
+      "nearest_control": "Currently authorized independent reviewer",
+      "consumer": "C02",
+      "source_probe": null,
+      "state": "planned-unexecuted",
+      "implementation_task": "T179",
+      "evaluator_task": "T178",
+      "verification_task": "T180",
+      "stage": "ready",
+      "related_ids": {
+        "scenario": "SCN-060",
+        "obligation": "OB-060",
+        "requirement": "FR-012",
+        "consumer": "C02"
+      },
+      "expected_exit": 1,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "ready",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-061",
+      "obligation_id": "OB-061",
+      "requirement_id": "FR-011",
+      "name": "cleanup-failed",
+      "trigger": "Complete passing receipt but cleanup failed",
+      "oracle": "SL-EXECUTION-CLEANUP, exit 1",
+      "nearest_control": "Same receipt with observed cleanup complete",
+      "consumer": "C06",
+      "source_probe": null,
+      "state": "planned-unexecuted",
+      "implementation_task": "T182",
+      "evaluator_task": "T181",
+      "verification_task": "T183",
+      "stage": "admission",
+      "related_ids": {
+        "scenario": "SCN-061",
+        "obligation": "OB-061",
+        "requirement": "FR-011",
+        "consumer": "C06"
+      },
+      "expected_exit": 1,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "admission",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-062",
+      "obligation_id": "OB-062",
+      "requirement_id": "FR-010",
+      "name": "fixture-admission",
+      "trigger": "Submit valid diagnostic fixture receipt to real admission operation",
+      "oracle": "SL-RECEIPT-UNTRUSTED, exit 1",
+      "nearest_control": "Trusted current integration receipt; diagnostic fixture mode never grants admission",
+      "consumer": "C06",
+      "source_probe": null,
+      "state": "planned-unexecuted",
+      "implementation_task": "T185",
+      "evaluator_task": "T184",
+      "verification_task": "T186",
+      "stage": "admission",
+      "related_ids": {
+        "scenario": "SCN-062",
+        "obligation": "OB-062",
+        "requirement": "FR-010",
+        "consumer": "C06"
+      },
+      "expected_exit": 1,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "admission",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-063",
+      "obligation_id": "OB-063",
+      "requirement_id": "FR-010",
+      "name": "manifest-drift",
+      "trigger": "Modify lint manifest consumer scope after receipt",
+      "oracle": "SL-RECEIPT-DIGEST, exit 1",
+      "nearest_control": "Identical manifest digest and required scope",
+      "consumer": "C06",
+      "source_probe": null,
+      "state": "planned-unexecuted",
+      "implementation_task": "T188",
+      "evaluator_task": "T187",
+      "verification_task": "T189",
+      "stage": "admission",
+      "related_ids": {
+        "scenario": "SCN-063",
+        "obligation": "OB-063",
+        "requirement": "FR-010",
+        "consumer": "C06"
+      },
+      "expected_exit": 1,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "admission",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    },
+    {
+      "scenario_id": "SCN-064",
+      "obligation_id": "OB-064",
+      "requirement_id": "FR-010",
+      "name": "routing-drift",
+      "trigger": "Modify semantic registry routing after receipt",
+      "oracle": "SL-RECEIPT-DIGEST, exit 1",
+      "nearest_control": "Identical semantic registry routing digest",
+      "consumer": "C06",
+      "source_probe": null,
+      "state": "planned-unexecuted",
+      "implementation_task": "T191",
+      "evaluator_task": "T190",
+      "verification_task": "T192",
+      "stage": "admission",
+      "related_ids": {
+        "scenario": "SCN-064",
+        "obligation": "OB-064",
+        "requirement": "FR-010",
+        "consumer": "C06"
+      },
+      "expected_exit": 1,
+      "expected_eligibility": {
+        "ready_eligible": false,
+        "admission_eligible": false
+      },
+      "control_stage": "admission",
+      "control_expected": "Exit 0 for corrected same-stage control with all independent prerequisites present; ready true only at ready/admission, admission true only for trusted integration at admission. Diagnostic/provider-unit fixtures cannot grant real admission."
+    }
+  ],
+  "variant_policy": "Each scenario is independently addressable; input-boundary value matrices within each mechanism must receive distinct pytest parametrization IDs in W01. No setup failure counts as intended rejection."
+}

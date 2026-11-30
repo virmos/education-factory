@@ -1,0 +1,19 @@
+{
+  "schema": "reasonix-human-consumer/v1",
+  "id": "audit-report-export",
+  "feature": "audit-employee-update",
+  "name": "audit-report-export",
+  "surface": "artifact",
+  "actor": "authorized HRA auditor",
+  "purpose": "Generate Excel workbooks reflecting overridden audit employee profiles",
+  "depends_on": [
+    "employee-update-api"
+  ],
+  "checkpoints": [
+    "Audit Excel export workbook contains overridden cells",
+    "HRE Excel export workbook contains authentic base cells",
+    "D08 row-3 M:P are birth date/government ID/email/phone for Audit effective versus HRE base values; leading zeros preserved.",
+    "Parsed B:P values and selected row sets match list; queued artifacts bind captured group and worker provenance."
+  ],
+  "status": "draft"
+}

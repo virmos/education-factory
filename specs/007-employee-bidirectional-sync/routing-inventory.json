@@ -1,0 +1,1914 @@
+{
+  "status": "source routing snapshot, not execution",
+  "source": "feature_list.json",
+  "source_sha256": "25b0e8d9f9257160aebf454c2910c8979f2c3a6cd8d9a8ddf9b765780c7cf675",
+  "primary_existing_pack": "audit-employee-update",
+  "features": [
+    {
+      "id": "group-rule-isolation",
+      "registered_status": "pass",
+      "harness": {
+        "doc": "docs/harness/audit-report-group.md",
+        "frontendBase": "http://localhost:3004",
+        "backendBases": [
+          "http://localhost:8000",
+          "http://localhost:8001"
+        ],
+        "frontendUrls": [
+          {
+            "path": "/reports/",
+            "actions": [
+              "open audit report rule configuration",
+              "edit report-rule groups",
+              "switch active audit group and re-open stale rule id"
+            ]
+          },
+          {
+            "path": "/employee-group/",
+            "actions": [
+              "activate audit group before report-rule checks"
+            ]
+          }
+        ],
+        "backendUrls": [
+          {
+            "method": "GET",
+            "path": "/api/v1/audit/report-rules/"
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/audit/report-rules/{id}/"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/audit/report-rules/create/"
+          },
+          {
+            "method": "PUT/PATCH",
+            "path": "/api/v1/audit/report-rules/{id}/update/"
+          },
+          {
+            "method": "DELETE",
+            "path": "/api/v1/audit/report-rules/{id}/delete/"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/audit/employee-groups/{id}/activate/"
+          }
+        ],
+        "automatedTests": [
+          "apps/audit/tests/services/test_report_rule_group_scope.py",
+          "apps/audit/tests/services/test_report_row_employee_resolution.py"
+        ],
+        "runWhenChanged": [
+          "apps/audit/models.py",
+          "apps/audit/services.py",
+          "apps/audit/tasks.py",
+          "apps/audit/views/report_rules.py",
+          "apps/audit/views/employee_groups.py",
+          "/reports/",
+          "/employee-group/"
+        ],
+        "interactionTestPolicy": "If another feature reads or writes audit report rules, add an integration test proving stale IDs resolve to the active audit group and cannot mutate another group's rule.",
+        "uiInteractionMatrix": "docs/harness/ui-interaction-matrix.md",
+        "fixtureSetupScript": "scripts/harness/fixtures/group-rule-isolation.setup.cjs",
+        "fixtureTeardownScript": "scripts/harness/fixtures/group-rule-isolation.teardown.cjs"
+      }
+    },
+    {
+      "id": "maternity-projection",
+      "registered_status": "pass",
+      "harness": {
+        "doc": "docs/harness/audit-report-group.md",
+        "generalDoc": "docs/general_harness/harness.md",
+        "frontendBase": "http://localhost:3004",
+        "backendBases": [
+          "http://localhost:8000",
+          "http://localhost:8001"
+        ],
+        "frontendUrls": [
+          {
+            "path": "/employees/",
+            "actions": [
+              "update employee pregnancy status",
+              "update employee maternity start date",
+              "update expected pregnancy date",
+              "verify HRA report/export maternity values"
+            ]
+          },
+          {
+            "path": "/organization-settings/",
+            "actions": [
+              "edit HRA shift maternity settings",
+              "verify setting persists in HRA shift detail",
+              "re-export affected employee without Celery exception"
+            ]
+          },
+          {
+            "path": "/reports/",
+            "actions": [
+              "filter maternity employee",
+              "verify TC Thai sản and Giờ vắt sữa",
+              "download audit report after maternity mutation"
+            ]
+          },
+          {
+            "path": "/system/",
+            "actions": [
+              "download/export labor regulation report after maternity mutation"
+            ]
+          },
+          {
+            "path": "/history/",
+            "actions": [
+              "verify HRA row uses updated pregnancy/maternity source window"
+            ]
+          }
+        ],
+        "backendUrls": [
+          {
+            "method": "GET/POST/PATCH",
+            "path": "/api/v1/branch-management/employees/{id}/"
+          },
+          {
+            "method": "GET/PATCH",
+            "path": "/api/v1/audit/hra-shifts/{template_id}/"
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/audit/report-items/"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/audit/report-items/config/download/"
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/audit/hra-entries/"
+          }
+        ],
+        "automatedTests": [
+          "apps/audit/tests/integration/test_hra_downstream.py",
+          "apps/audit/tests/integration/test_hra_api.py",
+          "apps/audit/tests/services/test_report_row_employee_resolution.py",
+          "apps/branch_management/tests/services/test_pregnancy_utils.py",
+          "apps/branch_management/tests/services/test_shifts.py",
+          "apps/reports/tests/test_tasks.py",
+          "scripts/harness/hra_maternity_e2e.cjs"
+        ],
+        "runWhenChanged": [
+          "apps/audit/hra_entry_projection_builder.py",
+          "apps/audit/hra_read_model.py",
+          "apps/audit/services.py",
+          "apps/audit/tasks.py",
+          "apps/audit/views/hra_shifts.py",
+          "apps/audit/views/report_items.py",
+          "apps/branch_management/services/employees.py",
+          "apps/branch_management/services/employees_v2.py",
+          "apps/branch_management/services/pregnancy_utils.py",
+          "apps/branch_management/services/shifts.py",
+          "apps/reports/tasks.py",
+          "apps/reports/services.py",
+          "/employees/",
+          "/organization-settings/",
+          "/reports/",
+          "/system/",
+          "/history/"
+        ],
+        "interactionTestPolicy": "If a change touches employee pregnancy fields, HRA shift maternity settings, report export, or HRA projections, run HRA-MATERNITY cases in docs/harness/audit-report-group.md and prove re-export succeeds after both employee and shift maternity mutations; HRA shift maternity updates must begin attendance recomputation at the current business date and leave historical attendance unchanged.",
+        "uiInteractionMatrix": "docs/harness/ui-interaction-matrix.md",
+        "fixtureSetupScript": "scripts/harness/fixtures/maternity-projection.setup.cjs",
+        "fixtureTeardownScript": "scripts/harness/fixtures/maternity-projection.teardown.cjs"
+      }
+    },
+    {
+      "id": "attendance-recompute-pipeline",
+      "registered_status": "review-required",
+      "harness": {
+        "doc": "docs/harness/attendance-recompute-pipeline.md",
+        "generalDoc": "docs/general_harness/harness.md",
+        "reasonixFeature": "attendance-recompute-pipeline",
+        "reasonixSource": "/mnt/data/.config/reasonix/workspaces/web-server/.reasonix/source/features/attendance-recompute-pipeline/feature.yaml",
+        "reasonixScenarios": [
+          "attendance-recompute-newest-generation-freshness"
+        ],
+        "frontendBase": "https://cmc.aitimelog.vn",
+        "backendBases": [
+          "https://cmc.aitimelog.vn/api"
+        ],
+        "relatedFeatureIds": [
+          "report-export",
+          "dashboard-rollcall",
+          "hra-audit-group",
+          "shift-default-overtime-direction",
+          "aitimelog-1542-1577",
+          "aitimelog-1578-1586"
+        ],
+        "frontendUrls": [
+          {
+            "path": "/history/",
+            "actions": [
+              "open attendance adjustment tab",
+              "filter attendance date and employee",
+              "verify abnormal attendance type rendering"
+            ]
+          },
+          {
+            "path": "/attendance-adjustments/",
+            "actions": [
+              "open attendance adjustment list",
+              "filter date and employee",
+              "verify rendered Vào/Ra/Loại row"
+            ]
+          }
+        ],
+        "backendUrls": [
+          {
+            "method": "GET",
+            "path": "/api/v1/entries/entries/attendance/"
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/entries/entries/"
+          }
+        ],
+        "automatedTests": [
+          "apps/entries/tests/integration/pipeline/test_services_attendance.py",
+          "apps/entries/tests/integration/domain/test_attendance_source_change_workflow.py",
+          "apps/entries/tests/integration/pipeline/test_punch_acceptance.py",
+          "apps/entries/tests/unit/test_punch_transition.py",
+          "apps/entries/tests/unit/test_punch_rollout.py",
+          "apps/entries/tests/unit/test_punch_observability.py",
+          "apps/entries/tests/unit/test_recompute_admission.py",
+          "apps/entries/tests/unit/test_workload_admission.py",
+          "apps/entries/tests/unit/test_celery_recompute_routing.py",
+          "apps/entries/tests/integration/pipeline/test_embedding_aggregation.py",
+          "apps/reports/tests/test_maternity_leave.py",
+          "apps/entries/tests/integration/domain/test_partner_attendance_sync.py",
+          "apps/api/tests/test_partner_sync_crud_events.py",
+          "apps/api/tests/test_webhook_event_queue.py",
+          "apps/entries/tests/integration/parity/test_recompute_parity.py",
+          "apps/entries/tests/integration/parity/test_computed_day_report_projection.py",
+          "apps/entries/tests/regressions/test_removed_report_scenario_successors.py",
+          "apps/entries/tests/unit/test_attendance_architecture.py",
+          "apps/entries/tests/unit/test_sharded_worker.py",
+          "scripts/harness/validate_attendance_regression_traceability.py"
+        ],
+        "runWhenChanged": [
+          "apps/entries/services.py",
+          "apps/entries/agents.py",
+          "apps/entries/sharded_worker.py",
+          "apps/entries/metrics.py",
+          "apps/entries/source_change_workflow.py",
+          "apps/entries/workload_admission.py",
+          "apps/entries/punch_acceptance.py",
+          "apps/entries/embedding_aggregation.py",
+          "apps/entries/domain/punch_transition.py",
+          "apps/entries/rollout.py",
+          "apps/entries/observability.py",
+          "apps/entries/domain/attendance_policy_math.py",
+          "apps/entries/domain/attendance_day.py",
+          "apps/entries/tasks.py",
+          "apps/reports/export_artifacts.py",
+          "apps/reports/views.py",
+          "apps/reports/tests/test_export_artifacts.py",
+          "apps/tasks/beat_schedule.py",
+          "apps/api/webhooks.py",
+          "apps/api/tasks.py",
+          "apps/api/tests/test_partner_sync_crud_events.py",
+          "apps/api/tests/test_webhook_event_queue.py",
+          "apps/entries/models.py",
+          "apps/entries/views.py",
+          "apps/entries/serializers.py",
+          "apps/entries/tests/integration/pipeline/",
+          "apps/entries/tests/unit/test_entry_list_db_alias.py",
+          "apps/entries/tests/performance/test_punch_acceptance_latency.py",
+          "apps/reports/tasks.py",
+          "apps/reports/signals.py",
+          "apps/reports/excel_optimized.py",
+          "apps/reports/excel_cython.pyx",
+          "apps/dashboard/services.py",
+          "apps/dashboard/views.py",
+          "config/settings/faust.py",
+          "/history/",
+          "/attendance-adjustments/",
+          "/reports/",
+          "/dashboard/"
+        ],
+        "bugRegressionCases": [
+          {
+            "key": "AITIMELOG-1332",
+            "case": "Stale no-attendance row is reclassified when raw punch exists",
+            "runner": "scripts/harness/attendance_jira_regressions_e2e.cjs"
+          },
+          {
+            "key": "AITIMELOG-1438",
+            "case": "Current-day null-attendance employee remains visible in abnormal statistics after materialization and recompute",
+            "runner": "docs/harness/contracts/ui-interaction-contracts-attendance-recompute-pipeline.json#attendance-recompute-pipeline.abnormal-statistics-current-day-null-row"
+          },
+          {
+            "key": "AITIMELOG-1498",
+            "case": "Collapsed attendance interval is rehydrated from first/last raw punches for list and abnormal-statistics consumers",
+            "runner": "apps/entries/tests/unit/test_unit_pure_helpers.py::TestEntryPunchFallbackRehydration"
+          },
+          {
+            "key": "AITIMELOG-1412",
+            "case": "ATTENDANCE-ADJUSTMENTS-001",
+            "runner": "scripts/harness/attendance_adjustments_early_departure_e2e.cjs"
+          }
+        ],
+        "interactionTestPolicy": "If a patch touches attendance display fields, missing/late/early classification, raw punch fallback, null-attendance materialization, scheduler-created rows, overtime registration ownership, overtime category ownership, attendance adjustment filters, or shift/maternity source-change ranges, run docs/harness/attendance-recompute-pipeline.md. Prove shift and HRE-backed maternity setting changes begin recomputation at the current business date, preserve historical Attendance rows, and do not multiply internal assignment-snapshot signals; also prove the requested branch/worktree produced the deployed runtime, the exact employee fixture belongs to the logged-in browser account scope, the persisted Attendance row after scheduler or recompute, and the live browser request for the downstream consumer.",
+        "uiInteractionMatrix": "docs/harness/ui-interaction-matrix.md"
+      }
+    },
+    {
+      "id": "shift-and-assignment-model",
+      "registered_status": "pass",
+      "harness": {
+        "doc": "docs/harness/shift-and-assignment-model.md",
+        "generalDoc": "docs/general_harness/harness.md",
+        "frontendBase": "https://cmc.aitimelog.vn",
+        "backendBases": [
+          "https://cmc.aitimelog.vn/api"
+        ],
+        "relatedFeatureIds": [
+          "hra-audit-group",
+          "maternity-projection",
+          "report-export"
+        ],
+        "frontendUrls": [
+          {
+            "path": "/organization-settings/",
+            "actions": [
+              "open shift tab",
+              "list HRE shifts",
+              "open HRE shift detail",
+              "switch active audit group and confirm HRE list is unchanged"
+            ]
+          },
+          {
+            "path": "/reports/",
+            "actions": [
+              "verify report/export uses the HRE branch shift snapshot",
+              "confirm HRA shift edits do not change HRE shift rows"
+            ]
+          }
+        ],
+        "backendUrls": [
+          {
+            "method": "GET",
+            "path": "/api/v1/branch-management/shifts/"
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/branch-management/shifts/{shift_id}/"
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/audit/hra-shifts/"
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/audit/hra-shifts/{template_id}/"
+          }
+        ],
+        "automatedTests": [
+          "apps/branch_management/tests/services/test_shifts.py",
+          "apps/audit/tests/integration/test_hra_api.py",
+          "apps/audit/tests/integration/test_hra_downstream.py"
+        ],
+        "runWhenChanged": [
+          "apps/branch_management/services/shifts.py",
+          "apps/branch_management/views/shifts.py",
+          "apps/branch_management/tests/services/test_shifts.py",
+          "apps/audit/services.py",
+          "apps/audit/views/hra_shifts.py",
+          "/organization-settings/",
+          "/reports/"
+        ],
+        "interactionTestPolicy": "If a patch touches branch-management shifts, HRA shift templates, assignment snapshot synchronization, or the organization-settings shift tab, prove HRE branch shifts stay independent from HRA shifts, shift-definition changes preserve historical Attendance rows while refreshing current/future rows, and active audit groups do not alter the HRE list/detail path.",
+        "uiInteractionMatrix": "docs/harness/ui-interaction-matrix.md"
+      }
+    },
+    {
+      "id": "api-payload-conventions",
+      "registered_status": "active",
+      "harness": {
+        "doc": "docs/harness/api-payload-conventions.md",
+        "generalDoc": "docs/general_harness/harness.md",
+        "reasonixFeature": "api-payload-conventions",
+        "frontendUrls": [
+          {
+            "path": "/reports/",
+            "actions": [
+              "submit validation case",
+              "apply include and exclude filters",
+              "reopen unchanged values"
+            ]
+          },
+          {
+            "path": "/overtime/",
+            "actions": [
+              "switch between Theo ngày and Theo nhân viên",
+              "submit an inclusive date-range overtime payload",
+              "verify employee-list filter and pagination request semantics"
+            ]
+          },
+          {
+            "path": "/profile/",
+            "actions": [
+              "edit the authenticated user's email",
+              "submit exactly email plus current_password to the self-update endpoint",
+              "verify no account-directory email preflight request is made",
+              "refresh and verify the persisted email readback",
+              "verify wrong-password and duplicate-email terminal validation states"
+            ]
+          }
+        ],
+        "backendUrls": [
+          {
+            "method": "PATCH",
+            "path": "/api/v1/branch-management/employees/{employee_id}/"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/branch-management/departments/openapi/{department_id}/update/"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/branch-management/employees/openapi/{employee_id}/update/"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/branch-management/employees-overtime/create/"
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/branch-management/employees-overtime/by-employee/"
+          },
+          {
+            "method": "GET",
+            "path": "/api/v2/branch-management/employees-overtime/by-employee/"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/accounts/users/{user_id}/update/"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/branch-management/employees-overtime/update-many/"
+          },
+          {
+            "method": "DELETE",
+            "path": "/api/v1/branch-management/employees-overtime/{id}/delete/"
+          }
+        ],
+        "automatedTests": [
+          "apps/branch_management/tests/test_partner_openapi_updates.py",
+          "apps/branch_management/tests/services/test_employee_restore_v2.py",
+          "apps/audit/tests/services/test_audit_employee_groups.py",
+          "docs/harness/contracts/ui-interaction-contracts-api-payload-conventions.json"
+        ],
+        "runWhenChanged": [
+          "apps/api/authentication.py",
+          "apps/api/models.py",
+          "apps/branch_management/urls/",
+          "apps/branch_management/views/",
+          "apps/branch_management/serializers/",
+          "apps/audit/serializers/",
+          "apps/short_leave/serializers/",
+          "apps/reports/",
+          "/reports/",
+          "/overtime/",
+          "/profile/",
+          "/home/ubuntu/aitimelog-front-end/src/components/overtime/",
+          "/home/ubuntu/aitimelog-front-end/src/store/overtime/",
+          "/home/ubuntu/aitimelog-front-end/src/components/profile/detail/index.tsx",
+          "/home/ubuntu/aitimelog-front-end/src/store/user/"
+        ],
+        "interactionTestPolicy": "A serializer unit test is supporting evidence only. Each changed payload family must prove exact request shape, preserved source values, response/error semantics, representative rendered state, scope isolation, repeat behavior, and cleanup."
+      }
+    },
+    {
+      "id": "dashboard-rollcall",
+      "registered_status": "review-required",
+      "harness": {
+        "doc": "docs/harness/dashboard-rollcall.md",
+        "generalDoc": "docs/general_harness/harness.md",
+        "reasonixFeature": "dashboard-rollcall",
+        "reasonixSource": "/mnt/data/.config/reasonix/workspaces/web-server/.reasonix/source/features/dashboard-rollcall/feature.yaml",
+        "reasonixScenarios": [
+          "dashboard-rollcall-raw-freshness-performance"
+        ],
+        "backendUrls": [
+          {
+            "method": "GET",
+            "path": "/api/v1/dashboard/charts/overview/"
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/dashboard/charts/overview/rollcall/"
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/dashboard/charts/overview/branches/"
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/dashboard/charts/overview/rollcall/branches/"
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/dashboard/charts/overtime/branches/"
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/dashboard/charts/workforce/branches/"
+          }
+        ],
+        "automatedTests": [
+          "apps/dashboard/tests/services/test_dashboard.py",
+          "apps/audit/tests/integration/test_hra_downstream.py",
+          "apps/branch_management/tests/services/test_shifts.py",
+          "/home/ubuntu/aitimelog-front-end/tests/rbac-jira-1728-1732-1734-1742-1743.spec.ts"
+        ],
+        "runWhenChanged": [
+          "apps/dashboard/services.py",
+          "apps/dashboard/views.py",
+          "apps/branch_management/services/shifts.py",
+          "apps/entries/models.py",
+          "apps/entries/punch_acceptance.py",
+          "/dashboard/",
+          "/home/ubuntu/aitimelog-front-end/src/store/dashboard/index.ts",
+          "/home/ubuntu/aitimelog-front-end/src/transformers/dashboard.ts",
+          "/home/ubuntu/aitimelog-front-end/src/components/dashboard/department/index.tsx",
+          "/home/ubuntu/aitimelog-front-end/src/components/dashboard/department/overview/index.tsx",
+          "/home/ubuntu/aitimelog-front-end/src/components/dashboard/department/attendances/index.tsx",
+          "/home/ubuntu/aitimelog-front-end/src/components/widgets/sidebar/BranchSelect.tsx"
+        ]
+      }
+    },
+    {
+      "id": "hra-audit-group",
+      "registered_status": "runtime-certified",
+      "harness": {
+        "doc": "docs/harness/audit-report-group.md",
+        "generalDoc": "docs/general_harness/harness.md",
+        "reasonixFeature": "hra-audit-group",
+        "reasonixSource": "/mnt/data/.config/reasonix/workspaces/web-server/.reasonix/source/features/hra-audit-group/feature.yaml",
+        "reasonixScenarios": [
+          "hra-audit-group-primary",
+          "hra-audit-group-generation-fenced-freshness"
+        ],
+        "frontendBase": "http://localhost:3004",
+        "backendBases": [
+          "http://localhost:8000",
+          "http://localhost:8001"
+        ],
+        "relatedFeatureIds": [
+          "group-rule-isolation",
+          "upload-override-precedence",
+          "dashboard-rollcall",
+          "maternity-projection"
+        ],
+        "frontendUrls": [
+          {
+            "path": "/employee-group/",
+            "actions": [
+              "list groups",
+              "open add-group modal",
+              "search/paginate/select members",
+              "save or update group",
+              "activate group"
+            ]
+          },
+          {
+            "path": "/employees/",
+            "actions": [
+              "update employee pregnancy status, maternity start date, and expected due date",
+              "verify maternity changes affect HRA reports and exports"
+            ]
+          },
+          {
+            "path": "/organization-settings/",
+            "actions": [
+              "verify HRA shift/default scope after activation",
+              "verify HRE shifts are not mutated by HRA changes",
+              "edit HRA shift maternity settings and re-export affected employees"
+            ]
+          },
+          {
+            "path": "/reports/",
+            "actions": [
+              "filter report-items by active group",
+              "download audit report",
+              "upload corrected audit report",
+              "verify report-rule group isolation"
+            ]
+          },
+          {
+            "path": "/system/",
+            "actions": [
+              "open labor regulation report panel",
+              "search date-scoped employees including valid deleted HRA members",
+              "download/export labor regulation report after HRA maternity or upload changes",
+              "upload corrected audit report"
+            ]
+          },
+          {
+            "path": "/history/",
+            "actions": [
+              "verify HRA entries for active group and upload precedence"
+            ]
+          },
+          {
+            "path": "/dashboard/",
+            "actions": [
+              "verify HRA-scoped roll-call totals and department breakdowns"
+            ]
+          },
+          {
+            "path": "/gate-request/",
+            "actions": [
+              "open the gate-entry list as a leave.short.view branch reader",
+              "read gate entries and gate-camera options",
+              "verify gate mutation controls remain unavailable"
+            ]
+          }
+        ],
+        "backendUrls": [
+          {
+            "method": "GET",
+            "path": "/api/v1/audit/employee-groups/"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/audit/employee-groups/"
+          },
+          {
+            "method": "PATCH",
+            "path": "/api/v1/audit/employee-groups/{id}/"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/audit/employee-groups/{id}/activate/"
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/branch-management/employees/"
+          },
+          {
+            "method": "GET/POST/PATCH",
+            "path": "/api/v1/branch-management/employees/{id}/"
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/branch-management/departments/?use_hra_shift_default=true"
+          },
+          {
+            "method": "GET/PATCH",
+            "path": "/api/v1/audit/hra-shifts/{template_id}/"
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/audit/report-items/"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/audit/report-items/download/"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/audit/report-items/config/download/"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/audit/report-items/tabular-report/download/"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/audit/report-items/upload/"
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/audit/hra-entries/"
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/dashboard/charts/overview/rollcall/"
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/short_leave/short_leave/gate-entries/"
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/short_leave/short_leave/gate-camera-options/"
+          }
+        ],
+        "automatedTests": [
+          "apps/audit/tests/services/test_audit_employee_groups.py",
+          "apps/audit/tests/services/test_report_rule_group_scope.py",
+          "apps/audit/tests/services/test_report_row_employee_resolution.py",
+          "apps/audit/tests/integration/test_hra_downstream.py",
+          "apps/audit/tests/integration/test_hra_api.py",
+          "apps/audit/tests/integration/test_hra_frontend_contract.py",
+          "apps/audit/tests/services/test_hra_entry_projections_list.py",
+          "apps/audit/tests/services/test_audit_report_upload_scope.py",
+          "apps/branch_management/tests/services/test_pregnancy_utils.py",
+          "apps/branch_management/tests/services/test_shifts.py",
+          "apps/audit/tests/integration/test_hra_downstream.py",
+          "scripts/harness/hra_shift_06_07_08_e2e.cjs",
+          "scripts/harness/hra_shift_isolation_e2e.cjs",
+          "scripts/harness/hra_entry_04_deleted_employee_picker.cjs",
+          "scripts/harness/hra_maternity_e2e.cjs",
+          "scripts/harness/hra_audit_frontend_e2e.cjs",
+          "scripts/harness/hra_shift_05_sync_from_hre_e2e.cjs",
+          "scripts/harness/feature-runners/hra-audit-group.cjs",
+          "apps/short_leave/tests/test_gate_entry_permissions.py",
+          "/home/ubuntu/aitimelog-front-end/tests/rbac-jira-1728-1732-1734-1742-1743.spec.ts"
+        ],
+        "integrationScenarioSources": [
+          "apps/audit/tests/integration/scenarios/hra_shift_downstream.yaml",
+          "apps/audit/tests/integration/scenarios/entries.yaml",
+          "apps/audit/tests/integration/scenarios/report.yaml",
+          "apps/audit/tests/integration/scenarios/dashboard.yaml"
+        ],
+        "runWhenChanged": [
+          "apps/audit/models.py",
+          "apps/audit/services.py",
+          "apps/audit/tasks.py",
+          "apps/audit/scope.py",
+          "apps/audit/hra_entry_projection_builder.py",
+          "apps/audit/hra_read_model.py",
+          "apps/audit/views/employee_groups.py",
+          "apps/audit/views/report_items.py",
+          "apps/audit/views/report_rules.py",
+          "apps/audit/views/hra_entries.py",
+          "apps/audit/views/hra_shifts.py",
+          "apps/dashboard/services.py",
+          "apps/reports/tasks.py",
+          "apps/reports/signals.py",
+          "apps/branch_management/services/departments.py",
+          "apps/branch_management/services/employees.py",
+          "apps/branch_management/services/employees_v2.py",
+          "apps/branch_management/services/pregnancy_utils.py",
+          "apps/branch_management/services/shifts.py",
+          "/employee-group/",
+          "/employees/",
+          "/organization-settings/",
+          "/reports/",
+          "/system/",
+          "/history/",
+          "/dashboard/",
+          "apps/device_management/",
+          "apps/device_management/views.py",
+          "apps/device_management/services.py",
+          "apps/short_leave/views.py",
+          "apps/short_leave/tests/test_gate_entry_permissions.py",
+          "/gate-request/",
+          "/home/ubuntu/aitimelog-front-end/src/layouts/menu/HRA.tsx"
+        ],
+        "interactionTestPolicy": "When a new feature overlaps any mapped URL, endpoint, projection, dashboard, report, upload, or HRA shift/default path, run docs/harness/audit-report-group.md and add an integration test proving interaction correctness or isolation. For deleted-employee or no-data employee report regressions, validate report-items list, legacy audit download, audit config download, and audit tabular download separately; a pass on one endpoint family does not close the others.",
+        "bugRegressionCases": [
+          {
+            "key": "AITIMELOG-1400",
+            "case": "HRA-SYSTEM-1400",
+            "doc": "docs/harness/audit-report-group.md"
+          },
+          {
+            "key": "AITIMELOG-1450",
+            "case": "HRA-UPLOAD-OVERRIDE-001",
+            "contract": "jira-1450.upload-override-empty-cells",
+            "doc": "docs/harness/audit-report-group.md",
+            "description": "Uploaded empty cells must override HRA-computed values. Fail-first: upload file with empty cells → GET /api/v1/audit/report-items/ → values are 0.0 not HRA-computed. Escape cause: _explicit_report_item_metrics called before HRA computation, then overwritten by metrics.update(computed). Fix: apply explicit metrics LAST after all computation.",
+            "reproductionSteps": [
+              "1. Activate an audit group with employees who have checkin/checkout data",
+              "2. POST /api/v1/audit/report-items/upload/ with an Excel file containing empty cells for those employees",
+              "3. Wait for upload task to complete",
+              "4. GET /api/v1/audit/report-items/?select_all_departments=true&select_all_employees=true&calendar_date_after=<start>&calendar_date_before=<end>",
+              "5. Assert: attendance_details.<date>.hours === 0.0, .rate === 0.0, .overtime === 0.0 for uploaded employees"
+            ],
+            "failFirstAssertion": "Before fix: values are HRA-computed (e.g. hours=8, rate=1, overtime=1.5). After fix: values are 0.0.",
+            "escapeAnalysis": {
+              "oldProof": "Unit tests on _explicit_report_item_metrics and _compute_hra_overlay_metrics with no-hra-row early return path",
+              "whatItMissed": "The HRA computation path (employee WITH checkin/checkout) overwrites explicit metrics at line 1201 via metrics.update(computed). The fix was applied at line 1158 but overwritten at line 1201.",
+              "mandatoryFixture": "Employee with checkin/checkout data in the active audit group, uploaded Excel file with empty cells for that employee",
+              "negativeControl": "Employees not in the uploaded file must retain HRA-computed values"
+            }
+          },
+          {
+            "key": "AITIMELOG-1450-escape-2",
+            "case": "HRA-UPLOAD-OVERRIDE-002",
+            "contract": "jira-1450.upload-override-empty-cells",
+            "doc": "docs/harness/audit-report-group.md",
+            "description": "Uploaded report_item metrics not applied when employee has HRA data but hra_row.source_report_item_id is unset. Also: report_items_by_emp_date scoped to HRA-referenced IDs instead of all uploaded records. Also: merge_audit_report_items_by_employee keeps HRA data when both HRA and upload have checkin times.",
+            "reproductionSteps": [
+              "1. Activate audit group with employees who have HRA checkin/checkout data",
+              "2. Upload Excel file (BaoCaoThongKeChamCong_*.xlsx) with different checkin/checkout/overtime values for those employees",
+              "3. GET /api/v1/audit/report-items/ for the uploaded date range",
+              "4. Assert: attendance_details.<date>.attendance_pairs[0].display_checkin_time matches UPLOADED value, not HRA value",
+              "5. Assert: attendance_details.<date>.overtime matches UPLOADED value (e.g. 0 if upload had 0), not HRA-computed value (e.g. 1.5)"
+            ],
+            "failFirstAssertion": "Before fix: report-items still shows HRA checkin/checkout and HRA-computed overtime even after upload. After fix: uploaded values override HRA.",
+            "escapeAnalysis": {
+              "oldProof": "Upload + check report-items but upload task was failing (filename validation) so the path was never actually exercised",
+              "whatItMissed": "Three gaps: (1) report_items_by_emp_date built from hra_row.source_report_item_id which may be unset, (2) main HRA overlay path only looked up by source_report_item_id without emp_date fallback, (3) merge_audit_report_items_by_employee keeps existing HRA data when both have checkin times",
+              "mandatoryFixture": "Employee with HRA checkin/checkout in active group + uploaded Excel with different checkin/overtime values + correct filename format",
+              "negativeControl": "Employee without upload should still show HRA-computed values"
+            }
+          }
+        ],
+        "uiInteractionMatrix": "docs/harness/ui-interaction-matrix.md",
+        "fixtureSetupScript": "scripts/harness/fixtures/hra-audit-group.setup.cjs",
+        "fixtureTeardownScript": "scripts/harness/fixtures/hra-audit-group.teardown.cjs"
+      }
+    },
+    {
+      "id": "report-export",
+      "registered_status": "review-required",
+      "harness": {
+        "doc": "docs/harness/report-export.md",
+        "generalDoc": "docs/general_harness/harness.md",
+        "reasonixFeature": "report-export",
+        "reasonixSource": "/mnt/data/.config/reasonix/workspaces/web-server/.reasonix/source/features/report-export/feature.yaml",
+        "reasonixScenarios": [
+          "report-export-artifact-isolation"
+        ],
+        "frontendBase": "https://cmc.aitimelog.vn",
+        "backendBases": [
+          "https://cmc.aitimelog.vn/api"
+        ],
+        "frontendUrls": [
+          {
+            "path": "/reports/",
+            "actions": [
+              "open normal report export/statistical report UI",
+              "select CMC date range, departments, and employees",
+              "trigger employee aggregation export",
+              "trigger employee tabular/statistical export",
+              "verify browser download and workbook contents"
+            ]
+          },
+          {
+            "path": "/organization-settings/",
+            "actions": [
+              "verify CMC shift/time setup display before exporting affected employees"
+            ]
+          },
+          {
+            "path": "/employees/",
+            "actions": [
+              "verify affected employee department and leave/approval state before export"
+            ]
+          }
+        ],
+        "backendUrls": [
+          {
+            "method": "POST",
+            "path": "/api/v1/reports/employee-aggregation/template-download/"
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/reports/employee-aggregation/download/{task_id}/"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/reports/employee-tabular-report/template-download/"
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/reports/employee-tabular-report/download/{task_id}/"
+          },
+          {
+            "method": "GET/POST",
+            "path": "/api/v1/reports/report-template/*"
+          },
+          {
+            "method": "GET/POST",
+            "path": "/api/v1/reports/report-column-order/*"
+          }
+        ],
+        "forbiddenBackendUrls": [
+          "/api/v1/audit/report-items/",
+          "/api/v1/audit/report-items/download/",
+          "/api/v1/audit/report-items/config/download/",
+          "/api/v1/audit/report-items/tabular-report/download/",
+          "/api/v1/audit/report-rules/",
+          "/api/v1/audit/employee-groups/"
+        ],
+        "automatedTests": [
+          "apps/reports/tests/test_export_artifacts.py",
+          "apps/reports/tests/test_export_endpoints_integration.py",
+          "apps/reports/tests/test_tasks.py",
+          "apps/reports/tests/test_employee_filter.py",
+          "apps/entries/tests/unit/test_workload_admission.py",
+          "apps/entries/tests/integration/parity/test_computed_day_report_projection.py",
+          "apps/entries/tests/regressions/test_removed_report_scenario_successors.py",
+          "scripts/harness/validate_attendance_regression_traceability.py",
+          "apps/entries/tests/test_scenario_runner.py"
+        ],
+        "runWhenChanged": [
+          "apps/reports/export_artifacts.py",
+          "apps/reports/views.py",
+          "apps/reports/services.py",
+          "apps/entries/workload_admission.py",
+          "apps/reports/tasks.py",
+          "apps/reports/urls.py",
+          "apps/reports/models.py",
+          "apps/reports/excel_optimized.py",
+          "apps/reports/excel_cython.pyx",
+          "apps/audit/tasks.py",
+          "apps/entries/domain/attendance_policy_math.py",
+          "apps/entries/domain/attendance_day.py",
+          "apps/entries/tasks.py",
+          "apps/entries/services.py",
+          "apps/entries/views.py",
+          "apps/branch_management/services/employees.py",
+          "apps/branch_management/services/departments.py",
+          "apps/branch_management/views/employees.py",
+          "apps/branch_management/views/departments.py",
+          "apps/branch_management/serializers.py",
+          "/reports/",
+          "/organization-settings/",
+          "/employees/",
+          "/entry-adjustments/"
+        ],
+        "interactionTestPolicy": "If a change touches normal report export, report filters, employee department display, deleted-employee date windows, repeat employee info presentation, absence/signature summary columns, hour leave, night-shift leave, compensation/abnormal values, attendance display fields, overnight shift checkout classification, Sunday/holiday overtime bucket ownership, Excel generation, workbook column widths, workbook column order/position, or report-column-order persistence, run docs/harness/report-export.md against the target environment. Replicate the source employee/shift/punch/leave/holiday inputs, verify persisted Attendance.display_* and overtime bucket values, verify preview and parsed workbook rows/totals/styles/widths through the final visible header, prove same-day Sunday/holiday overtime remains ordinary TC, prove rollover special buckets are not duplicated, prove no audit endpoint is used for normal reports, and record web-server/celery/beats/faust runtime provenance. A task_id or HTTP 200 alone is not closure.",
+        "bugRegressionCases": [
+          {
+            "key": "AITIMELOG-1088",
+            "case": "REPORT-EXPORT-001",
+            "doc": "docs/harness/report-export.md"
+          },
+          {
+            "key": "AITIMELOG-1293",
+            "case": "REPORT-EXPORT-002",
+            "doc": "docs/harness/report-export.md"
+          },
+          {
+            "key": "AITIMELOG-1332",
+            "case": "REPORT-EXPORT-005",
+            "doc": "docs/harness/report-export.md"
+          },
+          {
+            "key": "AITIMELOG-1135",
+            "case": "REPORT-EXPORT-006",
+            "doc": "docs/harness/report-export.md"
+          },
+          {
+            "key": "AITIMELOG-851",
+            "case": "REPORT-EXPORT-007",
+            "doc": "docs/harness/report-export.md"
+          },
+          {
+            "key": "CMC-NIGHT-SHIFT-EARLY-CHECKOUT",
+            "case": "REPORT-EXPORT-008",
+            "doc": "docs/harness/report-export.md"
+          },
+          {
+            "key": "AITIMELOG-1411",
+            "case": "REPORT-EXPORT-009",
+            "doc": "docs/harness/report-export.md"
+          },
+          {
+            "key": "DELETED-EMPLOYEE-POST-DELETE-CUTOFF",
+            "case": "REPORT-EXPORT-009",
+            "doc": "docs/harness/report-export.md"
+          },
+          {
+            "key": "WORK-OCCURRENCE-COUNTS",
+            "case": "REPORT-EXPORT-010",
+            "doc": "docs/harness/report-export.md"
+          },
+          {
+            "key": "REPORT-EMPLOYEE-INFO-REPEAT-ABSENCE-SIGNATURE",
+            "case": "REPORT-EXPORT-011",
+            "doc": "docs/harness/report-export.md"
+          },
+          {
+            "key": "AITIMELOG-1470",
+            "case": "REPORT-EXPORT-011",
+            "doc": "docs/harness/report-export.md",
+            "description": "When repeat_employee_info is enabled, the normal report preview and downloaded workbook must repeat the employee-info cells on every sub-row instead of leaving them blank.",
+            "reproductionSteps": [
+              "1. Open /reports/ and choose the report customization popup",
+              "2. Enable repeat employee info / show employee info again",
+              "3. Export both aggregation and tabular reports for a fixture employee with multiple sub-rows",
+              "4. Parse the workbook rows and confirm repeated employee-info cells appear on each sub-row"
+            ],
+            "failFirstAssertion": "Before fix: sub-rows after the first one keep employee-info cells blank even though repeat_employee_info is enabled.",
+            "escapeAnalysis": {
+              "oldProof": "Preview-only checks and the existing repeat_employee_info write path were assumed to be enough",
+              "whatItMissed": "The export path needed an explicit row-level workbook assertion for repeated employee-info cells, not just a template flag or a generic workbook success check",
+              "mandatoryFixture": "An employee with multiple report sub-rows and the customization state that enables repeat_employee_info",
+              "negativeControl": "The same employee exported with repeat_employee_info disabled keeps the repeated cells blank",
+              "newFailFirstTest": "A workbook assertion on the second sub-row must fail when the repeat flag is ignored and pass when the row is populated"
+            }
+          },
+          {
+            "key": "AITIMELOG-1418",
+            "case": "REPORT-EXPORT-012",
+            "doc": "docs/harness/report-export.md"
+          },
+          {
+            "key": "AITIMELOG-1419",
+            "case": "REPORT-EXPORT-012",
+            "doc": "docs/harness/report-export.md"
+          },
+          {
+            "key": "AITIMELOG-1422",
+            "case": "REPORT-EXPORT-012",
+            "doc": "docs/harness/report-export.md"
+          },
+          {
+            "key": "AITIMELOG-1423",
+            "case": "REPORT-EXPORT-012",
+            "doc": "docs/harness/report-export.md"
+          },
+          {
+            "key": "AITIMELOG-1428",
+            "case": "REPORT-EXPORT-013",
+            "doc": "docs/harness/report-export.md"
+          },
+          {
+            "key": "AITIMELOG-1429",
+            "case": "REPORT-EXPORT-013",
+            "doc": "docs/harness/report-export.md"
+          },
+          {
+            "key": "AITIMELOG-1430",
+            "case": "REPORT-EXPORT-013",
+            "doc": "docs/harness/report-export.md"
+          },
+          {
+            "key": "AITIMELOG-1453",
+            "case": "REPORT-EXPORT-014",
+            "doc": "docs/harness/report-export.md",
+            "description": "Full-day paid leave (pl_rate=1) must zero ALL daily and summary fields: rate, hours, overtime, overnight, overtime_maternity, nursing_hours, short_leave_hours, short_leave_count. Escape: fields zeroed in one path but not paired paths (SQL vs aggregate, daily display vs summary, normal writer vs optimized/Cython).",
+            "reproductionSteps": [
+              "1. Create employee with checkin/checkout + short leave + full-day paid leave on same date",
+              "2. Export report for that date",
+              "3. Parse workbook: assert daily TC cell is blank AND summary TC Thường = 0",
+              "4. Assert short_leave_hours = 0 AND short_leave_count = 0",
+              "5. Assert all of: rate=0, hours=0, overtime=0, overnight=0, overtime_maternity=0, nursing_hours=0 in both daily and summary",
+              "6. Repeat with USE_REPORT_AGG_SKIP_METRICS=true to cover SQL bypass path",
+              "7. Repeat with optimized/Cython writers"
+            ],
+            "failFirstAssertion": "Before fix: daily TC blank but summary TC Thường=2.5. short_leave_hours=2 despite full-day paid leave. After fix: all zeros.",
+            "escapeAnalysis": {
+              "oldProof": "Individual field checks passed but no cross-path consistency check",
+              "whatItMissed": "Paired paths: SQL SELECT vs SQL aggregate (SUM), compute_report_attendance_metrics vs _write_attendance_per_employee, normal writer vs optimized/Cython. Each path had the rule but some missed specific fields.",
+              "mandatoryFixture": "Employee with checkin/checkout + short_leave + full-day paid_leave (rate=1) on same date",
+              "negativeControl": "Employee without paid leave must retain non-zero values"
+            }
+          },
+          {
+            "key": "AITIMELOG-1603",
+            "case": "REPORT-EXPORT-014-HRA-OVERLAY",
+            "doc": "docs/harness/report-export.md",
+            "description": "The HRA report overlay must clear persisted scalar and explicit overtime metrics when full-day paid leave (pl_rate=1) is applied after the HRA snapshot was materialized.",
+            "reproductionSteps": [
+              "1. Seed employee 50005 on 2026-07-24 with 07:30/23:30 punches, 18:30-23:30 registered overtime, and an active HRA group.",
+              "2. Materialize the HRA projection, then create full-day paid leave PN (pl_rate=1) without rebuilding the snapshot.",
+              "3. Open /reports/ for 2026-07-24 and assert the rendered HRA row clears Tổng TC and TC Đêm while retaining the leave identity.",
+              "4. Trigger the visible HRA export, poll the same worker task, and parse employee 50005 from the downloaded workbook.",
+              "5. Repeat the pre-leave export as a negative control and verify non-zero overtime remains; verify fixture restoration after the run."
+            ],
+            "failFirstAssertion": "Before fix: the exact HRA row and worker workbook retain Tổng TC=6.5 and TC Đêm=1.5 after PN full-day leave.",
+            "negativeControl": "The same employee/date before PN leave retains non-zero attendance and overtime, and a half-day leave does not clear overtime.",
+            "evidence": [
+              "box13 browser URL, rendered row, screenshot, console, and network",
+              "HRA worker trigger/task polling/download and parsed workbook row",
+              "deployed backend/worker image provenance",
+              "fixture restoration counts and control preservation"
+            ]
+          },
+          {
+            "key": "TC-ROLLOVER-SPECIAL-DAY-OWNERSHIP",
+            "case": "REPORT-EXPORT-015",
+            "doc": "docs/harness/report-export.md",
+            "description": "TC chủ nhật and TC ngày lễ are rollover-only categories; same-day Sunday or holiday overtime stays in ordinary TC and all overtime buckets sum exactly once.",
+            "failFirstAssertion": "A same-day Sunday or holiday row is placed in TC chủ nhật or TC ngày lễ solely because its calendar date is special, or the parsed workbook bucket sum differs from total overtime.",
+            "negativeControl": "Saturday 22:00-02:00 must keep the post-midnight Sunday segment in TC chủ nhật while retaining one attendance owner."
+          }
+        ],
+        "uiInteractionMatrix": "docs/harness/ui-interaction-matrix.md",
+        "fixtureSetupScript": "scripts/harness/fixtures/report-export.setup.cjs",
+        "fixtureTeardownScript": "scripts/harness/fixtures/report-export.teardown.cjs"
+      }
+    },
+    {
+      "id": "entry-ingestion-pipeline",
+      "registered_status": "review-required",
+      "harness": {
+        "doc": "docs/harness/entry-ingestion-pipeline.md",
+        "generalDoc": "docs/general_harness/harness.md",
+        "reasonixFeature": "entry-ingestion-pipeline",
+        "reasonixSource": "/mnt/data/.config/reasonix/workspaces/web-server/.reasonix/source/features/entry-ingestion-pipeline/feature.yaml",
+        "reasonixScenarios": [
+          "entry-ingestion-pipeline-performance-resilience",
+          "entry-ingestion-pipeline-faust-v1-v2-attendance",
+          "entry-ingestion-pipeline-device-connectivity",
+          "entry-ingestion-pipeline-employee-create-update"
+        ],
+        "frontendBase": "https://cmc.aitimelog.vn",
+        "frontendUrls": [
+          {
+            "path": "/devices/",
+            "actions": [
+              "observe pending before heartbeat",
+              "publish running/error acknowledgement through Faust",
+              "run exact stale-heartbeat boundary",
+              "verify target and control device rows"
+            ]
+          },
+          {
+            "path": "/employees/",
+            "actions": [
+              "create through V1 and V2",
+              "update the same id through V1 and V2",
+              "verify recognition add/update and rendered employee facts"
+            ]
+          },
+          {
+            "path": "/history/",
+            "actions": [
+              "verify V1 Entry and V2 EntryV2 attribution"
+            ]
+          },
+          {
+            "path": "/attendance-adjustments/",
+            "actions": [
+              "verify same-employee same-business-date Attendance attribution"
+            ]
+          }
+        ],
+        "backendBases": [
+          "https://cmc.aitimelog.vn/api"
+        ],
+        "backendUrls": [
+          {
+            "method": "GET",
+            "path": "/api/v1/entries/entries/"
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/entries/attendance/"
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/device-management/devices/"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/branch-management/employees/create/"
+          },
+          {
+            "method": "PUT/PATCH",
+            "path": "/api/v1/branch-management/employees/{employee_id}/update/"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v2/branch-management/employees/create/"
+          },
+          {
+            "method": "PUT/PATCH",
+            "path": "/api/v2/branch-management/employees/{employee_id}/update/"
+          }
+        ],
+        "automatedTests": [
+          "scripts/harness/product-adapters/entry_ingestion_pipeline_adapter.cjs",
+          "scripts/harness/product-adapters/entry_ingestion_pipeline_semantic_probe.py",
+          "apps/entries/tests/integration/pipeline/entry_ingestion/test_entry_create.py",
+          "apps/entries/tests/integration/pipeline/test_punch_acceptance.py",
+          "apps/entries/tests/unit/test_sharded_worker.py",
+          "apps/device_management/tests/test_health_worker_isolation.py",
+          "apps/device_management/tests/models/test_devices.py",
+          "apps/device_management/tests/services/test_devices.py",
+          "apps/branch_management/tests/services/test_employee_updates.py",
+          "apps/branch_management/tests/services/test_employee_create_from_file.py",
+          "apps/branch_management/tests/services/test_employee_update_from_file.py",
+          "apps/branch_management/tests/test_agents.py"
+        ],
+        "runWhenChanged": [
+          "apps/entries/",
+          "apps/entries/agents.py",
+          "apps/entries/punch_acceptance.py",
+          "apps/kafka/",
+          "apps/device_management/agents.py",
+          "apps/device_management/health_agents.py",
+          "apps/device_management/tasks.py",
+          "apps/device_management/models/",
+          "apps/branch_management/services/employees.py",
+          "apps/branch_management/tasks_v2.py",
+          "apps/branch_management/agents.py",
+          "apps/branch_management/views/employees.py",
+          "apps/branch_management/views/employees_v2.py",
+          "apps/audit/",
+          "scripts/harness/product-adapters/entry_ingestion_pipeline_adapter.cjs"
+        ],
+        "interactionTestPolicy": "Closure requires a newly registered device to remain pending without a heartbeat, actual isolated-health-worker Faust acknowledgement proof for online/offline transitions during entry-worker overload, the exact 40-second stale boundary and unrelated-device control, V1 faces and V2 facesv2 consumer-runtime provenance, exactly one version-correct Entry and Attendance per employee/date, V1/V2 employee create/update with stable identity and recognition add/update propagation, rendered browser/network readback, invalid/no-event/cross-employee controls, retry/duplicate/order boundaries, and verified cleanup. Direct service or ORM calls do not prove API, Faust, scheduler, or browser behavior."
+      }
+    },
+    {
+      "id": "factory-scoped-authorization",
+      "registered_status": "active",
+      "harness": {
+        "doc": "docs/harness/factory-scoped-authorization.md",
+        "generalDoc": "docs/general_harness/harness.md",
+        "reasonixFeature": "factory-scoped-authorization",
+        "reasonixSource": "/mnt/data/.config/reasonix/workspaces/web-server/.reasonix/source/features/factory-scoped-authorization/feature.yaml",
+        "reasonixScenarios": [
+          "branch-admin-delegation-no-escalation",
+          "role-revocation-and-audit",
+          "ceo-company-read-only-cross-branch",
+          "cross-client-negative-control",
+          "hr-branch-employee-leave-report",
+          "hr-branch-approved-short-leave-update",
+          "hr-branch-operational-resource-crud",
+          "hr-branch-attendance-abnormal-report",
+          "hr-branch-employee-read-isolation",
+          "cross-branch-negative-control",
+          "line-manager-department-approval-isolation",
+          "employee-self-service-isolation",
+          "authorization-flag-off-legacy-parity",
+          "authorization-flag-on-unmapped-user-denied",
+          "export-scope-snapshot-and-owner-bound-download",
+          "hra-active-group-read-upload-export-isolation",
+          "hra-hre-dual-role-resource-family-isolation",
+          "account-administration-lifecycle-isolation",
+          "account-directory-default-deny",
+          "branch-administration-permission-separation",
+          "role-revocation-optimistic-concurrency",
+          "timed-grant-manifest-refresh-boundary",
+          "super-admin-client-contained-scope",
+          "authorization-audit-timeline-default-deny",
+          "frontend-route-action-matrix",
+          "allowed-route-error-state-control",
+          "role-scoped-overview-composition",
+          "overview-empty-state-no-sample-data",
+          "account-directory-role-level-partition",
+          "account-delete-list-row-convergence",
+          "account-update-noop-success",
+          "account-type-label-fidelity",
+          "org-read-branchless-actor-branch-filter",
+          "org-detail-role-managed-actor-read"
+        ],
+        "frontendTakeover": {
+          "source": "legacy/rbac/takeover-2026-08-11/",
+          "frontendWorkspace": "/home/ubuntu/aitimelog-front-end",
+          "status": "implemented-deployed-verified",
+          "rule": "Do not enable supplied Account or Branch lifecycle screens against the legacy users routes, Django admin, or browser-only scope filters.",
+          "note": "All takeover scenarios green; export polling false blockers repaired; Django Admin same-branch account creation and version2 role transitions verified; supervised receipt 20/20 with cleanup verified; public pack admission and product ownership gates pass."
+        },
+        "frontendBase": "http://192.168.6.128:3004",
+        "frontendUrls": [
+          {
+            "path": "/",
+            "actions": [
+              "open overview as branch-admin lane and capture rendered widget/chart composition",
+              "verify cross-branch comparison widgets absent for branch-admin and present for company lane",
+              "empty tenant: verify documented no-data message and zero sample series names"
+            ]
+          },
+          {
+            "path": "/dashboard/",
+            "actions": [
+              "open the exact dashboard route as an HRD/company lane with no top-header branch selected",
+              "capture overview/branches and overview/rollcall/branches requests without branch_id and verify all-authorized-branch cards/rows",
+              "select a branch from the top header and capture the same aggregate requests with the selected branch_id",
+              "verify overview cards and the detailed roll-call chart narrow to the selected branch while the single-branch detail export control remains absent",
+              "repeat as a branch-scoped control and verify ordinary routes/export remain unchanged"
+            ]
+          },
+          {
+            "path": "/history/",
+            "actions": [
+              "load authenticated HRA route",
+              "verify manifest and active audit-group context"
+            ]
+          },
+          {
+            "path": "/users/",
+            "actions": [
+              "inspect authorization manifest",
+              "delegate a branch role",
+              "revoke a role",
+              "verify audit row",
+              "open the accounts tab and capture the directory row-set per viewer level",
+              "add an account and verify droplist option text and branch-selector state",
+              "update an account without changes and verify success message and readback",
+              "update an account with a real change and verify persisted values",
+              "delete an account, re-read the directory without reload, verify zero residue rows"
+            ]
+          },
+          {
+            "path": "/employees/",
+            "actions": [
+              "create or open an employee",
+              "update and delete a namespaced employee with readback",
+              "click an in-scope employee and verify the detail pane renders the selected employee",
+              "attempt a cross-branch detail",
+              "verify scoped list"
+            ]
+          },
+          {
+            "path": "/holiday-leave/",
+            "actions": [
+              "list scoped holidays",
+              "create, open, update, and delete a namespaced holiday",
+              "verify the foreign-branch control is denied"
+            ]
+          },
+          {
+            "path": "/devices/",
+            "actions": [
+              "list and open a V2 device",
+              "create, update, and delete a namespaced device",
+              "verify V2 request/response and persisted readback"
+            ]
+          },
+          {
+            "path": "/gate-request/",
+            "actions": [
+              "load the scoped gate-entry list",
+              "verify the gate.access.view grant and denied control"
+            ]
+          },
+          {
+            "path": "/organization-settings/",
+            "actions": [
+              "open Thiết lập ca làm việc",
+              "create, update, and delete a valid HRE shift",
+              "verify the 201/200/204 responses, readback row, and rendered success state"
+            ]
+          },
+          {
+            "path": "/overtime/",
+            "actions": [
+              "list branch overtime dates",
+              "switch to the authorized employee-based overtime list",
+              "open an in-scope employee overtime row and verify detail readback",
+              "update and delete the selected overtime row with rendered readback",
+              "create, update, detail-read, and delete a namespaced overtime assignment",
+              "verify worker/request readback and branch scope"
+            ]
+          },
+          {
+            "path": "/leave-management/",
+            "actions": [
+              "approve an in-branch leave",
+              "attempt a foreign-branch leave",
+              "verify control row"
+            ]
+          },
+          {
+            "path": "/history/?tab=attendance",
+            "actions": [
+              "open Bổ sung vào ra",
+              "list, create, detail-read, update, and delete a scoped attendance adjustment",
+              "verify attendance.record.view allow/deny control"
+            ]
+          },
+          {
+            "path": "/reports/",
+            "actions": [
+              "select a scoped employee/date",
+              "export a report",
+              "poll the task",
+              "parse the owner-bound artifact",
+              "open Báo cáo bất thường, preview/detail the scoped result, export and parse the worker artifact",
+              "capture user-visible error states on allowed surface"
+            ]
+          },
+          {
+            "path": "all authenticated frontend routes",
+            "actions": [
+              "visit all 32 authenticated route states for SUPER_ADMIN, HRD, BRANCH_ADMIN, HRE, HRA_AUDITOR, HRA+HRE, LINE_MANAGER, EMPLOYEE, BRANCH_STAFF, and UNMAPPED",
+              "verify server manifest to route, sidebar, and top-level action projection",
+              "verify direct-link denial is explicit and never an empty shell",
+              "capture supported api-response, browser route, rendered-state, screenshot, console, network, negative-control, and cleanup evidence"
+            ]
+          }
+        ],
+        "backendBases": [
+          "http://192.168.6.128:8004",
+          "http://192.168.6.128:3004"
+        ],
+        "backendUrls": [
+          {
+            "method": "GET",
+            "path": "/api/v1/accounts/authorization/me/"
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/accounts/authorization/roles/"
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/accounts/users/{user_id}/role-assignments/"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/accounts/users/{user_id}/role-assignments/"
+          },
+          {
+            "method": "PATCH",
+            "path": "/api/v1/accounts/users/{user_id}/role-assignments/{assignment_id}/"
+          },
+          {
+            "method": "DELETE",
+            "path": "/api/v1/accounts/users/{user_id}/role-assignments/{assignment_id}/"
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/branch-management/employees/"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/branch-management/employees/create/"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/branch-management/employees/{employee_id}/update/"
+          },
+          {
+            "method": "DELETE",
+            "path": "/api/v1/branch-management/employees/{employee_id}/delete/"
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/short-leave/"
+          },
+          {
+            "method": "GET/POST/DELETE",
+            "path": "/api/v1/short_leave/holiday_leave/"
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/short_leave/short_leave/gate-entries/"
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/short_leave/short_leave/gate-camera-options/"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/short_leave/paid_leave/{id}/update/"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/branch-management/shifts/create/"
+          },
+          {
+            "method": "GET/POST/DELETE",
+            "path": "/api/v1/branch-management/shifts/{shift_id}/"
+          },
+          {
+            "method": "GET/POST/DELETE",
+            "path": "/api/v2/device-management/devices/{device_id}/"
+          },
+          {
+            "method": "GET/POST/DELETE",
+            "path": "/api/v2/device-management/devices/"
+          },
+          {
+            "method": "GET/POST/DELETE",
+            "path": "/api/v1/branch-management/employees-overtime/"
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/branch-management/employees-overtime/by-employee/"
+          },
+          {
+            "method": "GET",
+            "path": "/api/v2/branch-management/employees-overtime/by-employee/"
+          },
+          {
+            "method": "GET/POST/PATCH/DELETE",
+            "path": "/api/v1/entries/entries/attendance/adjustments/"
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/entries/entries/attendance/abnormal-statistics/"
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/entries/entries/attendance/abnormal-statistics/download/{task_id}/"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/reports/employee-aggregation/template-download/"
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/reports/employee-aggregation/download/{task_id}/"
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/accounts/users/"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/accounts/users/create/"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/accounts/users/{user_id}/admin/"
+          },
+          {
+            "method": "DELETE",
+            "path": "/api/v1/accounts/users/{user_id}/delete/"
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/branch-management/departments/"
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/branch-management/departments/{department_id}/"
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/branch-management/shifts/"
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/dashboard/charts/overview/branches/"
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/dashboard/charts/overview/rollcall/branches/"
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/dashboard/charts/overtime/branches/"
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/dashboard/charts/workforce/branches/"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/accounts/users/{user_id}/update/"
+          }
+        ],
+        "blockedBackendContracts": [],
+        "automatedTests": [
+          "scripts/harness/feature-runners/factory-scoped-authorization.cjs",
+          "apps/accounts/tests/test_account_admin_api.py",
+          "apps/accounts/tests/test_superuser_client_scope.py",
+          "apps/accounts/tests/test_security_settings.py",
+          "apps/short_leave/tests/test_gate_entry_permissions.py",
+          "/home/ubuntu/aitimelog-front-end/tests/rbac-jira-1728-1732-1734-1742-1743.spec.ts"
+        ],
+        "runWhenChanged": [
+          "apps/accounts/",
+          "apps/accounts/authorization/account_admin_views.py",
+          "apps/accounts/urls.py",
+          "apps/api/",
+          "apps/branch_management/",
+          "apps/device_management/",
+          "apps/entries/",
+          "apps/branch_management/urls/branches.py",
+          "apps/branch_management/views/branches.py",
+          "apps/short_leave/",
+          "apps/reports/",
+          "apps/audit/",
+          "scripts/harness/feature-runners/factory-scoped-authorization.cjs",
+          "/home/ubuntu/aitimelog-front-end/src/layouts/MainLayout.tsx",
+          "/home/ubuntu/aitimelog-front-end/src/utils/authorizationRoute.ts",
+          "/home/ubuntu/aitimelog-front-end/src/components/devices-v2/detail/index.tsx",
+          "/home/ubuntu/aitimelog-front-end/src/components/attendance/detail/index.tsx",
+          "scripts/harness/product-adapters/authorization_frontend_route_action_matrix_box13_playwright.cjs",
+          "scripts/harness/product-adapters/authorization_hr_branch_resource_lifecycle_box13_playwright.cjs",
+          "scripts/harness/product-adapters/authorization_ui_rbac_fixes_box13_playwright.cjs",
+          "/accounts/",
+          "/employees/",
+          "/leave-management/",
+          "/organization-settings/",
+          "/devices/",
+          "/overtime/",
+          "/history/",
+          "/reports/",
+          "apps/branch_management/services/departments.py",
+          "apps/branch_management/services/shifts.py",
+          "apps/branch_management/services/employees.py",
+          "apps/branch_management/tests/services/test_branch_admin_org_scope.py",
+          "apps/dashboard/services.py",
+          "apps/dashboard/views.py",
+          "/home/ubuntu/aitimelog-front-end/src/store/dashboard/index.ts",
+          "/home/ubuntu/aitimelog-front-end/src/components/dashboard/department/attendances/index.tsx",
+          "/home/ubuntu/aitimelog-front-end/src/components/profile/detail/index.tsx",
+          "/home/ubuntu/aitimelog-front-end/src/store/employee/index.ts",
+          "/home/ubuntu/aitimelog-front-end/src/utils/authorizationRoute.ts"
+        ],
+        "bugRegressionCases": [
+          {
+            "key": "AUTHZ-S1",
+            "case": "ceo-company-read-only-cross-branch",
+            "doc": "docs/harness/factory-scoped-authorization.md"
+          },
+          {
+            "key": "AUTHZ-S2",
+            "case": "hr-branch-employee-leave-report",
+            "doc": "docs/harness/factory-scoped-authorization.md"
+          },
+          {
+            "key": "AUTHZ-S3",
+            "case": "line-manager-department-approval-isolation",
+            "doc": "docs/harness/factory-scoped-authorization.md"
+          },
+          {
+            "key": "AUTHZ-S4",
+            "case": "employee-self-service-isolation",
+            "doc": "docs/harness/factory-scoped-authorization.md"
+          },
+          {
+            "key": "AUTHZ-S5",
+            "case": "branch-admin-delegation-no-escalation",
+            "doc": "docs/harness/factory-scoped-authorization.md"
+          },
+          {
+            "key": "AUTHZ-S6",
+            "case": "authorization-flag-off-legacy-parity",
+            "doc": "docs/harness/factory-scoped-authorization.md"
+          },
+          {
+            "key": "AUTHZ-S7",
+            "case": "export-scope-snapshot-and-owner-bound-download",
+            "doc": "docs/harness/factory-scoped-authorization.md"
+          },
+          {
+            "key": "AUTHZ-S8",
+            "case": "hra-active-group-read-upload-export-isolation",
+            "doc": "docs/harness/factory-scoped-authorization.md"
+          },
+          {
+            "key": "AUTHZ-S9",
+            "case": "hr-branch-employee-read-isolation",
+            "doc": "docs/harness/factory-scoped-authorization.md"
+          },
+          {
+            "key": "AUTHZ-S13",
+            "case": "hra-hre-dual-role-resource-family-isolation",
+            "doc": "docs/harness/factory-scoped-authorization.md"
+          },
+          {
+            "key": "AUTHZ-T1",
+            "case": "account-administration-lifecycle-isolation",
+            "doc": "docs/harness/factory-scoped-authorization.md",
+            "status": "verified-2026-08-13"
+          },
+          {
+            "key": "AUTHZ-S14",
+            "case": "hr-branch-operational-resource-crud",
+            "doc": "docs/harness/factory-scoped-authorization.md"
+          },
+          {
+            "key": "AUTHZ-S15",
+            "case": "hr-branch-attendance-abnormal-report",
+            "doc": "docs/harness/factory-scoped-authorization.md"
+          },
+          {
+            "key": "AUTHZ-T2",
+            "case": "account-directory-default-deny",
+            "doc": "docs/harness/factory-scoped-authorization.md",
+            "status": "verified-2026-08-13"
+          },
+          {
+            "key": "AUTHZ-T3",
+            "case": "branch-administration-permission-separation",
+            "doc": "docs/harness/factory-scoped-authorization.md",
+            "status": "verified-2026-08-13"
+          },
+          {
+            "key": "AUTHZ-T4",
+            "case": "role-revocation-optimistic-concurrency",
+            "doc": "docs/harness/factory-scoped-authorization.md",
+            "status": "verified-2026-08-13"
+          },
+          {
+            "key": "AUTHZ-T5",
+            "case": "timed-grant-manifest-refresh-boundary",
+            "doc": "docs/harness/factory-scoped-authorization.md",
+            "status": "verified-2026-08-13"
+          },
+          {
+            "key": "AUTHZ-T6",
+            "case": "authorization-audit-timeline-default-deny",
+            "doc": "docs/harness/factory-scoped-authorization.md",
+            "status": "verified-2026-08-13"
+          },
+          {
+            "key": "AUTHZ-S16",
+            "case": "allowed-route-error-state-control",
+            "doc": "docs/harness/factory-scoped-authorization.md",
+            "status": "registered-unreviewed-unexecuted",
+            "jira": "AITIMELOG-1664"
+          },
+          {
+            "key": "AUTHZ-S17",
+            "case": "role-scoped-overview-composition",
+            "doc": "docs/harness/factory-scoped-authorization.md",
+            "status": "registered-unreviewed-unexecuted",
+            "jira": "AITIMELOG-1666"
+          },
+          {
+            "key": "AUTHZ-S18",
+            "case": "overview-empty-state-no-sample-data",
+            "doc": "docs/harness/factory-scoped-authorization.md",
+            "status": "registered-unreviewed-unexecuted",
+            "jira": "AITIMELOG-1668"
+          },
+          {
+            "key": "AUTHZ-S19",
+            "case": "account-directory-role-level-partition",
+            "doc": "docs/harness/factory-scoped-authorization.md",
+            "status": "registered-unreviewed-unexecuted",
+            "jira": "AITIMELOG-1669"
+          },
+          {
+            "key": "AUTHZ-S20",
+            "case": "account-delete-list-row-convergence",
+            "doc": "docs/harness/factory-scoped-authorization.md",
+            "status": "registered-unreviewed-unexecuted",
+            "jira": "AITIMELOG-1670 AITIMELOG-1676"
+          },
+          {
+            "key": "AUTHZ-S21",
+            "case": "account-update-noop-success",
+            "doc": "docs/harness/factory-scoped-authorization.md",
+            "status": "registered-unreviewed-unexecuted",
+            "jira": "AITIMELOG-1674"
+          },
+          {
+            "key": "AUTHZ-S22",
+            "case": "account-type-label-fidelity",
+            "doc": "docs/harness/factory-scoped-authorization.md",
+            "status": "registered-unreviewed-unexecuted",
+            "jira": "AITIMELOG-1675"
+          },
+          {
+            "key": "AUTHZ-S23",
+            "case": "org-read-branchless-actor-branch-filter",
+            "doc": "docs/harness/factory-scoped-authorization.md",
+            "status": "registered-unreviewed-unexecuted",
+            "jira": "AITIMELOG org-read branchless-actor branch-filter (zero rows)"
+          },
+          {
+            "key": "AUTHZ-S24",
+            "case": "org-detail-role-managed-actor-read",
+            "doc": "docs/harness/factory-scoped-authorization.md",
+            "status": "registered-unreviewed-unexecuted",
+            "jira": "AITIMELOG org-read role-managed department-detail 403"
+          },
+          {
+            "key": "AITIMELOG-1725",
+            "case": "account-delete-assignment-preflight-and-audit-convergence",
+            "doc": "docs/harness/factory-scoped-authorization.md",
+            "status": "registered-unreviewed-unexecuted",
+            "jira": "AITIMELOG-1725"
+          },
+          {
+            "key": "AITIMELOG-1728",
+            "case": "dual-role-canonical-business-label-with-manifest-preservation",
+            "doc": "docs/harness/factory-scoped-authorization.md",
+            "status": "registered-unreviewed-unexecuted",
+            "jira": "AITIMELOG-1728"
+          },
+          {
+            "key": "AITIMELOG-1732",
+            "case": "branch-scoped-gate-request-read-allow",
+            "doc": "docs/harness/factory-scoped-authorization.md",
+            "status": "registered-unreviewed-unexecuted",
+            "jira": "AITIMELOG-1732"
+          },
+          {
+            "key": "AITIMELOG-1734",
+            "case": "company-wide-dashboard-branch-aggregate-and-export-boundary",
+            "doc": "docs/harness/factory-scoped-authorization.md",
+            "status": "registered-unreviewed-unexecuted",
+            "jira": "AITIMELOG-1734"
+          },
+          {
+            "key": "AITIMELOG-1742",
+            "case": "short-leave-reader-gate-camera-options",
+            "doc": "docs/harness/factory-scoped-authorization.md",
+            "status": "registered-unreviewed-unexecuted",
+            "jira": "AITIMELOG-1742"
+          },
+          {
+            "key": "AITIMELOG-1743",
+            "case": "authenticated-self-email-update-without-account-enumeration",
+            "doc": "docs/harness/factory-scoped-authorization.md",
+            "status": "registered-unreviewed-unexecuted",
+            "jira": "AITIMELOG-1743"
+          }
+        ],
+        "interactionTestPolicy": "Every scenario is browser-required. Closure must bind the authenticated identity, exact route, UI-triggered request, response scope, rendered control or absence, negative control, and cleanup. The frontend route/action matrix must visit every authenticated route for all ten role lanes, compare the server V2 manifest with route/menu/action projection, and prove direct-link denial is explicit rather than an empty shell. Export journeys additionally require task ownership, worker provenance, and parsed artifact evidence. The takeover scenarios also require an approved server contract, a pre-existing or atomically created contained target, concurrent-session and timed-boundary controls where applicable, and a verified scoped audit policy. A 200 response, route load, hidden button, task ID, or historic Box13 receipt alone is insufficient.",
+        "uiInteractionMatrix": "docs/harness/ui-interaction-matrix.md",
+        "featurePack": ".reasonix/feature-packs/factory-scoped-authorization/pack.json",
+        "knowledgeReferences": [
+          "docs/agent-memory/rbac-escape-knowledge.md",
+          "docs/harness/rbac-jira-review-20260905.md",
+          "legacy/harness/evidence/codex-rbac-escape-review-20260905/issue-obligations.json",
+          "docs/agent-memory/srs-design-to-feature-pack.md",
+          "docs/harness/rbac-srs-jira-review-20260907.md",
+          "legacy/harness/evidence/codex-rbac-srs-review-20260907/issue-obligations.json",
+          "legacy/harness/evidence/codex-rbac-srs-review-20260907/srs-clause-review.md"
+        ]
+      }
+    },
+    {
+      "id": "partner-sync",
+      "registered_status": "review-required",
+      "harness": {
+        "doc": "docs/harness/partner-sync.md",
+        "featurePack": ".reasonix/feature-packs/partner-sync/pack.json",
+        "reasonixFeature": ".reasonix/source/features/partner-sync/feature.yaml",
+        "reasonixSource": ".reasonix/source/features/partner-sync",
+        "frontendUrls": [],
+        "backendUrls": [],
+        "runWhenChanged": [],
+        "automatedTests": [
+          "scripts/harness/feature-runners/partner-sync.cjs"
+        ],
+        "runner": "scripts/harness/feature-runners/partner-sync.cjs"
+      }
+    },
+    {
+      "id": "attendance-bonus",
+      "registered_status": "runtime-certified",
+      "harness": {
+        "doc": "docs/harness/attendance-bonus.md",
+        "reasonixSource": ".reasonix/source/features/attendance-bonus",
+        "reasonixFeature": ".reasonix/source/features/attendance-bonus/feature.yaml",
+        "frontendUrls": [
+          "/leave-management",
+          "/reports"
+        ],
+        "backendUrls": [
+          "/api/v1/branch-management/attendance-bonus-policy/",
+          "/api/v1/reports/employee-aggregation/template-download/",
+          "/api/v1/reports/employee-tabular-report/template-download/"
+        ],
+        "runWhenChanged": [
+          "apps/reports/bonus_snapshots.py",
+          "apps/reports/tasks.py",
+          "apps/reports/strategies.py",
+          "apps/reports/excel_optimized.py",
+          "apps/reports/models.py",
+          "apps/entries/domain/attendance_bonus.py",
+          "apps/audit/tasks.py",
+          "specs/004-attendance-bonus/**"
+        ],
+        "automatedTests": [
+          "apps/reports/tests/test_bonus_snapshots.py",
+          "apps/reports/tests/test_attendance_bonus_source_gate.py",
+          "apps/reports/tests/test_attendance_bonus_export.py",
+          "apps/reports/tests/test_attendance_bonus_registered_leave.py",
+          "apps/reports/tests/test_attendance_bonus_audit_dayoff.py"
+        ]
+      }
+    },
+    {
+      "id": "audit-employee-update",
+      "registered_status": "runtime-certified",
+      "harness": {
+        "doc": "docs/harness/audit-employee-update.md",
+        "reasonixSource": ".reasonix/source/features/audit-employee-update",
+        "reasonixFeature": ".reasonix/source/features/audit-employee-update/feature.yaml",
+        "frontendUrls": [
+          "/employees"
+        ],
+        "backendUrls": [
+          "/api/v1/branch-management/employees/create-from-file/",
+          "/api/v1/branch-management/employees/update-from-file/",
+          "/api/v2/branch-management/employees/create-from-file/"
+        ],
+        "runWhenChanged": [
+          "apps/audit/bulk*.py",
+          "apps/audit/refresh*.py",
+          "apps/audit/employee_profiles.py",
+          "apps/audit/tasks.py",
+          "apps/audit/services.py",
+          "apps/branch_management/views/employees*.py",
+          "apps/reports/tasks.py",
+          "apps/reports/strategies.py",
+          "specs/005-audit-employee-update/**"
+        ],
+        "automatedTests": [
+          "apps/audit/tests/services/test_durable_employee_jobs.py",
+          "apps/audit/tests/services/test_refresh_outbox.py",
+          "apps/audit/tests/services/test_audit_employee_profiles.py",
+          "apps/audit/tests/unit/test_bulk_employee_profiles.py",
+          "apps/audit/tests/unit/test_audit_report_bonus_consumer.py",
+          "apps/audit/tests/integration/test_hra_authorization_regressions.py"
+        ],
+        "blocker": "User deferred tests; public feature audit and exact browser/worker verification remain required. See harness handoff for rerun commands."
+      }
+    }
+  ]
+}

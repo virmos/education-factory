@@ -1,0 +1,8 @@
+{
+  "name": "khtn-evidence-assistant-tooling",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "eslint": "9.39.1"
+  }
+}

@@ -1,0 +1,872 @@
+{
+  "title": "Dung dịch — fixture cấu trúc",
+  "school_name": "Trường hư cấu A",
+  "department": "KHTN",
+  "teacher_name": "Giáo viên hư cấu",
+  "subject": "KHTN",
+  "grade": 8,
+  "class_label": "8A",
+  "concept_id": "solution",
+  "curriculum_version": "synthetic-lesson-v1",
+  "packet_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "duration_minutes": 45,
+  "class_size": 32,
+  "dominant_pedagogy": "FIVE_E",
+  "objectives": [
+    {
+      "id": "obj1",
+      "category": "KNOWLEDGE",
+      "text": "Mục tiêu minh họa; chưa được thẩm định.",
+      "standard_outcome_id": "synthetic-outcome",
+      "claim_ids": [
+        "claim-solution"
+      ]
+    },
+    {
+      "id": "obj2",
+      "category": "COMPETENCY",
+      "text": "Mục tiêu minh họa; chưa được thẩm định.",
+      "standard_outcome_id": "synthetic-outcome",
+      "claim_ids": [
+        "claim-solution"
+      ]
+    },
+    {
+      "id": "obj3",
+      "category": "QUALITY",
+      "text": "Mục tiêu minh họa; chưa được thẩm định.",
+      "standard_outcome_id": "synthetic-outcome",
+      "claim_ids": [
+        "claim-solution"
+      ]
+    }
+  ],
+  "materials_summary": "Phiếu bài tập hư cấu.",
+  "activities": [
+    {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "order": 1,
+      "title": "Hoạt động 1 — Dung dịch",
+      "concept_id": "solution",
+      "objective_ids": [
+        "obj1"
+      ],
+      "claim_refs": [
+        {
+          "claim_id": "claim-solution",
+          "source_id": "synthetic-source",
+          "locator": "fixture:1",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "cv5512_section": "OPENING",
+      "setting": "IN_CLASS",
+      "period": 1,
+      "duration_minutes": 5,
+      "duration_locked": false,
+      "depends_on": [],
+      "content": "Bài tập cấu trúc minh họa; chưa phải nội dung khoa học được duyệt.",
+      "expected_product": "Phiếu giải thích có bằng chứng.",
+      "pedagogy": {
+        "pattern": "INQUIRY",
+        "stages": [
+          "ENGAGE"
+        ],
+        "scaffold": "GUIDED",
+        "rationale": "Mục đích minh họa cấu trúc học tập.",
+        "steps": [
+          {
+            "kind": "ASSIGN",
+            "teacher_action": "Giao nhiệm vụ và hỗ trợ theo yêu cầu.",
+            "student_action": "Thực hiện nhiệm vụ minh họa.",
+            "expected_evidence": "Phiếu phản hồi."
+          },
+          {
+            "kind": "EXECUTE",
+            "teacher_action": "Giao nhiệm vụ và hỗ trợ theo yêu cầu.",
+            "student_action": "Thực hiện nhiệm vụ minh họa.",
+            "expected_evidence": "Phiếu phản hồi."
+          },
+          {
+            "kind": "REPORT",
+            "teacher_action": "Giao nhiệm vụ và hỗ trợ theo yêu cầu.",
+            "student_action": "Thực hiện nhiệm vụ minh họa.",
+            "expected_evidence": "Phiếu phản hồi."
+          },
+          {
+            "kind": "CONCLUDE",
+            "teacher_action": "Giao nhiệm vụ và hỗ trợ theo yêu cầu.",
+            "student_action": "Thực hiện nhiệm vụ minh họa.",
+            "expected_evidence": "Phiếu phản hồi."
+          }
+        ],
+        "cognitive_load": "Chia nhiệm vụ thành từng bước.",
+        "dual_coding": null,
+        "worked_example": null,
+        "retrieval": null,
+        "omission_rationale": "Fixture kiểm tra cấu trúc; không dùng làm bài học được duyệt."
+      },
+      "logistics": {
+        "mode": "SOLO",
+        "group_sizes": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "roles": [],
+        "equipment": [],
+        "setup_minutes": 0,
+        "transition_minutes": 0,
+        "cleanup_minutes": 0,
+        "visual_cue": "Hiển thị thẻ chuyển hoạt động.",
+        "audible_cue": "",
+        "safety_instructions": "Không tiến hành thí nghiệm từ fixture này."
+      },
+      "tiers": [
+        {
+          "tier": 1,
+          "demand": "REMEMBER",
+          "prompt": "Nhiệm vụ minh họa mức 1.",
+          "hints": [
+            "Đọc gợi ý nguồn."
+          ],
+          "expected_evidence": "Giải thích theo yêu cầu.",
+          "claim_ids": [
+            "claim-solution"
+          ]
+        },
+        {
+          "tier": 2,
+          "demand": "UNDERSTAND",
+          "prompt": "Nhiệm vụ minh họa mức 2.",
+          "hints": [],
+          "expected_evidence": "Giải thích theo yêu cầu.",
+          "claim_ids": [
+            "claim-solution"
+          ]
+        },
+        {
+          "tier": 3,
+          "demand": "APPLY",
+          "prompt": "Nhiệm vụ minh họa mức 3.",
+          "hints": [],
+          "expected_evidence": "Giải thích theo yêu cầu.",
+          "claim_ids": [
+            "claim-solution"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "order": 2,
+      "title": "Hoạt động 2 — Dung dịch",
+      "concept_id": "solution",
+      "objective_ids": [
+        "obj1"
+      ],
+      "claim_refs": [
+        {
+          "claim_id": "claim-solution",
+          "source_id": "synthetic-source",
+          "locator": "fixture:1",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "cv5512_section": "NEW_KNOWLEDGE",
+      "setting": "IN_CLASS",
+      "period": 1,
+      "duration_minutes": 12,
+      "duration_locked": false,
+      "depends_on": [],
+      "content": "Bài tập cấu trúc minh họa; chưa phải nội dung khoa học được duyệt.",
+      "expected_product": "Phiếu giải thích có bằng chứng.",
+      "pedagogy": {
+        "pattern": "INQUIRY",
+        "stages": [
+          "EXPLORE"
+        ],
+        "scaffold": "GUIDED",
+        "rationale": "Mục đích minh họa cấu trúc học tập.",
+        "steps": [
+          {
+            "kind": "ASSIGN",
+            "teacher_action": "Giao nhiệm vụ và hỗ trợ theo yêu cầu.",
+            "student_action": "Thực hiện nhiệm vụ minh họa.",
+            "expected_evidence": "Phiếu phản hồi."
+          },
+          {
+            "kind": "EXECUTE",
+            "teacher_action": "Giao nhiệm vụ và hỗ trợ theo yêu cầu.",
+            "student_action": "Thực hiện nhiệm vụ minh họa.",
+            "expected_evidence": "Phiếu phản hồi."
+          },
+          {
+            "kind": "REPORT",
+            "teacher_action": "Giao nhiệm vụ và hỗ trợ theo yêu cầu.",
+            "student_action": "Thực hiện nhiệm vụ minh họa.",
+            "expected_evidence": "Phiếu phản hồi."
+          },
+          {
+            "kind": "CONCLUDE",
+            "teacher_action": "Giao nhiệm vụ và hỗ trợ theo yêu cầu.",
+            "student_action": "Thực hiện nhiệm vụ minh họa.",
+            "expected_evidence": "Phiếu phản hồi."
+          }
+        ],
+        "cognitive_load": "Chia nhiệm vụ thành từng bước.",
+        "dual_coding": null,
+        "worked_example": null,
+        "retrieval": null,
+        "omission_rationale": "Fixture kiểm tra cấu trúc; không dùng làm bài học được duyệt."
+      },
+      "logistics": {
+        "mode": "TEAMS",
+        "group_sizes": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "roles": [
+          {
+            "role": "LEADER",
+            "duty": "Thực hiện chức năng được phân công."
+          },
+          {
+            "role": "SCRIBE",
+            "duty": "Thực hiện chức năng được phân công."
+          },
+          {
+            "role": "TECHNICIAN",
+            "duty": "Thực hiện chức năng được phân công."
+          },
+          {
+            "role": "SPEAKER",
+            "duty": "Thực hiện chức năng được phân công."
+          }
+        ],
+        "equipment": [],
+        "setup_minutes": 0,
+        "transition_minutes": 0,
+        "cleanup_minutes": 0,
+        "visual_cue": "Hiển thị thẻ chuyển hoạt động.",
+        "audible_cue": "",
+        "safety_instructions": "Không tiến hành thí nghiệm từ fixture này."
+      },
+      "tiers": [
+        {
+          "tier": 1,
+          "demand": "REMEMBER",
+          "prompt": "Nhiệm vụ minh họa mức 1.",
+          "hints": [
+            "Đọc gợi ý nguồn."
+          ],
+          "expected_evidence": "Giải thích theo yêu cầu.",
+          "claim_ids": [
+            "claim-solution"
+          ]
+        },
+        {
+          "tier": 2,
+          "demand": "UNDERSTAND",
+          "prompt": "Nhiệm vụ minh họa mức 2.",
+          "hints": [],
+          "expected_evidence": "Giải thích theo yêu cầu.",
+          "claim_ids": [
+            "claim-solution"
+          ]
+        },
+        {
+          "tier": 3,
+          "demand": "APPLY",
+          "prompt": "Nhiệm vụ minh họa mức 3.",
+          "hints": [],
+          "expected_evidence": "Giải thích theo yêu cầu.",
+          "claim_ids": [
+            "claim-solution"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000003",
+      "order": 3,
+      "title": "Hoạt động 3 — Dung dịch",
+      "concept_id": "solution",
+      "objective_ids": [
+        "obj1"
+      ],
+      "claim_refs": [
+        {
+          "claim_id": "claim-solution",
+          "source_id": "synthetic-source",
+          "locator": "fixture:1",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "cv5512_section": "NEW_KNOWLEDGE",
+      "setting": "IN_CLASS",
+      "period": 1,
+      "duration_minutes": 10,
+      "duration_locked": false,
+      "depends_on": [],
+      "content": "Bài tập cấu trúc minh họa; chưa phải nội dung khoa học được duyệt.",
+      "expected_product": "Phiếu giải thích có bằng chứng.",
+      "pedagogy": {
+        "pattern": "INQUIRY",
+        "stages": [
+          "EXPLAIN"
+        ],
+        "scaffold": "MODELED",
+        "rationale": "Mục đích minh họa cấu trúc học tập.",
+        "steps": [
+          {
+            "kind": "ASSIGN",
+            "teacher_action": "Giao nhiệm vụ và hỗ trợ theo yêu cầu.",
+            "student_action": "Thực hiện nhiệm vụ minh họa.",
+            "expected_evidence": "Phiếu phản hồi."
+          },
+          {
+            "kind": "EXECUTE",
+            "teacher_action": "Giao nhiệm vụ và hỗ trợ theo yêu cầu.",
+            "student_action": "Thực hiện nhiệm vụ minh họa.",
+            "expected_evidence": "Phiếu phản hồi."
+          },
+          {
+            "kind": "REPORT",
+            "teacher_action": "Giao nhiệm vụ và hỗ trợ theo yêu cầu.",
+            "student_action": "Thực hiện nhiệm vụ minh họa.",
+            "expected_evidence": "Phiếu phản hồi."
+          },
+          {
+            "kind": "CONCLUDE",
+            "teacher_action": "Giao nhiệm vụ và hỗ trợ theo yêu cầu.",
+            "student_action": "Thực hiện nhiệm vụ minh họa.",
+            "expected_evidence": "Phiếu phản hồi."
+          }
+        ],
+        "cognitive_load": "Chia nhiệm vụ thành từng bước.",
+        "dual_coding": null,
+        "worked_example": null,
+        "retrieval": null,
+        "omission_rationale": "Fixture kiểm tra cấu trúc; không dùng làm bài học được duyệt."
+      },
+      "logistics": {
+        "mode": "SOLO",
+        "group_sizes": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "roles": [],
+        "equipment": [],
+        "setup_minutes": 0,
+        "transition_minutes": 0,
+        "cleanup_minutes": 0,
+        "visual_cue": "Hiển thị thẻ chuyển hoạt động.",
+        "audible_cue": "",
+        "safety_instructions": "Không tiến hành thí nghiệm từ fixture này."
+      },
+      "tiers": [
+        {
+          "tier": 1,
+          "demand": "REMEMBER",
+          "prompt": "Nhiệm vụ minh họa mức 1.",
+          "hints": [
+            "Đọc gợi ý nguồn."
+          ],
+          "expected_evidence": "Giải thích theo yêu cầu.",
+          "claim_ids": [
+            "claim-solution"
+          ]
+        },
+        {
+          "tier": 2,
+          "demand": "UNDERSTAND",
+          "prompt": "Nhiệm vụ minh họa mức 2.",
+          "hints": [],
+          "expected_evidence": "Giải thích theo yêu cầu.",
+          "claim_ids": [
+            "claim-solution"
+          ]
+        },
+        {
+          "tier": 3,
+          "demand": "APPLY",
+          "prompt": "Nhiệm vụ minh họa mức 3.",
+          "hints": [],
+          "expected_evidence": "Giải thích theo yêu cầu.",
+          "claim_ids": [
+            "claim-solution"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000004",
+      "order": 4,
+      "title": "Hoạt động 4 — Dung dịch",
+      "concept_id": "solution",
+      "objective_ids": [
+        "obj1"
+      ],
+      "claim_refs": [
+        {
+          "claim_id": "claim-solution",
+          "source_id": "synthetic-source",
+          "locator": "fixture:1",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "cv5512_section": "PRACTICE",
+      "setting": "IN_CLASS",
+      "period": 1,
+      "duration_minutes": 10,
+      "duration_locked": false,
+      "depends_on": [],
+      "content": "Bài tập cấu trúc minh họa; chưa phải nội dung khoa học được duyệt.",
+      "expected_product": "Phiếu giải thích có bằng chứng.",
+      "pedagogy": {
+        "pattern": "INQUIRY",
+        "stages": [
+          "ELABORATE"
+        ],
+        "scaffold": "INDEPENDENT",
+        "rationale": "Mục đích minh họa cấu trúc học tập.",
+        "steps": [
+          {
+            "kind": "ASSIGN",
+            "teacher_action": "Giao nhiệm vụ và hỗ trợ theo yêu cầu.",
+            "student_action": "Thực hiện nhiệm vụ minh họa.",
+            "expected_evidence": "Phiếu phản hồi."
+          },
+          {
+            "kind": "EXECUTE",
+            "teacher_action": "Giao nhiệm vụ và hỗ trợ theo yêu cầu.",
+            "student_action": "Thực hiện nhiệm vụ minh họa.",
+            "expected_evidence": "Phiếu phản hồi."
+          },
+          {
+            "kind": "REPORT",
+            "teacher_action": "Giao nhiệm vụ và hỗ trợ theo yêu cầu.",
+            "student_action": "Thực hiện nhiệm vụ minh họa.",
+            "expected_evidence": "Phiếu phản hồi."
+          },
+          {
+            "kind": "CONCLUDE",
+            "teacher_action": "Giao nhiệm vụ và hỗ trợ theo yêu cầu.",
+            "student_action": "Thực hiện nhiệm vụ minh họa.",
+            "expected_evidence": "Phiếu phản hồi."
+          }
+        ],
+        "cognitive_load": "Chia nhiệm vụ thành từng bước.",
+        "dual_coding": null,
+        "worked_example": null,
+        "retrieval": null,
+        "omission_rationale": "Fixture kiểm tra cấu trúc; không dùng làm bài học được duyệt."
+      },
+      "logistics": {
+        "mode": "SOLO",
+        "group_sizes": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "roles": [],
+        "equipment": [],
+        "setup_minutes": 0,
+        "transition_minutes": 0,
+        "cleanup_minutes": 0,
+        "visual_cue": "Hiển thị thẻ chuyển hoạt động.",
+        "audible_cue": "",
+        "safety_instructions": "Không tiến hành thí nghiệm từ fixture này."
+      },
+      "tiers": [
+        {
+          "tier": 1,
+          "demand": "REMEMBER",
+          "prompt": "Nhiệm vụ minh họa mức 1.",
+          "hints": [
+            "Đọc gợi ý nguồn."
+          ],
+          "expected_evidence": "Giải thích theo yêu cầu.",
+          "claim_ids": [
+            "claim-solution"
+          ]
+        },
+        {
+          "tier": 2,
+          "demand": "UNDERSTAND",
+          "prompt": "Nhiệm vụ minh họa mức 2.",
+          "hints": [],
+          "expected_evidence": "Giải thích theo yêu cầu.",
+          "claim_ids": [
+            "claim-solution"
+          ]
+        },
+        {
+          "tier": 3,
+          "demand": "ANALYZE_CREATE",
+          "prompt": "Nhiệm vụ minh họa mức 3.",
+          "hints": [],
+          "expected_evidence": "Giải thích theo yêu cầu.",
+          "claim_ids": [
+            "claim-solution"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000005",
+      "order": 5,
+      "title": "Hoạt động 5 — Dung dịch",
+      "concept_id": "solution",
+      "objective_ids": [
+        "obj1"
+      ],
+      "claim_refs": [
+        {
+          "claim_id": "claim-solution",
+          "source_id": "synthetic-source",
+          "locator": "fixture:1",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "cv5512_section": "PRACTICE",
+      "setting": "IN_CLASS",
+      "period": 1,
+      "duration_minutes": 8,
+      "duration_locked": false,
+      "depends_on": [],
+      "content": "Bài tập cấu trúc minh họa; chưa phải nội dung khoa học được duyệt.",
+      "expected_product": "Phiếu giải thích có bằng chứng.",
+      "pedagogy": {
+        "pattern": "RETRIEVAL",
+        "stages": [
+          "EVALUATE"
+        ],
+        "scaffold": "INDEPENDENT",
+        "rationale": "Mục đích minh họa cấu trúc học tập.",
+        "steps": [
+          {
+            "kind": "ASSIGN",
+            "teacher_action": "Giao nhiệm vụ và hỗ trợ theo yêu cầu.",
+            "student_action": "Thực hiện nhiệm vụ minh họa.",
+            "expected_evidence": "Phiếu phản hồi."
+          },
+          {
+            "kind": "EXECUTE",
+            "teacher_action": "Giao nhiệm vụ và hỗ trợ theo yêu cầu.",
+            "student_action": "Thực hiện nhiệm vụ minh họa.",
+            "expected_evidence": "Phiếu phản hồi."
+          },
+          {
+            "kind": "REPORT",
+            "teacher_action": "Giao nhiệm vụ và hỗ trợ theo yêu cầu.",
+            "student_action": "Thực hiện nhiệm vụ minh họa.",
+            "expected_evidence": "Phiếu phản hồi."
+          },
+          {
+            "kind": "CONCLUDE",
+            "teacher_action": "Giao nhiệm vụ và hỗ trợ theo yêu cầu.",
+            "student_action": "Thực hiện nhiệm vụ minh họa.",
+            "expected_evidence": "Phiếu phản hồi."
+          }
+        ],
+        "cognitive_load": "Chia nhiệm vụ thành từng bước.",
+        "dual_coding": null,
+        "worked_example": null,
+        "retrieval": {
+          "unaided_prompt": "Nhớ lại các thành phần của dung dịch.",
+          "feedback_after_attempt": "Đối chiếu với phiếu nguồn sau khi trả lời."
+        },
+        "omission_rationale": "Fixture kiểm tra cấu trúc; không dùng làm bài học được duyệt."
+      },
+      "logistics": {
+        "mode": "SOLO",
+        "group_sizes": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "roles": [],
+        "equipment": [],
+        "setup_minutes": 0,
+        "transition_minutes": 0,
+        "cleanup_minutes": 0,
+        "visual_cue": "Hiển thị thẻ chuyển hoạt động.",
+        "audible_cue": "",
+        "safety_instructions": "Không tiến hành thí nghiệm từ fixture này."
+      },
+      "tiers": [
+        {
+          "tier": 1,
+          "demand": "REMEMBER",
+          "prompt": "Nhiệm vụ minh họa mức 1.",
+          "hints": [
+            "Đọc gợi ý nguồn."
+          ],
+          "expected_evidence": "Giải thích theo yêu cầu.",
+          "claim_ids": [
+            "claim-solution"
+          ]
+        },
+        {
+          "tier": 2,
+          "demand": "UNDERSTAND",
+          "prompt": "Nhiệm vụ minh họa mức 2.",
+          "hints": [],
+          "expected_evidence": "Giải thích theo yêu cầu.",
+          "claim_ids": [
+            "claim-solution"
+          ]
+        },
+        {
+          "tier": 3,
+          "demand": "ANALYZE_CREATE",
+          "prompt": "Nhiệm vụ minh họa mức 3.",
+          "hints": [],
+          "expected_evidence": "Giải thích theo yêu cầu.",
+          "claim_ids": [
+            "claim-solution"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000006",
+      "order": 6,
+      "title": "Hoạt động 6 — Dung dịch",
+      "concept_id": "solution",
+      "objective_ids": [
+        "obj1"
+      ],
+      "claim_refs": [
+        {
+          "claim_id": "claim-solution",
+          "source_id": "synthetic-source",
+          "locator": "fixture:1",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "cv5512_section": "APPLICATION",
+      "setting": "OUTSIDE_CLASS",
+      "period": null,
+      "duration_minutes": 10,
+      "duration_locked": false,
+      "depends_on": [],
+      "content": "Bài tập cấu trúc minh họa; chưa phải nội dung khoa học được duyệt.",
+      "expected_product": "Phiếu giải thích có bằng chứng.",
+      "pedagogy": {
+        "pattern": "TRANSFER",
+        "stages": [
+          "ELABORATE"
+        ],
+        "scaffold": "TRANSFER",
+        "rationale": "Mục đích minh họa cấu trúc học tập.",
+        "steps": [
+          {
+            "kind": "ASSIGN",
+            "teacher_action": "Giao nhiệm vụ và hỗ trợ theo yêu cầu.",
+            "student_action": "Thực hiện nhiệm vụ minh họa.",
+            "expected_evidence": "Phiếu phản hồi."
+          },
+          {
+            "kind": "EXECUTE",
+            "teacher_action": "Giao nhiệm vụ và hỗ trợ theo yêu cầu.",
+            "student_action": "Thực hiện nhiệm vụ minh họa.",
+            "expected_evidence": "Phiếu phản hồi."
+          },
+          {
+            "kind": "REPORT",
+            "teacher_action": "Giao nhiệm vụ và hỗ trợ theo yêu cầu.",
+            "student_action": "Thực hiện nhiệm vụ minh họa.",
+            "expected_evidence": "Phiếu phản hồi."
+          },
+          {
+            "kind": "CONCLUDE",
+            "teacher_action": "Giao nhiệm vụ và hỗ trợ theo yêu cầu.",
+            "student_action": "Thực hiện nhiệm vụ minh họa.",
+            "expected_evidence": "Phiếu phản hồi."
+          }
+        ],
+        "cognitive_load": "Chia nhiệm vụ thành từng bước.",
+        "dual_coding": null,
+        "worked_example": null,
+        "retrieval": null,
+        "omission_rationale": "Fixture kiểm tra cấu trúc; không dùng làm bài học được duyệt."
+      },
+      "logistics": {
+        "mode": "SOLO",
+        "group_sizes": [
+          1
+        ],
+        "roles": [],
+        "equipment": [],
+        "setup_minutes": 0,
+        "transition_minutes": 0,
+        "cleanup_minutes": 0,
+        "visual_cue": "Hiển thị thẻ chuyển hoạt động.",
+        "audible_cue": "",
+        "safety_instructions": "Không tiến hành thí nghiệm từ fixture này."
+      },
+      "tiers": [
+        {
+          "tier": 1,
+          "demand": "REMEMBER",
+          "prompt": "Nhiệm vụ minh họa mức 1.",
+          "hints": [
+            "Đọc gợi ý nguồn."
+          ],
+          "expected_evidence": "Giải thích theo yêu cầu.",
+          "claim_ids": [
+            "claim-solution"
+          ]
+        },
+        {
+          "tier": 2,
+          "demand": "UNDERSTAND",
+          "prompt": "Nhiệm vụ minh họa mức 2.",
+          "hints": [],
+          "expected_evidence": "Giải thích theo yêu cầu.",
+          "claim_ids": [
+            "claim-solution"
+          ]
+        },
+        {
+          "tier": 3,
+          "demand": "ANALYZE_CREATE",
+          "prompt": "Nhiệm vụ minh họa mức 3.",
+          "hints": [],
+          "expected_evidence": "Giải thích theo yêu cầu.",
+          "claim_ids": [
+            "claim-solution"
+          ]
+        }
+      ]
+    }
+  ],
+  "assessment_links": [],
+  "notes": "SYNTHETIC_SCHEMA_FIXTURE_ONLY"
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "reasonix-human-consumer/v1",
+  "id": "audit-group-switch",
+  "feature": "audit-employee-update",
+  "name": "audit-group-switch",
+  "surface": "api",
+  "actor": "authorized HRA group manager",
+  "purpose": "Switch active audit group, isolating employee overrides per group",
+  "depends_on": [],
+  "checkpoints": [
+    "Deactivating Group A preserves Group A overrides in DB",
+    "Activating Group B renders Group B overrides or HRE fallback",
+    "Re-activating Group A restores Group A overrides completely",
+    "D07 sync crossing switch returns 409; accepted async job finishes captured group with notification.",
+    "Late responses cannot overwrite current group/cache/export context."
+  ],
+  "status": "draft"
+}

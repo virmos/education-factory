@@ -1,0 +1,374 @@
+{
+  "$defs": {
+    "ComponentProposal": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "criterion-proposal-v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "criterion_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "title": "Criterion Id",
+          "type": "string"
+        },
+        "evidence_ref_ids": {
+          "items": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "type": "string"
+          },
+          "maxItems": 32,
+          "title": "Evidence Ref Ids",
+          "type": "array"
+        },
+        "counterevidence_ref_ids": {
+          "items": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "type": "string"
+          },
+          "maxItems": 32,
+          "title": "Counterevidence Ref Ids",
+          "type": "array"
+        },
+        "justification": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Justification",
+          "type": "string"
+        },
+        "uncertainty_codes": {
+          "items": {
+            "enum": [
+              "SEMANTIC_DISAGREEMENT",
+              "EVIDENCE_INSUFFICIENT",
+              "SOURCE_CONFLICT",
+              "TRANSCRIPTION_UNCERTAIN",
+              "PROVIDER_UNAVAILABLE",
+              "HUMAN_REVIEW_REQUIRED"
+            ],
+            "type": "string"
+          },
+          "maxItems": 6,
+          "title": "Uncertainty Codes",
+          "type": "array"
+        },
+        "alternative_interpretations": {
+          "items": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 3,
+          "title": "Alternative Interpretations",
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "SUPPORTED",
+            "CONTRADICTED",
+            "INSUFFICIENT"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "score_basis": {
+          "const": "COMPONENTS",
+          "title": "Score Basis",
+          "type": "string"
+        },
+        "component_verdicts": {
+          "items": {
+            "$ref": "#/$defs/ComponentVerdict"
+          },
+          "maxItems": 64,
+          "minItems": 1,
+          "title": "Component Verdicts",
+          "type": "array"
+        }
+      },
+      "required": [
+        "schema_version",
+        "criterion_id",
+        "evidence_ref_ids",
+        "counterevidence_ref_ids",
+        "justification",
+        "uncertainty_codes",
+        "alternative_interpretations",
+        "status",
+        "score_basis",
+        "component_verdicts"
+      ],
+      "title": "ComponentProposal",
+      "type": "object"
+    },
+    "ComponentVerdict": {
+      "additionalProperties": false,
+      "properties": {
+        "component_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "title": "Component Id",
+          "type": "string"
+        },
+        "verdict": {
+          "enum": [
+            "SUPPORTED",
+            "CONTRADICTED",
+            "INSUFFICIENT",
+            "REQUIRES_REVIEW"
+          ],
+          "title": "Verdict",
+          "type": "string"
+        },
+        "evidence_ref_ids": {
+          "items": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "type": "string"
+          },
+          "maxItems": 32,
+          "title": "Evidence Ref Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "component_id",
+        "verdict",
+        "evidence_ref_ids"
+      ],
+      "title": "ComponentVerdict",
+      "type": "object"
+    },
+    "OrdinalProposal": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "criterion-proposal-v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "criterion_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "title": "Criterion Id",
+          "type": "string"
+        },
+        "evidence_ref_ids": {
+          "items": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "type": "string"
+          },
+          "maxItems": 32,
+          "title": "Evidence Ref Ids",
+          "type": "array"
+        },
+        "counterevidence_ref_ids": {
+          "items": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "type": "string"
+          },
+          "maxItems": 32,
+          "title": "Counterevidence Ref Ids",
+          "type": "array"
+        },
+        "justification": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Justification",
+          "type": "string"
+        },
+        "uncertainty_codes": {
+          "items": {
+            "enum": [
+              "SEMANTIC_DISAGREEMENT",
+              "EVIDENCE_INSUFFICIENT",
+              "SOURCE_CONFLICT",
+              "TRANSCRIPTION_UNCERTAIN",
+              "PROVIDER_UNAVAILABLE",
+              "HUMAN_REVIEW_REQUIRED"
+            ],
+            "type": "string"
+          },
+          "maxItems": 6,
+          "title": "Uncertainty Codes",
+          "type": "array"
+        },
+        "alternative_interpretations": {
+          "items": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 3,
+          "title": "Alternative Interpretations",
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "SUPPORTED",
+            "CONTRADICTED",
+            "INSUFFICIENT"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "score_basis": {
+          "const": "ORDINAL_LEVEL",
+          "title": "Score Basis",
+          "type": "string"
+        },
+        "score_level_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "title": "Score Level Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "criterion_id",
+        "evidence_ref_ids",
+        "counterevidence_ref_ids",
+        "justification",
+        "uncertainty_codes",
+        "alternative_interpretations",
+        "status",
+        "score_basis",
+        "score_level_id"
+      ],
+      "title": "OrdinalProposal",
+      "type": "object"
+    },
+    "UnscoredProposal": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "criterion-proposal-v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "criterion_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "title": "Criterion Id",
+          "type": "string"
+        },
+        "evidence_ref_ids": {
+          "items": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "type": "string"
+          },
+          "maxItems": 32,
+          "title": "Evidence Ref Ids",
+          "type": "array"
+        },
+        "counterevidence_ref_ids": {
+          "items": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "type": "string"
+          },
+          "maxItems": 32,
+          "title": "Counterevidence Ref Ids",
+          "type": "array"
+        },
+        "justification": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Justification",
+          "type": "string"
+        },
+        "uncertainty_codes": {
+          "items": {
+            "enum": [
+              "SEMANTIC_DISAGREEMENT",
+              "EVIDENCE_INSUFFICIENT",
+              "SOURCE_CONFLICT",
+              "TRANSCRIPTION_UNCERTAIN",
+              "PROVIDER_UNAVAILABLE",
+              "HUMAN_REVIEW_REQUIRED"
+            ],
+            "type": "string"
+          },
+          "maxItems": 6,
+          "title": "Uncertainty Codes",
+          "type": "array"
+        },
+        "alternative_interpretations": {
+          "items": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 3,
+          "title": "Alternative Interpretations",
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "REQUIRES_REVIEW",
+            "HUMAN_REQUIRED"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "score_basis": {
+          "const": "UNSCORED",
+          "title": "Score Basis",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "criterion_id",
+        "evidence_ref_ids",
+        "counterevidence_ref_ids",
+        "justification",
+        "uncertainty_codes",
+        "alternative_interpretations",
+        "status",
+        "score_basis"
+      ],
+      "title": "UnscoredProposal",
+      "type": "object"
+    }
+  },
+  "discriminator": {
+    "mapping": {
+      "COMPONENTS": "#/$defs/ComponentProposal",
+      "ORDINAL_LEVEL": "#/$defs/OrdinalProposal",
+      "UNSCORED": "#/$defs/UnscoredProposal"
+    },
+    "propertyName": "score_basis"
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/ComponentProposal"
+    },
+    {
+      "$ref": "#/$defs/OrdinalProposal"
+    },
+    {
+      "$ref": "#/$defs/UnscoredProposal"
+    }
+  ]
+}

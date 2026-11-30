@@ -1,0 +1,8 @@
+{
+  "name": "false_award_rate",
+  "numerator": 0,
+  "denominator": 0,
+  "value": null,
+  "unit": "rate",
+  "unavailable_reason": "ZERO_DENOMINATOR"
+}

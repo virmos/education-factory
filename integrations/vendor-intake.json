@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "status": "PENDING_INPUT",
+  "updated_at": "2026-09-05",
+  "purpose": "Collect school/vendor facts before enabling an external connector; this is not an integration record or authorization.",
+  "local_ai_preparation": {
+    "prepared_by": "AI",
+    "claim_scope": "LOCAL_SYNTHETIC",
+    "dataset_origin": "SYNTHETIC",
+    "adapter_mechanics": "validated-against-local-simulator",
+    "destination_kind": "SIMULATOR",
+    "authentic_qualified": false,
+    "serving_authorized": false,
+    "external_verdict": "BLOCKED_EXTERNAL"
+  },
+  "external_acceptance": {
+    "verdict": "BLOCKED_EXTERNAL",
+    "reason": "AUTHENTIC_EXTERNAL_EVIDENCE_REQUIRED",
+    "required_inputs": [
+      "authorized_interface",
+      "actual_destination_receipt"
+    ],
+    "authentic_qualified": false,
+    "serving_authorized": false
+  },
+  "school": {
+    "name": null,
+    "country": "VN",
+    "city_or_province": null,
+    "grade": "8",
+    "class_ids": [],
+    "sponsor": null,
+    "administrator_owner": null,
+    "data_owner": null
+  },
+  "vendor": {
+    "name": null,
+    "product": null,
+    "product_version": null,
+    "interface_type": null,
+    "spec_reference": null,
+    "test_tenant_reference": null,
+    "support_owner": null
+  },
+  "capability_matrix": {
+    "roster_read": null,
+    "assessment_result_read": null,
+    "comment_draft_delivery": null,
+    "official_submission": null,
+    "supported_file_exchange": null
+  },
+  "auth": {
+    "method": null,
+    "scopes": [],
+    "secret_manager_ref": null,
+    "token_expiry_and_revocation": null
+  },
+  "contract": {
+    "external_id_rules": null,
+    "schema_versioning": null,
+    "rate_limits": null,
+    "idempotency_or_reference_key": null,
+    "receipt": null,
+    "readback": null,
+    "timeout_after_commit": null,
+    "partial_rejection": null,
+    "conflict_and_retry_rules": null
+  },
+  "authorization_references": [],
+  "evidence_artifacts": [],
+  "notes": [
+    "Fill only from the school/vendor supplied supported interface and written authorization.",
+    "Do not put credentials, tokens, learner data, or private portal screenshots in this file.",
+    "Public product pages do not establish API support or permission for this application.",
+    "Until this record is complete and reviewed, the only callable adapter is local-synthetic-receiver."
+  ]
+}

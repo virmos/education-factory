@@ -1,0 +1,2774 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://khtn.example/contracts/lesson-plan/v1/lesson-plan-authoring.json",
+  "title": "Lesson authoring request/response contract v1",
+  "description": "JSON Schema with x-endpoints binding inventory; not an OpenAPI document. Validate each endpoint definition explicitly.",
+  "$defs": {
+    "Objective": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "KNOWLEDGE",
+            "COMPETENCY",
+            "QUALITY"
+          ]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "pattern": "\\S"
+        },
+        "standard_outcome_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "claim_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "\\S"
+          },
+          "minItems": 1,
+          "maxItems": 20
+        }
+      },
+      "required": [
+        "id",
+        "category",
+        "text",
+        "standard_outcome_id",
+        "claim_ids"
+      ]
+    },
+    "AssessmentLink": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "activity_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "question_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "rubric_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "rubric_version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "snapshot_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "activity_id",
+        "question_id",
+        "rubric_id",
+        "rubric_version",
+        "snapshot_sha256"
+      ]
+    },
+    "PlanContent": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "school_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "department": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "teacher_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "subject": {
+          "const": "KHTN"
+        },
+        "grade": {
+          "const": 8
+        },
+        "class_label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "concept_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "curriculum_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "packet_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "duration_minutes": {
+          "type": "integer",
+          "enum": [
+            45,
+            90
+          ]
+        },
+        "class_size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 60
+        },
+        "dominant_pedagogy": {
+          "type": "string",
+          "enum": [
+            "FIVE_E",
+            "GAGNE"
+          ]
+        },
+        "objectives": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Objective"
+          },
+          "minItems": 3,
+          "maxItems": 20,
+          "allOf": [
+            {
+              "contains": {
+                "properties": {
+                  "category": {
+                    "const": "KNOWLEDGE"
+                  }
+                },
+                "required": [
+                  "category"
+                ]
+              },
+              "minContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "category": {
+                    "const": "COMPETENCY"
+                  }
+                },
+                "required": [
+                  "category"
+                ]
+              },
+              "minContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "category": {
+                    "const": "QUALITY"
+                  }
+                },
+                "required": [
+                  "category"
+                ]
+              },
+              "minContains": 1
+            }
+          ]
+        },
+        "materials_summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "pattern": "\\S"
+        },
+        "activities": {
+          "type": "array",
+          "items": {
+            "$ref": "activity-contract.json"
+          },
+          "minItems": 4,
+          "maxItems": 18
+        },
+        "assessment_links": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AssessmentLink"
+          },
+          "minItems": 0,
+          "maxItems": 30
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "title",
+        "school_name",
+        "department",
+        "teacher_name",
+        "subject",
+        "grade",
+        "class_label",
+        "concept_id",
+        "curriculum_version",
+        "packet_sha256",
+        "duration_minutes",
+        "class_size",
+        "dominant_pedagogy",
+        "objectives",
+        "materials_summary",
+        "activities",
+        "assessment_links",
+        "notes"
+      ]
+    },
+    "GenerateRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "class_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "concept_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "curriculum_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "duration_minutes": {
+          "type": "integer",
+          "enum": [
+            45,
+            90
+          ]
+        },
+        "class_size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 60
+        },
+        "dominant_pedagogy": {
+          "type": "string",
+          "enum": [
+            "FIVE_E",
+            "GAGNE"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "class_id",
+        "concept_id",
+        "curriculum_version",
+        "duration_minutes",
+        "class_size",
+        "dominant_pedagogy",
+        "title",
+        "notes"
+      ]
+    },
+    "EditRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "content": {
+          "$ref": "#/$defs/PlanContent"
+        }
+      },
+      "required": [
+        "expected_revision",
+        "content"
+      ]
+    },
+    "ValidateRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "content": {
+          "$ref": "#/$defs/PlanContent"
+        },
+        "class_id": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "required": [
+        "content",
+        "class_id"
+      ]
+    },
+    "RebalanceRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "content": {
+          "$ref": "#/$defs/PlanContent"
+        }
+      },
+      "required": [
+        "expected_revision",
+        "content"
+      ]
+    },
+    "ReviewRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "content_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "decision": {
+          "type": "string",
+          "enum": [
+            "APPROVE",
+            "REJECT"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "checks": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "curriculum": {
+              "type": "boolean"
+            },
+            "pedagogy": {
+              "type": "boolean"
+            },
+            "logistics": {
+              "type": "boolean"
+            },
+            "differentiation": {
+              "type": "boolean"
+            },
+            "safety": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "curriculum",
+            "pedagogy",
+            "logistics",
+            "differentiation",
+            "safety"
+          ]
+        }
+      },
+      "required": [
+        "expected_revision",
+        "content_sha256",
+        "decision",
+        "reason",
+        "checks"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "decision": {
+                "const": "APPROVE"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "checks": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "curriculum": {
+                    "const": true
+                  },
+                  "pedagogy": {
+                    "const": true
+                  },
+                  "logistics": {
+                    "const": true
+                  },
+                  "differentiation": {
+                    "const": true
+                  },
+                  "safety": {
+                    "const": true
+                  }
+                },
+                "required": [
+                  "curriculum",
+                  "pedagogy",
+                  "logistics",
+                  "differentiation",
+                  "safety"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000,
+                "pattern": "\\S"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "RevisionRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        }
+      },
+      "required": [
+        "expected_revision"
+      ]
+    },
+    "CloneRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "expected_revision",
+        "title"
+      ]
+    },
+    "RetryRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "expected_state": {
+          "type": "string",
+          "enum": [
+            "FAILED",
+            "BLOCKED",
+            "CANCELLED"
+          ]
+        }
+      },
+      "required": [
+        "expected_state"
+      ]
+    },
+    "ExportRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "DOCX",
+            "PDF"
+          ]
+        },
+        "include_execution_sheet": {
+          "const": true
+        }
+      },
+      "required": [
+        "expected_revision",
+        "format",
+        "include_execution_sheet"
+      ]
+    },
+    "JobReceipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "plan_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "QUEUED"
+          ]
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "plan_id",
+        "state",
+        "created_at"
+      ]
+    },
+    "JobResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "plan_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "LESSON_GENERATE",
+            "LESSON_EXPORT"
+          ]
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "QUEUED",
+            "RUNNING",
+            "RETRY",
+            "READY",
+            "BLOCKED",
+            "FAILED",
+            "CANCELLED"
+          ]
+        },
+        "attempts": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "error_code": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "revision": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "artifact_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "plan_id",
+        "kind",
+        "state",
+        "attempts",
+        "error_code",
+        "revision",
+        "artifact_id",
+        "created_at",
+        "expires_at"
+      ]
+    },
+    "PlanResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "class_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "owner_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "GENERATING",
+            "DRAFT",
+            "IN_REVIEW",
+            "APPROVED",
+            "ARCHIVED",
+            "FAILED"
+          ]
+        },
+        "revision": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "content_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "content": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PlanContent"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_stale": {
+          "type": "boolean"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "class_id",
+        "owner_id",
+        "status",
+        "revision",
+        "content_sha256",
+        "content",
+        "source_stale",
+        "updated_at"
+      ]
+    },
+    "ListQuery": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "class_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "q": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "concept_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "GENERATING",
+                "DRAFT",
+                "IN_REVIEW",
+                "APPROVED",
+                "ARCHIVED",
+                "FAILED"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "duration_minutes": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "enum": [
+                45,
+                90
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sort": {
+          "type": "string",
+          "enum": [
+            "title",
+            "-title",
+            "updated_at",
+            "-updated_at"
+          ]
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        }
+      },
+      "required": [
+        "class_id"
+      ]
+    },
+    "PlanList": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PlanResponse"
+          },
+          "minItems": 0,
+          "maxItems": 100
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        }
+      },
+      "required": [
+        "items",
+        "total",
+        "limit",
+        "offset"
+      ]
+    },
+    "ValidationResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "valid": {
+          "const": true
+        },
+        "period_totals": {
+          "type": "array",
+          "items": {
+            "const": 45
+          },
+          "minItems": 1,
+          "maxItems": 2
+        },
+        "content_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "valid",
+        "period_totals",
+        "content_sha256"
+      ]
+    },
+    "ReviewResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "plan_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "decision": {
+          "type": "string",
+          "enum": [
+            "APPROVE",
+            "REJECT"
+          ]
+        },
+        "reviewer_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "content_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "checks": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "curriculum": {
+              "type": "boolean"
+            },
+            "pedagogy": {
+              "type": "boolean"
+            },
+            "logistics": {
+              "type": "boolean"
+            },
+            "differentiation": {
+              "type": "boolean"
+            },
+            "safety": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "curriculum",
+            "pedagogy",
+            "logistics",
+            "differentiation",
+            "safety"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "plan_id",
+        "revision",
+        "decision",
+        "reviewer_id",
+        "content_sha256",
+        "reason",
+        "created_at",
+        "checks"
+      ]
+    },
+    "Error": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "error": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "code": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "\\S"
+            },
+            "message": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2000,
+              "pattern": "\\S"
+            },
+            "request_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "\\S"
+            },
+            "fields": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "field": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100,
+                    "pattern": "\\S"
+                  },
+                  "code": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100,
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "field",
+                  "code"
+                ]
+              },
+              "minItems": 0,
+              "maxItems": 100
+            },
+            "retryable": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "code",
+            "message",
+            "request_id",
+            "fields",
+            "retryable"
+          ]
+        }
+      },
+      "required": [
+        "error"
+      ]
+    },
+    "CurriculumChoice": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "packet_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "concept_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "standard_outcome_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "\\S"
+          },
+          "minItems": 1,
+          "maxItems": 20
+        },
+        "prerequisite_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "\\S"
+          },
+          "minItems": 0,
+          "maxItems": 30
+        },
+        "available": {
+          "const": true
+        }
+      },
+      "required": [
+        "version",
+        "packet_sha256",
+        "concept_id",
+        "title",
+        "standard_outcome_ids",
+        "prerequisite_ids",
+        "available"
+      ]
+    },
+    "CurriculumList": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CurriculumChoice"
+          },
+          "minItems": 0,
+          "maxItems": 100
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        }
+      },
+      "required": [
+        "items",
+        "total"
+      ]
+    },
+    "AssessmentChoice": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "question_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "rubric_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "rubric_version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "concept_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "snapshot_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "question_id",
+        "rubric_id",
+        "rubric_version",
+        "title",
+        "concept_id",
+        "snapshot_sha256"
+      ]
+    },
+    "AssessmentChoices": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AssessmentChoice"
+          },
+          "minItems": 0,
+          "maxItems": 100
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        }
+      },
+      "required": [
+        "items",
+        "total"
+      ]
+    },
+    "AssessmentLinkRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "activity_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "question_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "rubric_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "rubric_version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "snapshot_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "expected_revision",
+        "activity_id",
+        "question_id",
+        "rubric_id",
+        "rubric_version",
+        "snapshot_sha256"
+      ]
+    },
+    "ActionReceipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "CANCELLED"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "state"
+      ]
+    },
+    "CurriculumQuery": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "class_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "q": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "curriculum_version": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        }
+      },
+      "required": [
+        "class_id"
+      ]
+    },
+    "AssessmentQuery": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "q": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        }
+      },
+      "required": []
+    },
+    "RevisionQuery": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        }
+      },
+      "required": [
+        "revision"
+      ]
+    },
+    "ReviewList": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ReviewResponse"
+          },
+          "minItems": 0,
+          "maxItems": 100
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        }
+      },
+      "required": [
+        "items",
+        "total"
+      ]
+    },
+    "GenerateRequestV2": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "lesson-generate-v2"
+        },
+        "concept_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "class_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "curriculum_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "overrides": {
+          "$ref": "classroom-context-profile.json#/$defs/Overrides"
+        },
+        "selection": {
+          "$ref": "pedagogical-recommendation.json#/$defs/Selection"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "concept_id"
+      ],
+      "allOf": [
+        {
+          "not": {
+            "required": [
+              "selection",
+              "overrides"
+            ]
+          }
+        }
+      ]
+    },
+    "PlanContentV2": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "school_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "department": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "teacher_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "subject": {
+          "const": "KHTN"
+        },
+        "grade": {
+          "const": 8
+        },
+        "class_label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "concept_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "curriculum_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "packet_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "duration_minutes": {
+          "type": "integer",
+          "enum": [
+            45,
+            90
+          ]
+        },
+        "class_size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 60
+        },
+        "dominant_pedagogy": {
+          "type": "string",
+          "enum": [
+            "FIVE_E",
+            "GAGNE"
+          ]
+        },
+        "objectives": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Objective"
+          },
+          "minItems": 3,
+          "maxItems": 20,
+          "allOf": [
+            {
+              "contains": {
+                "properties": {
+                  "category": {
+                    "const": "KNOWLEDGE"
+                  }
+                },
+                "required": [
+                  "category"
+                ]
+              },
+              "minContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "category": {
+                    "const": "COMPETENCY"
+                  }
+                },
+                "required": [
+                  "category"
+                ]
+              },
+              "minContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "category": {
+                    "const": "QUALITY"
+                  }
+                },
+                "required": [
+                  "category"
+                ]
+              },
+              "minContains": 1
+            }
+          ]
+        },
+        "materials_summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "pattern": "\\S"
+        },
+        "activities": {
+          "type": "array",
+          "items": {
+            "$ref": "activity-contract.json#/$defs/LearningActivityV2"
+          },
+          "minItems": 4,
+          "maxItems": 18
+        },
+        "assessment_links": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AssessmentLink"
+          },
+          "minItems": 0,
+          "maxItems": 30
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "schema_version": {
+          "const": "lesson-content-v2"
+        },
+        "recommendation_metadata": {
+          "$ref": "pedagogical-recommendation.json#/$defs/Metadata"
+        }
+      },
+      "required": [
+        "title",
+        "school_name",
+        "department",
+        "teacher_name",
+        "subject",
+        "grade",
+        "class_label",
+        "concept_id",
+        "curriculum_version",
+        "packet_sha256",
+        "duration_minutes",
+        "class_size",
+        "dominant_pedagogy",
+        "objectives",
+        "materials_summary",
+        "activities",
+        "assessment_links",
+        "notes",
+        "schema_version",
+        "recommendation_metadata"
+      ]
+    },
+    "EditRequestV2": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "content": {
+          "$ref": "#/$defs/PlanContentV2"
+        }
+      },
+      "required": [
+        "expected_revision",
+        "content"
+      ]
+    },
+    "PlanResponseV2": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "class_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "owner_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "GENERATING",
+            "DRAFT",
+            "IN_REVIEW",
+            "APPROVED",
+            "ARCHIVED",
+            "FAILED"
+          ]
+        },
+        "revision": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "content_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "content": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PlanContentV2"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_stale": {
+          "type": "boolean"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "class_id",
+        "owner_id",
+        "status",
+        "revision",
+        "content_sha256",
+        "content",
+        "source_stale",
+        "updated_at"
+      ]
+    },
+    "SwitchRequestV2": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "selection": {
+          "$ref": "pedagogical-recommendation.json#/$defs/Selection"
+        }
+      },
+      "required": [
+        "expected_revision",
+        "selection"
+      ]
+    },
+    "ValidateRequestV2": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "class_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "content": {
+          "$ref": "#/$defs/PlanContentV2"
+        }
+      },
+      "required": [
+        "class_id",
+        "content"
+      ]
+    },
+    "RebalanceRequestV2": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "content": {
+          "$ref": "#/$defs/PlanContentV2"
+        }
+      },
+      "required": [
+        "expected_revision",
+        "content"
+      ]
+    },
+    "VersionedPlanResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "type": "string",
+          "enum": [
+            "lesson-content-v1",
+            "lesson-content-v2"
+          ]
+        },
+        "data": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/PlanResponse"
+            },
+            {
+              "$ref": "#/$defs/PlanResponseV2"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "data"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "schema_version": {
+                "const": "lesson-content-v1"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/PlanResponse"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "schema_version": {
+                "const": "lesson-content-v2"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "$ref": "#/$defs/PlanResponseV2"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "VersionedPlanList": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/VersionedPlanResponse"
+          },
+          "minItems": 0,
+          "maxItems": 100
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        }
+      },
+      "required": [
+        "items",
+        "total",
+        "limit",
+        "offset"
+      ]
+    },
+    "ProfileQuery": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "class_id": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "required": [
+        "class_id"
+      ]
+    },
+    "ProfileRevisionRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        }
+      },
+      "required": [
+        "expected_revision"
+      ]
+    }
+  },
+  "x-endpoints": [
+    {
+      "method": "GET",
+      "path": "/api/v1/lesson-curriculum",
+      "request": "#/$defs/CurriculumQuery",
+      "request_location": "query",
+      "success_status": 200,
+      "response": "#/$defs/CurriculumList",
+      "action": "read",
+      "errors": [
+        401,
+        403,
+        409,
+        410,
+        413,
+        422,
+        429,
+        500,
+        503
+      ],
+      "idempotency_required": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/lesson-plans",
+      "request": "#/$defs/ListQuery",
+      "request_location": "query",
+      "success_status": 200,
+      "response": "#/$defs/PlanList",
+      "action": "read",
+      "errors": [
+        401,
+        403,
+        409,
+        410,
+        413,
+        422,
+        429,
+        500,
+        503
+      ],
+      "idempotency_required": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/lesson-plans",
+      "request": "#/$defs/GenerateRequest",
+      "request_location": "body",
+      "success_status": 202,
+      "response": "#/$defs/JobReceipt",
+      "action": "lesson_author",
+      "errors": [
+        401,
+        403,
+        409,
+        410,
+        413,
+        422,
+        429,
+        500,
+        503
+      ],
+      "idempotency_required": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/lesson-plans/{plan_id}",
+      "request": null,
+      "request_location": "query",
+      "success_status": 200,
+      "response": "#/$defs/PlanResponse",
+      "action": "read",
+      "errors": [
+        401,
+        403,
+        409,
+        410,
+        413,
+        422,
+        429,
+        500,
+        503
+      ],
+      "idempotency_required": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/lesson-plans/{plan_id}/revisions/{revision}",
+      "request": null,
+      "request_location": "query",
+      "success_status": 200,
+      "response": "#/$defs/PlanResponse",
+      "action": "read",
+      "errors": [
+        401,
+        403,
+        409,
+        410,
+        413,
+        422,
+        429,
+        500,
+        503
+      ],
+      "idempotency_required": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/lesson-plans/{plan_id}",
+      "request": "#/$defs/EditRequest",
+      "request_location": "body",
+      "success_status": 200,
+      "response": "#/$defs/PlanResponse",
+      "action": "lesson_author",
+      "errors": [
+        401,
+        403,
+        409,
+        410,
+        413,
+        422,
+        429,
+        500,
+        503
+      ],
+      "idempotency_required": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/lesson-plans/validate",
+      "request": "#/$defs/ValidateRequest",
+      "request_location": "body",
+      "success_status": 200,
+      "response": "#/$defs/ValidationResponse",
+      "action": "lesson_author",
+      "errors": [
+        401,
+        403,
+        409,
+        410,
+        413,
+        422,
+        429,
+        500,
+        503
+      ],
+      "idempotency_required": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/lesson-plans/{plan_id}/rebalance",
+      "request": "#/$defs/RebalanceRequest",
+      "request_location": "body",
+      "success_status": 200,
+      "response": "#/$defs/PlanContent",
+      "action": "lesson_author",
+      "errors": [
+        401,
+        403,
+        409,
+        410,
+        413,
+        422,
+        429,
+        500,
+        503
+      ],
+      "idempotency_required": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/lesson-plans/{plan_id}/submit",
+      "request": "#/$defs/RevisionRequest",
+      "request_location": "body",
+      "success_status": 200,
+      "response": "#/$defs/PlanResponse",
+      "action": "lesson_author",
+      "errors": [
+        401,
+        403,
+        409,
+        410,
+        413,
+        422,
+        429,
+        500,
+        503
+      ],
+      "idempotency_required": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/lesson-plans/{plan_id}/reviews",
+      "request": "#/$defs/ReviewRequest",
+      "request_location": "body",
+      "success_status": 200,
+      "response": "#/$defs/ReviewResponse",
+      "action": "lesson_review",
+      "errors": [
+        401,
+        403,
+        409,
+        410,
+        413,
+        422,
+        429,
+        500,
+        503
+      ],
+      "idempotency_required": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/lesson-plans/{plan_id}/clone",
+      "request": "#/$defs/CloneRequest",
+      "request_location": "body",
+      "success_status": 201,
+      "response": "#/$defs/PlanResponse",
+      "action": "lesson_author",
+      "errors": [
+        401,
+        403,
+        409,
+        410,
+        413,
+        422,
+        429,
+        500,
+        503
+      ],
+      "idempotency_required": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/lesson-plans/{plan_id}/archive",
+      "request": "#/$defs/RevisionRequest",
+      "request_location": "body",
+      "success_status": 200,
+      "response": "#/$defs/PlanResponse",
+      "action": "lesson_author",
+      "errors": [
+        401,
+        403,
+        409,
+        410,
+        413,
+        422,
+        429,
+        500,
+        503
+      ],
+      "idempotency_required": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/lesson-jobs/{job_id}",
+      "request": null,
+      "request_location": "query",
+      "success_status": 200,
+      "response": "#/$defs/JobResponse",
+      "action": "read",
+      "errors": [
+        401,
+        403,
+        409,
+        410,
+        413,
+        422,
+        429,
+        500,
+        503
+      ],
+      "idempotency_required": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/lesson-jobs/{job_id}/cancel",
+      "request": null,
+      "request_location": "body",
+      "success_status": 200,
+      "response": "#/$defs/ActionReceipt",
+      "action": "lesson_author",
+      "errors": [
+        401,
+        403,
+        409,
+        410,
+        413,
+        422,
+        429,
+        500,
+        503
+      ],
+      "idempotency_required": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/lesson-jobs/{job_id}/retry",
+      "request": "#/$defs/RetryRequest",
+      "request_location": "body",
+      "success_status": 202,
+      "response": "#/$defs/JobReceipt",
+      "action": "lesson_author",
+      "errors": [
+        401,
+        403,
+        409,
+        410,
+        413,
+        422,
+        429,
+        500,
+        503
+      ],
+      "idempotency_required": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/lesson-plans/{plan_id}/exports",
+      "request": "#/$defs/ExportRequest",
+      "request_location": "body",
+      "success_status": 202,
+      "response": "#/$defs/JobReceipt",
+      "action": "lesson_author",
+      "errors": [
+        401,
+        403,
+        409,
+        410,
+        413,
+        422,
+        429,
+        500,
+        503
+      ],
+      "idempotency_required": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/lesson-artifacts/{artifact_id}",
+      "request": null,
+      "request_location": "query",
+      "success_status": 200,
+      "response": "binary",
+      "action": "read",
+      "errors": [
+        401,
+        403,
+        409,
+        410,
+        413,
+        422,
+        429,
+        500,
+        503
+      ],
+      "idempotency_required": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/lesson-plans/{plan_id}/execution-sheet",
+      "request": "#/$defs/RevisionQuery",
+      "request_location": "query",
+      "success_status": 200,
+      "response": "#/$defs/PlanResponse",
+      "action": "read",
+      "errors": [
+        401,
+        403,
+        409,
+        410,
+        413,
+        422,
+        429,
+        500,
+        503
+      ],
+      "idempotency_required": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/lesson-plans/{plan_id}/assessment-choices",
+      "request": "#/$defs/AssessmentQuery",
+      "request_location": "query",
+      "success_status": 200,
+      "response": "#/$defs/AssessmentChoices",
+      "action": "lesson_author",
+      "errors": [
+        401,
+        403,
+        409,
+        410,
+        413,
+        422,
+        429,
+        500,
+        503
+      ],
+      "idempotency_required": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/lesson-plans/{plan_id}/assessment-links",
+      "request": "#/$defs/AssessmentLinkRequest",
+      "request_location": "body",
+      "success_status": 200,
+      "response": "#/$defs/PlanResponse",
+      "action": "lesson_author",
+      "errors": [
+        401,
+        403,
+        409,
+        410,
+        413,
+        422,
+        429,
+        500,
+        503
+      ],
+      "idempotency_required": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/lesson-plans/{plan_id}/reviews",
+      "request": "#/$defs/AssessmentQuery",
+      "request_location": "query",
+      "success_status": 200,
+      "response": "#/$defs/ReviewList",
+      "action": "read",
+      "errors": [
+        401,
+        403,
+        422,
+        500
+      ],
+      "idempotency_required": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/classroom-profiles",
+      "request": "#/$defs/ProfileQuery",
+      "request_location": "query",
+      "success_status": 200,
+      "response": "classroom-context-profile.json#/$defs/ProfileList",
+      "action": "read",
+      "errors": [
+        401,
+        403,
+        409,
+        410,
+        422,
+        429,
+        500,
+        503
+      ],
+      "idempotency_required": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v2/classroom-profiles/{profile_id}",
+      "request": "classroom-context-profile.json#/$defs/WriteProfileRequest",
+      "request_location": "body",
+      "success_status": 200,
+      "response": "classroom-context-profile.json",
+      "action": "classroom_profile_manage",
+      "errors": [
+        401,
+        403,
+        409,
+        410,
+        422,
+        429,
+        500,
+        503
+      ],
+      "idempotency_required": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/classroom-profiles/{profile_id}/revoke",
+      "request": "#/$defs/ProfileRevisionRequest",
+      "request_location": "body",
+      "success_status": 200,
+      "response": "classroom-context-profile.json",
+      "action": "classroom_profile_manage",
+      "errors": [
+        401,
+        403,
+        409,
+        410,
+        422,
+        429,
+        500,
+        503
+      ],
+      "idempotency_required": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/pedagogical-recommendations",
+      "request": "pedagogical-recommendation.json#/$defs/Request",
+      "request_location": "body",
+      "success_status": 200,
+      "response": "pedagogical-recommendation.json",
+      "action": "lesson_author",
+      "errors": [
+        401,
+        403,
+        409,
+        410,
+        422,
+        429,
+        500,
+        503
+      ],
+      "idempotency_required": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/pedagogical-recommendations/{recommendation_id}",
+      "request": null,
+      "request_location": "query",
+      "success_status": 200,
+      "response": "pedagogical-recommendation.json",
+      "action": "read",
+      "errors": [
+        401,
+        403,
+        409,
+        410,
+        422,
+        429,
+        500,
+        503
+      ],
+      "idempotency_required": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/lesson-plans",
+      "request": "#/$defs/GenerateRequestV2",
+      "request_location": "body",
+      "success_status": 202,
+      "response": "#/$defs/JobReceipt",
+      "action": "lesson_author",
+      "errors": [
+        401,
+        403,
+        409,
+        410,
+        422,
+        429,
+        500,
+        503
+      ],
+      "idempotency_required": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/lesson-plans/{plan_id}/switch-strategy",
+      "request": "#/$defs/SwitchRequestV2",
+      "request_location": "body",
+      "success_status": 202,
+      "response": "#/$defs/JobReceipt",
+      "action": "lesson_author",
+      "errors": [
+        401,
+        403,
+        409,
+        410,
+        422,
+        429,
+        500,
+        503
+      ],
+      "idempotency_required": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/lesson-plans",
+      "request": "#/$defs/ListQuery",
+      "request_location": "query",
+      "success_status": 200,
+      "response": "#/$defs/VersionedPlanList",
+      "action": "read",
+      "errors": [
+        401,
+        403,
+        409,
+        410,
+        422,
+        429,
+        500,
+        503
+      ],
+      "idempotency_required": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/lesson-plans/{plan_id}",
+      "request": null,
+      "request_location": "query",
+      "success_status": 200,
+      "response": "#/$defs/VersionedPlanResponse",
+      "action": "read",
+      "errors": [
+        401,
+        403,
+        409,
+        410,
+        422,
+        429,
+        500,
+        503
+      ],
+      "idempotency_required": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/lesson-plans/{plan_id}/revisions/{revision}",
+      "request": null,
+      "request_location": "query",
+      "success_status": 200,
+      "response": "#/$defs/VersionedPlanResponse",
+      "action": "read",
+      "errors": [
+        401,
+        403,
+        409,
+        410,
+        422,
+        429,
+        500,
+        503
+      ],
+      "idempotency_required": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v2/lesson-plans/{plan_id}",
+      "request": "#/$defs/EditRequestV2",
+      "request_location": "body",
+      "success_status": 200,
+      "response": "#/$defs/PlanResponseV2",
+      "action": "lesson_author",
+      "errors": [
+        401,
+        403,
+        409,
+        410,
+        422,
+        429,
+        500,
+        503
+      ],
+      "idempotency_required": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/lesson-plans/validate",
+      "request": "#/$defs/ValidateRequestV2",
+      "request_location": "body",
+      "success_status": 200,
+      "response": "#/$defs/ValidationResponse",
+      "action": "lesson_author",
+      "errors": [
+        401,
+        403,
+        409,
+        410,
+        422,
+        429,
+        500,
+        503
+      ],
+      "idempotency_required": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/lesson-plans/{plan_id}/rebalance",
+      "request": "#/$defs/RebalanceRequestV2",
+      "request_location": "body",
+      "success_status": 200,
+      "response": "#/$defs/PlanContentV2",
+      "action": "lesson_author",
+      "errors": [
+        401,
+        403,
+        409,
+        410,
+        422,
+        429,
+        500,
+        503
+      ],
+      "idempotency_required": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/lesson-plans/{plan_id}/execution-sheet",
+      "request": "#/$defs/RevisionQuery",
+      "request_location": "query",
+      "success_status": 200,
+      "response": "#/$defs/VersionedPlanResponse",
+      "action": "read",
+      "errors": [
+        401,
+        403,
+        409,
+        410,
+        422,
+        429,
+        500,
+        503
+      ],
+      "idempotency_required": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/lesson-plans/{plan_id}/submit",
+      "request": "#/$defs/RevisionRequest",
+      "request_location": "body",
+      "success_status": 200,
+      "response": "#/$defs/VersionedPlanResponse",
+      "action": "lesson_author",
+      "errors": [
+        401,
+        403,
+        409,
+        410,
+        413,
+        422,
+        429,
+        500,
+        503
+      ],
+      "idempotency_required": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/lesson-plans/{plan_id}/clone",
+      "request": "#/$defs/CloneRequest",
+      "request_location": "body",
+      "success_status": 201,
+      "response": "#/$defs/VersionedPlanResponse",
+      "action": "lesson_author",
+      "errors": [
+        401,
+        403,
+        409,
+        410,
+        413,
+        422,
+        429,
+        500,
+        503
+      ],
+      "idempotency_required": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/lesson-plans/{plan_id}/archive",
+      "request": "#/$defs/RevisionRequest",
+      "request_location": "body",
+      "success_status": 200,
+      "response": "#/$defs/VersionedPlanResponse",
+      "action": "lesson_author",
+      "errors": [
+        401,
+        403,
+        409,
+        410,
+        413,
+        422,
+        429,
+        500,
+        503
+      ],
+      "idempotency_required": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/lesson-plans/{plan_id}/assessment-links",
+      "request": "#/$defs/AssessmentLinkRequest",
+      "request_location": "body",
+      "success_status": 200,
+      "response": "#/$defs/VersionedPlanResponse",
+      "action": "lesson_author",
+      "errors": [
+        401,
+        403,
+        409,
+        410,
+        413,
+        422,
+        429,
+        500,
+        503
+      ],
+      "idempotency_required": true
+    }
+  ],
+  "x-path-types": {
+    "plan_id": "UUID",
+    "job_id": "UUID",
+    "artifact_id": "UUID",
+    "revision": "integer >=1",
+    "profile_id": "UUID",
+    "recommendation_id": "UUID"
+  },
+  "x-headers": {
+    "Cookie": "khtn_session server session",
+    "X-CSRF-Token": "required on unsafe methods",
+    "Idempotency-Key": "^[A-Za-z0-9._:-]{1,128}$; required per endpoint flag; retained for plan lifetime"
+  },
+  "x-error-codes": {
+    "401": [
+      "UNAUTHENTICATED",
+      "SESSION_EXPIRED",
+      "SESSION_REVOKED"
+    ],
+    "403": [
+      "LESSON_ACCESS_DENIED",
+      "CSRF_REJECTED",
+      "OPERATING_AUTHORIZATION_REQUIRED"
+    ],
+    "409": [
+      "VERSION_CONFLICT",
+      "IDEMPOTENCY_CONFLICT",
+      "CONTENT_REVIEW_REQUIRED",
+      "CONTENT_UNAVAILABLE",
+      "ASSESSMENT_DEPENDENCY_UNAVAILABLE",
+      "STATE_CONFLICT",
+      "LEASE_LOST",
+      "FEATURE_DISABLED",
+      "ASSESSMENT_LINK_INVALID",
+      "PROFILE_REQUIRED",
+      "PROFILE_STALE",
+      "CLASS_CONTEXT_REQUIRED",
+      "RECOMMENDATION_STALE",
+      "API_VERSION_REQUIRED",
+      "LEGACY_RECOMMENDATION_REQUIRED"
+    ],
+    "410": [
+      "JOB_EXPIRED",
+      "ARTIFACT_EXPIRED"
+    ],
+    "413": [
+      "BODY_TOO_LARGE"
+    ],
+    "422": [
+      "INVALID_REQUEST",
+      "CONCEPT_GROUNDING_MISSING",
+      "TIME_TOTAL_INVALID",
+      "TIME_ALLOCATION_IMPOSSIBLE",
+      "DIFFERENTIATION_INVALID",
+      "GROUNDING_INVALID",
+      "PEDAGOGY_INVALID",
+      "LOGISTICS_INVALID",
+      "CONTEXT_CONTRADICTION",
+      "NO_FEASIBLE_STRATEGY",
+      "FALLBACK_UNAVAILABLE",
+      "RECOMMENDATION_MISMATCH",
+      "PROFILE_CONTEXT_INVALID"
+    ],
+    "429": [
+      "LESSON_CAPACITY_EXCEEDED"
+    ],
+    "503": [
+      "LESSON_PROVIDER_UNAVAILABLE",
+      "LESSON_TRANSACTION_RETRY"
+    ],
+    "500": [
+      "INTERNAL_ERROR"
+    ]
+  },
+  "x-compatibility": {
+    "v1": "Original definitions and v1 manual request/output shapes unchanged. v1 lists include only v1 plans. v1 read/edit on v2 plan409 API_VERSION_REQUIRED after authority check. v2 versioned list reads both; explicit manual lane uses v1.",
+    "shared_actions": "Jobs, exports and actions without plan-body responses can serve both versions after authorization. Every action returning a plan body uses its version-appropriate endpoint: v1 rejects v2 content with409 API_VERSION_REQUIRED, v2 returns the explicit version wrapper. Never downcast or drop PRE metadata.",
+    "schema_generation": "v2 content and metadata persist; returned v1 JSON is never enriched with unknown fields. Old fixtures remain unchanged."
+  }
+}

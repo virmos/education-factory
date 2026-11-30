@@ -1,0 +1,29 @@
+[USER REQUEST INTAKE]
+Date: 2026-09-07
+Channel: User chat prompt
+Language: Vietnamese / English
+
+Raw User Prompt:
+"I need to create this new feature that affect hra employee create, use speckits, generate indepth document and feature pack for this feature, just like 004-attendance-bonus.
+The feature is: Cập nhật thông tin nhân viên ở tài khoản audit nhưng không ảnh hưởng đến thông tin nhân viên ở tài khoản HRE"
+
+Vietnamese Business Statement:
+Cập nhật thông tin nhân viên ở tài khoản audit nhưng không ảnh hưởng đến thông tin nhân viên ở tài khoản HRE.
+Đồng thời xử lý tính năng thêm mới nhân viên ở tài khoản HRA/audit sao cho không làm ảnh hưởng/làm sai lệch thông tin nhân viên ở tài khoản HRE.
+
+Key Domain Directives:
+1. Core Isolation Invariant:
+   - Data flow in AITIMELOG HR system is strictly: HRE -> HRA (import / sync).
+   - HRA NEVER writes back to HRE.
+   - Any edits made by an Audit user (tài khoản Audit / HRA auditor) to employee records must remain strictly quarantined to the Audit domain and active Audit Employee Group.
+   - HRE users (tài khoản HRE / HRM / Department Managers / Admins) must continue to see their original, authentic operational employee data.
+2. Employee Creation in Audit:
+   - When an employee is created while operating under an Audit account/context (tài khoản Audit), this record must be created as an audit-scoped employee (or audit-only employee).
+   - It must NOT pollute the primary HRE employee roster, must NOT trigger facial recognition synchronization (Kafka message to edge camera devices at location_{branch_id}), and must NOT trigger operational HRE attendance recomputation.
+3. Employee Update in Audit:
+   - When an existing HRE employee (synced into the active Audit Employee Group) is modified by an Audit account (e.g. changing name, code, department, title, contract type, start date, birth date, insurance, or pregnancy):
+   - The primary HRE `Employee` record must NOT be mutated.
+   - Changes must be stored in an audit-specific employee profile/override layer (`HraEmployeeOverride`).
+   - Downstream Audit screens (Audit Employee List, Audit Employee Detail, Audit Report Items, Audit Projections, Audit Report Exports) resolve and render the Audit profile.
+   - HRE screens (HRE Employee List, Detail, Shift Assignments, Regular Attendance Reports) continue to render the unchanged HRE record.
+   - Physical edge cameras receive ZERO Kafka messages for audit updates.

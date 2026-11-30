@@ -1,0 +1,74 @@
+{
+  "schema": "reasonix-human-scenario/v1",
+  "id": "fr009-list-profile-hydration",
+  "feature": "audit-employee-update",
+  "requirements": [
+    "FR-009",
+    "ER-04"
+  ],
+  "journey": "audit-employee-update-isolation",
+  "risk": "browser-required",
+  "given": {
+    "fixture": "audit-employee.fixture",
+    "facts": {
+      "identity_mode": "logical aliases mapped to run-owned actual IDs",
+      "client_id": 901,
+      "branch_id": 9101,
+      "group_id": 101,
+      "sibling_group_id": 102,
+      "foreign_branch_id": 9102,
+      "foreign_client_id": 902,
+      "subject_employee_id": 91001,
+      "control_employee_id": 91002,
+      "base_title": "Kỹ sư phần mềm",
+      "audit_title": "Chuyên viên vận hành",
+      "base_department_code": "TECH01",
+      "audit_department_code": "OPS01"
+    }
+  },
+  "when": [
+    "Use actual list search/filter/order/pagination controls with An overridden, Bình inherited, Cường audit-only and a nonmember; include empty and page-size-plus-one fixtures."
+  ],
+  "then": [
+    {
+      "id": "OB-FR009",
+      "requirement_ids": [
+        "FR-009"
+      ],
+      "outcome": "Exact visible IDs, count and merged values match the active-group fixture. Search new Audit name/code and department 502 includes An; obsolete HRE-only name/department filters exclude An in Audit and remain valid in HRE."
+    },
+    {
+      "id": "OB-FR009-pagination",
+      "requirement_ids": [
+        "ER-04"
+      ],
+      "outcome": "Authorization and effective-value filtering/order happen before pagination: code ASC, name ASC, id ASC; adjacent pages have exact expected IDs with no duplicate/missing rows. Contract filters, empty results and include/exclude selections match export selection."
+    }
+  ],
+  "forbid": [
+    {
+      "outcome": "Success/row existence/HTTP status/probe silence without the exact changed values, scoped identity, independent consumer results and unchanged controls."
+    },
+    {
+      "outcome": "Listing non-group employees or listing NV001 with stale un-overridden base values"
+    }
+  ],
+  "control": {
+    "fixture": "audit-employee.control",
+    "assert": {
+      "hre_department_filter": 501,
+      "unchanged_employee_id": 91002
+    }
+  },
+  "evidence": {
+    "require": [
+      "screenshot",
+      "browser-network",
+      "browser-console",
+      "api-response",
+      "database-row"
+    ]
+  },
+  "status": "active",
+  "review_required": true
+}

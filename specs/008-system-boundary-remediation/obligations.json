@@ -1,0 +1,774 @@
+[
+  {
+    "id": "OB-001",
+    "source": "FR-001",
+    "findings": [
+      "R01"
+    ],
+    "story": "US1",
+    "title": "Criterion concept evidence",
+    "requirement": "Rubric criteria carry reviewed versioned concept mappings; confirmed criterion results emit separately addressable evidence without counting one answer twice.",
+    "paths": "src/khtn/domain/evidence_events.py; src/khtn/domain/knowledge_diagnostics.py; src/khtn/domain/curriculum.py",
+    "evaluator": "T004",
+    "implementation": "T005",
+    "verification": "T006",
+    "selector": "tests/integration/test_boundary_008.py::test_ob001",
+    "oracle": "chemistry=1/1 and arithmetic=0/1 emits two scoped observations; one arithmetic failure is observed difficulty, not confirmed gap",
+    "negative_control": "unmapped legacy criterion stays explicitly unmapped; unrelated learner unchanged",
+    "status": "planned",
+    "owner": "diagnostics engineer",
+    "depends_on": [
+      "T003",
+      "T004"
+    ],
+    "contract": "contracts/interfaces.md",
+    "children": [
+      "OB-001-failure",
+      "OB-001-control",
+      "OB-001-replay",
+      "OB-001-same-concept-two-criteria-one-independent-source",
+      "OB-001-unknown-taxonomy-no-inferred-mapping",
+      "OB-001-criterion-mapping-save-reload"
+    ]
+  },
+  {
+    "id": "OB-002",
+    "source": "FR-002",
+    "findings": [
+      "R02"
+    ],
+    "story": "US1",
+    "title": "Unknown is not deficient",
+    "requirement": "Missing and null evidence both return UNKNOWN; recommendations request a diagnostic check rather than remedial placement.",
+    "paths": "src/khtn/domain/knowledge_diagnostics.py; web/instructional_planner.js",
+    "evaluator": "T007",
+    "implementation": "T008",
+    "verification": "T009",
+    "selector": "tests/integration/test_boundary_008.py::test_ob002",
+    "oracle": "missing and null concept rows produce the same UNKNOWN state and no confirmed bottleneck",
+    "negative_control": "repeated reviewed comparable failures can support a candidate",
+    "status": "planned",
+    "owner": "diagnostics engineer",
+    "depends_on": [
+      "T003",
+      "T007"
+    ],
+    "contract": "contracts/interfaces.md",
+    "children": [
+      "OB-002-failure",
+      "OB-002-control",
+      "OB-002-replay"
+    ]
+  },
+  {
+    "id": "OB-003",
+    "source": "FR-003",
+    "findings": [
+      "R03"
+    ],
+    "story": "US2",
+    "title": "Correction conservation",
+    "requirement": "A correction conserves total=sum(criteria); total-only edits require criterion allocation before confirmation; all readers use one effective revision.",
+    "paths": "src/khtn/domain/evaluation_review.py; src/khtn/domain/evidence_events.py",
+    "evaluator": "T010",
+    "implementation": "T011",
+    "verification": "T012",
+    "selector": "tests/integration/test_boundary_008.py::test_ob003",
+    "oracle": "two 1-point criteria changed to total=1 without allocation rejected 422; allocated [1,0] yields exactly 0.5 everywhere",
+    "negative_control": "unchanged second submission keeps its original revision",
+    "status": "planned",
+    "owner": "evidence/worker engineer",
+    "depends_on": [
+      "T003",
+      "T010"
+    ],
+    "contract": "contracts/interfaces.md",
+    "children": [
+      "OB-003-failure",
+      "OB-003-control",
+      "OB-003-replay",
+      "OB-003-total-only-rejected",
+      "OB-003-ticks20-scale100-and-quarter-point",
+      "OB-003-sql-versus-event-replay-source-inventory"
+    ]
+  },
+  {
+    "id": "OB-004",
+    "source": "FR-004",
+    "findings": [
+      "R04"
+    ],
+    "story": "US2",
+    "title": "Projection worker dispatch",
+    "requirement": "The shipped worker dispatches evidence projection intents, including retractions, durably and idempotently.",
+    "paths": "src/khtn/worker.py; src/khtn/domain/evidence_events.py",
+    "evaluator": "T013",
+    "implementation": "T014",
+    "verification": "T015",
+    "selector": "tests/integration/test_boundary_008.py::test_ob004",
+    "oracle": "retraction through API and separate worker removes effective evidence; crash/retry produces one effective revision",
+    "negative_control": "other tenant queued job completes",
+    "status": "planned",
+    "owner": "evidence/worker engineer",
+    "depends_on": [
+      "T003",
+      "T013"
+    ],
+    "contract": "contracts/interfaces.md",
+    "children": [
+      "OB-004-failure",
+      "OB-004-control",
+      "OB-004-replay",
+      "OB-004-crash-before-commit",
+      "OB-004-crash-after-commit-before-ack",
+      "OB-004-late-old-revision",
+      "OB-004-real-retraction-dispatch"
+    ]
+  },
+  {
+    "id": "OB-005",
+    "source": "FR-005",
+    "findings": [
+      "R04"
+    ],
+    "story": "US2",
+    "title": "Feedback export worker dispatch",
+    "requirement": "Every exposed feedback export format reaches its real worker renderer and authorized download with current evidence.",
+    "paths": "src/khtn/worker.py; src/khtn/api/exports.py",
+    "evaluator": "T016",
+    "implementation": "T017",
+    "verification": "T018",
+    "selector": "tests/integration/test_boundary_008.py::test_ob005",
+    "oracle": "CSV/XLSX/PDF/DOCX jobs each finish and parsed visible values equal corrected criteria; stale artifact is denied",
+    "negative_control": "unmodified learner row and literal-safe formula text preserved",
+    "status": "planned",
+    "owner": "evidence/worker engineer",
+    "depends_on": [
+      "T003",
+      "T016"
+    ],
+    "contract": "contracts/interfaces.md",
+    "children": [
+      "OB-005-failure",
+      "OB-005-control",
+      "OB-005-replay",
+      "OB-005-csv",
+      "OB-005-xlsx",
+      "OB-005-pdf",
+      "OB-005-docx",
+      "OB-005-retract-after-enqueue",
+      "OB-005-correct-during-render",
+      "OB-005-revoke-before-download"
+    ]
+  },
+  {
+    "id": "OB-006",
+    "source": "FR-006",
+    "findings": [
+      "R05"
+    ],
+    "story": "US3",
+    "title": "Variant authorization",
+    "requirement": "Assignment list, detail, drafts, submission, polling and downloads enforce assigned learner membership in addition to class membership.",
+    "paths": "src/khtn/domain/assignments.py; src/khtn/domain/student_submissions.py; src/khtn/api/assessment_variants.py",
+    "evaluator": "T019",
+    "implementation": "T020",
+    "verification": "T021",
+    "selector": "tests/integration/test_boundary_008.py::test_ob006",
+    "oracle": "unselected same-class learner cannot discover or submit a selected learner variant through generic APIs: 403 on direct access",
+    "negative_control": "selected learner succeeds; foreign tenant receives 403",
+    "status": "planned",
+    "owner": "assessment engineer",
+    "depends_on": [
+      "T003",
+      "T019"
+    ],
+    "contract": "contracts/interfaces.md",
+    "children": [
+      "OB-006-failure",
+      "OB-006-control",
+      "OB-006-replay",
+      "OB-006-generic-list",
+      "OB-006-generic-detail",
+      "OB-006-draft",
+      "OB-006-submit",
+      "OB-006-poll",
+      "OB-006-download",
+      "OB-006-foreign-tenant"
+    ]
+  },
+  {
+    "id": "OB-007",
+    "source": "FR-007",
+    "findings": [
+      "R06"
+    ],
+    "story": "US3",
+    "title": "MCQ round trip",
+    "requirement": "Learner payload contains frozen question type and ordered choice IDs/text, never keys; valid one-character choice IDs are accepted.",
+    "paths": "src/khtn/domain/assignments.py; src/khtn/domain/student_submissions.py; web/student_exam.js",
+    "evaluator": "T022",
+    "implementation": "T023",
+    "verification": "T024",
+    "selector": "tests/integration/test_boundary_008.py::test_ob007",
+    "oracle": "choice A submits successfully and scores against frozen key; unknown choice returns 422",
+    "negative_control": "free response retains its own validation; key absent from learner JSON",
+    "status": "planned",
+    "owner": "assessment engineer",
+    "depends_on": [
+      "T003",
+      "T022"
+    ],
+    "contract": "contracts/interfaces.md",
+    "children": [
+      "OB-007-failure",
+      "OB-007-control",
+      "OB-007-replay",
+      "OB-007-one-character-choice-A",
+      "OB-007-invalid-choice",
+      "OB-007-no-answer-key",
+      "OB-007-free-response-sibling"
+    ]
+  },
+  {
+    "id": "OB-008",
+    "source": "FR-008",
+    "findings": [
+      "R07"
+    ],
+    "story": "US3",
+    "title": "Assignment immutability",
+    "requirement": "Publishing freezes question, rubric, concept mapping, answer key and variant membership; later edits cannot change delivered or graded content.",
+    "paths": "src/khtn/domain/assignments.py; src/khtn/domain/student_submissions.py",
+    "evaluator": "T025",
+    "implementation": "T026",
+    "verification": "T027",
+    "selector": "tests/integration/test_boundary_008.py::test_ob008",
+    "oracle": "edit question and rubric after publish; first and later learners receive identical frozen version and scoring basis",
+    "negative_control": "new publication uses the new versions",
+    "status": "planned",
+    "owner": "assessment engineer",
+    "depends_on": [
+      "T003",
+      "T025"
+    ],
+    "contract": "contracts/interfaces.md",
+    "children": [
+      "OB-008-failure",
+      "OB-008-control",
+      "OB-008-replay",
+      "OB-008-question-edited-after-publish",
+      "OB-008-rubric-edited-after-publish",
+      "OB-008-publish-races-edit",
+      "OB-008-legacy-unrecoverable-snapshot"
+    ]
+  },
+  {
+    "id": "OB-009",
+    "source": "FR-009",
+    "findings": [
+      "R08"
+    ],
+    "story": "US4",
+    "title": "Targeted numeric scoring",
+    "requirement": "Numeric scoring binds quantity, unit and answer span to the asked target; incidental matching numbers do not earn credit.",
+    "paths": "src/khtn/domain/scoring_quality.py",
+    "evaluator": "T028",
+    "implementation": "T029",
+    "verification": "T030",
+    "selector": "tests/integration/test_boundary_008.py::test_ob009",
+    "oracle": "container 16g, product 160g scores product criterion 0/1 for expected16g; correct product16g earns1/1",
+    "negative_control": "quoted worked example16g without an answer is insufficient",
+    "status": "planned",
+    "owner": "scoring engineer",
+    "depends_on": [
+      "T003",
+      "T028"
+    ],
+    "contract": "contracts/interfaces.md",
+    "children": [
+      "OB-009-failure",
+      "OB-009-control",
+      "OB-009-replay",
+      "OB-009-incidental-number",
+      "OB-009-target-correct",
+      "OB-009-wrong-unit",
+      "OB-009-quoted-example",
+      "OB-009-ambiguous-target"
+    ]
+  },
+  {
+    "id": "OB-010",
+    "source": "FR-010",
+    "findings": [
+      "R09"
+    ],
+    "story": "US4",
+    "title": "Grounded zero-score explanations",
+    "requirement": "Zero and partial scores retain grounded quotes, valid Unicode anchors and supported error tags; unsupported inference is review-needed.",
+    "paths": "src/khtn/domain/semantic_evaluator.py; src/khtn/domain/scoring_quality.py; web/teacher_review.js",
+    "evaluator": "T031",
+    "implementation": "T032",
+    "verification": "T033",
+    "selector": "tests/integration/test_boundary_008.py::test_ob010",
+    "oracle": "0.5 \u00d7 32 = 160 is quoted on 0-point criterion; byte/codepoint conversion highlights exact text",
+    "negative_control": "correct chemistry criterion remains1/1; absent quote is never fabricated",
+    "status": "planned",
+    "owner": "scoring engineer",
+    "depends_on": [
+      "T003",
+      "T031"
+    ],
+    "contract": "contracts/interfaces.md",
+    "children": [
+      "OB-010-failure",
+      "OB-010-control",
+      "OB-010-replay",
+      "OB-010-zero-score",
+      "OB-010-partial-score",
+      "OB-010-unicode-span",
+      "OB-010-missing-span-review"
+    ]
+  },
+  {
+    "id": "OB-011",
+    "source": "FR-011",
+    "findings": [
+      "R10"
+    ],
+    "story": "US2",
+    "title": "Human regrade admission",
+    "requirement": "Immutable fallback provenance is distinct from effective teacher-reviewed validity; mastery and aggregate use the same admission predicate and reasons.",
+    "paths": "src/khtn/domain/evaluation_review.py; src/khtn/domain/aggregate_snapshot.py; src/khtn/domain/knowledge_diagnostics.py",
+    "evaluator": "T034",
+    "implementation": "T035",
+    "verification": "T036",
+    "selector": "tests/integration/test_boundary_008.py::test_ob011",
+    "oracle": "fallback excluded before full human regrade, included exactly once after valid criterion regrade in both consumers",
+    "negative_control": "mere approval of unchanged fallback remains excluded",
+    "status": "planned",
+    "owner": "evidence/worker engineer",
+    "depends_on": [
+      "T003",
+      "T034"
+    ],
+    "contract": "contracts/interfaces.md",
+    "children": [
+      "OB-011-failure",
+      "OB-011-control",
+      "OB-011-replay",
+      "OB-011-approve-only-fallback-excluded",
+      "OB-011-full-human-replacement-included",
+      "OB-011-incomplete-human-replacement-excluded"
+    ]
+  },
+  {
+    "id": "OB-012",
+    "source": "FR-012",
+    "findings": [
+      "R11"
+    ],
+    "story": "US1",
+    "title": "Recovery and comparability",
+    "requirement": "A versioned recent comparable-evidence policy permits recovery without erasing history; mastery and observation candidates expose the same evidence window semantics.",
+    "paths": "src/khtn/domain/curriculum.py; src/khtn/domain/knowledge_diagnostics.py",
+    "evaluator": "T037",
+    "implementation": "T038",
+    "verification": "T039",
+    "selector": "tests/integration/test_boundary_008.py::test_ob012",
+    "oracle": "five failures followed by five comparable reviewed full successes yields RECOVERED, no active deficit; old failures remain audit-visible",
+    "negative_control": "mixed or incomparable observations do not imply recovery",
+    "status": "planned",
+    "owner": "diagnostics engineer",
+    "depends_on": [
+      "T003",
+      "T037"
+    ],
+    "contract": "contracts/interfaces.md",
+    "children": [
+      "OB-012-failure",
+      "OB-012-control",
+      "OB-012-replay",
+      "OB-012-five-fail-five-success",
+      "OB-012-incomparable-success",
+      "OB-012-revoked-success",
+      "OB-012-equal-timestamp-stable-order"
+    ]
+  },
+  {
+    "id": "OB-013",
+    "source": "FR-013",
+    "findings": [
+      "R12"
+    ],
+    "story": "US1",
+    "title": "Candidate lifecycle validity",
+    "requirement": "Candidate display and execution revalidate active source revisions; revoked or superseded observations invalidate old recommendations and approvals.",
+    "paths": "src/khtn/domain/curriculum.py; src/khtn/domain/instructional_planner.py",
+    "evaluator": "T040",
+    "implementation": "T041",
+    "verification": "T042",
+    "selector": "tests/integration/test_boundary_008.py::test_ob013",
+    "oracle": "revoke source then select old candidate:409 CANDIDATE_STALE; fresh diagnosis excludes it",
+    "negative_control": "unrelated active candidate remains actionable",
+    "status": "planned",
+    "owner": "diagnostics engineer",
+    "depends_on": [
+      "T003",
+      "T040"
+    ],
+    "contract": "contracts/interfaces.md",
+    "children": [
+      "OB-013-failure",
+      "OB-013-control",
+      "OB-013-replay",
+      "OB-013-revoked-before-display",
+      "OB-013-revoked-after-display-before-click",
+      "OB-013-revoke-races-apply"
+    ]
+  },
+  {
+    "id": "OB-014",
+    "source": "FR-014",
+    "findings": [
+      "R13"
+    ],
+    "story": "US3",
+    "title": "Assignment availability",
+    "requirement": "Server UTC time enforces start/end and per-attempt time limit on detail disclosure, draft and final submission with explicit boundary semantics.",
+    "paths": "src/khtn/domain/assignments.py; src/khtn/domain/student_submissions.py; web/student_exam.js",
+    "evaluator": "T043",
+    "implementation": "T044",
+    "verification": "T045",
+    "selector": "tests/integration/test_boundary_008.py::test_ob014",
+    "oracle": "at start-1ms no question disclosure and submission409; at start allowed; at effective deadline submission409",
+    "negative_control": "allowed accommodation is frozen in attempt; client clock irrelevant",
+    "status": "planned",
+    "owner": "assessment engineer",
+    "depends_on": [
+      "T003",
+      "T043"
+    ],
+    "contract": "contracts/interfaces.md",
+    "children": [
+      "OB-014-failure",
+      "OB-014-control",
+      "OB-014-replay",
+      "OB-014-start-minus1ms",
+      "OB-014-at-start",
+      "OB-014-deadline-minus1ms",
+      "OB-014-at-deadline",
+      "OB-014-duration-before-end",
+      "OB-014-end-before-duration",
+      "OB-014-accepted-retry-after-end",
+      "OB-014-repeat-start-no-extension"
+    ]
+  },
+  {
+    "id": "OB-015",
+    "source": "FR-015",
+    "findings": [
+      "G01"
+    ],
+    "story": "US5",
+    "title": "Database DAG invariant",
+    "requirement": "PostgreSQL rejects self/multi-node prerequisite cycles for direct insert/update and batches within tenant graph scope.",
+    "paths": "src/khtn/persistence/migrations/ (new migration); src/khtn/domain/lesson_curriculum.py",
+    "evaluator": "T046",
+    "implementation": "T047",
+    "verification": "T048",
+    "selector": "tests/integration/test_boundary_008.py::test_ob015",
+    "oracle": "A\u2192B then B\u2192A rejects23514 with CURRICULUM_CYCLE_DETECTED; update and multirow equivalents rollback atomically",
+    "negative_control": "valid diamond and same IDs in another tenant allowed",
+    "status": "planned",
+    "owner": "database/curriculum engineer",
+    "depends_on": [
+      "T003",
+      "T046"
+    ],
+    "contract": "contracts/interfaces.md",
+    "children": [
+      "OB-015-failure",
+      "OB-015-control",
+      "OB-015-replay",
+      "OB-015-self-edge",
+      "OB-015-two-cycle",
+      "OB-015-long-cycle",
+      "OB-015-update",
+      "OB-015-multirow",
+      "OB-015-valid-diamond",
+      "OB-015-rls-runtime-role"
+    ]
+  },
+  {
+    "id": "OB-016",
+    "source": "FR-016",
+    "findings": [
+      "G01"
+    ],
+    "story": "US5",
+    "title": "Concurrent graph mutation",
+    "requirement": "Every edge mutation uses SERIALIZABLE isolation; database rejects weaker transactions; retry serializable conflicts from a fresh transaction at most three times.",
+    "paths": "src/khtn/persistence/migrations/ (new trigger); src/khtn/domain/lesson_curriculum.py",
+    "evaluator": "T049",
+    "implementation": "T050",
+    "verification": "T051",
+    "selector": "tests/integration/test_boundary_008.py::test_ob016",
+    "oracle": "two independent connections insert opposite edges concurrently: at most one commits; loser retries and receives cycle rejection",
+    "negative_control": "disjoint tenant writes both succeed; isolation downgrade rejected25001",
+    "status": "planned",
+    "owner": "database/curriculum engineer",
+    "depends_on": [
+      "T003",
+      "T049"
+    ],
+    "contract": "contracts/interfaces.md",
+    "children": [
+      "OB-016-failure",
+      "OB-016-control",
+      "OB-016-replay",
+      "OB-016-two-concurrent-edges",
+      "OB-016-three-concurrent-edges",
+      "OB-016-concurrent-update",
+      "OB-016-read-committed-denied",
+      "OB-016-repeatable-read-denied",
+      "OB-016-retry-exhaustion",
+      "OB-016-disjoint-tenants"
+    ]
+  },
+  {
+    "id": "OB-017",
+    "source": "FR-017",
+    "findings": [
+      "G02"
+    ],
+    "story": "US5",
+    "title": "Whole batch graph validation",
+    "requirement": "All book/packet/teacher graph changes validate final candidate graph before activation, report a deterministic closed cycle chain and never partially publish.",
+    "paths": "src/khtn/domain/content.py; src/khtn/domain/lesson_curriculum.py; src/khtn/library/worker.py",
+    "evaluator": "T052",
+    "implementation": "T053",
+    "verification": "T054",
+    "selector": "tests/integration/test_boundary_008.py::test_ob017",
+    "oracle": "Volume\u2192Density\u2192Volume rejected with those IDs repeated at end; SCC/self-loop/missing reference fail; old active revision unchanged",
+    "negative_control": "acyclic diamond activates; equation-only reciprocal references accepted separately",
+    "status": "planned",
+    "owner": "database/curriculum engineer",
+    "depends_on": [
+      "T003",
+      "T052"
+    ],
+    "contract": "contracts/interfaces.md",
+    "children": [
+      "OB-017-failure",
+      "OB-017-control",
+      "OB-017-replay",
+      "OB-017-self-scc",
+      "OB-017-multi-scc",
+      "OB-017-exact-real-chain",
+      "OB-017-missing-ref",
+      "OB-017-merge-creates-cycle",
+      "OB-017-long-chain-no-recursion",
+      "OB-017-batch-atomicity",
+      "OB-017-direction-adapter"
+    ]
+  },
+  {
+    "id": "OB-018",
+    "source": "FR-018",
+    "findings": [
+      "G03"
+    ],
+    "story": "US5",
+    "title": "Equation association separation",
+    "requirement": "Prerequisites represent temporal learning dependencies only; equations and variable/concept participation have separate storage and cannot drive prerequisite traversal.",
+    "paths": "src/khtn/persistence/migrations/ (new equation tables); src/khtn/domain/content.py",
+    "evaluator": "T055",
+    "implementation": "T056",
+    "verification": "T057",
+    "selector": "tests/integration/test_boundary_008.py::test_ob018",
+    "oracle": "density=mass/volume associates all three concepts while prerequisite traversal receives zero implicit equation edges",
+    "negative_control": "explicit reviewed temporal edge remains traversable",
+    "status": "planned",
+    "owner": "database/curriculum engineer",
+    "depends_on": [
+      "T003",
+      "T055"
+    ],
+    "contract": "contracts/interfaces.md",
+    "children": [
+      "OB-018-failure",
+      "OB-018-control",
+      "OB-018-replay",
+      "OB-018-reciprocal-equation-valid",
+      "OB-018-reciprocal-prerequisite-invalid",
+      "OB-018-equation-excluded-from-diagnosis"
+    ]
+  },
+  {
+    "id": "OB-019",
+    "source": "FR-019",
+    "findings": [
+      "G01",
+      "G02",
+      "G03"
+    ],
+    "story": "US5",
+    "title": "Graph migration and quarantine",
+    "requirement": "Audit existing graphs and cross-taxonomy mappings before enforcing/activating; quarantine invalid versions without silently deleting or reversing edges.",
+    "paths": "scripts/ (new graph audit CLI); src/khtn/domain/lesson_curriculum.py",
+    "evaluator": "T058",
+    "implementation": "T059",
+    "verification": "T060",
+    "selector": "tests/integration/test_boundary_008.py::test_ob019",
+    "oracle": "legacy cyclic tenant version is unavailable for diagnosis until reviewed replacement; full SCC report retains source IDs",
+    "negative_control": "valid tenant stays available; dry-run changes no rows",
+    "status": "planned",
+    "owner": "database/curriculum engineer",
+    "depends_on": [
+      "T003",
+      "T058"
+    ],
+    "contract": "contracts/interfaces.md",
+    "children": [
+      "OB-019-failure",
+      "OB-019-control",
+      "OB-019-replay",
+      "OB-019-dry-run-no-write",
+      "OB-019-legacy-cycle-quarantine",
+      "OB-019-reviewed-repair",
+      "OB-019-valid-tenant-control",
+      "OB-019-migration-write-fence"
+    ]
+  },
+  {
+    "id": "OB-020",
+    "source": "FR-020",
+    "findings": [
+      "R01",
+      "R03",
+      "R04",
+      "R10",
+      "R11",
+      "R12"
+    ],
+    "story": "US6",
+    "title": "Revision and consumer closure",
+    "requirement": "Correction/retraction/replay updates every mapped teacher, learner, diagnostic, aggregate and export consumer or reports pending/stale explicitly.",
+    "paths": "web/teacher_review.js; web/reporting.js; web/curriculum.js; src/khtn/domain/aggregate_snapshot.py",
+    "evaluator": "T061",
+    "implementation": "T062",
+    "verification": "T063",
+    "selector": "tests/integration/test_boundary_008.py::test_ob020",
+    "oracle": "no old value labelled current after committed correction; projection revision compared to authority revision",
+    "negative_control": "untouched class and learner remain stable",
+    "status": "planned",
+    "owner": "release engineer",
+    "depends_on": [
+      "T003",
+      "T061"
+    ],
+    "contract": "contracts/interfaces.md",
+    "children": [
+      "OB-020-failure",
+      "OB-020-control",
+      "OB-020-replay",
+      "OB-020-teacher",
+      "OB-020-learner",
+      "OB-020-diagnostic",
+      "OB-020-aggregate",
+      "OB-020-export",
+      "OB-020-101-row-pagination",
+      "OB-020-context-switch"
+    ]
+  },
+  {
+    "id": "OB-021",
+    "source": "FR-021",
+    "findings": [
+      "R01",
+      "R05",
+      "R07",
+      "G01",
+      "G02",
+      "G03"
+    ],
+    "story": "US6",
+    "title": "Scope and input resilience",
+    "requirement": "Reject untrusted concept/graph IDs, prompt instructions, cross-tenant references, invalid units, malformed choices and over-limit graph payloads without partial writes.",
+    "paths": "src/khtn/api/; src/khtn/domain/content.py",
+    "evaluator": "T064",
+    "implementation": "T065",
+    "verification": "T066",
+    "selector": "tests/integration/test_boundary_008.py::test_ob021",
+    "oracle": "foreign concept403; invalid own concept422; graph over10000 nodes or50000 edges422 GRAPH_LIMIT_EXCEEDED; no data committed",
+    "negative_control": "largest allowed valid synthetic batch accepted within benchmark budget",
+    "status": "planned",
+    "owner": "release engineer",
+    "depends_on": [
+      "T003",
+      "T064"
+    ],
+    "contract": "contracts/interfaces.md",
+    "children": [
+      "OB-021-failure",
+      "OB-021-control",
+      "OB-021-replay",
+      "OB-021-foreign-concept",
+      "OB-021-unknown-concept",
+      "OB-021-injection",
+      "OB-021-at-node-edge-limit",
+      "OB-021-over-node-edge-limit"
+    ]
+  },
+  {
+    "id": "OB-022",
+    "source": "FR-022",
+    "findings": [
+      "R01",
+      "R02",
+      "R03",
+      "R04",
+      "R05",
+      "R06",
+      "R07",
+      "R08",
+      "R09",
+      "R10",
+      "R11",
+      "R12",
+      "R13",
+      "G01",
+      "G02",
+      "G03"
+    ],
+    "story": "US6",
+    "title": "Release evidence and safe rollout",
+    "requirement": "Enable only after fresh mapped real-path receipts, forward/backward migration rehearsal and feature flag rollback preserving audit and graph guards.",
+    "paths": "feature_list.json; docs/general_harness/harness.md; scripts/ (new boundary qualification CLI)",
+    "evaluator": "T067",
+    "implementation": "T068",
+    "verification": "T069",
+    "selector": "tests/integration/test_boundary_008.py::test_ob022",
+    "oracle": "qualifier rejects missing browser/export/concurrency children and stale source hashes; rollback disables new diagnosis without re-admitting cycles",
+    "negative_control": "complete current manifest accepted only in its recorded environment",
+    "status": "planned",
+    "owner": "release engineer",
+    "depends_on": [
+      "T003",
+      "T067"
+    ],
+    "contract": "contracts/interfaces.md",
+    "children": [
+      "OB-022-failure",
+      "OB-022-control",
+      "OB-022-replay",
+      "OB-022-missing-child",
+      "OB-022-stale-hash",
+      "OB-022-mock-only-browser",
+      "OB-022-migration-forward",
+      "OB-022-rollback-pending-worker",
+      "OB-022-rollback-open-attempt"
+    ]
+  }
+]

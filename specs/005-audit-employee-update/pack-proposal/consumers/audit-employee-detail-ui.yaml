@@ -1,0 +1,20 @@
+{
+  "schema": "reasonix-human-consumer/v1",
+  "id": "audit-employee-detail-ui",
+  "feature": "audit-employee-update",
+  "name": "audit-employee-detail-ui",
+  "surface": "browser",
+  "actor": "authorized HRA auditor",
+  "purpose": "Render hydrated employee profile merging audit overrides onto base HRE employee",
+  "depends_on": [
+    "employee-update-api"
+  ],
+  "checkpoints": [
+    "Detail view reflects overridden fields for Audit user",
+    "Detail view reflects authentic base fields for HRE user",
+    "HRE user receives 404 when opening an audit-only employee",
+    "D05 reset/null and D03 resignation survive fresh navigation without losing membership.",
+    "D04 Audit photo and D08 extended fields/pregnancy round-trip independently of HRE."
+  ],
+  "status": "draft"
+}

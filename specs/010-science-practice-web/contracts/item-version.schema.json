@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chamhoctomo.vn/schemas/item-version.json",
+  "title": "ItemVersion",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["item_version_id", "item_id", "version_no", "stem", "item_type", "archetype", "scoring_mode", "response_contract", "status", "content_hash"],
+  "properties": {
+    "item_version_id": {"type": "string", "format": "uuid"},
+    "item_id": {"type": "string", "format": "uuid"},
+    "version_no": {"type": "integer", "minimum": 1},
+    "stem": {"type": "string", "minLength": 3, "maxLength": 4000},
+    "item_type": {
+      "enum": ["single_choice", "multi_choice", "true_false_cluster", "matching", "ordering", "numeric_unit", "short_response", "cer", "hotspot", "table_completion", "question_formulation"]
+    },
+    "archetype": {
+      "enum": ["CONCEPT_CHECK", "PHENOMENON_RECOGNITION", "RESEARCH_PRACTICE", "PHENOMENON_EXPLANATION"]
+    },
+    "scoring_mode": {"enum": ["SCORED", "UNSCORED_FORMATIVE"]},
+    "response_contract": {"type": "object"},
+    "answer_key": {"type": ["object", "array", "null"]},
+    "rubric_id": {"type": ["string", "null"], "format": "uuid"},
+    "status": {"enum": ["candidate", "in_review", "published", "retired"]},
+    "public_visibility": {"enum": ["internal", "cleared", "revoked"]},
+    "content_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "curriculum_links": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["learning_outcome_id", "weight"],
+        "properties": {
+          "learning_outcome_id": {"type": "string", "format": "uuid"},
+          "weight": {"type": "number", "exclusiveMinimum": 0, "maximum": 1}
+        }
+      }
+    },
+    "concept_links": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["concept_id", "weight"],
+        "properties": {
+          "concept_id": {"type": "string", "format": "uuid"},
+          "weight": {"type": "number", "exclusiveMinimum": 0, "maximum": 1}
+        }
+      }
+    },
+    "phenomenon_links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["phenomenon_id", "role"],
+        "properties": {
+          "phenomenon_id": {"type": "string", "format": "uuid"},
+          "role": {"enum": ["anchor", "context", "transfer"]}
+        }
+      }
+    },
+    "published_at": {"type": ["string", "null"], "format": "date-time"},
+    "reviewer_id": {"type": ["string", "null"], "format": "uuid"},
+    "supersedes_id": {"type": ["string", "null"], "format": "uuid"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"scoring_mode": {"const": "SCORED"}}, "required": ["scoring_mode"]},
+      "then": {
+        "anyOf": [
+          {"properties": {"answer_key": {"not": {"type": "null"}}}, "required": ["answer_key"]},
+          {"properties": {"rubric_id": {"not": {"type": "null"}}}, "required": ["rubric_id"]}
+        ]
+      }
+    },
+    {
+      "if": {"properties": {"scoring_mode": {"const": "UNSCORED_FORMATIVE"}}, "required": ["scoring_mode"]},
+      "then": {"properties": {"rubric_id": {"not": {"type": "null"}}}, "required": ["rubric_id"]}
+    }
+  ]
+}

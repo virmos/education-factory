@@ -1,0 +1,22 @@
+{
+  "schema": "reasonix-human-journey/v1",
+  "id": "kafka-quarantine-journey",
+  "feature": "audit-employee-update",
+  "actor": "system side-effect supervisor",
+  "goal": "Verify zero Kafka camera messages emitted during audit employee operations",
+  "steps": [
+    "Attach run-correlated dispatch and terminal sink observers to the required Audit create/update/upload actions, including alternate dispatch forms, v2 workers and retries; run a qualified HRE positive control."
+  ],
+  "checkpoints": [
+    "Every independent obligation and variant has its own exact result; sharing setup never permits skipped assertions.",
+    "Immediate and fresh consumer values match fixture expectations; nearest controls and cleanup verified."
+  ],
+  "consumers": [
+    "kafka-camera-isolation",
+    "employee-update-api",
+    "employee-create-api",
+    "employee-bulk-update-file",
+    "employee-bulk-create-file"
+  ],
+  "status": "draft"
+}

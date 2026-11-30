@@ -1,0 +1,3 @@
+ALTER TABLE student_submissions DROP CONSTRAINT student_submissions_tenant_id_idempotency_key_key;
+ALTER TABLE student_submissions ADD CONSTRAINT student_submissions_tenant_student_idempotency_key_key
+ UNIQUE(tenant_id,student_id,idempotency_key);

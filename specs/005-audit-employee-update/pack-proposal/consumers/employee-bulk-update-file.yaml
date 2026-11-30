@@ -1,0 +1,20 @@
+{
+  "schema": "reasonix-human-consumer/v1",
+  "id": "employee-bulk-update-file",
+  "feature": "audit-employee-update",
+  "name": "employee-bulk-update-file",
+  "surface": "worker",
+  "actor": "authorized HRA auditor",
+  "purpose": "Process bulk Excel employee updates in Audit mode, writing to HraEmployeeOverride without altering HRE",
+  "depends_on": [
+    "employee-update-api"
+  ],
+  "checkpoints": [
+    "Async task processes Excel upload without mutating Employee table",
+    "Overrides created or updated for all valid rows",
+    "Audit employee list readback reflects bulk updates",
+    "D10 blank update cells preserve values; row error/counts reconcile to committed results.",
+    "D07 captured group persists through switch; D10 validation no-retry and transient DB retry avoid duplicates."
+  ],
+  "status": "draft"
+}

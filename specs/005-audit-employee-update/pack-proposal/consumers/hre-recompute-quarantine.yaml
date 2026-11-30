@@ -1,0 +1,18 @@
+{
+  "schema": "reasonix-human-consumer/v1",
+  "id": "hre-recompute-quarantine",
+  "feature": "audit-employee-update",
+  "name": "hre-recompute-quarantine",
+  "surface": "calculation",
+  "actor": "system isolation supervisor",
+  "purpose": "Ensure HRE operational attendance recomputation is never scheduled during Audit employee mutations",
+  "depends_on": [
+    "employee-update-api"
+  ],
+  "checkpoints": [
+    "schedule_employee_pregnancy_attendance_recompute not called during audit update",
+    "HRE attendance records untouched",
+    "D08 valid pregnancy reaches HRA override/projections while HRE Pregnancy/Attendance stay unchanged."
+  ],
+  "status": "draft"
+}

@@ -1,0 +1,1103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://khtn.example/contracts/lesson-plan/v1/curriculum-packet.json",
+  "title": "Reviewed lesson curriculum packet v1",
+  "$ref": "#/$defs/Packet",
+  "$defs": {
+    "Source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "uri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "rights_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "id",
+        "uri",
+        "sha256",
+        "rights_ref"
+      ]
+    },
+    "Claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "pattern": "\\S"
+        },
+        "source_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "FACT",
+            "ANSWER",
+            "SAFETY",
+            "PROCEDURE"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "source_id",
+        "locator",
+        "sha256",
+        "kind"
+      ]
+    },
+    "Concept": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "concept_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "pattern": "\\S"
+        },
+        "standard_outcomes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100,
+                "pattern": "\\S"
+              },
+              "locator": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "pattern": "\\S"
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "id",
+              "locator",
+              "text"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 30
+        },
+        "prerequisites": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "concept_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100,
+                "pattern": "\\S"
+              },
+              "rationale": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000,
+                "pattern": "\\S"
+              },
+              "source_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100,
+                "pattern": "\\S"
+              },
+              "locator": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "concept_id",
+              "rationale",
+              "source_id",
+              "locator"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 30
+        },
+        "prerequisites_complete": {
+          "const": true
+        },
+        "claims": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Claim"
+          },
+          "minItems": 1,
+          "maxItems": 100
+        },
+        "misconceptions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100,
+                "pattern": "\\S"
+              },
+              "incorrect_claim": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000,
+                "pattern": "\\S"
+              },
+              "correction_claim_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "id",
+              "incorrect_claim",
+              "correction_claim_id"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 30
+        },
+        "equations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100,
+                "pattern": "\\S"
+              },
+              "expression": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "pattern": "\\S"
+              },
+              "balanced_species": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "species": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200,
+                      "pattern": "\\S"
+                    },
+                    "coefficient": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100
+                    },
+                    "side": {
+                      "type": "string",
+                      "enum": [
+                        "REACTANT",
+                        "PRODUCT"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "species",
+                    "coefficient",
+                    "side"
+                  ]
+                },
+                "minItems": 2,
+                "maxItems": 30
+              },
+              "claim_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "id",
+              "expression",
+              "balanced_species",
+              "claim_id"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 30
+        },
+        "units": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "symbol": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "pattern": "\\S"
+              },
+              "quantity": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "pattern": "\\S"
+              },
+              "dimension": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "pattern": "\\S"
+              },
+              "claim_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "symbol",
+              "quantity",
+              "dimension",
+              "claim_id"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 30
+        },
+        "source_records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Source"
+          },
+          "minItems": 1,
+          "maxItems": 100
+        }
+      },
+      "required": [
+        "concept_id",
+        "title",
+        "description",
+        "standard_outcomes",
+        "prerequisites",
+        "prerequisites_complete",
+        "claims",
+        "misconceptions",
+        "equations",
+        "units",
+        "source_records"
+      ]
+    },
+    "Review": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reviewer_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "SUBJECT",
+            "MATHEMATICAL_SCIENTIFIC_VIETNAMESE"
+          ]
+        },
+        "content_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "covered_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "\\S"
+          },
+          "minItems": 1,
+          "maxItems": 10000
+        },
+        "reviewed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "review_evidence_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "authority_evidence_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "rights_evidence_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "synthetic": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "reviewer_id",
+        "role",
+        "content_sha256",
+        "covered_ids",
+        "reviewed_at",
+        "expires_at",
+        "review_evidence_sha256",
+        "authority_evidence_sha256",
+        "rights_evidence_sha256",
+        "synthetic"
+      ]
+    },
+    "Packet": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "INTERNAL_DRAFT",
+            "PUBLISHED",
+            "REVOKED"
+          ]
+        },
+        "valid_from": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "valid_until": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "profile_version": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "\\S"
+            },
+            "concepts": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Concept"
+              },
+              "minItems": 1,
+              "maxItems": 100
+            },
+            "expected_concept_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100,
+                "pattern": "\\S"
+              },
+              "minItems": 1,
+              "maxItems": 100
+            },
+            "expected_source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100,
+                "pattern": "\\S"
+              },
+              "minItems": 1,
+              "maxItems": 1000
+            }
+          },
+          "required": [
+            "profile_version",
+            "concepts",
+            "expected_concept_ids",
+            "expected_source_ids"
+          ]
+        },
+        "reviewer_records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Review"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "required": [
+        "version",
+        "sha256",
+        "status",
+        "valid_from",
+        "valid_until",
+        "payload",
+        "reviewer_records"
+      ]
+    },
+    "PREAnnotation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "knowledge_domain": {
+          "type": "string",
+          "enum": [
+            "FACTUAL",
+            "CONCEPTUAL",
+            "PROCEDURAL",
+            "METACOGNITIVE"
+          ]
+        },
+        "misconception_severity": {
+          "type": "string",
+          "enum": [
+            "LOW",
+            "MEDIUM",
+            "HIGH"
+          ]
+        },
+        "empirical_misconception": {
+          "type": "boolean"
+        },
+        "cognitive_load_index": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "eligible_candidate_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 6
+        },
+        "candidate_resources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "candidate_id": {
+                "type": "string",
+                "enum": [
+                  "A",
+                  "B",
+                  "C",
+                  "D",
+                  "E",
+                  "F"
+                ]
+              },
+              "requirements": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "resource_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200,
+                      "pattern": "\\S"
+                    },
+                    "count": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100
+                    },
+                    "basis": {
+                      "type": "string",
+                      "enum": [
+                        "PER_GROUP",
+                        "CLASS"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "resource_id",
+                    "count",
+                    "basis"
+                  ]
+                },
+                "minItems": 0,
+                "maxItems": 30
+              }
+            },
+            "required": [
+              "candidate_id",
+              "requirements"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 6
+        },
+        "observation_claim_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "minItems": 0,
+          "maxItems": 30
+        },
+        "simulation_claim_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "minItems": 0,
+          "maxItems": 30
+        },
+        "visual_claim_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "minItems": 0,
+          "maxItems": 30
+        },
+        "worked_example_claim_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "minItems": 0,
+          "maxItems": 30
+        },
+        "spoken_claim_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "minItems": 0,
+          "maxItems": 30
+        },
+        "jigsaw_segment_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+          },
+          "minItems": 0,
+          "maxItems": 10
+        }
+      },
+      "required": [
+        "knowledge_domain",
+        "misconception_severity",
+        "empirical_misconception",
+        "cognitive_load_index",
+        "eligible_candidate_ids",
+        "candidate_resources",
+        "observation_claim_ids",
+        "simulation_claim_ids",
+        "visual_claim_ids",
+        "worked_example_claim_ids",
+        "spoken_claim_ids",
+        "jigsaw_segment_ids"
+      ]
+    },
+    "ConceptV2": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "concept_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "pattern": "\\S"
+        },
+        "standard_outcomes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100,
+                "pattern": "\\S"
+              },
+              "locator": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "pattern": "\\S"
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "id",
+              "locator",
+              "text"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 30
+        },
+        "prerequisites": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "concept_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100,
+                "pattern": "\\S"
+              },
+              "rationale": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000,
+                "pattern": "\\S"
+              },
+              "source_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100,
+                "pattern": "\\S"
+              },
+              "locator": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "concept_id",
+              "rationale",
+              "source_id",
+              "locator"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 30
+        },
+        "prerequisites_complete": {
+          "const": true
+        },
+        "claims": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Claim"
+          },
+          "minItems": 1,
+          "maxItems": 100
+        },
+        "misconceptions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100,
+                "pattern": "\\S"
+              },
+              "incorrect_claim": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000,
+                "pattern": "\\S"
+              },
+              "correction_claim_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "id",
+              "incorrect_claim",
+              "correction_claim_id"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 30
+        },
+        "equations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100,
+                "pattern": "\\S"
+              },
+              "expression": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "pattern": "\\S"
+              },
+              "balanced_species": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "species": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200,
+                      "pattern": "\\S"
+                    },
+                    "coefficient": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100
+                    },
+                    "side": {
+                      "type": "string",
+                      "enum": [
+                        "REACTANT",
+                        "PRODUCT"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "species",
+                    "coefficient",
+                    "side"
+                  ]
+                },
+                "minItems": 2,
+                "maxItems": 30
+              },
+              "claim_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "id",
+              "expression",
+              "balanced_species",
+              "claim_id"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 30
+        },
+        "units": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "symbol": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "pattern": "\\S"
+              },
+              "quantity": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "pattern": "\\S"
+              },
+              "dimension": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "pattern": "\\S"
+              },
+              "claim_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "symbol",
+              "quantity",
+              "dimension",
+              "claim_id"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 30
+        },
+        "source_records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Source"
+          },
+          "minItems": 1,
+          "maxItems": 100
+        },
+        "pre_annotation": {
+          "$ref": "#/$defs/PREAnnotation"
+        }
+      },
+      "required": [
+        "concept_id",
+        "title",
+        "description",
+        "standard_outcomes",
+        "prerequisites",
+        "prerequisites_complete",
+        "claims",
+        "misconceptions",
+        "equations",
+        "units",
+        "source_records",
+        "pre_annotation"
+      ]
+    },
+    "PacketV2": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "INTERNAL_DRAFT",
+            "PUBLISHED",
+            "REVOKED"
+          ]
+        },
+        "valid_from": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "valid_until": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "profile_version": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "\\S"
+            },
+            "concepts": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ConceptV2"
+              },
+              "minItems": 1,
+              "maxItems": 100
+            },
+            "expected_concept_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100,
+                "pattern": "\\S"
+              },
+              "minItems": 1,
+              "maxItems": 100
+            },
+            "expected_source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100,
+                "pattern": "\\S"
+              },
+              "minItems": 1,
+              "maxItems": 1000
+            }
+          },
+          "required": [
+            "profile_version",
+            "concepts",
+            "expected_concept_ids",
+            "expected_source_ids"
+          ]
+        },
+        "reviewer_records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Review"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "required": [
+        "version",
+        "sha256",
+        "status",
+        "valid_from",
+        "valid_until",
+        "payload",
+        "reviewer_records"
+      ]
+    }
+  },
+  "x-semantic-validation": [
+    "two distinct reviewers with exact coverage and valid artifact/authority/rights hashes",
+    "PUBLISHED non-synthetic; INTERNAL_DRAFT only server local mode",
+    "valid_from<=now<valid_until,reviewed_at<=now<expires_at",
+    "DAG and complete expected concept/source sets; referenced source/outcome/claim IDs resolve",
+    "sha256=digest(payload); per-claim hashes match admitted text; no model-issued provenance",
+    "equation atom/charge balance and unit dimensions are independently checked by reviewed scientific evaluator"
+  ]
+}

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xưởng soạn câu hỏi</title><link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assessment.css"><script type="module" src="/question_studio.js"></script></head>
+<body><div class="layout">
+<aside class="side"><a class="brand" href="/">◈ Không gian lớp học</a><p class="label">ĐÁNH GIÁ TỰ LUẬN</p>
+<a class="active" href="/question_studio.html">＋ Soạn câu hỏi</a><a href="/teacher_review.html">✓ Duyệt điểm</a>
+<a href="/instructional_planner.html">▤ Kế hoạch giảng dạy</a><a href="/student_exam.html">✎ Bài làm học sinh</a></aside>
+<main class="content">
+<header class="top"><div><h1>Xưởng soạn câu hỏi tự luận</h1><p class="hint">Định nghĩa câu hỏi mở và tiêu chí chấm theo phiên bản bất biến.</p></div><div id="identity"></div></header>
+<section id="login" hidden><div class="card"><h2>Đăng nhập giáo viên</h2><label class="field">Tài khoản<select id="account"></select></label><button id="login-button" class="primary">Đăng nhập</button></div></section>
+<div id="notice" class="notice" role="status" aria-live="polite"></div>
+<div id="workspace" hidden>
+<section class="card"><h2 id="form-title">Câu hỏi mới</h2>
+<form id="question-form">
+<div class="grid2">
+<label class="field">Mã khái niệm (curriculum)<input id="concept" required value="KHTN8.CHEM.MASS_CONSERVATION"></label>
+<label class="field">Mức độ<select id="difficulty"><option value="FOUNDATIONAL">Nền tảng</option><option value="STANDARD" selected>Chuẩn</option><option value="ADVANCED">Nâng cao</option></select></label>
+</div>
+<label class="field">Tiêu đề<input id="title" required maxlength="200" value="Bảo toàn khối lượng"></label>
+<label class="field">Đề bài<textarea id="prompt" required maxlength="10000">Giải thích định luật bảo toàn khối lượng trong phản ứng xảy ra trong bình kín và cho ví dụ.</textarea></label>
+<label class="field">Chuẩn đầu ra mong đợi<input id="outcome" required value="Nêu và vận dụng được định luật bảo toàn khối lượng."></label>
+<h2>Tiêu chí chấm</h2>
+<label class="field">Dùng bằng chứng giữa các tiêu chí<select id="credit-allocation"><option value="EXCLUSIVE_EVIDENCE">Mỗi đoạn bằng chứng chỉ tính cho một tiêu chí</option><option value="INDEPENDENT_CRITERIA">Cho phép cùng đoạn hỗ trợ các tiêu chí độc lập</option></select></label>
+<div id="criteria"></div>
+<button type="button" id="add-criterion">＋ Thêm tiêu chí</button>
+<div class="row" style="margin-top:16px"><button class="primary" type="submit">Lưu câu hỏi</button><button type="button" id="reset-form">Soạn câu mới</button></div>
+</form></section>
+<section class="card"><h2>Câu hỏi đã tạo</h2><table><thead><tr><th>Tiêu đề</th><th>Khái niệm</th><th>Phiên bản</th><th>Trạng thái</th><th></th></tr></thead><tbody id="questions"></tbody></table></section>
+<section class="card" id="blueprint-card"><h2>Ma trận đề (blueprint)</h2>
+<p class="hint">Chọn định dạng và số câu cho từng ô. Hệ thống chỉ ghim các câu hỏi đang hoạt động, không lặp nội dung.</p>
+<div class="grid2">
+<label class="field">Lớp giao<select id="bp-class"></select></label>
+<label class="field">Tiêu đề ma trận<input id="bp-title" required maxlength="200" value="Ma trận đề KHTN 20 câu"></label>
+</div>
+<div id="bp-cells"></div>
+<button type="button" id="bp-add-cell">＋ Thêm định dạng</button>
+<p class="hint">Tổng số câu dự kiến: <strong id="bp-total">0</strong></p>
+<div class="row"><button type="button" id="bp-create" class="primary">Tạo và xem trước</button></div>
+<div id="bp-notice" class="notice" role="status" aria-live="polite"></div>
+<div id="bp-preview"></div>
+<div class="row" id="bp-actions" hidden>
+<button type="button" id="bp-publish" class="primary">Phát hành</button>
+<button type="button" id="bp-clone">Nhân bản</button>
+</div>
+</section>
+<section class="card" id="variant-card"><h2>Biến thể theo năng lực (variant)</h2>
+<p class="hint">Xem trước ba mức theo mục tiêu, chọn mức, chọn học sinh trong lớp, rồi xác nhận giao. Nội dung xem trước phải khớp đúng nội dung học sinh nhận.</p>
+<div class="grid2">
+<label class="field">Lớp giao biến thể<select id="variant-class"></select></label>
+<label class="field">Mã mục tiêu<input id="variant-objective" required value="KHTN8.CHEM.MASS_CONSERVATION"></label>
+</div>
+<div class="row"><button type="button" id="variant-preview-button" class="primary">Xem trước ba mức</button></div>
+<div id="variant-preview"></div>
+<div id="variant-actions" hidden>
+<label class="field">Mức độ áp dụng<select id="variant-level"><option value="EASY">Dễ (EASY)</option><option value="STANDARD" selected>Chuẩn (STANDARD)</option><option value="STRETCH">Nâng cao (STRETCH)</option></select></label>
+<button type="button" id="variant-create" class="primary">Tạo biến thể đã chọn</button>
+</div>
+<div id="variant-editor" hidden>
+<p class="hint">Điều chỉnh hỗ trợ tiếp cận (accommodation) trước khi giao. Nút đặt lại luôn hiển thị trước khi xác nhận.</p>
+<div class="grid2">
+<label class="field">Số gợi ý<input id="variant-hints" type="number" min="0" step="1"></label>
+<label class="field">Số câu luyện tập<input id="variant-practice" type="number" min="0" step="1"></label>
+<label class="field">Thời lượng (phút)<input id="variant-time" type="number" min="1" step="1"></label>
+<label class="field">Chế độ đọc<select id="variant-reading"><option value="SOURCE">Nguồn</option><option value="SIMPLIFIED">Đơn giản hoá</option></select></label>
+</div>
+<div class="row"><button type="button" id="variant-apply">Cập nhật hỗ trợ</button><button type="button" id="variant-reset">Đặt lại hỗ trợ mặc định</button></div>
+<div id="variant-content"></div>
+<h3>Chọn học sinh trong lớp</h3>
+<div id="variant-learners"></div>
+<p class="hint">Đã chọn: <strong id="variant-selected">0</strong> học sinh</p>
+<div class="row"><button type="button" id="variant-assign" class="primary">Xác nhận giao bài</button></div>
+</div>
+<div id="variant-notice" class="notice" role="status" aria-live="polite"></div>
+<div id="variant-result"></div>
+</section>
+</div></main></div></body></html>

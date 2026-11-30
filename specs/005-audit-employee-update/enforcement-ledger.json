@@ -1,0 +1,3018 @@
+[
+  {
+    "obligation_id": "OB-E01",
+    "scenario_id": "e01-no-active-group-rejected",
+    "journey_id": "no-active-group-rejection-journey",
+    "requirement_id": "FR-001",
+    "primary_assertion": "Zero active groups returns 400 with Chưa có nhóm nhân viên đánh giá nào đang hoạt động trong chi nhánh.; no base/override/member/job/file writes. Multiple active groups fail closed with a pinned error rather than selecting one.",
+    "behavior_oracle": "Attempt create, update and file upload with zero active groups and with invalid multiple-active-group state; then repeat with one valid active group.",
+    "data_oracle": "Zero active groups returns 400 with Chưa có nhóm nhân viên đánh giá nào đang hoạt động trong chi nhánh.; no base/override/member/job/file writes. Multiple active groups fail closed with a pinned error rather than selecting one.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "one_active_group_id": 101,
+        "same_subject_hre_title": "Kỹ sư phần mềm"
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: Zero active groups returns 400 with Chưa có nhóm nhân viên đánh giá nào đang hoạt động trong chi nhánh.; no base/override/member/job/file writes. Multiple active groups fail closed with a pinned error rather than selecting one.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "api-contract-required",
+    "decision_dependencies": [
+      "D07",
+      "D09"
+    ],
+    "required_evidence": [
+      "api-response",
+      "database-row"
+    ],
+    "consumers": [
+      "employee-update-api",
+      "employee-create-api",
+      "employee-bulk-update-file",
+      "employee-bulk-create-file"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "FR-001"
+    ]
+  },
+  {
+    "obligation_id": "OB-E01-positive",
+    "scenario_id": "e01-no-active-group-rejected",
+    "journey_id": "no-active-group-rejection-journey",
+    "requirement_id": "ER-08",
+    "primary_assertion": "The otherwise identical authorized request with one active group succeeds and persists exact Audit values while HRE stays unchanged.",
+    "behavior_oracle": "Attempt create, update and file upload with zero active groups and with invalid multiple-active-group state; then repeat with one valid active group.",
+    "data_oracle": "The otherwise identical authorized request with one active group succeeds and persists exact Audit values while HRE stays unchanged.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "one_active_group_id": 101,
+        "same_subject_hre_title": "Kỹ sư phần mềm"
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: The otherwise identical authorized request with one active group succeeds and persists exact Audit values while HRE stays unchanged.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "api-contract-required",
+    "decision_dependencies": [],
+    "required_evidence": [
+      "api-response",
+      "database-row"
+    ],
+    "consumers": [
+      "employee-update-api",
+      "employee-create-api",
+      "employee-bulk-update-file",
+      "employee-bulk-create-file"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "ER-08"
+    ]
+  },
+  {
+    "obligation_id": "OB-E02",
+    "scenario_id": "e02-cross-branch-denied",
+    "journey_id": "no-active-group-rejection-journey",
+    "requirement_id": "FR-001",
+    "primary_assertion": "Each out-of-scope operation returns its pinned denial without leaking identity/data or creating employee/override/membership/jobs. Same-branch nonmember is also denied for Audit detail/update.",
+    "behavior_oracle": "Attempt member reads/writes, creates/uploads and department/group FK injection across sibling branch 9102 and foreign client 902, then use a valid same-scope control.",
+    "data_oracle": "Each out-of-scope operation returns its pinned denial without leaking identity/data or creating employee/override/membership/jobs. Same-branch nonmember is also denied for Audit detail/update.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "allowed_employee_id": 91001,
+        "denied_branch_id": 9102,
+        "denied_client_id": 902
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: Each out-of-scope operation returns its pinned denial without leaking identity/data or creating employee/override/membership/jobs. Same-branch nonmember is also denied for Audit detail/update.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "api-contract-required",
+    "decision_dependencies": [
+      "D07",
+      "D09"
+    ],
+    "required_evidence": [
+      "api-response",
+      "database-row"
+    ],
+    "consumers": [
+      "employee-update-api",
+      "employee-create-api",
+      "employee-bulk-update-file",
+      "employee-bulk-create-file"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "FR-001"
+    ]
+  },
+  {
+    "obligation_id": "OB-E02-positive",
+    "scenario_id": "e02-cross-branch-denied",
+    "journey_id": "no-active-group-rejection-journey",
+    "requirement_id": "ER-08",
+    "primary_assertion": "Authorized member in branch 9101/group 101 succeeds with exact values; sibling/foreign snapshots stay byte-for-byte unchanged. A deny-all implementation fails this positive control.",
+    "behavior_oracle": "Attempt member reads/writes, creates/uploads and department/group FK injection across sibling branch 9102 and foreign client 902, then use a valid same-scope control.",
+    "data_oracle": "Authorized member in branch 9101/group 101 succeeds with exact values; sibling/foreign snapshots stay byte-for-byte unchanged. A deny-all implementation fails this positive control.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "allowed_employee_id": 91001,
+        "denied_branch_id": 9102,
+        "denied_client_id": 902
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: Authorized member in branch 9101/group 101 succeeds with exact values; sibling/foreign snapshots stay byte-for-byte unchanged. A deny-all implementation fails this positive control.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "api-contract-required",
+    "decision_dependencies": [],
+    "required_evidence": [
+      "api-response",
+      "database-row"
+    ],
+    "consumers": [
+      "employee-update-api",
+      "employee-create-api",
+      "employee-bulk-update-file",
+      "employee-bulk-create-file"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "ER-08"
+    ]
+  },
+  {
+    "obligation_id": "OB-FR001",
+    "scenario_id": "fr001-context-detection",
+    "journey_id": "audit-employee-update-isolation",
+    "requirement_id": "FR-001",
+    "primary_assertion": "Authorized Audit writes only the selected group override; authorized HRE writes only the operational profile. Denied actors produce no mutation. An allowed action must succeed, not merely return a denial.",
+    "behavior_oracle": "Exercise HRA, HRE, denied, canonical/legacy, dual-role and superuser actors on real v1/v2 employee routes; classify execution context under approved D09. Attempt conflicting role assignment, pre-existing dual-role mutation and superuser missing/explicit context.",
+    "data_oracle": "Authorized Audit writes only the selected group override; authorized HRE writes only the operational profile. Denied actors produce no mutation. An allowed action must succeed, not merely return a denial.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "same_subject_hre_title": "Kỹ sư phần mềm",
+        "unrelated_employee_id": 91002
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: Authorized Audit writes only the selected group override; authorized HRE writes only the operational profile. Denied actors produce no mutation. An allowed action must succeed, not merely return a denial.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "api-contract-required",
+    "decision_dependencies": [
+      "D07",
+      "D09"
+    ],
+    "required_evidence": [
+      "api-response",
+      "database-row"
+    ],
+    "consumers": [
+      "employee-update-api",
+      "audit-employee-management-ui",
+      "audit-employee-detail-ui",
+      "downstream-audit-reports",
+      "hre-department-sync-quarantine",
+      "hre-recompute-quarantine",
+      "employee-create-api"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "FR-001"
+    ]
+  },
+  {
+    "obligation_id": "OB-FR001-scope",
+    "scenario_id": "fr001-context-detection",
+    "journey_id": "audit-employee-update-isolation",
+    "requirement_id": "ER-01",
+    "primary_assertion": "A granted branch differing from actor default attributes is honored where policy allows; forged branch/group/source/is_audit_only fields cannot broaden authority or switch execution mode.",
+    "behavior_oracle": "Exercise HRA, HRE, denied, canonical/legacy, dual-role and superuser actors on real v1/v2 employee routes; classify execution context under approved D09. Attempt conflicting role assignment, pre-existing dual-role mutation and superuser missing/explicit context.",
+    "data_oracle": "A granted branch differing from actor default attributes is honored where policy allows; forged branch/group/source/is_audit_only fields cannot broaden authority or switch execution mode.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "same_subject_hre_title": "Kỹ sư phần mềm",
+        "unrelated_employee_id": 91002
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: A granted branch differing from actor default attributes is honored where policy allows; forged branch/group/source/is_audit_only fields cannot broaden authority or switch execution mode.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "api-contract-required",
+    "decision_dependencies": [],
+    "required_evidence": [
+      "api-response",
+      "database-row"
+    ],
+    "consumers": [
+      "employee-update-api",
+      "audit-employee-management-ui",
+      "audit-employee-detail-ui",
+      "downstream-audit-reports",
+      "hre-department-sync-quarantine",
+      "hre-recompute-quarantine",
+      "employee-create-api"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "ER-01"
+    ]
+  },
+  {
+    "obligation_id": "OB-FR001-roles",
+    "scenario_id": "fr001-context-detection",
+    "journey_id": "audit-employee-update-isolation",
+    "requirement_id": "ER-01",
+    "primary_assertion": "D09: assigning GROUP_HRA with GROUP_HRE/GROUP_HRM rejects atomically and preserves prior roles; a pre-existing dual-role actor cannot mutate in either mode. Superuser mutation without explicit authorized context rejects without writes; separate explicit HRA/HRE controls mutate only their context.",
+    "behavior_oracle": "Exercise HRA, HRE, denied, canonical/legacy, dual-role and superuser actors on real v1/v2 employee routes; classify execution context under approved D09. Attempt conflicting role assignment, pre-existing dual-role mutation and superuser missing/explicit context.",
+    "data_oracle": "D09: assigning GROUP_HRA with GROUP_HRE/GROUP_HRM rejects atomically and preserves prior roles; a pre-existing dual-role actor cannot mutate in either mode. Superuser mutation without explicit authorized context rejects without writes; separate explicit HRA/HRE controls mutate only their context.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "same_subject_hre_title": "Kỹ sư phần mềm",
+        "unrelated_employee_id": 91002
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: D09: assigning GROUP_HRA with GROUP_HRE/GROUP_HRM rejects atomically and preserves prior roles; a pre-existing dual-role actor cannot mutate in either mode. Superuser mutation without explicit authorized context rejects without writes; separate explicit HRA/HRE controls mutate only their context.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "api-contract-required",
+    "decision_dependencies": [],
+    "required_evidence": [
+      "api-response",
+      "database-row"
+    ],
+    "consumers": [
+      "employee-update-api",
+      "audit-employee-management-ui",
+      "audit-employee-detail-ui",
+      "downstream-audit-reports",
+      "hre-department-sync-quarantine",
+      "hre-recompute-quarantine",
+      "employee-create-api"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "ER-01"
+    ]
+  },
+  {
+    "obligation_id": "OB-FR002",
+    "scenario_id": "fr002-employee-update-base-untouched",
+    "journey_id": "audit-employee-update-isolation",
+    "requirement_id": "FR-002",
+    "primary_assertion": "Audit immediate and fresh readback show title Chuyên viên vận hành and department 502 for the same employee ID; every pre-existing HRE Employee column remains equal to its before snapshot.",
+    "behavior_oracle": "Use the visible Audit edit form to save title Chuyên viên vận hành and department 502 for An; verify POST update 204-empty plus GET readback, PATCH detail 200 wrapped result, and the admitted v2 worker variant.",
+    "data_oracle": "Audit immediate and fresh readback show title Chuyên viên vận hành and department 502 for the same employee ID; every pre-existing HRE Employee column remains equal to its before snapshot.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "hre_title": "Kỹ sư phần mềm",
+        "hre_department_id": 501,
+        "unchanged_employee_id": 91002
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: Audit immediate and fresh readback show title Chuyên viên vận hành and department 502 for the same employee ID; every pre-existing HRE Employee column remains equal to its before snapshot.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "browser-required",
+    "decision_dependencies": [
+      "D00",
+      "D05"
+    ],
+    "required_evidence": [
+      "screenshot",
+      "browser-network",
+      "browser-console",
+      "api-response",
+      "database-row"
+    ],
+    "consumers": [
+      "employee-update-api",
+      "audit-employee-management-ui",
+      "audit-employee-detail-ui",
+      "downstream-audit-reports",
+      "hre-department-sync-quarantine",
+      "hre-recompute-quarantine",
+      "employee-create-api"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "FR-002"
+    ]
+  },
+  {
+    "obligation_id": "OB-FR002-ui",
+    "scenario_id": "fr002-employee-update-base-untouched",
+    "journey_id": "audit-employee-update-isolation",
+    "requirement_id": "ER-02",
+    "primary_assertion": "Save originates from the visible control; frontend request, committed read, immediate rendered values and fresh navigation converge. Cancel/reopen and invalid-then-corrected form preserve saved state without duplicate submission.",
+    "behavior_oracle": "Use the visible Audit edit form to save title Chuyên viên vận hành and department 502 for An; verify POST update 204-empty plus GET readback, PATCH detail 200 wrapped result, and the admitted v2 worker variant.",
+    "data_oracle": "Save originates from the visible control; frontend request, committed read, immediate rendered values and fresh navigation converge. Cancel/reopen and invalid-then-corrected form preserve saved state without duplicate submission.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "hre_title": "Kỹ sư phần mềm",
+        "hre_department_id": 501,
+        "unchanged_employee_id": 91002
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: Save originates from the visible control; frontend request, committed read, immediate rendered values and fresh navigation converge. Cancel/reopen and invalid-then-corrected form preserve saved state without duplicate submission.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "browser-required",
+    "decision_dependencies": [],
+    "required_evidence": [
+      "screenshot",
+      "browser-network",
+      "browser-console",
+      "api-response",
+      "database-row"
+    ],
+    "consumers": [
+      "employee-update-api",
+      "audit-employee-management-ui",
+      "audit-employee-detail-ui",
+      "downstream-audit-reports",
+      "hre-department-sync-quarantine",
+      "hre-recompute-quarantine",
+      "employee-create-api"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "ER-02"
+    ]
+  },
+  {
+    "obligation_id": "OB-FR003",
+    "scenario_id": "fr003-override-persistence",
+    "journey_id": "audit-employee-update-isolation",
+    "requirement_id": "FR-003",
+    "primary_assertion": "Exactly one override exists for branch 9101/group 101/employee 91001, with exact submitted title and department 502; same employee in group 102 remains unchanged.",
+    "behavior_oracle": "Update an existing override, create an absent override with two concurrent writers, and inject a persistence failure before commit. Test explicit/inherited collisions, cross-group reuse, concurrent claim, code reset, membership/reactivation and subsequent HRE code change.",
+    "data_oracle": "Exactly one override exists for branch 9101/group 101/employee 91001, with exact submitted title and department 502; same employee in group 102 remains unchanged.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "other_group_id": 102,
+        "other_group_title": "Kiểm soát viên"
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: Exactly one override exists for branch 9101/group 101/employee 91001, with exact submitted title and department 502; same employee in group 102 remains unchanged.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "api-contract-required",
+    "decision_dependencies": [
+      "D01",
+      "D05"
+    ],
+    "required_evidence": [
+      "api-response",
+      "database-row"
+    ],
+    "consumers": [
+      "employee-update-api",
+      "audit-employee-management-ui",
+      "audit-employee-detail-ui",
+      "downstream-audit-reports",
+      "hre-department-sync-quarantine",
+      "hre-recompute-quarantine",
+      "employee-create-api"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "FR-003"
+    ]
+  },
+  {
+    "obligation_id": "OB-FR003-atomic",
+    "scenario_id": "fr003-override-persistence",
+    "journey_id": "audit-employee-update-isolation",
+    "requirement_id": "ER-02",
+    "primary_assertion": "A failure rolls back override, membership and related writes together; simultaneous disjoint partial updates preserve both fields, no 500/duplicate row/lost update. A same-field conflict follows the pinned policy.",
+    "behavior_oracle": "Update an existing override, create an absent override with two concurrent writers, and inject a persistence failure before commit. Test explicit/inherited collisions, cross-group reuse, concurrent claim, code reset, membership/reactivation and subsequent HRE code change.",
+    "data_oracle": "A failure rolls back override, membership and related writes together; simultaneous disjoint partial updates preserve both fields, no 500/duplicate row/lost update. A same-field conflict follows the pinned policy.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "other_group_id": 102,
+        "other_group_title": "Kiểm soát viên"
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: A failure rolls back override, membership and related writes together; simultaneous disjoint partial updates preserve both fields, no 500/duplicate row/lost update. A same-field conflict follows the pinned policy.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "api-contract-required",
+    "decision_dependencies": [],
+    "required_evidence": [
+      "api-response",
+      "database-row"
+    ],
+    "consumers": [
+      "employee-update-api",
+      "audit-employee-management-ui",
+      "audit-employee-detail-ui",
+      "downstream-audit-reports",
+      "hre-department-sync-quarantine",
+      "hre-recompute-quarantine",
+      "employee-create-api"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "ER-02"
+    ]
+  },
+  {
+    "obligation_id": "OB-FR003-identity",
+    "scenario_id": "fr003-override-persistence",
+    "journey_id": "audit-employee-update-isolation",
+    "requirement_id": "ER-03",
+    "primary_assertion": "D01: employee code is immutable for shared employees in Audit (Invariant 1). Audit-only employees reserve their code directly in base Employee table under the unfiltered unique_client_employee constraint on (code, branch) (Invariant 2 Base Reservation). Code collisions between HRE and Audit are structurally eliminated (0% collision risk).",
+    "behavior_oracle": "Update an existing override, create an absent override with two concurrent writers, and inject a persistence failure before commit. Test explicit/inherited collisions, cross-group reuse, concurrent claim, code reset, membership/reactivation and subsequent HRE code change.",
+    "data_oracle": "D01: employee code is immutable for shared employees in Audit (Invariant 1). Audit-only employees reserve their code directly in base Employee table under the unfiltered unique_client_employee constraint on (code, branch) (Invariant 2 Base Reservation). Code collisions between HRE and Audit are structurally eliminated (0% collision risk).",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "other_group_id": 102,
+        "other_group_title": "Kiểm soát viên"
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: D01: employee code is immutable for shared employees in Audit (Invariant 1). Audit-only employees reserve their code directly in base Employee table under the unfiltered unique_client_employee constraint on (code, branch) (Invariant 2 Base Reservation). Code collisions between HRE and Audit are structurally eliminated (0% collision risk).",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "api-contract-required",
+    "decision_dependencies": [],
+    "required_evidence": [
+      "api-response",
+      "database-row"
+    ],
+    "consumers": [
+      "employee-update-api",
+      "audit-employee-management-ui",
+      "audit-employee-detail-ui",
+      "downstream-audit-reports",
+      "hre-department-sync-quarantine",
+      "hre-recompute-quarantine",
+      "employee-create-api"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "ER-03"
+    ]
+  },
+  {
+    "obligation_id": "OB-FR003-code-reset",
+    "scenario_id": "fr003-override-persistence",
+    "journey_id": "audit-employee-update-isolation",
+    "requirement_id": "ER-03",
+    "primary_assertion": "Code is immutable for shared employees in Audit (D01 Invariant 1); code cannot be updated or overridden in HraEmployeeOverride. Shared employees always inherit their code from base Employee, and HRE cannot rename an employee to an Audit-only employee code due to the base unique_client_employee constraint.",
+    "behavior_oracle": "Update an existing override, create an absent override with two concurrent writers, and inject a persistence failure before commit. Test explicit/inherited collisions, cross-group reuse, concurrent claim, code reset, membership/reactivation and subsequent HRE code change.",
+    "data_oracle": "Code is immutable for shared employees in Audit (D01 Invariant 1); code cannot be updated or overridden in HraEmployeeOverride. Shared employees always inherit their code from base Employee, and HRE cannot rename an employee to an Audit-only employee code due to the base unique_client_employee constraint.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "other_group_id": 102,
+        "other_group_title": "Kiểm soát viên"
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: Code is immutable for shared employees in Audit (D01 Invariant 1); code cannot be updated or overridden in HraEmployeeOverride. Shared employees always inherit their code from base Employee, and HRE cannot rename an employee to an Audit-only employee code due to the base unique_client_employee constraint.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "api-contract-required",
+    "decision_dependencies": [],
+    "required_evidence": [
+      "api-response",
+      "database-row"
+    ],
+    "consumers": [
+      "employee-update-api",
+      "audit-employee-management-ui",
+      "audit-employee-detail-ui",
+      "downstream-audit-reports",
+      "hre-department-sync-quarantine",
+      "hre-recompute-quarantine",
+      "employee-create-api"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "ER-03"
+    ]
+  },
+  {
+    "obligation_id": "OB-FR004",
+    "scenario_id": "fr004-supported-override-fields",
+    "journey_id": "audit-employee-update-isolation",
+    "requirement_id": "FR-004",
+    "primary_assertion": "Every supported scalar value survives persistence/detail readback with exact type, including phone_number, email, government_id, birth_date, rejoin_date, seniority and both insurance dates. Omission preserves prior override; valid false/zero/blank do not inherit.",
+    "behavior_oracle": "Parameterize all declared scalar fields including phone_number, rejoin_date, seniority and both insurance dates, plus typed invalid and unsupported field cases. Upload photo with Triton unavailable, reload Audit visual reference, update pregnancy/extended fields and inspect HRE controls.",
+    "data_oracle": "Every supported scalar value survives persistence/detail readback with exact type, including phone_number, email, government_id, birth_date, rejoin_date, seniority and both insurance dates. Omission preserves prior override; valid false/zero/blank do not inherit.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "employee_id": 91002,
+        "state": "before snapshot unchanged"
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: Every supported scalar value survives persistence/detail readback with exact type, including phone_number, email, government_id, birth_date, rejoin_date, seniority and both insurance dates. Omission preserves prior override; valid false/zero/blank do not inherit.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "api-contract-required",
+    "decision_dependencies": [
+      "D04",
+      "D05",
+      "D08"
+    ],
+    "required_evidence": [
+      "api-response",
+      "database-row"
+    ],
+    "consumers": [
+      "employee-update-api",
+      "audit-employee-management-ui",
+      "audit-employee-detail-ui",
+      "downstream-audit-reports",
+      "hre-department-sync-quarantine",
+      "hre-recompute-quarantine",
+      "employee-create-api"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "FR-004"
+    ]
+  },
+  {
+    "obligation_id": "OB-FR004-validation",
+    "scenario_id": "fr004-supported-override-fields",
+    "journey_id": "audit-employee-update-isolation",
+    "requirement_id": "ER-04",
+    "primary_assertion": "Invalid date/enum/phone/foreign department and unknown mutable keys return field errors with zero partial writes. Insurance validation uses effective merged values; false does not inherit true.",
+    "behavior_oracle": "Parameterize all declared scalar fields including phone_number, rejoin_date, seniority and both insurance dates, plus typed invalid and unsupported field cases. Upload photo with Triton unavailable, reload Audit visual reference, update pregnancy/extended fields and inspect HRE controls.",
+    "data_oracle": "Invalid date/enum/phone/foreign department and unknown mutable keys return field errors with zero partial writes. Insurance validation uses effective merged values; false does not inherit true.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "employee_id": 91002,
+        "state": "before snapshot unchanged"
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: Invalid date/enum/phone/foreign department and unknown mutable keys return field errors with zero partial writes. Insurance validation uses effective merged values; false does not inherit true.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "api-contract-required",
+    "decision_dependencies": [],
+    "required_evidence": [
+      "api-response",
+      "database-row"
+    ],
+    "consumers": [
+      "employee-update-api",
+      "audit-employee-management-ui",
+      "audit-employee-detail-ui",
+      "downstream-audit-reports",
+      "hre-department-sync-quarantine",
+      "hre-recompute-quarantine",
+      "employee-create-api"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "ER-04"
+    ]
+  },
+  {
+    "obligation_id": "OB-FR004-extended",
+    "scenario_id": "fr004-supported-override-fields",
+    "journey_id": "audit-employee-update-isolation",
+    "requirement_id": "FR-013",
+    "primary_assertion": "D04/D08: photo is stored in standard media/S3 for Audit reference; audit-only embedding is null and Triton is bypassed. Pregnancy persists in HraEmployeeOverride.pregnancy and feeds HRA projections; email/government_id round-trip exactly. HRE Employee, photo, embedding and Pregnancy remain unchanged.",
+    "behavior_oracle": "Parameterize all declared scalar fields including phone_number, rejoin_date, seniority and both insurance dates, plus typed invalid and unsupported field cases. Upload photo with Triton unavailable, reload Audit visual reference, update pregnancy/extended fields and inspect HRE controls.",
+    "data_oracle": "D04/D08: photo is stored in standard media/S3 for Audit reference; audit-only embedding is null and Triton is bypassed. Pregnancy persists in HraEmployeeOverride.pregnancy and feeds HRA projections; email/government_id round-trip exactly. HRE Employee, photo, embedding and Pregnancy remain unchanged.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "employee_id": 91002,
+        "state": "before snapshot unchanged"
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: D04/D08: photo is stored in standard media/S3 for Audit reference; audit-only embedding is null and Triton is bypassed. Pregnancy persists in HraEmployeeOverride.pregnancy and feeds HRA projections; email/government_id round-trip exactly. HRE Employee, photo, embedding and Pregnancy remain unchanged.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "api-contract-required",
+    "decision_dependencies": [
+      "D08"
+    ],
+    "required_evidence": [
+      "api-response",
+      "database-row"
+    ],
+    "consumers": [
+      "employee-update-api",
+      "audit-employee-management-ui",
+      "audit-employee-detail-ui",
+      "downstream-audit-reports",
+      "hre-department-sync-quarantine",
+      "hre-recompute-quarantine",
+      "employee-create-api"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "FR-013"
+    ]
+  },
+  {
+    "obligation_id": "OB-FR004-pregnancy-collection",
+    "scenario_id": "fr004-supported-override-fields",
+    "journey_id": "audit-employee-update-isolation",
+    "requirement_id": "FR-004",
+    "primary_assertion": "Pregnancy omission preserves, null inherits and [] explicitly clears; max five episodes and nested date/gender/ID validation apply. Fresh edit/save preserves []; HRE pregnancies and other group unchanged.",
+    "behavior_oracle": "Parameterize all declared scalar fields including phone_number, rejoin_date, seniority and both insurance dates, plus typed invalid and unsupported field cases. Upload photo with Triton unavailable, reload Audit visual reference, update pregnancy/extended fields and inspect HRE controls.",
+    "data_oracle": "Pregnancy omission preserves, null inherits and [] explicitly clears; max five episodes and nested date/gender/ID validation apply. Fresh edit/save preserves []; HRE pregnancies and other group unchanged.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "employee_id": 91002,
+        "state": "before snapshot unchanged"
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: Pregnancy omission preserves, null inherits and [] explicitly clears; max five episodes and nested date/gender/ID validation apply. Fresh edit/save preserves []; HRE pregnancies and other group unchanged.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "api-contract-required",
+    "decision_dependencies": [
+      "D04",
+      "D05",
+      "D08"
+    ],
+    "required_evidence": [
+      "api-response",
+      "database-row"
+    ],
+    "consumers": [
+      "employee-update-api",
+      "audit-employee-management-ui",
+      "audit-employee-detail-ui",
+      "downstream-audit-reports",
+      "hre-department-sync-quarantine",
+      "hre-recompute-quarantine",
+      "employee-create-api"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "FR-004"
+    ]
+  },
+  {
+    "obligation_id": "OB-FR004-media-ownership",
+    "scenario_id": "fr004-supported-override-fields",
+    "journey_id": "audit-employee-update-isolation",
+    "requirement_id": "FR-004",
+    "primary_assertion": "Photo replacement/reset changes only group-owned reference; failed upload retains previous profile and orphan staging is cleaned; no Triton or HRE image/embedding changes.",
+    "behavior_oracle": "Parameterize all declared scalar fields including phone_number, rejoin_date, seniority and both insurance dates, plus typed invalid and unsupported field cases. Upload photo with Triton unavailable, reload Audit visual reference, update pregnancy/extended fields and inspect HRE controls.",
+    "data_oracle": "Photo replacement/reset changes only group-owned reference; failed upload retains previous profile and orphan staging is cleaned; no Triton or HRE image/embedding changes.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "employee_id": 91002,
+        "state": "before snapshot unchanged"
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: Photo replacement/reset changes only group-owned reference; failed upload retains previous profile and orphan staging is cleaned; no Triton or HRE image/embedding changes.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "api-contract-required",
+    "decision_dependencies": [
+      "D04",
+      "D05",
+      "D08"
+    ],
+    "required_evidence": [
+      "api-response",
+      "database-row"
+    ],
+    "consumers": [
+      "employee-update-api",
+      "audit-employee-management-ui",
+      "audit-employee-detail-ui",
+      "downstream-audit-reports",
+      "hre-department-sync-quarantine",
+      "hre-recompute-quarantine",
+      "employee-create-api"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "FR-004"
+    ]
+  },
+  {
+    "obligation_id": "OB-FR005",
+    "scenario_id": "fr005-partial-override-fallback",
+    "journey_id": "partial-override-fallback-journey",
+    "requirement_id": "FR-005",
+    "primary_assertion": "Omitting title retains Chuyên viên vận hành; explicit title null resets to Kỹ sư phần mềm. using_insurance=false and seniority=0 persist and render exactly, never HRE truthy fallback.",
+    "behavior_oracle": "Start with existing title, false insurance and zero seniority overrides; save another field, then reset title with null, then update an inherited HRE field and navigate afresh. Use visible Reset to HRE, cancel/reopen and Audit delete for HRE-backed and Audit-only members; repeat resignation and verify historical readback.",
+    "data_oracle": "Omitting title retains Chuyên viên vận hành; explicit title null resets to Kỹ sư phần mềm. using_insurance=false and seniority=0 persist and render exactly, never HRE truthy fallback.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "hre_using_insurance": true,
+        "hre_seniority": 7,
+        "group_102_title": "Kiểm soát viên"
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: Omitting title retains Chuyên viên vận hành; explicit title null resets to Kỹ sư phần mềm. using_insurance=false and seniority=0 persist and render exactly, never HRE truthy fallback.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "browser-required",
+    "decision_dependencies": [
+      "D05"
+    ],
+    "required_evidence": [
+      "api-response",
+      "database-row",
+      "screenshot",
+      "browser-network",
+      "browser-console"
+    ],
+    "consumers": [
+      "employee-update-api",
+      "audit-employee-detail-ui",
+      "audit-employee-management-ui",
+      "downstream-audit-reports"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "FR-005"
+    ]
+  },
+  {
+    "obligation_id": "OB-FR005-fallback",
+    "scenario_id": "fr005-partial-override-fallback",
+    "journey_id": "partial-override-fallback-journey",
+    "requirement_id": "ER-04",
+    "primary_assertion": "A later HRE change updates only inherited Audit fields; explicit Audit fields and source model object remain unchanged. Empty string follows field validation and is never implicit reset.",
+    "behavior_oracle": "Start with existing title, false insurance and zero seniority overrides; save another field, then reset title with null, then update an inherited HRE field and navigate afresh. Use visible Reset to HRE, cancel/reopen and Audit delete for HRE-backed and Audit-only members; repeat resignation and verify historical readback.",
+    "data_oracle": "A later HRE change updates only inherited Audit fields; explicit Audit fields and source model object remain unchanged. Empty string follows field validation and is never implicit reset.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "hre_using_insurance": true,
+        "hre_seniority": 7,
+        "group_102_title": "Kiểm soát viên"
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: A later HRE change updates only inherited Audit fields; explicit Audit fields and source model object remain unchanged. Empty string follows field validation and is never implicit reset.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "browser-required",
+    "decision_dependencies": [],
+    "required_evidence": [
+      "api-response",
+      "database-row",
+      "screenshot",
+      "browser-network",
+      "browser-console"
+    ],
+    "consumers": [
+      "employee-update-api",
+      "audit-employee-detail-ui",
+      "audit-employee-management-ui",
+      "downstream-audit-reports"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "ER-04"
+    ]
+  },
+  {
+    "obligation_id": "OB-FR005-reset",
+    "scenario_id": "fr005-partial-override-fallback",
+    "journey_id": "partial-override-fallback-journey",
+    "requirement_id": "ER-07",
+    "primary_assertion": "D05: Reset to HRE sends explicit null for selected override fields. Cancel sends no mutation; reopening after reset shows inherited values and preserves membership, HRE Employee and group 102 overrides. Valid blank remains explicit.",
+    "behavior_oracle": "Start with existing title, false insurance and zero seniority overrides; save another field, then reset title with null, then update an inherited HRE field and navigate afresh. Use visible Reset to HRE, cancel/reopen and Audit delete for HRE-backed and Audit-only members; repeat resignation and verify historical readback.",
+    "data_oracle": "D05: Reset to HRE sends explicit null for selected override fields. Cancel sends no mutation; reopening after reset shows inherited values and preserves membership, HRE Employee and group 102 overrides. Valid blank remains explicit.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "hre_using_insurance": true,
+        "hre_seniority": 7,
+        "group_102_title": "Kiểm soát viên"
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: D05: Reset to HRE sends explicit null for selected override fields. Cancel sends no mutation; reopening after reset shows inherited values and preserves membership, HRE Employee and group 102 overrides. Valid blank remains explicit.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "browser-required",
+    "decision_dependencies": [],
+    "required_evidence": [
+      "api-response",
+      "database-row",
+      "screenshot",
+      "browser-network",
+      "browser-console"
+    ],
+    "consumers": [
+      "employee-update-api",
+      "audit-employee-detail-ui",
+      "audit-employee-management-ui",
+      "downstream-audit-reports"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "ER-07"
+    ]
+  },
+  {
+    "obligation_id": "OB-FR005-resignation",
+    "scenario_id": "fr005-partial-override-fallback",
+    "journey_id": "partial-override-fallback-journey",
+    "requirement_id": "ER-07",
+    "primary_assertion": "D03: visible Audit delete sets only group 101 override.status=Đã nghỉ việc. HRE deleted_at/status, group membership and group 102 overrides stay unchanged. Repeat is idempotent; fresh detail and historical report retain same employee ID with resigned status; cancel changes nothing. Exercise both HRE-backed and Audit-only members.",
+    "behavior_oracle": "Start with existing title, false insurance and zero seniority overrides; save another field, then reset title with null, then update an inherited HRE field and navigate afresh. Use visible Reset to HRE, cancel/reopen and Audit delete for HRE-backed and Audit-only members; repeat resignation and verify historical readback.",
+    "data_oracle": "D03: visible Audit delete sets only group 101 override.status=Đã nghỉ việc. HRE deleted_at/status, group membership and group 102 overrides stay unchanged. Repeat is idempotent; fresh detail and historical report retain same employee ID with resigned status; cancel changes nothing. Exercise both HRE-backed and Audit-only members.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "hre_using_insurance": true,
+        "hre_seniority": 7,
+        "group_102_title": "Kiểm soát viên"
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: D03: visible Audit delete sets only group 101 override.status=Đã nghỉ việc. HRE deleted_at/status, group membership and group 102 overrides stay unchanged. Repeat is idempotent; fresh detail and historical report retain same employee ID with resigned status; cancel changes nothing. Exercise both HRE-backed and Audit-only members.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "browser-required",
+    "decision_dependencies": [],
+    "required_evidence": [
+      "api-response",
+      "database-row",
+      "screenshot",
+      "browser-network",
+      "browser-console"
+    ],
+    "consumers": [
+      "employee-update-api",
+      "audit-employee-detail-ui",
+      "audit-employee-management-ui",
+      "downstream-audit-reports"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "ER-07"
+    ]
+  },
+  {
+    "obligation_id": "OB-FR005-dirty-transport",
+    "scenario_id": "fr005-partial-override-fallback",
+    "journey_id": "partial-override-fallback-journey",
+    "requirement_id": "FR-005",
+    "primary_assertion": "Actual title-only and no-op browser saves omit inherited date/insurance/pregnancy keys. A later HRE update remains inherited; JSON null reset is not the string null; false/zero/blank survive typed multipart and JSON.",
+    "behavior_oracle": "Start with existing title, false insurance and zero seniority overrides; save another field, then reset title with null, then update an inherited HRE field and navigate afresh. Use visible Reset to HRE, cancel/reopen and Audit delete for HRE-backed and Audit-only members; repeat resignation and verify historical readback.",
+    "data_oracle": "Actual title-only and no-op browser saves omit inherited date/insurance/pregnancy keys. A later HRE update remains inherited; JSON null reset is not the string null; false/zero/blank survive typed multipart and JSON.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "hre_using_insurance": true,
+        "hre_seniority": 7,
+        "group_102_title": "Kiểm soát viên"
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: Actual title-only and no-op browser saves omit inherited date/insurance/pregnancy keys. A later HRE update remains inherited; JSON null reset is not the string null; false/zero/blank survive typed multipart and JSON.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "browser-required",
+    "decision_dependencies": [
+      "D05"
+    ],
+    "required_evidence": [
+      "api-response",
+      "database-row",
+      "screenshot",
+      "browser-network",
+      "browser-console"
+    ],
+    "consumers": [
+      "employee-update-api",
+      "audit-employee-detail-ui",
+      "audit-employee-management-ui",
+      "downstream-audit-reports"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "FR-005"
+    ]
+  },
+  {
+    "obligation_id": "OB-FR006",
+    "scenario_id": "fr006-audit-employee-create",
+    "journey_id": "audit-employee-create-isolation",
+    "requirement_id": "FR-006",
+    "primary_assertion": "Returned employee ID resolves to exactly one audit-only employee and group 101 membership; actual Audit list/detail immediately and after navigation show the submitted values.",
+    "behavior_oracle": "Create Cường NV003 through the visible Audit form; exercise both admitted v1 and v2 entrypoints, failed membership creation and lost-response reconciliation.",
+    "data_oracle": "Returned employee ID resolves to exactly one audit-only employee and group 101 membership; actual Audit list/detail immediately and after navigation show the submitted values.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "hre_ids_before_after": "exact same set",
+        "existing_employee_id": 91001
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: Returned employee ID resolves to exactly one audit-only employee and group 101 membership; actual Audit list/detail immediately and after navigation show the submitted values.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "browser-required",
+    "decision_dependencies": [
+      "D01",
+      "D04"
+    ],
+    "required_evidence": [
+      "screenshot",
+      "browser-network",
+      "browser-console",
+      "api-response",
+      "database-row"
+    ],
+    "consumers": [
+      "employee-create-api",
+      "audit-employee-management-ui",
+      "audit-employee-detail-ui",
+      "kafka-camera-isolation"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "FR-006"
+    ]
+  },
+  {
+    "obligation_id": "OB-FR006-rollback",
+    "scenario_id": "fr006-audit-employee-create",
+    "journey_id": "audit-employee-create-isolation",
+    "requirement_id": "ER-02",
+    "primary_assertion": "Failure before commit leaves no employee/member/override residue. Lost response/retry reconciles the original identity under D10, never creates duplicate people.",
+    "behavior_oracle": "Create Cường NV003 through the visible Audit form; exercise both admitted v1 and v2 entrypoints, failed membership creation and lost-response reconciliation.",
+    "data_oracle": "Failure before commit leaves no employee/member/override residue. Lost response/retry reconciles the original identity under D10, never creates duplicate people.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "hre_ids_before_after": "exact same set",
+        "existing_employee_id": 91001
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: Failure before commit leaves no employee/member/override residue. Lost response/retry reconciles the original identity under D10, never creates duplicate people.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "browser-required",
+    "decision_dependencies": [],
+    "required_evidence": [
+      "screenshot",
+      "browser-network",
+      "browser-console",
+      "api-response",
+      "database-row"
+    ],
+    "consumers": [
+      "employee-create-api",
+      "audit-employee-management-ui",
+      "audit-employee-detail-ui",
+      "kafka-camera-isolation"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "ER-02"
+    ]
+  },
+  {
+    "obligation_id": "OB-FR006-device",
+    "scenario_id": "fr006-audit-employee-create",
+    "journey_id": "audit-employee-create-isolation",
+    "requirement_id": "ER-05",
+    "primary_assertion": "D04: Audit-only creation stores embedding=null and an optional photo in standard media/S3, without Triton or camera Kafka. With Triton disconnected valid Audit creation succeeds; the supplied photo renders on authorized Audit readback, and HRE biometric controls stay unchanged.",
+    "behavior_oracle": "Create Cường NV003 through the visible Audit form; exercise both admitted v1 and v2 entrypoints, failed membership creation and lost-response reconciliation.",
+    "data_oracle": "D04: Audit-only creation stores embedding=null and an optional photo in standard media/S3, without Triton or camera Kafka. With Triton disconnected valid Audit creation succeeds; the supplied photo renders on authorized Audit readback, and HRE biometric controls stay unchanged.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "hre_ids_before_after": "exact same set",
+        "existing_employee_id": 91001
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: D04: Audit-only creation stores embedding=null and an optional photo in standard media/S3, without Triton or camera Kafka. With Triton disconnected valid Audit creation succeeds; the supplied photo renders on authorized Audit readback, and HRE biometric controls stay unchanged.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "browser-required",
+    "decision_dependencies": [],
+    "required_evidence": [
+      "screenshot",
+      "browser-network",
+      "browser-console",
+      "api-response",
+      "database-row"
+    ],
+    "consumers": [
+      "employee-create-api",
+      "audit-employee-management-ui",
+      "audit-employee-detail-ui",
+      "kafka-camera-isolation"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "ER-05"
+    ]
+  },
+  {
+    "obligation_id": "OB-FR007",
+    "scenario_id": "fr007-audit-only-hidden-from-hre",
+    "journey_id": "audit-employee-create-isolation",
+    "requirement_id": "FR-007",
+    "primary_assertion": "Audit-only ID is absent from every operational collection and artifact; HRE direct employee detail is 404. No Audit-only data enters operational recompute, camera bootstrap or partner output.",
+    "behavior_oracle": "After Audit create, exercise HRE list/detail/search/filter/export/picker/report/dashboard, feature/biometric reads and operational worker/partner selection with the new ID. Observe HRE employee/picker/dashboard/report browser surfaces after creation, refresh exact control rows and parse HRE export row set.",
+    "data_oracle": "Audit-only ID is absent from every operational collection and artifact; HRE direct employee detail is 404. No Audit-only data enters operational recompute, camera bootstrap or partner output.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "hre_visible_control_ids": [
+          91001,
+          91002
+        ],
+        "audit_visible_target": "returned Cường ID"
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: Audit-only ID is absent from every operational collection and artifact; HRE direct employee detail is 404. No Audit-only data enters operational recompute, camera bootstrap or partner output.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "browser-required",
+    "decision_dependencies": [
+      "D00"
+    ],
+    "required_evidence": [
+      "api-response",
+      "database-row",
+      "screenshot",
+      "browser-network",
+      "browser-console"
+    ],
+    "consumers": [
+      "employee-create-api",
+      "audit-employee-management-ui",
+      "audit-employee-detail-ui",
+      "kafka-camera-isolation"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "FR-007"
+    ]
+  },
+  {
+    "obligation_id": "OB-FR007-bypass",
+    "scenario_id": "fr007-audit-only-hidden-from-hre",
+    "journey_id": "audit-employee-create-isolation",
+    "requirement_id": "ER-01",
+    "primary_assertion": "V1/v2/partner delete, restore and direct mutation paths cannot access or convert an Audit-only record outside approved scope. Each independent reader/action is bound or explicitly denied, never inferred from list filtering.",
+    "behavior_oracle": "After Audit create, exercise HRE list/detail/search/filter/export/picker/report/dashboard, feature/biometric reads and operational worker/partner selection with the new ID. Observe HRE employee/picker/dashboard/report browser surfaces after creation, refresh exact control rows and parse HRE export row set.",
+    "data_oracle": "V1/v2/partner delete, restore and direct mutation paths cannot access or convert an Audit-only record outside approved scope. Each independent reader/action is bound or explicitly denied, never inferred from list filtering.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "hre_visible_control_ids": [
+          91001,
+          91002
+        ],
+        "audit_visible_target": "returned Cường ID"
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: V1/v2/partner delete, restore and direct mutation paths cannot access or convert an Audit-only record outside approved scope. Each independent reader/action is bound or explicitly denied, never inferred from list filtering.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "browser-required",
+    "decision_dependencies": [],
+    "required_evidence": [
+      "api-response",
+      "database-row",
+      "screenshot",
+      "browser-network",
+      "browser-console"
+    ],
+    "consumers": [
+      "employee-create-api",
+      "audit-employee-management-ui",
+      "audit-employee-detail-ui",
+      "kafka-camera-isolation"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "ER-01"
+    ]
+  },
+  {
+    "obligation_id": "OB-FR008",
+    "scenario_id": "fr008-detail-profile-hydration",
+    "journey_id": "audit-employee-update-isolation",
+    "requirement_id": "FR-008",
+    "primary_assertion": "Rendered Audit title is Chuyên viên vận hành and department name is Phòng Vận hành (ID 502); HRE renders Kỹ sư phần mềm/department 501. Network response uses the pinned envelope and same subject ID.",
+    "behavior_oracle": "Open the real employee detail/edit screen after Audit save; leave/reopen, cancel/reopen, and read the same employee as HRE.",
+    "data_oracle": "Rendered Audit title is Chuyên viên vận hành and department name is Phòng Vận hành (ID 502); HRE renders Kỹ sư phần mềm/department 501. Network response uses the pinned envelope and same subject ID.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "same_subject_hre_title": "Kỹ sư phần mềm",
+        "nonmember": "fixture nonmember ID"
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: Rendered Audit title is Chuyên viên vận hành and department name is Phòng Vận hành (ID 502); HRE renders Kỹ sư phần mềm/department 501. Network response uses the pinned envelope and same subject ID.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "browser-required",
+    "decision_dependencies": [
+      "D05"
+    ],
+    "required_evidence": [
+      "screenshot",
+      "browser-network",
+      "browser-console",
+      "api-response",
+      "database-row"
+    ],
+    "consumers": [
+      "employee-update-api",
+      "audit-employee-management-ui",
+      "audit-employee-detail-ui",
+      "downstream-audit-reports",
+      "hre-department-sync-quarantine",
+      "hre-recompute-quarantine",
+      "employee-create-api"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "FR-008"
+    ]
+  },
+  {
+    "obligation_id": "OB-FR008-member",
+    "scenario_id": "fr008-detail-profile-hydration",
+    "journey_id": "audit-employee-update-isolation",
+    "requirement_id": "ER-01",
+    "primary_assertion": "A same-branch nonmember cannot be read via direct ID as a fallback HRE profile. Allowed member control still renders valid content; no sample/error page can satisfy a route pass.",
+    "behavior_oracle": "Open the real employee detail/edit screen after Audit save; leave/reopen, cancel/reopen, and read the same employee as HRE.",
+    "data_oracle": "A same-branch nonmember cannot be read via direct ID as a fallback HRE profile. Allowed member control still renders valid content; no sample/error page can satisfy a route pass.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "same_subject_hre_title": "Kỹ sư phần mềm",
+        "nonmember": "fixture nonmember ID"
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: A same-branch nonmember cannot be read via direct ID as a fallback HRE profile. Allowed member control still renders valid content; no sample/error page can satisfy a route pass.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "browser-required",
+    "decision_dependencies": [],
+    "required_evidence": [
+      "screenshot",
+      "browser-network",
+      "browser-console",
+      "api-response",
+      "database-row"
+    ],
+    "consumers": [
+      "employee-update-api",
+      "audit-employee-management-ui",
+      "audit-employee-detail-ui",
+      "downstream-audit-reports",
+      "hre-department-sync-quarantine",
+      "hre-recompute-quarantine",
+      "employee-create-api"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "ER-01"
+    ]
+  },
+  {
+    "obligation_id": "OB-FR009",
+    "scenario_id": "fr009-list-profile-hydration",
+    "journey_id": "audit-employee-update-isolation",
+    "requirement_id": "FR-009",
+    "primary_assertion": "Exact visible IDs, count and merged values match the active-group fixture. Search new Audit name/code and department 502 includes An; obsolete HRE-only name/department filters exclude An in Audit and remain valid in HRE.",
+    "behavior_oracle": "Use actual list search/filter/order/pagination controls with An overridden, Bình inherited, Cường audit-only and a nonmember; include empty and page-size-plus-one fixtures.",
+    "data_oracle": "Exact visible IDs, count and merged values match the active-group fixture. Search new Audit name/code and department 502 includes An; obsolete HRE-only name/department filters exclude An in Audit and remain valid in HRE.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "hre_department_filter": 501,
+        "unchanged_employee_id": 91002
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: Exact visible IDs, count and merged values match the active-group fixture. Search new Audit name/code and department 502 includes An; obsolete HRE-only name/department filters exclude An in Audit and remain valid in HRE.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "browser-required",
+    "decision_dependencies": [
+      "D05"
+    ],
+    "required_evidence": [
+      "screenshot",
+      "browser-network",
+      "browser-console",
+      "api-response",
+      "database-row"
+    ],
+    "consumers": [
+      "employee-update-api",
+      "audit-employee-management-ui",
+      "audit-employee-detail-ui",
+      "downstream-audit-reports",
+      "hre-department-sync-quarantine",
+      "hre-recompute-quarantine",
+      "employee-create-api"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "FR-009"
+    ]
+  },
+  {
+    "obligation_id": "OB-FR009-pagination",
+    "scenario_id": "fr009-list-profile-hydration",
+    "journey_id": "audit-employee-update-isolation",
+    "requirement_id": "ER-04",
+    "primary_assertion": "Authorization and effective-value filtering/order happen before pagination: code ASC, name ASC, id ASC; adjacent pages have exact expected IDs with no duplicate/missing rows. Contract filters, empty results and include/exclude selections match export selection.",
+    "behavior_oracle": "Use actual list search/filter/order/pagination controls with An overridden, Bình inherited, Cường audit-only and a nonmember; include empty and page-size-plus-one fixtures.",
+    "data_oracle": "Authorization and effective-value filtering/order happen before pagination: code ASC, name ASC, id ASC; adjacent pages have exact expected IDs with no duplicate/missing rows. Contract filters, empty results and include/exclude selections match export selection.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "hre_department_filter": 501,
+        "unchanged_employee_id": 91002
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: Authorization and effective-value filtering/order happen before pagination: code ASC, name ASC, id ASC; adjacent pages have exact expected IDs with no duplicate/missing rows. Contract filters, empty results and include/exclude selections match export selection.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "browser-required",
+    "decision_dependencies": [],
+    "required_evidence": [
+      "screenshot",
+      "browser-network",
+      "browser-console",
+      "api-response",
+      "database-row"
+    ],
+    "consumers": [
+      "employee-update-api",
+      "audit-employee-management-ui",
+      "audit-employee-detail-ui",
+      "downstream-audit-reports",
+      "hre-department-sync-quarantine",
+      "hre-recompute-quarantine",
+      "employee-create-api"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "ER-04"
+    ]
+  },
+  {
+    "obligation_id": "OB-FR010",
+    "scenario_id": "fr010-excel-export-parity",
+    "journey_id": "audit-export-isolation",
+    "requirement_id": "FR-010",
+    "primary_assertion": "Parse Danh sách CBNV row-3 headers: An title G=Chuyên viên vận hành, department code I=OPS01, start D=01/06/2024; HRE G=Kỹ sư phần mềm, I=TECH01, D=15/01/2024. Exact scoped row sets match approved selection.",
+    "behavior_oracle": "Click employee export in Audit and HRE; then execute each independent Audit report download, report-items/subjects and HRA history/filter-options consumer against the same fixture.",
+    "data_oracle": "Parse Danh sách CBNV row-3 headers: An title G=Chuyên viên vận hành, department code I=OPS01, start D=01/06/2024; HRE G=Kỹ sư phần mềm, I=TECH01, D=15/01/2024. Exact scoped row sets match approved selection.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "hre_export_department_code": "TECH01",
+        "unchanged_report_employee_id": 91002
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: Parse Danh sách CBNV row-3 headers: An title G=Chuyên viên vận hành, department code I=OPS01, start D=01/06/2024; HRE G=Kỹ sư phần mềm, I=TECH01, D=15/01/2024. Exact scoped row sets match approved selection.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "browser-required",
+    "decision_dependencies": [
+      "D08"
+    ],
+    "required_evidence": [
+      "screenshot",
+      "browser-network",
+      "browser-console",
+      "api-response",
+      "database-row",
+      "artifact-download",
+      "parsed-workbook"
+    ],
+    "consumers": [
+      "audit-report-export",
+      "downstream-audit-reports",
+      "audit-employee-management-ui"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "FR-010"
+    ]
+  },
+  {
+    "obligation_id": "OB-FR010-columns",
+    "scenario_id": "fr010-excel-export-parity",
+    "journey_id": "audit-export-isolation",
+    "requirement_id": "FR-004",
+    "primary_assertion": "D08: Danh sách CBNV row-3 columns M=birth_date, N=government_id, O=email, P=phone_number are populated for both roles using Audit effective values or HRE base values. Assert exact fixture cells/types, birth-date format and leading zeros in ID/phone; B:P follow the approved field/cell contract, including localized gender, false insurance=Không and seniority.",
+    "behavior_oracle": "Click employee export in Audit and HRE; then execute each independent Audit report download, report-items/subjects and HRA history/filter-options consumer against the same fixture.",
+    "data_oracle": "D08: Danh sách CBNV row-3 columns M=birth_date, N=government_id, O=email, P=phone_number are populated for both roles using Audit effective values or HRE base values. Assert exact fixture cells/types, birth-date format and leading zeros in ID/phone; B:P follow the approved field/cell contract, including localized gender, false insurance=Không and seniority.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "hre_export_department_code": "TECH01",
+        "unchanged_report_employee_id": 91002
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: D08: Danh sách CBNV row-3 columns M=birth_date, N=government_id, O=email, P=phone_number are populated for both roles using Audit effective values or HRE base values. Assert exact fixture cells/types, birth-date format and leading zeros in ID/phone; B:P follow the approved field/cell contract, including localized gender, false insurance=Không and seniority.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "browser-required",
+    "decision_dependencies": [
+      "D04",
+      "D05",
+      "D08"
+    ],
+    "required_evidence": [
+      "screenshot",
+      "browser-network",
+      "browser-console",
+      "api-response",
+      "database-row",
+      "artifact-download",
+      "parsed-workbook"
+    ],
+    "consumers": [
+      "audit-report-export",
+      "downstream-audit-reports",
+      "audit-employee-management-ui"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "FR-004"
+    ]
+  },
+  {
+    "obligation_id": "OB-FR010-reports",
+    "scenario_id": "fr010-excel-export-parity",
+    "journey_id": "audit-export-isolation",
+    "requirement_id": "ER-06",
+    "primary_assertion": "Report-items, subjects, HRA entries and employee filter-options each return the selected-group employee metadata and correct identity/sets. Legacy/config/tabular download writers each have separate live task, terminal poll and parsed cells; metadata-only edits leave raw attendance totals unchanged.",
+    "behavior_oracle": "Click employee export in Audit and HRE; then execute each independent Audit report download, report-items/subjects and HRA history/filter-options consumer against the same fixture.",
+    "data_oracle": "Report-items, subjects, HRA entries and employee filter-options each return the selected-group employee metadata and correct identity/sets. Legacy/config/tabular download writers each have separate live task, terminal poll and parsed cells; metadata-only edits leave raw attendance totals unchanged.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "hre_export_department_code": "TECH01",
+        "unchanged_report_employee_id": 91002
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: Report-items, subjects, HRA entries and employee filter-options each return the selected-group employee metadata and correct identity/sets. Legacy/config/tabular download writers each have separate live task, terminal poll and parsed cells; metadata-only edits leave raw attendance totals unchanged.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "browser-required",
+    "decision_dependencies": [
+      "D08"
+    ],
+    "required_evidence": [
+      "screenshot",
+      "browser-network",
+      "browser-console",
+      "api-response",
+      "database-row",
+      "artifact-download",
+      "parsed-workbook"
+    ],
+    "consumers": [
+      "audit-report-export",
+      "downstream-audit-reports",
+      "audit-employee-management-ui"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "ER-06"
+    ]
+  },
+  {
+    "obligation_id": "OB-FR010-seniority",
+    "scenario_id": "fr010-excel-export-parity",
+    "journey_id": "audit-export-isolation",
+    "requirement_id": "FR-004",
+    "requirement_ids": [
+      "FR-004"
+    ],
+    "primary_assertion": "Stored seniority is accumulated days, including explicit zero; raw input/readback never uses formatted tenure. Workbook E uses effective start_date calendar tenure. Rehire fixture raw 365 remains 365, not 367 or 365 years.",
+    "behavior_oracle": "Click employee export in Audit and HRE; then execute each independent Audit report download, report-items/subjects and HRA history/filter-options consumer against the same fixture.",
+    "data_oracle": "Stored seniority is accumulated days, including explicit zero; raw input/readback never uses formatted tenure. Workbook E uses effective start_date calendar tenure. Rehire fixture raw 365 remains 365, not 367 or 365 years.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "hre_export_department_code": "TECH01",
+        "unchanged_report_employee_id": 91002
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: Stored seniority is accumulated days, including explicit zero; raw input/readback never uses formatted tenure. Workbook E uses effective start_date calendar tenure. Rehire fixture raw 365 remains 365, not 367 or 365 years.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "browser-required",
+    "decision_dependencies": [
+      "D04",
+      "D05",
+      "D08"
+    ],
+    "required_evidence": [
+      "screenshot",
+      "browser-network",
+      "browser-console",
+      "api-response",
+      "database-row",
+      "artifact-download",
+      "parsed-workbook"
+    ],
+    "consumers": [
+      "audit-report-export",
+      "downstream-audit-reports",
+      "audit-employee-management-ui"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently."
+  },
+  {
+    "obligation_id": "OB-FR010-delivery",
+    "scenario_id": "fr010-excel-export-parity",
+    "journey_id": "audit-export-isolation",
+    "requirement_id": "ER-06",
+    "requirement_ids": [
+      "ER-06"
+    ],
+    "primary_assertion": "Each configured email-enabled HRA writer delivers the parsed scoped artifact to the captured requester recipient. Employee email edits never retarget delivery; changed requester/group cannot retarget accepted delivery. Provider unknown outcome is terminal without automatic resend; revoked owner cannot retrieve the artifact. Delivery-disabled download remains valid.",
+    "behavior_oracle": "Click employee export in Audit and HRE; then execute each independent Audit report download, report-items/subjects and HRA history/filter-options consumer against the same fixture.",
+    "data_oracle": "Each configured email-enabled HRA writer delivers the parsed scoped artifact to the captured requester recipient. Employee email edits never retarget delivery; changed requester/group cannot retarget accepted delivery. Provider unknown outcome is terminal without automatic resend; revoked owner cannot retrieve the artifact. Delivery-disabled download remains valid.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "hre_export_department_code": "TECH01",
+        "unchanged_report_employee_id": 91002
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: Each configured email-enabled HRA writer delivers the parsed scoped artifact to the captured requester recipient. Employee email edits never retarget delivery; changed requester/group cannot retarget accepted delivery. Provider unknown outcome is terminal without automatic resend; revoked owner cannot retrieve the artifact. Delivery-disabled download remains valid.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "browser-required",
+    "decision_dependencies": [
+      "D08"
+    ],
+    "required_evidence": [
+      "screenshot",
+      "browser-network",
+      "browser-console",
+      "api-response",
+      "database-row",
+      "artifact-download",
+      "parsed-workbook"
+    ],
+    "consumers": [
+      "audit-report-export",
+      "downstream-audit-reports",
+      "audit-employee-management-ui"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently."
+  },
+  {
+    "obligation_id": "OB-FR010-writer-variants",
+    "scenario_id": "fr010-excel-export-parity",
+    "journey_id": "audit-export-isolation",
+    "requirement_id": "ER-06",
+    "requirement_ids": [
+      "ER-06"
+    ],
+    "primary_assertion": "Record deployed writer identity and independently parse effective-profile cells for every enabled optimized Python, compiled and legacy variant; stale compiled output fails even when Python passes. Preserve the named optimized-aggregation regression contract.",
+    "behavior_oracle": "Click employee export in Audit and HRE; then execute each independent Audit report download, report-items/subjects and HRA history/filter-options consumer against the same fixture.",
+    "data_oracle": "Record deployed writer identity and independently parse effective-profile cells for every enabled optimized Python, compiled and legacy variant; stale compiled output fails even when Python passes. Preserve the named optimized-aggregation regression contract.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "hre_export_department_code": "TECH01",
+        "unchanged_report_employee_id": 91002
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: Record deployed writer identity and independently parse effective-profile cells for every enabled optimized Python, compiled and legacy variant; stale compiled output fails even when Python passes. Preserve the named optimized-aggregation regression contract.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "browser-required",
+    "decision_dependencies": [
+      "D08"
+    ],
+    "required_evidence": [
+      "screenshot",
+      "browser-network",
+      "browser-console",
+      "api-response",
+      "database-row",
+      "artifact-download",
+      "parsed-workbook"
+    ],
+    "consumers": [
+      "audit-report-export",
+      "downstream-audit-reports",
+      "audit-employee-management-ui"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently."
+  },
+  {
+    "obligation_id": "OB-FR010-route-migration",
+    "scenario_id": "fr010-excel-export-parity",
+    "journey_id": "audit-export-isolation",
+    "requirement_id": "ER-06",
+    "requirement_ids": [
+      "ER-06"
+    ],
+    "primary_assertion": "Reachable legacy report UI calls registered root/query/POST interfaces after migration; no unregistered container-path request remains. Generic/config/tabular outputs each have separate task and parsed artifact evidence. Old container jobs are drained before activation.",
+    "behavior_oracle": "Click employee export in Audit and HRE; then execute each independent Audit report download, report-items/subjects and HRA history/filter-options consumer against the same fixture.",
+    "data_oracle": "Reachable legacy report UI calls registered root/query/POST interfaces after migration; no unregistered container-path request remains. Generic/config/tabular outputs each have separate task and parsed artifact evidence. Old container jobs are drained before activation.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "hre_export_department_code": "TECH01",
+        "unchanged_report_employee_id": 91002
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: Reachable legacy report UI calls registered root/query/POST interfaces after migration; no unregistered container-path request remains. Generic/config/tabular outputs each have separate task and parsed artifact evidence. Old container jobs are drained before activation.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "browser-required",
+    "decision_dependencies": [
+      "D08"
+    ],
+    "required_evidence": [
+      "screenshot",
+      "browser-network",
+      "browser-console",
+      "api-response",
+      "database-row",
+      "artifact-download",
+      "parsed-workbook"
+    ],
+    "consumers": [
+      "audit-report-export",
+      "downstream-audit-reports",
+      "audit-employee-management-ui"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently."
+  },
+  {
+    "obligation_id": "OB-FR011",
+    "scenario_id": "fr011-camera-kafka-suppression",
+    "journey_id": "kafka-quarantine-journey",
+    "requirement_id": "FR-011",
+    "primary_assertion": "Zero run-correlated operational camera messages across all dispatch paths through the bounded worker-drain observation interval; no embedding/photo/operational rows change for the HRE subject.",
+    "behavior_oracle": "Attach run-correlated dispatch and terminal sink observers to the required Audit create/update/upload actions, including alternate dispatch forms, v2 workers and retries; run a qualified HRE positive control.",
+    "data_oracle": "Zero run-correlated operational camera messages across all dispatch paths through the bounded worker-drain observation interval; no embedding/photo/operational rows change for the HRE subject.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "qualified_hre_event": "pinned payload-specific event count and type, not a blanket count of one"
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: Zero run-correlated operational camera messages across all dispatch paths through the bounded worker-drain observation interval; no embedding/photo/operational rows change for the HRE subject.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "api-contract-required",
+    "decision_dependencies": [
+      "D00",
+      "D04"
+    ],
+    "required_evidence": [
+      "api-response",
+      "database-row",
+      "worker-terminal-observation",
+      "side-effect-observation"
+    ],
+    "consumers": [
+      "kafka-camera-isolation",
+      "employee-update-api",
+      "employee-create-api",
+      "employee-bulk-update-file",
+      "employee-bulk-create-file"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "FR-011"
+    ]
+  },
+  {
+    "obligation_id": "OB-FR011-probe",
+    "scenario_id": "fr011-camera-kafka-suppression",
+    "journey_id": "kafka-quarantine-journey",
+    "requirement_id": "ER-05",
+    "primary_assertion": "The qualified HRE fixture emits its pinned event type/count to an isolated sink, proving observations are live. A disabled producer/probe or no-op Audit mutation cannot pass.",
+    "behavior_oracle": "Attach run-correlated dispatch and terminal sink observers to the required Audit create/update/upload actions, including alternate dispatch forms, v2 workers and retries; run a qualified HRE positive control.",
+    "data_oracle": "The qualified HRE fixture emits its pinned event type/count to an isolated sink, proving observations are live. A disabled producer/probe or no-op Audit mutation cannot pass.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "qualified_hre_event": "pinned payload-specific event count and type, not a blanket count of one"
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: The qualified HRE fixture emits its pinned event type/count to an isolated sink, proving observations are live. A disabled producer/probe or no-op Audit mutation cannot pass.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "api-contract-required",
+    "decision_dependencies": [],
+    "required_evidence": [
+      "api-response",
+      "database-row",
+      "worker-terminal-observation",
+      "side-effect-observation"
+    ],
+    "consumers": [
+      "kafka-camera-isolation",
+      "employee-update-api",
+      "employee-create-api",
+      "employee-bulk-update-file",
+      "employee-bulk-create-file"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "ER-05"
+    ]
+  },
+  {
+    "obligation_id": "OB-FR011-background-bypass",
+    "scenario_id": "fr011-camera-kafka-suppression",
+    "journey_id": "kafka-quarantine-journey",
+    "requirement_id": "FR-011",
+    "primary_assertion": "Periodic camera checkpoint, webhook decorators, partner incremental roster and warm/cold features caches exclude audit-only identity and Audit mutation events. HRE active/deleted incremental controls remain valid; guards precede cache hits.",
+    "behavior_oracle": "Attach run-correlated dispatch and terminal sink observers to the required Audit create/update/upload actions, including alternate dispatch forms, v2 workers and retries; run a qualified HRE positive control.",
+    "data_oracle": "Periodic camera checkpoint, webhook decorators, partner incremental roster and warm/cold features caches exclude audit-only identity and Audit mutation events. HRE active/deleted incremental controls remain valid; guards precede cache hits.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "qualified_hre_event": "pinned payload-specific event count and type, not a blanket count of one"
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: Periodic camera checkpoint, webhook decorators, partner incremental roster and warm/cold features caches exclude audit-only identity and Audit mutation events. HRE active/deleted incremental controls remain valid; guards precede cache hits.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "api-contract-required",
+    "decision_dependencies": [
+      "D00",
+      "D04"
+    ],
+    "required_evidence": [
+      "api-response",
+      "database-row",
+      "worker-terminal-observation",
+      "side-effect-observation"
+    ],
+    "consumers": [
+      "kafka-camera-isolation",
+      "employee-update-api",
+      "employee-create-api",
+      "employee-bulk-update-file",
+      "employee-bulk-create-file"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "FR-011"
+    ]
+  },
+  {
+    "obligation_id": "OB-FR012",
+    "scenario_id": "fr012-department-sync-quarantine",
+    "journey_id": "audit-employee-update-isolation",
+    "requirement_id": "FR-012",
+    "primary_assertion": "HRE department sync is not dispatched and every HRE Assignment remains equal to baseline; Audit department is 502.",
+    "behavior_oracle": "Change Audit department 501 to 502 with distinct HRE and HRA assignments; read HRA downstream after applying approved D02 policy. Exercise department change with explicit start_date and null/omitted start_date. Verify previous assignment closes at D-1 and new open assignment takes HraDepartmentShiftDefault.",
+    "data_oracle": "HRE department sync is not dispatched and every HRE Assignment remains equal to baseline; Audit department is 502.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "hre_department_id": 501,
+        "other_group_id": 102
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: HRE department sync is not dispatched and every HRE Assignment remains equal to baseline; Audit department is 502.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "api-contract-required",
+    "decision_dependencies": [
+      "D02"
+    ],
+    "required_evidence": [
+      "api-response",
+      "database-row",
+      "worker-terminal-observation",
+      "side-effect-observation"
+    ],
+    "consumers": [
+      "employee-update-api",
+      "audit-employee-management-ui",
+      "audit-employee-detail-ui",
+      "downstream-audit-reports",
+      "hre-department-sync-quarantine",
+      "hre-recompute-quarantine",
+      "employee-create-api"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "FR-012"
+    ]
+  },
+  {
+    "obligation_id": "OB-FR012-hra",
+    "scenario_id": "fr012-department-sync-quarantine",
+    "journey_id": "audit-employee-update-isolation",
+    "requirement_id": "ER-06",
+    "primary_assertion": "D02: department 502 cascades group 101 HRA assignment directly to its HraDepartmentShiftDefault starting from effective date (override start_date when non-null, otherwise frozen today), closing previous assignment at D-1. Per-employee hra_override retention is eliminated. HRE and group 102 assignments stay unchanged.",
+    "behavior_oracle": "Change Audit department 501 to 502 with distinct HRE and HRA assignments; read HRA downstream after applying approved D02 policy. Exercise department change with explicit start_date and null/omitted start_date. Verify previous assignment closes at D-1 and new open assignment takes HraDepartmentShiftDefault.",
+    "data_oracle": "D02: department 502 cascades group 101 HRA assignment directly to its HraDepartmentShiftDefault starting from effective date (override start_date when non-null, otherwise frozen today), closing previous assignment at D-1. Per-employee hra_override retention is eliminated. HRE and group 102 assignments stay unchanged.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "hre_department_id": 501,
+        "other_group_id": 102
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: D02: department 502 cascades group 101 HRA assignment directly to its HraDepartmentShiftDefault starting from effective date (override start_date when non-null, otherwise frozen today), closing previous assignment at D-1. Per-employee hra_override retention is eliminated. HRE and group 102 assignments stay unchanged.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "api-contract-required",
+    "decision_dependencies": [
+      "D08"
+    ],
+    "required_evidence": [
+      "api-response",
+      "database-row",
+      "worker-terminal-observation",
+      "side-effect-observation"
+    ],
+    "consumers": [
+      "employee-update-api",
+      "audit-employee-management-ui",
+      "audit-employee-detail-ui",
+      "downstream-audit-reports",
+      "hre-department-sync-quarantine",
+      "hre-recompute-quarantine",
+      "employee-create-api"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "ER-06"
+    ]
+  },
+  {
+    "obligation_id": "OB-FR012-intervals",
+    "scenario_id": "fr012-department-sync-quarantine",
+    "journey_id": "audit-employee-update-isolation",
+    "requirement_id": "FR-012",
+    "primary_assertion": "Department change/reset closes prior interval at D-1, starts new assignment with new department default at explicit Audit start_date or local today, uses explicit no-shift when default absent, and refreshes HRA only. Subsequent HRE sync cannot overwrite Audit department.",
+    "behavior_oracle": "Change Audit department 501 to 502 with distinct HRE and HRA assignments; read HRA downstream after applying approved D02 policy. Exercise department change with explicit start_date and null/omitted start_date. Verify previous assignment closes at D-1 and new open assignment takes HraDepartmentShiftDefault.",
+    "data_oracle": "Department change/reset closes prior interval at D-1, starts new assignment with new department default at explicit Audit start_date or local today, uses explicit no-shift when default absent, and refreshes HRA only. Subsequent HRE sync cannot overwrite Audit department.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "hre_department_id": 501,
+        "other_group_id": 102
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: Department change/reset closes prior interval at D-1, starts new assignment with new department default at explicit Audit start_date or local today, uses explicit no-shift when default absent, and refreshes HRA only. Subsequent HRE sync cannot overwrite Audit department.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "api-contract-required",
+    "decision_dependencies": [
+      "D02"
+    ],
+    "required_evidence": [
+      "api-response",
+      "database-row",
+      "worker-terminal-observation",
+      "side-effect-observation"
+    ],
+    "consumers": [
+      "employee-update-api",
+      "audit-employee-management-ui",
+      "audit-employee-detail-ui",
+      "downstream-audit-reports",
+      "hre-department-sync-quarantine",
+      "hre-recompute-quarantine",
+      "employee-create-api"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "FR-012"
+    ]
+  },
+  {
+    "obligation_id": "OB-FR013",
+    "scenario_id": "fr013-recompute-quarantine",
+    "journey_id": "audit-employee-update-isolation",
+    "requirement_id": "FR-013",
+    "primary_assertion": "D08: accepted Audit pregnancy input persists in HraEmployeeOverride.pregnancy and triggers only HRA projection/recompute work. HRE Pregnancy, Attendance and operational projections remain equal to baseline, with zero HRE pregnancy/recompute dispatches. Rejecting pregnancy as unsupported cannot satisfy this assertion.",
+    "behavior_oracle": "Exercise the D08-approved pregnancy/profile mutation and an HRE pregnancy positive control with deterministic attendance fixtures.",
+    "data_oracle": "D08: accepted Audit pregnancy input persists in HraEmployeeOverride.pregnancy and triggers only HRA projection/recompute work. HRE Pregnancy, Attendance and operational projections remain equal to baseline, with zero HRE pregnancy/recompute dispatches. Rejecting pregnancy as unsupported cannot satisfy this assertion.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "hre_pregnancy": "exact before snapshot",
+        "hre_attendance": "exact before snapshot"
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: D08: accepted Audit pregnancy input persists in HraEmployeeOverride.pregnancy and triggers only HRA projection/recompute work. HRE Pregnancy, Attendance and operational projections remain equal to baseline, with zero HRE pregnancy/recompute dispatches. Rejecting pregnancy as unsupported cannot satisfy this assertion.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "api-contract-required",
+    "decision_dependencies": [
+      "D08"
+    ],
+    "required_evidence": [
+      "api-response",
+      "database-row",
+      "worker-terminal-observation",
+      "side-effect-observation"
+    ],
+    "consumers": [
+      "employee-update-api",
+      "audit-employee-management-ui",
+      "audit-employee-detail-ui",
+      "downstream-audit-reports",
+      "hre-department-sync-quarantine",
+      "hre-recompute-quarantine",
+      "employee-create-api"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "FR-013"
+    ]
+  },
+  {
+    "obligation_id": "OB-FR013-projection",
+    "scenario_id": "fr013-recompute-quarantine",
+    "journey_id": "audit-employee-update-isolation",
+    "requirement_id": "ER-06",
+    "primary_assertion": "HRA history/report/maternity consumers each use group 101 pregnancy override under the existing maternity calculation contract; group 102 is unchanged. Bind exact source dates, boundaries and computed expectations to the maternity fixture before execution. A qualified HRE positive control proves recompute observations are live.",
+    "behavior_oracle": "Exercise the D08-approved pregnancy/profile mutation and an HRE pregnancy positive control with deterministic attendance fixtures.",
+    "data_oracle": "HRA history/report/maternity consumers each use group 101 pregnancy override under the existing maternity calculation contract; group 102 is unchanged. Bind exact source dates, boundaries and computed expectations to the maternity fixture before execution. A qualified HRE positive control proves recompute observations are live.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "hre_pregnancy": "exact before snapshot",
+        "hre_attendance": "exact before snapshot"
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: HRA history/report/maternity consumers each use group 101 pregnancy override under the existing maternity calculation contract; group 102 is unchanged. Bind exact source dates, boundaries and computed expectations to the maternity fixture before execution. A qualified HRE positive control proves recompute observations are live.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "api-contract-required",
+    "decision_dependencies": [
+      "D08"
+    ],
+    "required_evidence": [
+      "api-response",
+      "database-row",
+      "worker-terminal-observation",
+      "side-effect-observation"
+    ],
+    "consumers": [
+      "employee-update-api",
+      "audit-employee-management-ui",
+      "audit-employee-detail-ui",
+      "downstream-audit-reports",
+      "hre-department-sync-quarantine",
+      "hre-recompute-quarantine",
+      "employee-create-api"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "ER-06"
+    ]
+  },
+  {
+    "obligation_id": "OB-FR014",
+    "scenario_id": "fr014-group-switch-isolation",
+    "journey_id": "group-switch-isolation-journey",
+    "requirement_id": "FR-014",
+    "primary_assertion": "Group 101 shows Chuyên viên vận hành, group 102 shows Kiểm soát viên and reactivated 101 restores Chuyên viên vận hành; Bình without override falls back. Stored overrides and memberships remain partitioned.",
+    "behavior_oracle": "Use a branch administrator browser for activation and a separate single-purpose Audit browser for employee operations; do not grant Audit evaluator-group administration. Switch via actual group control 101→102→101 with shared An, unequal member sets and delayed group-101 response after selecting 102; test reads and exports plus historical cutoff variants. Switch during paused synchronous mutation and separately accepted worker job; verify 409 rollback versus captured-group completion and notification.",
+    "data_oracle": "Group 101 shows Chuyên viên vận hành, group 102 shows Kiểm soát viên and reactivated 101 restores Chuyên viên vận hành; Bình without override falls back. Stored overrides and memberships remain partitioned.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "hre_title": "Kỹ sư phần mềm",
+        "branch_9102": "snapshot unchanged"
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: Group 101 shows Chuyên viên vận hành, group 102 shows Kiểm soát viên and reactivated 101 restores Chuyên viên vận hành; Bình without override falls back. Stored overrides and memberships remain partitioned.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "browser-required",
+    "decision_dependencies": [
+      "D07"
+    ],
+    "required_evidence": [
+      "screenshot",
+      "browser-network",
+      "browser-console",
+      "api-response",
+      "database-row"
+    ],
+    "consumers": [
+      "audit-group-switch",
+      "audit-employee-management-ui",
+      "audit-employee-detail-ui",
+      "audit-report-export"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "FR-014"
+    ]
+  },
+  {
+    "obligation_id": "OB-FR014-stale",
+    "scenario_id": "fr014-group-switch-isolation",
+    "journey_id": "group-switch-isolation-journey",
+    "requirement_id": "ER-02",
+    "primary_assertion": "Late group-101 responses cannot overwrite group-102 list/detail/form/cache. D07 synchronous mutation crossing a group switch returns 409 and commits zero writes; an accepted asynchronous job completes only into captured group 101, with a non-blocking deactivation notification, never into group 102.",
+    "behavior_oracle": "Use a branch administrator browser for activation and a separate single-purpose Audit browser for employee operations; do not grant Audit evaluator-group administration. Switch via actual group control 101→102→101 with shared An, unequal member sets and delayed group-101 response after selecting 102; test reads and exports plus historical cutoff variants. Switch during paused synchronous mutation and separately accepted worker job; verify 409 rollback versus captured-group completion and notification.",
+    "data_oracle": "Late group-101 responses cannot overwrite group-102 list/detail/form/cache. D07 synchronous mutation crossing a group switch returns 409 and commits zero writes; an accepted asynchronous job completes only into captured group 101, with a non-blocking deactivation notification, never into group 102.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "hre_title": "Kỹ sư phần mềm",
+        "branch_9102": "snapshot unchanged"
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: Late group-101 responses cannot overwrite group-102 list/detail/form/cache. D07 synchronous mutation crossing a group switch returns 409 and commits zero writes; an accepted asynchronous job completes only into captured group 101, with a non-blocking deactivation notification, never into group 102.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "browser-required",
+    "decision_dependencies": [],
+    "required_evidence": [
+      "screenshot",
+      "browser-network",
+      "browser-console",
+      "api-response",
+      "database-row"
+    ],
+    "consumers": [
+      "audit-group-switch",
+      "audit-employee-management-ui",
+      "audit-employee-detail-ui",
+      "audit-report-export"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "ER-02"
+    ]
+  },
+  {
+    "obligation_id": "OB-FR014-history",
+    "scenario_id": "fr014-group-switch-isolation",
+    "journey_id": "group-switch-isolation-journey",
+    "requirement_id": "ER-07",
+    "primary_assertion": "D03 Audit resignation changes override status only and retains membership/history. Separately HRE soft-deletion follows existing current exclusion and historical eligibility just before/at/after exclusive deletion cutoff. Audit resignation must not set HRE deleted_at or erase another group or operational history.",
+    "behavior_oracle": "Use a branch administrator browser for activation and a separate single-purpose Audit browser for employee operations; do not grant Audit evaluator-group administration. Switch via actual group control 101→102→101 with shared An, unequal member sets and delayed group-101 response after selecting 102; test reads and exports plus historical cutoff variants. Switch during paused synchronous mutation and separately accepted worker job; verify 409 rollback versus captured-group completion and notification.",
+    "data_oracle": "D03 Audit resignation changes override status only and retains membership/history. Separately HRE soft-deletion follows existing current exclusion and historical eligibility just before/at/after exclusive deletion cutoff. Audit resignation must not set HRE deleted_at or erase another group or operational history.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "hre_title": "Kỹ sư phần mềm",
+        "branch_9102": "snapshot unchanged"
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: D03 Audit resignation changes override status only and retains membership/history. Separately HRE soft-deletion follows existing current exclusion and historical eligibility just before/at/after exclusive deletion cutoff. Audit resignation must not set HRE deleted_at or erase another group or operational history.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "browser-required",
+    "decision_dependencies": [],
+    "required_evidence": [
+      "screenshot",
+      "browser-network",
+      "browser-console",
+      "api-response",
+      "database-row"
+    ],
+    "consumers": [
+      "audit-group-switch",
+      "audit-employee-management-ui",
+      "audit-employee-detail-ui",
+      "audit-report-export"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "ER-07"
+    ]
+  },
+  {
+    "obligation_id": "OB-FR014-generation",
+    "scenario_id": "fr014-group-switch-isolation",
+    "journey_id": "group-switch-isolation-journey",
+    "requirement_id": "FR-014",
+    "primary_assertion": "A-to-B-to-A invalidates a stale synchronous mutation with 409 audit_context_changed using activation generation. Delayed response cannot populate another group/employee; captured jobs remain in original authorized group.",
+    "behavior_oracle": "Use a branch administrator browser for activation and a separate single-purpose Audit browser for employee operations; do not grant Audit evaluator-group administration. Switch via actual group control 101→102→101 with shared An, unequal member sets and delayed group-101 response after selecting 102; test reads and exports plus historical cutoff variants. Switch during paused synchronous mutation and separately accepted worker job; verify 409 rollback versus captured-group completion and notification.",
+    "data_oracle": "A-to-B-to-A invalidates a stale synchronous mutation with 409 audit_context_changed using activation generation. Delayed response cannot populate another group/employee; captured jobs remain in original authorized group.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "hre_title": "Kỹ sư phần mềm",
+        "branch_9102": "snapshot unchanged"
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: A-to-B-to-A invalidates a stale synchronous mutation with 409 audit_context_changed using activation generation. Delayed response cannot populate another group/employee; captured jobs remain in original authorized group.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "browser-required",
+    "decision_dependencies": [
+      "D07"
+    ],
+    "required_evidence": [
+      "screenshot",
+      "browser-network",
+      "browser-console",
+      "api-response",
+      "database-row"
+    ],
+    "consumers": [
+      "audit-group-switch",
+      "audit-employee-management-ui",
+      "audit-employee-detail-ui",
+      "audit-report-export"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "FR-014"
+    ]
+  },
+  {
+    "obligation_id": "OB-FR014-actor-handoff",
+    "scenario_id": "fr014-group-switch-isolation",
+    "journey_id": "group-switch-isolation-journey",
+    "requirement_id": "FR-014",
+    "primary_assertion": "Authorized administrator activation invalidates Audit browser preconditions even without a refresh; Audit actor remains denied evaluator-group administration while valid employee actions still work.",
+    "behavior_oracle": "Use a branch administrator browser for activation and a separate single-purpose Audit browser for employee operations; do not grant Audit evaluator-group administration. Switch via actual group control 101→102→101 with shared An, unequal member sets and delayed group-101 response after selecting 102; test reads and exports plus historical cutoff variants. Switch during paused synchronous mutation and separately accepted worker job; verify 409 rollback versus captured-group completion and notification.",
+    "data_oracle": "Authorized administrator activation invalidates Audit browser preconditions even without a refresh; Audit actor remains denied evaluator-group administration while valid employee actions still work.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "hre_title": "Kỹ sư phần mềm",
+        "branch_9102": "snapshot unchanged"
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: Authorized administrator activation invalidates Audit browser preconditions even without a refresh; Audit actor remains denied evaluator-group administration while valid employee actions still work.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "browser-required",
+    "decision_dependencies": [
+      "D07"
+    ],
+    "required_evidence": [
+      "screenshot",
+      "browser-network",
+      "browser-console",
+      "api-response",
+      "database-row"
+    ],
+    "consumers": [
+      "audit-group-switch",
+      "audit-employee-management-ui",
+      "audit-employee-detail-ui",
+      "audit-report-export"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "FR-014"
+    ]
+  },
+  {
+    "obligation_id": "OB-FR015",
+    "scenario_id": "fr015-bulk-upload-quarantine",
+    "journey_id": "bulk-upload-quarantine-journey",
+    "requirement_id": "FR-015",
+    "primary_assertion": "D06/D10: create-file and update-file workers use captured client/branch/group/job identity and row-level atomicity. Three unique-code rows, two valid and one invalid, produce total=3, success=2, failed=1 and exact row error; valid rows persist in Audit only, invalid row has no partial writes.",
+    "behavior_oracle": "Upload real create-file and update-file fixtures via visible controls, including v2 create-file; include valid, invalid, duplicate and foreign rows, group switch before worker execution and replay after commit. Run two-valid/one-invalid unique-code fixture, duplicate codes, blank updates, 999/1000/1001 rows, size boundary triples, validation no-retry, transient DB retry and crash after one row commit.",
+    "data_oracle": "D06/D10: create-file and update-file workers use captured client/branch/group/job identity and row-level atomicity. Three unique-code rows, two valid and one invalid, produce total=3, success=2, failed=1 and exact row error; valid rows persist in Audit only, invalid row has no partial writes.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "hre_ids": "baseline exact set",
+        "hre_employee_rows": "baseline exact snapshots",
+        "group_102": "baseline unchanged"
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: D06/D10: create-file and update-file workers use captured client/branch/group/job identity and row-level atomicity. Three unique-code rows, two valid and one invalid, produce total=3, success=2, failed=1 and exact row error; valid rows persist in Audit only, invalid row has no partial writes.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "browser-required",
+    "decision_dependencies": [
+      "D06",
+      "D07",
+      "D10"
+    ],
+    "required_evidence": [
+      "screenshot",
+      "browser-network",
+      "browser-console",
+      "api-response",
+      "database-row",
+      "artifact-download",
+      "parsed-workbook",
+      "worker-terminal-observation",
+      "side-effect-observation"
+    ],
+    "consumers": [
+      "employee-bulk-update-file",
+      "employee-bulk-create-file",
+      "audit-employee-management-ui",
+      "audit-report-export",
+      "downstream-audit-reports",
+      "kafka-camera-isolation",
+      "hre-recompute-quarantine"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "FR-015"
+    ]
+  },
+  {
+    "obligation_id": "OB-FR015-terminal",
+    "scenario_id": "fr015-bulk-upload-quarantine",
+    "journey_id": "bulk-upload-quarantine-journey",
+    "requirement_id": "ER-02",
+    "primary_assertion": "D10: 300s Celery hard timeout, queue outage, worker exception/crash, duplicate delivery and lost acknowledgement reach bounded terminal/reconciled public states with exact committed-row counts. Validation errors never auto-retry; only transient DB connection errors may retry without duplicating committed effects. Refresh restores task state and terminal result removes spinner, polling timers and stale stored task.",
+    "behavior_oracle": "Upload real create-file and update-file fixtures via visible controls, including v2 create-file; include valid, invalid, duplicate and foreign rows, group switch before worker execution and replay after commit. Run two-valid/one-invalid unique-code fixture, duplicate codes, blank updates, 999/1000/1001 rows, size boundary triples, validation no-retry, transient DB retry and crash after one row commit.",
+    "data_oracle": "D10: 300s Celery hard timeout, queue outage, worker exception/crash, duplicate delivery and lost acknowledgement reach bounded terminal/reconciled public states with exact committed-row counts. Validation errors never auto-retry; only transient DB connection errors may retry without duplicating committed effects. Refresh restores task state and terminal result removes spinner, polling timers and stale stored task.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "hre_ids": "baseline exact set",
+        "hre_employee_rows": "baseline exact snapshots",
+        "group_102": "baseline unchanged"
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: D10: 300s Celery hard timeout, queue outage, worker exception/crash, duplicate delivery and lost acknowledgement reach bounded terminal/reconciled public states with exact committed-row counts. Validation errors never auto-retry; only transient DB connection errors may retry without duplicating committed effects. Refresh restores task state and terminal result removes spinner, polling timers and stale stored task.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "browser-required",
+    "decision_dependencies": [],
+    "required_evidence": [
+      "screenshot",
+      "browser-network",
+      "browser-console",
+      "api-response",
+      "database-row",
+      "artifact-download",
+      "parsed-workbook",
+      "worker-terminal-observation",
+      "side-effect-observation"
+    ],
+    "consumers": [
+      "employee-bulk-update-file",
+      "employee-bulk-create-file",
+      "audit-employee-management-ui",
+      "audit-report-export",
+      "downstream-audit-reports",
+      "kafka-camera-isolation",
+      "hre-recompute-quarantine"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "ER-02"
+    ]
+  },
+  {
+    "obligation_id": "OB-FR015-scope",
+    "scenario_id": "fr015-bulk-upload-quarantine",
+    "journey_id": "bulk-upload-quarantine-journey",
+    "requirement_id": "ER-01",
+    "primary_assertion": "Foreign actor cannot poll/download another task or inject branch/group/department targets; changing active group cannot silently redirect queued work.",
+    "behavior_oracle": "Upload real create-file and update-file fixtures via visible controls, including v2 create-file; include valid, invalid, duplicate and foreign rows, group switch before worker execution and replay after commit. Run two-valid/one-invalid unique-code fixture, duplicate codes, blank updates, 999/1000/1001 rows, size boundary triples, validation no-retry, transient DB retry and crash after one row commit.",
+    "data_oracle": "Foreign actor cannot poll/download another task or inject branch/group/department targets; changing active group cannot silently redirect queued work.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "hre_ids": "baseline exact set",
+        "hre_employee_rows": "baseline exact snapshots",
+        "group_102": "baseline unchanged"
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: Foreign actor cannot poll/download another task or inject branch/group/department targets; changing active group cannot silently redirect queued work.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "browser-required",
+    "decision_dependencies": [],
+    "required_evidence": [
+      "screenshot",
+      "browser-network",
+      "browser-console",
+      "api-response",
+      "database-row",
+      "artifact-download",
+      "parsed-workbook",
+      "worker-terminal-observation",
+      "side-effect-observation"
+    ],
+    "consumers": [
+      "employee-bulk-update-file",
+      "employee-bulk-create-file",
+      "audit-employee-management-ui",
+      "audit-report-export",
+      "downstream-audit-reports",
+      "kafka-camera-isolation",
+      "hre-recompute-quarantine"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "ER-01"
+    ]
+  },
+  {
+    "obligation_id": "OB-FR015-readback",
+    "scenario_id": "fr015-bulk-upload-quarantine",
+    "journey_id": "bulk-upload-quarantine-journey",
+    "requirement_id": "ER-06",
+    "primary_assertion": "After terminal completion, list/detail and repeat employee export show the exact committed values; independent HRA report writers consume those values. No HRE row, camera dispatch or operational recompute changed.",
+    "behavior_oracle": "Upload real create-file and update-file fixtures via visible controls, including v2 create-file; include valid, invalid, duplicate and foreign rows, group switch before worker execution and replay after commit. Run two-valid/one-invalid unique-code fixture, duplicate codes, blank updates, 999/1000/1001 rows, size boundary triples, validation no-retry, transient DB retry and crash after one row commit.",
+    "data_oracle": "After terminal completion, list/detail and repeat employee export show the exact committed values; independent HRA report writers consume those values. No HRE row, camera dispatch or operational recompute changed.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "hre_ids": "baseline exact set",
+        "hre_employee_rows": "baseline exact snapshots",
+        "group_102": "baseline unchanged"
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: After terminal completion, list/detail and repeat employee export show the exact committed values; independent HRA report writers consume those values. No HRE row, camera dispatch or operational recompute changed.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "browser-required",
+    "decision_dependencies": [
+      "D08"
+    ],
+    "required_evidence": [
+      "screenshot",
+      "browser-network",
+      "browser-console",
+      "api-response",
+      "database-row",
+      "artifact-download",
+      "parsed-workbook",
+      "worker-terminal-observation",
+      "side-effect-observation"
+    ],
+    "consumers": [
+      "employee-bulk-update-file",
+      "employee-bulk-create-file",
+      "audit-employee-management-ui",
+      "audit-report-export",
+      "downstream-audit-reports",
+      "kafka-camera-isolation",
+      "hre-recompute-quarantine"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "ER-06"
+    ]
+  },
+  {
+    "obligation_id": "OB-FR015-input-policy",
+    "scenario_id": "fr015-bulk-upload-quarantine",
+    "journey_id": "bulk-upload-quarantine-journey",
+    "requirement_id": "FR-015",
+    "primary_assertion": "D10: blank update cells preserve existing values, valid false/zero remain values and explicit API null is reset. Intra-file duplicates are identified during validation. Test below/at/above 10MB and 1000 rows; over-limit files cause zero jobs/writes. Pin exact byte unit and duplicate-row report policy in implementation contract.",
+    "behavior_oracle": "Upload real create-file and update-file fixtures via visible controls, including v2 create-file; include valid, invalid, duplicate and foreign rows, group switch before worker execution and replay after commit. Run two-valid/one-invalid unique-code fixture, duplicate codes, blank updates, 999/1000/1001 rows, size boundary triples, validation no-retry, transient DB retry and crash after one row commit.",
+    "data_oracle": "D10: blank update cells preserve existing values, valid false/zero remain values and explicit API null is reset. Intra-file duplicates are identified during validation. Test below/at/above 10MB and 1000 rows; over-limit files cause zero jobs/writes. Pin exact byte unit and duplicate-row report policy in implementation contract.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "hre_ids": "baseline exact set",
+        "hre_employee_rows": "baseline exact snapshots",
+        "group_102": "baseline unchanged"
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: D10: blank update cells preserve existing values, valid false/zero remain values and explicit API null is reset. Intra-file duplicates are identified during validation. Test below/at/above 10MB and 1000 rows; over-limit files cause zero jobs/writes. Pin exact byte unit and duplicate-row report policy in implementation contract.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "browser-required",
+    "decision_dependencies": [
+      "D06",
+      "D07",
+      "D10"
+    ],
+    "required_evidence": [
+      "screenshot",
+      "browser-network",
+      "browser-console",
+      "api-response",
+      "database-row",
+      "artifact-download",
+      "parsed-workbook",
+      "worker-terminal-observation",
+      "side-effect-observation"
+    ],
+    "consumers": [
+      "employee-bulk-update-file",
+      "employee-bulk-create-file",
+      "audit-employee-management-ui",
+      "audit-report-export",
+      "downstream-audit-reports",
+      "kafka-camera-isolation",
+      "hre-recompute-quarantine"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "FR-015"
+    ]
+  },
+  {
+    "obligation_id": "OB-FR015-row-replay",
+    "scenario_id": "fr015-bulk-upload-quarantine",
+    "journey_id": "bulk-upload-quarantine-journey",
+    "requirement_id": "ER-02",
+    "primary_assertion": "Crash/replay after first row commit preserves its identity and reconciles remaining rows once. Valid committed rows survive later invalid rows/failure; failing row rolls back completely. Summary counts equal detailed committed, failed and unprocessed row states, never false all-success.",
+    "behavior_oracle": "Upload real create-file and update-file fixtures via visible controls, including v2 create-file; include valid, invalid, duplicate and foreign rows, group switch before worker execution and replay after commit. Run two-valid/one-invalid unique-code fixture, duplicate codes, blank updates, 999/1000/1001 rows, size boundary triples, validation no-retry, transient DB retry and crash after one row commit.",
+    "data_oracle": "Crash/replay after first row commit preserves its identity and reconciles remaining rows once. Valid committed rows survive later invalid rows/failure; failing row rolls back completely. Summary counts equal detailed committed, failed and unprocessed row states, never false all-success.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "hre_ids": "baseline exact set",
+        "hre_employee_rows": "baseline exact snapshots",
+        "group_102": "baseline unchanged"
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: Crash/replay after first row commit preserves its identity and reconciles remaining rows once. Valid committed rows survive later invalid rows/failure; failing row rolls back completely. Summary counts equal detailed committed, failed and unprocessed row states, never false all-success.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "browser-required",
+    "decision_dependencies": [],
+    "required_evidence": [
+      "screenshot",
+      "browser-network",
+      "browser-console",
+      "api-response",
+      "database-row",
+      "artifact-download",
+      "parsed-workbook",
+      "worker-terminal-observation",
+      "side-effect-observation"
+    ],
+    "consumers": [
+      "employee-bulk-update-file",
+      "employee-bulk-create-file",
+      "audit-employee-management-ui",
+      "audit-report-export",
+      "downstream-audit-reports",
+      "kafka-camera-isolation",
+      "hre-recompute-quarantine"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "ER-02"
+    ]
+  },
+  {
+    "obligation_id": "OB-FR015-durable-terminal",
+    "scenario_id": "fr015-bulk-upload-quarantine",
+    "journey_id": "bulk-upload-quarantine-journey",
+    "requirement_id": "FR-015",
+    "primary_assertion": "Job/row receipts commit atomically; crash after row commit replays receipt without duplicate identity. Queue timeout, worker hard kill, revocation and cancel fence old writes and report exact success/failed/unprocessed counts within implementation-contract section 8 bounds.",
+    "behavior_oracle": "Upload real create-file and update-file fixtures via visible controls, including v2 create-file; include valid, invalid, duplicate and foreign rows, group switch before worker execution and replay after commit. Run two-valid/one-invalid unique-code fixture, duplicate codes, blank updates, 999/1000/1001 rows, size boundary triples, validation no-retry, transient DB retry and crash after one row commit.",
+    "data_oracle": "Job/row receipts commit atomically; crash after row commit replays receipt without duplicate identity. Queue timeout, worker hard kill, revocation and cancel fence old writes and report exact success/failed/unprocessed counts within implementation-contract section 8 bounds.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": {
+        "hre_ids": "baseline exact set",
+        "hre_employee_rows": "baseline exact snapshots",
+        "group_102": "baseline unchanged"
+      }
+    },
+    "wrong_behavior": "Wrong output to reject: Job/row receipts commit atomically; crash after row commit replays receipt without duplicate identity. Queue timeout, worker hard kill, revocation and cancel fence old writes and report exact success/failed/unprocessed counts within implementation-contract section 8 bounds.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until evaluator rejects the named wrong behavior and exact consumer/control results pass.",
+    "evidence_surface": "browser-required",
+    "decision_dependencies": [
+      "D06",
+      "D07",
+      "D10"
+    ],
+    "required_evidence": [
+      "screenshot",
+      "browser-network",
+      "browser-console",
+      "api-response",
+      "database-row",
+      "artifact-download",
+      "parsed-workbook",
+      "worker-terminal-observation",
+      "side-effect-observation"
+    ],
+    "consumers": [
+      "employee-bulk-update-file",
+      "employee-bulk-create-file",
+      "audit-employee-management-ui",
+      "audit-report-export",
+      "downstream-audit-reports",
+      "kafka-camera-isolation",
+      "hre-recompute-quarantine"
+    ],
+    "variant_binding_status": "Implementation task T21: bind each named field/route/consumer variant before its product change",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "FR-015"
+    ],
+    "remediation_support": {
+      "tests": [
+        "apps/audit/tests/services/test_durable_employee_jobs.py::DurableEmployeeJobTests",
+        "apps/audit/tests/services/test_refresh_outbox.py"
+      ],
+      "status": "authored-not-executed",
+      "limits": "Focused persistence checks only; worker/browser/control rejection evidence remains required."
+    }
+  },
+  {
+    "obligation_id": "OB-FR016",
+    "scenario_id": null,
+    "journey_id": "audit-export-isolation",
+    "requirement_id": "FR-016",
+    "primary_assertion": "Each HRA workbook (generic/config/tabular) parses effective metadata and the Chuyên cần Tháng X cell resolved from the audit report-rule day-offs, not Branch.dayoffs_of_week.",
+    "behavior_oracle": "Each HRA workbook (generic/config/tabular) parses effective metadata and the Chuyên cần Tháng X cell resolved from the audit report-rule day-offs, not Branch.dayoffs_of_week.",
+    "data_oracle": "Each HRA workbook (generic/config/tabular) parses effective metadata and the Chuyên cần Tháng X cell resolved from the audit report-rule day-offs, not Branch.dayoffs_of_week.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": "HRE workbook still uses Branch.dayoffs_of_week; CBNV-list export is not a substitute."
+    },
+    "wrong_behavior": "Wrong output to reject: Each HRA workbook (generic/config/tabular) parses effective metadata and the Chuyên cần Tháng X cell resolved from the audit report-rule day-offs, not Branch.dayoffs_of_week.",
+    "evaluator": "apps/audit/tests/unit/test_audit_report_bonus_consumer.py",
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "partial",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until the evaluator rejects the named wrong behavior and the exact consumer/control results pass.",
+    "evidence_surface": "worker-artifact-required",
+    "decision_dependencies": [
+      "AL-ATT-BONUS-03"
+    ],
+    "required_evidence": [
+      "parsed-workbook",
+      "worker-poll"
+    ],
+    "consumers": [
+      "audit-report-export",
+      "downstream-audit-reports"
+    ],
+    "variant_binding_status": "Added 2026-09-14 with FR-016; parsed-artifact binding pending the extension manifest window.",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "FR-016"
+    ]
+  },
+  {
+    "obligation_id": "OB-ER09",
+    "scenario_id": null,
+    "journey_id": "audit-export-isolation",
+    "requirement_id": "ER-09",
+    "primary_assertion": "Three HRA workbooks are independent consumers with their own entrypoint/worker/writer/artifact parse.",
+    "behavior_oracle": "Three HRA workbooks are independent consumers with their own entrypoint/worker/writer/artifact parse.",
+    "data_oracle": "Three HRA workbooks are independent consumers with their own entrypoint/worker/writer/artifact parse.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": "Representative-writer substitution does not cover the other workbooks."
+    },
+    "wrong_behavior": "Wrong output to reject: Three HRA workbooks are independent consumers with their own entrypoint/worker/writer/artifact parse.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until the evaluator rejects the named wrong behavior and the exact consumer/control results pass.",
+    "evidence_surface": "worker-artifact-required",
+    "decision_dependencies": [],
+    "required_evidence": [
+      "parsed-workbook",
+      "worker-poll"
+    ],
+    "consumers": [
+      "audit-report-export",
+      "downstream-audit-reports"
+    ],
+    "variant_binding_status": "Added 2026-09-14 with FR-016; parsed-artifact binding pending the extension manifest window.",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "ER-09"
+    ]
+  },
+  {
+    "obligation_id": "OB-NFR01",
+    "scenario_id": null,
+    "journey_id": "audit-export-isolation",
+    "requirement_id": "NFR-01",
+    "primary_assertion": "HRE workbook, HRA workbooks and CBNV export are separate consumer families, each parsed independently.",
+    "behavior_oracle": "HRE workbook, HRA workbooks and CBNV export are separate consumer families, each parsed independently.",
+    "data_oracle": "HRE workbook, HRA workbooks and CBNV export are separate consumer families, each parsed independently.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": "No helper-based coverage promotion."
+    },
+    "wrong_behavior": "Wrong output to reject: HRE workbook, HRA workbooks and CBNV export are separate consumer families, each parsed independently.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until the evaluator rejects the named wrong behavior and the exact consumer/control results pass.",
+    "evidence_surface": "worker-artifact-required",
+    "decision_dependencies": [],
+    "required_evidence": [
+      "parsed-workbook",
+      "worker-poll"
+    ],
+    "consumers": [
+      "audit-report-export",
+      "downstream-audit-reports"
+    ],
+    "variant_binding_status": "Added 2026-09-14 with FR-016; parsed-artifact binding pending the extension manifest window.",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "NFR-01"
+    ]
+  },
+  {
+    "obligation_id": "OB-NFR02",
+    "scenario_id": null,
+    "journey_id": "audit-export-isolation",
+    "requirement_id": "NFR-02",
+    "primary_assertion": "Effective value resolution and group scope apply before search/order/page and artifact build.",
+    "behavior_oracle": "Effective value resolution and group scope apply before search/order/page and artifact build.",
+    "data_oracle": "Effective value resolution and group scope apply before search/order/page and artifact build.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": "Filter must not widen scope or leak a foreign row."
+    },
+    "wrong_behavior": "Wrong output to reject: Effective value resolution and group scope apply before search/order/page and artifact build.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until the evaluator rejects the named wrong behavior and the exact consumer/control results pass.",
+    "evidence_surface": "worker-artifact-required",
+    "decision_dependencies": [],
+    "required_evidence": [
+      "parsed-workbook",
+      "worker-poll"
+    ],
+    "consumers": [
+      "audit-report-export",
+      "employee-list"
+    ],
+    "variant_binding_status": "Added 2026-09-14 with FR-016; parsed-artifact binding pending the extension manifest window.",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "NFR-02"
+    ]
+  },
+  {
+    "obligation_id": "OB-NFR03",
+    "scenario_id": null,
+    "journey_id": "audit-export-isolation",
+    "requirement_id": "NFR-03",
+    "primary_assertion": "Lists and workbooks keep code ASC, name ASC, id ASC with stable pagination.",
+    "behavior_oracle": "Lists and workbooks keep code ASC, name ASC, id ASC with stable pagination.",
+    "data_oracle": "Lists and workbooks keep code ASC, name ASC, id ASC with stable pagination.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": "Repeated identical reads stay ordered after mutation."
+    },
+    "wrong_behavior": "Wrong output to reject: Lists and workbooks keep code ASC, name ASC, id ASC with stable pagination.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until the evaluator rejects the named wrong behavior and the exact consumer/control results pass.",
+    "evidence_surface": "worker-artifact-required",
+    "decision_dependencies": [],
+    "required_evidence": [
+      "parsed-workbook",
+      "worker-poll"
+    ],
+    "consumers": [
+      "audit-report-export",
+      "employee-list"
+    ],
+    "variant_binding_status": "Added 2026-09-14 with FR-016; parsed-artifact binding pending the extension manifest window.",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "NFR-03"
+    ]
+  },
+  {
+    "obligation_id": "OB-NFR04",
+    "scenario_id": null,
+    "journey_id": "audit-export-isolation",
+    "requirement_id": "NFR-04",
+    "primary_assertion": "Derived Chuyên cần tier fixes unit (hours) and the authority source interval (AL-ATT-BONUS-02/03).",
+    "behavior_oracle": "Derived Chuyên cần tier fixes unit (hours) and the authority source interval (AL-ATT-BONUS-02/03).",
+    "data_oracle": "Derived Chuyên cần tier fixes unit (hours) and the authority source interval (AL-ATT-BONUS-02/03).",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": "Boundary and control rows; no công-day/hour conflation; eligible cell never blank."
+    },
+    "wrong_behavior": "Wrong output to reject: Derived Chuyên cần tier fixes unit (hours) and the authority source interval (AL-ATT-BONUS-02/03).",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until the evaluator rejects the named wrong behavior and the exact consumer/control results pass.",
+    "evidence_surface": "worker-artifact-required",
+    "decision_dependencies": [
+      "AL-ATT-BONUS-02",
+      "AL-ATT-BONUS-03"
+    ],
+    "required_evidence": [
+      "parsed-workbook",
+      "worker-poll"
+    ],
+    "consumers": [
+      "audit-report-export",
+      "downstream-audit-reports"
+    ],
+    "variant_binding_status": "Added 2026-09-14 with FR-016; parsed-artifact binding pending the extension manifest window.",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "NFR-04"
+    ]
+  },
+  {
+    "obligation_id": "OB-NFR05",
+    "scenario_id": null,
+    "journey_id": "audit-export-isolation",
+    "requirement_id": "NFR-05",
+    "primary_assertion": "Each HRA workbook enforces client/branch/active-group scope and task_id ownership before read/poll.",
+    "behavior_oracle": "Each HRA workbook enforces client/branch/active-group scope and task_id ownership before read/poll.",
+    "data_oracle": "Each HRA workbook enforces client/branch/active-group scope and task_id ownership before read/poll.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": "Foreign branch/group cannot read the task or artifact."
+    },
+    "wrong_behavior": "Wrong output to reject: Each HRA workbook enforces client/branch/active-group scope and task_id ownership before read/poll.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until the evaluator rejects the named wrong behavior and the exact consumer/control results pass.",
+    "evidence_surface": "worker-artifact-required",
+    "decision_dependencies": [],
+    "required_evidence": [
+      "parsed-workbook",
+      "worker-poll"
+    ],
+    "consumers": [
+      "audit-report-export",
+      "downstream-audit-reports"
+    ],
+    "variant_binding_status": "Added 2026-09-14 with FR-016; parsed-artifact binding pending the extension manifest window.",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "NFR-05"
+    ]
+  },
+  {
+    "obligation_id": "OB-NFR06",
+    "scenario_id": null,
+    "journey_id": "audit-export-isolation",
+    "requirement_id": "NFR-06",
+    "primary_assertion": "Workbook workers terminate (success/failure/timeout/cancel) with no leaked artifact/poll/spinner.",
+    "behavior_oracle": "Workbook workers terminate (success/failure/timeout/cancel) with no leaked artifact/poll/spinner.",
+    "data_oracle": "Workbook workers terminate (success/failure/timeout/cancel) with no leaked artifact/poll/spinner.",
+    "nearest_control": {
+      "fixture": "audit-employee.control",
+      "assert": "No residue after terminal state; failure is not a pass."
+    },
+    "wrong_behavior": "Wrong output to reject: Workbook workers terminate (success/failure/timeout/cancel) with no leaked artifact/poll/spinner.",
+    "evaluator": null,
+    "planned_evaluator_kind": "reusable capability binding for this exact scenario/oracle/surface",
+    "enforcement_state": "written-only",
+    "rejection_evidence": null,
+    "owner": "feature-005-harness-maintainer",
+    "failure_response": "Block admission until the evaluator rejects the named wrong behavior and the exact consumer/control results pass.",
+    "evidence_surface": "worker-artifact-required",
+    "decision_dependencies": [],
+    "required_evidence": [
+      "parsed-workbook",
+      "worker-poll"
+    ],
+    "consumers": [
+      "audit-report-export"
+    ],
+    "variant_binding_status": "Added 2026-09-14 with FR-016; parsed-artifact binding pending the extension manifest window.",
+    "rejection_experiment": "Inject the named wrong behavior and require this exact obligation to reject it; validate setup and nearest control independently.",
+    "requirement_ids": [
+      "NFR-06"
+    ]
+  }
+]

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giáo án KHTN</title><link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assessment.css"><link rel="stylesheet" href="/lesson-plans.css">
+<script type="module" src="/lesson-plans.js"></script></head>
+<body><div class="layout">
+<aside class="side"><a class="brand" href="/">◈ Không gian lớp học</a><p class="label">GIÁO ÁN KHTN</p>
+<a class="active" href="/lesson-plans.html">✎ Giáo án</a><a href="/question_studio.html">＋ Soạn câu hỏi</a>
+<a href="/teacher_review.html">✓ Duyệt điểm</a><a href="/instructional_planner.html">▤ Kế hoạch giảng dạy</a></aside>
+<main class="content">
+<header class="top"><div><h1>Xưởng giáo án KHTN</h1><p class="hint">Tạo bản nháp, chỉnh sửa, duyệt và xuất tài liệu.</p></div><div id="identity"></div></header>
+<section id="login" hidden><div class="card"><h2>Đăng nhập giáo viên</h2><label class="field">Tài khoản<select id="account"></select></label><button id="login-button" class="primary">Đăng nhập</button></div></section>
+<div id="notice" class="notice" role="status" aria-live="polite"></div>
+<div id="workspace" hidden>
+<section class="card"><h2>Tạo giáo án</h2>
+<div class="grid2"><label class="field">Lớp<select id="class-select"></select></label>
+<label class="field">Khái niệm<select id="concept-select"></select></label>
+<label class="field">Tiêu đề<input id="lp-title" maxlength="200" value="Giáo án KHTN"></label>
+<label class="field">Thời lượng<select id="lp-duration"><option value="45">45 phút</option><option value="90">90 phút</option></select></label>
+<label class="field">Sĩ số<input id="lp-size" type="number" min="1" max="60" value="32"></label></div>
+<button id="generate" class="primary">Tạo giáo án</button></section>
+<section class="card"><h2>Thẻ gợi ý chiến lược</h2><div id="recommendation"></div></section>
+<section class="card"><div class="row" style="justify-content:space-between"><h2>Chi tiết giáo án</h2><span id="plan-status" class="badge">Chưa chọn</span></div>
+<div id="projection-hash" class="hint"></div>
+<div id="plan-detail"></div><div id="plan-actions" class="row"></div><div id="review"></div><div id="exports"></div><div id="teaching"></div></section>
+<section class="card"><h2>Danh sách giáo án</h2><table><thead><tr><th>Tiêu đề</th><th>Trạng thái</th><th>Phiên bản</th><th>Thời lượng</th></tr></thead><tbody id="plan-list"></tbody></table></section>
+</div></main></div></body></html>

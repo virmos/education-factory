@@ -1,0 +1,675 @@
+{
+  "schema_version": "ai-upgrade-obligations-v1",
+  "status": "DRAFT",
+  "runtime_acceptance": false,
+  "obligations": [
+    {
+      "id": "AI-001",
+      "requirement_id": "FR-011",
+      "title": "Evaluation protocol and capability-loss baseline",
+      "surface": "eval/protocol",
+      "owner": "evaluation lead",
+      "status": "PLANNED",
+      "evaluator": {
+        "selector": "tests/integration/test_ai_upgrade_evaluation.py::test_protocol",
+        "exists": true,
+        "command": [
+          ".venv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/integration/test_ai_upgrade_evaluation.py::test_protocol"
+        ]
+      },
+      "wrong_behavior_assertion": "Missing/refused attempts or consumed R6 labeled fresh makes qualification invalid",
+      "nearest_control": "Same complete frozen inventory remains valid",
+      "implementation": "scripts/compare_scoring_candidates.py, existing custody and acceptance gates",
+      "native_profiles": [
+        "CLI",
+        "MODEL"
+      ],
+      "tasks": {
+        "evaluator": "T001",
+        "implementation": "T002",
+        "verification": "T003"
+      },
+      "current_rejection_evidence": "evidence/codex-ai-upgrade-20260919T072903Z/omitted-refusals/receipt.json",
+      "evidence_disposition": "Partial local CLI inventory evaluator implemented. Declared consumed-source rejection and retained refusal counts are mechanical only; durable execution/custody integration and live-model comparison remain open. T001-T003 are not complete.",
+      "dependency_note": "Protocol can be implemented in W0; authentic comparison verification remains W5",
+      "failure_response": "Block affected qualification; preserve failed record and rerun exact scenario plus control."
+    },
+    {
+      "id": "AI-002",
+      "requirement_id": "FR-001",
+      "title": "Criterion kinds and routing round trip",
+      "surface": "authoring/router",
+      "owner": "assessment lead",
+      "status": "PLANNED",
+      "evaluator": {
+        "selector": "tests/integration/test_ai_upgrade_routing.py::test_kind_roundtrip",
+        "exists": false,
+        "command": [
+          ".venv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/integration/test_ai_upgrade_routing.py::test_kind_roundtrip"
+        ]
+      },
+      "wrong_behavior_assertion": "A numeric or manual criterion routes semantic siblings away from the selected adapter",
+      "nearest_control": "Mixed semantic/numeric/manual all keep their declared route",
+      "implementation": "scoring_contract.py, assessment_authoring.py, assessment_scoring.py, question_studio.js",
+      "native_profiles": [
+        "API",
+        "WORKER",
+        "BROWSER"
+      ],
+      "tasks": {
+        "evaluator": "T004",
+        "implementation": "T005",
+        "verification": "T006"
+      },
+      "current_rejection_evidence": null,
+      "evidence_disposition": "written-only; fail-first and native execution must be produced during implementation",
+      "dependency_note": "W0 contract/fail-first fixture; W1 routing implementation",
+      "failure_response": "Block affected qualification; preserve failed record and rerun exact scenario plus control.",
+      "partial_domain_evaluator": {
+        "selector": "tests/unit/test_ai_upgrade_proposals.py",
+        "command": [
+          ".venv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/unit/test_ai_upgrade_proposals.py"
+        ],
+        "scope": "synthetic domain callbacks only",
+        "evidence": "evidence/codex-ai-proposal-core-20260919T073626Z/core-tests-final.log"
+      },
+      "implementation_limitation": "Domain core exists; persisted authoring, provider/worker and native consumer integration remain open. Planned integration selector not yet implemented."
+    },
+    {
+      "id": "AI-003",
+      "requirement_id": "FR-002",
+      "title": "Frozen proposal provenance",
+      "surface": "proposal ledger",
+      "owner": "backend lead",
+      "status": "PLANNED",
+      "evaluator": {
+        "selector": "tests/integration/test_ai_upgrade_receipts.py::test_provenance",
+        "exists": true,
+        "command": [
+          ".venv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/integration/test_ai_upgrade_receipts.py::test_provenance"
+        ]
+      },
+      "wrong_behavior_assertion": "Rubric/answer/model identity changes across replay without new proposal",
+      "nearest_control": "Identical packet reproduces exact receipt projection",
+      "implementation": "proposed proposal/context records and provider adapter",
+      "native_profiles": [
+        "DATABASE",
+        "WORKER"
+      ],
+      "tasks": {
+        "evaluator": "T007",
+        "implementation": "T008",
+        "verification": "T009"
+      },
+      "current_rejection_evidence": "evidence/codex-ai-packets-20260919T074509Z/final-tests-r2.log",
+      "evidence_disposition": "Partial HTTP-submission/database packet and transport-attempt custody implemented. Worker/model proposal persistence not integrated; full obligation remains open.",
+      "dependency_note": "After route contract",
+      "failure_response": "Block affected qualification; preserve failed record and rerun exact scenario plus control."
+    },
+    {
+      "id": "AI-004",
+      "requirement_id": "FR-003",
+      "title": "Exact composition and semantic disagreement",
+      "surface": "score authority",
+      "owner": "assessment lead",
+      "status": "PLANNED",
+      "evaluator": {
+        "selector": "tests/integration/test_ai_upgrade_routing.py::test_mixed_authority",
+        "exists": false,
+        "command": [
+          ".venv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/integration/test_ai_upgrade_routing.py::test_mixed_authority"
+        ]
+      },
+      "wrong_behavior_assertion": "Unknown/manual criterion becomes zero or model awards final authority",
+      "nearest_control": "Known objective score remains exact and incomplete total remains null",
+      "implementation": "scoring_validator.py, semantic_evaluator.py, proposed criterion composer",
+      "native_profiles": [
+        "API",
+        "WORKER"
+      ],
+      "tasks": {
+        "evaluator": "T010",
+        "implementation": "T011",
+        "verification": "T012"
+      },
+      "current_rejection_evidence": null,
+      "evidence_disposition": "written-only; fail-first and native execution must be produced during implementation",
+      "dependency_note": "After packet and route implementation",
+      "failure_response": "Block affected qualification; preserve failed record and rerun exact scenario plus control.",
+      "partial_domain_evaluator": {
+        "selector": "tests/unit/test_ai_upgrade_proposals.py",
+        "command": [
+          ".venv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/unit/test_ai_upgrade_proposals.py"
+        ],
+        "scope": "synthetic domain callbacks only",
+        "evidence": "evidence/codex-ai-proposal-core-20260919T073626Z/core-tests-final.log"
+      },
+      "implementation_limitation": "Domain core exists; persisted authoring, provider/worker and native consumer integration remain open. Planned integration selector not yet implemented."
+    },
+    {
+      "id": "AI-005",
+      "requirement_id": "FR-005",
+      "title": "Typed provider failures and accounted attempts",
+      "surface": "gateway",
+      "owner": "AI engineer",
+      "status": "PLANNED",
+      "evaluator": {
+        "selector": "tests/integration/test_ai_upgrade_gateway.py::test_failure_matrix",
+        "exists": false,
+        "command": [
+          ".venv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/integration/test_ai_upgrade_gateway.py::test_failure_matrix"
+        ]
+      },
+      "wrong_behavior_assertion": "Invalid/refused response appears successful or repair usage is lost",
+      "nearest_control": "Valid response retains attempt identity and exact usage",
+      "implementation": "assessment_scoring.py, shared library provider patterns",
+      "native_profiles": [
+        "HTTPS_FIXTURE",
+        "WORKER"
+      ],
+      "tasks": {
+        "evaluator": "T013",
+        "implementation": "T014",
+        "verification": "T015"
+      },
+      "current_rejection_evidence": null,
+      "evidence_disposition": "written-only; fail-first and native execution must be produced during implementation",
+      "dependency_note": "Protocol fixtures are not live model quality",
+      "failure_response": "Block affected qualification; preserve failed record and rerun exact scenario plus control."
+    },
+    {
+      "id": "AI-006",
+      "requirement_id": "ER-001",
+      "title": "Frozen inputs and current publication validity",
+      "surface": "worker snapshot",
+      "owner": "backend lead",
+      "status": "PLANNED",
+      "evaluator": {
+        "selector": "tests/integration/test_ai_upgrade_lifecycle.py::test_frozen_current",
+        "exists": false,
+        "command": [
+          ".venv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/integration/test_ai_upgrade_lifecycle.py::test_frozen_current"
+        ]
+      },
+      "wrong_behavior_assertion": "Explicitly withdrawn source or revoked scope publishes queued output, or ordinary newer rubric publication invalidates an older frozen attempt",
+      "nearest_control": "Unchanged authorized packet and older still-valid published rubric can publish after teacher review",
+      "implementation": "jobs.py, worker.py, context_authority.py",
+      "native_profiles": [
+        "DATABASE",
+        "WORKER"
+      ],
+      "tasks": {
+        "evaluator": "T016",
+        "implementation": "T017",
+        "verification": "T018"
+      },
+      "current_rejection_evidence": null,
+      "evidence_disposition": "written-only; fail-first and native execution must be produced during implementation",
+      "dependency_note": "After proposal persistence",
+      "failure_response": "Block affected qualification; preserve failed record and rerun exact scenario plus control."
+    },
+    {
+      "id": "AI-007",
+      "requirement_id": "ER-002",
+      "title": "Local idempotency with uncertain remote execution",
+      "surface": "replay",
+      "owner": "backend lead",
+      "status": "PLANNED",
+      "evaluator": {
+        "selector": "tests/integration/test_ai_upgrade_lifecycle.py::test_lost_response",
+        "exists": false,
+        "command": [
+          ".venv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/integration/test_ai_upgrade_lifecycle.py::test_lost_response"
+        ]
+      },
+      "wrong_behavior_assertion": "Lost ACK causes duplicate local operation or unrecorded attempt",
+      "nearest_control": "Same key/body reuses operation; different body409",
+      "implementation": "commands.py, jobs.py, gateway attempt receipts",
+      "native_profiles": [
+        "API",
+        "WORKER"
+      ],
+      "tasks": {
+        "evaluator": "T019",
+        "implementation": "T020",
+        "verification": "T021"
+      },
+      "current_rejection_evidence": null,
+      "evidence_disposition": "written-only; fail-first and native execution must be produced during implementation",
+      "dependency_note": "After durable provider attempt",
+      "failure_response": "Block affected qualification; preserve failed record and rerun exact scenario plus control."
+    },
+    {
+      "id": "AI-008",
+      "requirement_id": "FR-004",
+      "title": "Evidence explanation and teacher readback",
+      "surface": "teacher/learner",
+      "owner": "frontend lead",
+      "status": "PLANNED",
+      "evaluator": {
+        "selector": "tests/integration/test_ai_upgrade_explanations.py::test_views",
+        "exists": false,
+        "command": [
+          ".venv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/integration/test_ai_upgrade_explanations.py::test_views"
+        ]
+      },
+      "wrong_behavior_assertion": "Existing quote falsely treated as semantic proof; stale card remains actionable",
+      "nearest_control": "Supported judgment highlights correct revision; learner sees approved projection",
+      "implementation": "evaluation_review.py, teacher_review.js, student_exam.js",
+      "native_profiles": [
+        "API",
+        "BROWSER",
+        "ARTIFACT"
+      ],
+      "tasks": {
+        "evaluator": "T022",
+        "implementation": "T023",
+        "verification": "T024"
+      },
+      "current_rejection_evidence": null,
+      "evidence_disposition": "written-only; fail-first and native execution must be produced during implementation",
+      "dependency_note": "After authority composition",
+      "failure_response": "Block affected qualification; preserve failed record and rerun exact scenario plus control."
+    },
+    {
+      "id": "AI-009",
+      "requirement_id": "ER-003",
+      "title": "Atomic authority publication and sibling projections",
+      "surface": "authority/outbox",
+      "owner": "backend lead",
+      "status": "PLANNED",
+      "evaluator": {
+        "selector": "tests/integration/test_ai_upgrade_lifecycle.py::test_authority_replay",
+        "exists": false,
+        "command": [
+          ".venv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/integration/test_ai_upgrade_lifecycle.py::test_authority_replay"
+        ]
+      },
+      "wrong_behavior_assertion": "Crash after decision commit duplicates or loses projection",
+      "nearest_control": "Replay yields one event and matching readbacks",
+      "implementation": "evidence_events.py, canonical_replay.py, worker.py, exports",
+      "native_profiles": [
+        "DATABASE",
+        "WORKER",
+        "ARTIFACT"
+      ],
+      "tasks": {
+        "evaluator": "T025",
+        "implementation": "T026",
+        "verification": "T027"
+      },
+      "current_rejection_evidence": null,
+      "evidence_disposition": "written-only; fail-first and native execution must be produced during implementation",
+      "dependency_note": "After review workflow",
+      "failure_response": "Block affected qualification; preserve failed record and rerun exact scenario plus control."
+    },
+    {
+      "id": "AI-010",
+      "requirement_id": "NFR-002",
+      "title": "Accessible and truthful Vietnamese states",
+      "surface": "review UX",
+      "owner": "frontend lead",
+      "status": "PLANNED",
+      "evaluator": {
+        "selector": "tests/integration/test_ai_upgrade_accessibility.py::test_review_flow",
+        "exists": false,
+        "command": [
+          ".venv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/integration/test_ai_upgrade_accessibility.py::test_review_flow"
+        ]
+      },
+      "wrong_behavior_assertion": "Null score displays0 or keyboard cannot complete review",
+      "nearest_control": "Valid zero is0; unknown says unscored; keyboard and390px control",
+      "implementation": "web/teacher_review.js, student_exam.js, lesson-plans.js",
+      "native_profiles": [
+        "BROWSER"
+      ],
+      "tasks": {
+        "evaluator": "T028",
+        "implementation": "T029",
+        "verification": "T030"
+      },
+      "current_rejection_evidence": null,
+      "evidence_disposition": "written-only; fail-first and native execution must be produced during implementation",
+      "dependency_note": "After visible explanation surfaces",
+      "failure_response": "Block affected qualification; preserve failed record and rerun exact scenario plus control."
+    },
+    {
+      "id": "AI-011",
+      "requirement_id": "FR-006",
+      "title": "Scoped semantic retrieval and citation integrity",
+      "surface": "library",
+      "owner": "content/AI lead",
+      "status": "PLANNED",
+      "evaluator": {
+        "selector": "tests/integration/test_ai_upgrade_retrieval.py::test_packet_scope",
+        "exists": false,
+        "command": [
+          ".venv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/integration/test_ai_upgrade_retrieval.py::test_packet_scope"
+        ]
+      },
+      "wrong_behavior_assertion": "Foreign/withdrawn/unsent source cited or relevant paraphrase missing",
+      "nearest_control": "Equivalent authorized query finds supported passage; absent source explicit",
+      "implementation": "library/service.py, grounding.py, context.py, extraction.py",
+      "native_profiles": [
+        "API",
+        "MODEL",
+        "BROWSER"
+      ],
+      "tasks": {
+        "evaluator": "T031",
+        "implementation": "T032",
+        "verification": "T033"
+      },
+      "current_rejection_evidence": null,
+      "evidence_disposition": "written-only; fail-first and native execution must be produced during implementation",
+      "dependency_note": "Use reviewed retrieval corpus",
+      "failure_response": "Block affected qualification; preserve failed record and rerun exact scenario plus control."
+    },
+    {
+      "id": "AI-012",
+      "requirement_id": "FR-007",
+      "title": "Grounded lesson alternatives and section revision",
+      "surface": "lessons/PRE",
+      "owner": "AI/application lead",
+      "status": "PLANNED",
+      "evaluator": {
+        "selector": "tests/integration/test_ai_upgrade_lessons.py::test_candidate_lifecycle",
+        "exists": false,
+        "command": [
+          ".venv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/integration/test_ai_upgrade_lessons.py::test_candidate_lifecycle"
+        ]
+      },
+      "wrong_behavior_assertion": "Model changes locked time/equipment or unrelated section during regeneration",
+      "nearest_control": "Novel feasible candidate survives; unchanged section hash preserved",
+      "implementation": "lesson_provider.py, lesson_worker.py, execution_spec.py, lesson editor/export",
+      "native_profiles": [
+        "WORKER",
+        "BROWSER",
+        "ARTIFACT"
+      ],
+      "tasks": {
+        "evaluator": "T034",
+        "implementation": "T035",
+        "verification": "T036"
+      },
+      "current_rejection_evidence": null,
+      "evidence_disposition": "written-only; fail-first and native execution must be produced during implementation",
+      "dependency_note": "After packet retrieval and gateway",
+      "failure_response": "Block affected qualification; preserve failed record and rerun exact scenario plus control."
+    },
+    {
+      "id": "AI-013",
+      "requirement_id": "FR-008",
+      "title": "Rich rubric and equivalent differentiation",
+      "surface": "authoring/variants",
+      "owner": "assessment/content lead",
+      "status": "PLANNED",
+      "evaluator": {
+        "selector": "tests/integration/test_ai_upgrade_variants.py::test_rubric_variant",
+        "exists": false,
+        "command": [
+          ".venv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/integration/test_ai_upgrade_variants.py::test_rubric_variant"
+        ]
+      },
+      "wrong_behavior_assertion": "Generic criterion masquerades as reviewed semantic rubric or key leaks",
+      "nearest_control": "Teacher-reviewed criteria and equivalent objective survive publication",
+      "implementation": "library_assessments.py, assessment_variants.py, questions API",
+      "native_profiles": [
+        "API",
+        "BROWSER",
+        "ARTIFACT"
+      ],
+      "tasks": {
+        "evaluator": "T037",
+        "implementation": "T038",
+        "verification": "T039"
+      },
+      "current_rejection_evidence": null,
+      "evidence_disposition": "written-only; fail-first and native execution must be produced during implementation",
+      "dependency_note": "After new evaluator kinds",
+      "failure_response": "Block affected qualification; preserve failed record and rerun exact scenario plus control."
+    },
+    {
+      "id": "AI-014",
+      "requirement_id": "FR-009",
+      "title": "Qualified hypotheses and next-check loop",
+      "surface": "diagnostics",
+      "owner": "education/application lead",
+      "status": "PLANNED",
+      "evaluator": {
+        "selector": "tests/integration/test_ai_upgrade_learning_loop.py::test_followup",
+        "exists": false,
+        "command": [
+          ".venv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/integration/test_ai_upgrade_learning_loop.py::test_followup"
+        ]
+      },
+      "wrong_behavior_assertion": "Repeated model hypotheses create a confirmed deficiency without new evidence",
+      "nearest_control": "Unknown, observed, recovered and corroborated controls remain distinct",
+      "implementation": "knowledge_diagnostics.py, instruction.py, adaptive_recommender.py",
+      "native_profiles": [
+        "API",
+        "WORKER",
+        "BROWSER"
+      ],
+      "tasks": {
+        "evaluator": "T040",
+        "implementation": "T041",
+        "verification": "T042"
+      },
+      "current_rejection_evidence": null,
+      "evidence_disposition": "written-only; fail-first and native execution must be produced during implementation",
+      "dependency_note": "After approved assessment and lesson evidence",
+      "failure_response": "Block affected qualification; preserve failed record and rerun exact scenario plus control."
+    },
+    {
+      "id": "AI-015",
+      "requirement_id": "FR-010",
+      "title": "Narrative fact links and correct populations",
+      "surface": "reporting",
+      "owner": "application lead",
+      "status": "PLANNED",
+      "evaluator": {
+        "selector": "tests/integration/test_ai_upgrade_reports.py::test_narrative_lineage",
+        "exists": false,
+        "command": [
+          ".venv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/integration/test_ai_upgrade_reports.py::test_narrative_lineage"
+        ]
+      },
+      "wrong_behavior_assertion": "Fluent sentence invents a fact or stale denominator",
+      "nearest_control": "Every factual sentence maps to current approved claim; suggestion labeled",
+      "implementation": "claims.py, reporting.py, aggregate_snapshot.py, renderers",
+      "native_profiles": [
+        "API",
+        "BROWSER",
+        "ARTIFACT"
+      ],
+      "tasks": {
+        "evaluator": "T043",
+        "implementation": "T044",
+        "verification": "T045"
+      },
+      "current_rejection_evidence": null,
+      "evidence_disposition": "written-only; fail-first and native execution must be produced during implementation",
+      "dependency_note": "After effective revision projections",
+      "failure_response": "Block affected qualification; preserve failed record and rerun exact scenario plus control."
+    },
+    {
+      "id": "AI-016",
+      "requirement_id": "NFR-003",
+      "title": "Full workload, deadlines and economics",
+      "surface": "runtime/eval",
+      "owner": "operations/eval lead",
+      "status": "PLANNED",
+      "evaluator": {
+        "selector": "tests/integration/test_ai_upgrade_evaluation.py::test_cost_latency",
+        "exists": false,
+        "command": [
+          ".venv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/integration/test_ai_upgrade_evaluation.py::test_cost_latency"
+        ]
+      },
+      "wrong_behavior_assertion": "Fast successful subset hides failed attempts or provider repair cost",
+      "nearest_control": "1000-attempt workload includes every terminal outcome",
+      "implementation": "existing benchmark_scoring_runtime.py plus operation runtime trace",
+      "native_profiles": [
+        "RUNTIME",
+        "MODEL"
+      ],
+      "tasks": {
+        "evaluator": "T046",
+        "implementation": "T047",
+        "verification": "T048"
+      },
+      "current_rejection_evidence": null,
+      "evidence_disposition": "written-only; fail-first and native execution must be produced during implementation",
+      "dependency_note": "W5 includes FR011 authentic/teacher outcome verification",
+      "failure_response": "Block affected qualification; preserve failed record and rerun exact scenario plus control."
+    },
+    {
+      "id": "AI-017",
+      "requirement_id": "NFR-001",
+      "title": "Scope purpose and ecosystem qualification",
+      "surface": "operations/privacy",
+      "owner": "operations lead",
+      "status": "PLANNED",
+      "evaluator": {
+        "selector": "tests/integration/test_ai_upgrade_scope.py::test_all_consumers",
+        "exists": false,
+        "command": [
+          ".venv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/integration/test_ai_upgrade_scope.py::test_all_consumers"
+        ]
+      },
+      "wrong_behavior_assertion": "Queued/cache/export/connector path exposes foreign or revoked data",
+      "nearest_control": "Authorized same-tenant workflow survives with reconciled connector readback",
+      "implementation": "scope/admission/cache/export/vendor surfaces and deletion replay",
+      "native_profiles": [
+        "API",
+        "WORKER",
+        "BROWSER",
+        "ARTIFACT",
+        "EXTERNAL"
+      ],
+      "tasks": {
+        "evaluator": "T049",
+        "implementation": "T050",
+        "verification": "T051"
+      },
+      "current_rejection_evidence": null,
+      "evidence_disposition": "written-only; fail-first and native execution must be produced during implementation",
+      "dependency_note": "Core scope tests run from W1; real deployment/integration gate in W6",
+      "failure_response": "Block affected qualification; preserve failed record and rerun exact scenario plus control."
+    },
+    {
+      "id": "AI-018",
+      "requirement_id": "FR-012",
+      "title": "Safe rollout and exact-manifest acceptance",
+      "surface": "release",
+      "owner": "release lead",
+      "status": "PLANNED",
+      "evaluator": {
+        "selector": "tests/integration/test_ai_upgrade_release.py::test_qualification",
+        "exists": false,
+        "command": [
+          ".venv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/integration/test_ai_upgrade_release.py::test_qualification"
+        ]
+      },
+      "wrong_behavior_assertion": "Incomplete/mock/stale evidence enables serving or rollback destroys history",
+      "nearest_control": "Qualified exact local manifest remains local; explicit authorized pilot scope only",
+      "implementation": "existing acceptance/release routing, feature flags and migrations",
+      "native_profiles": [
+        "CLI",
+        "DATABASE",
+        "WORKER",
+        "EXTERNAL"
+      ],
+      "tasks": {
+        "evaluator": "T052",
+        "implementation": "T053",
+        "verification": "T054"
+      },
+      "current_rejection_evidence": null,
+      "evidence_disposition": "written-only; fail-first and native execution must be produced during implementation",
+      "dependency_note": "Final inheritance and A1–A6 reconciliation",
+      "failure_response": "Block affected qualification; preserve failed record and rerun exact scenario plus control."
+    }
+  ]
+}

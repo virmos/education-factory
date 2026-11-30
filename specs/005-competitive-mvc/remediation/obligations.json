@@ -1,0 +1,769 @@
+{
+  "schema_version": "competitive-remediation-obligations-v1",
+  "scope": "planning_only",
+  "obligations": [
+    {
+      "id": "RM01",
+      "title": "Closure ledger and historical evidence",
+      "source_clauses": [
+        "FR-R01",
+        "CT-R01",
+        "RC01"
+      ],
+      "parent_obligations": [
+        "CM34"
+      ],
+      "status": "PLANNED",
+      "implementation_path": "scripts/qualify_competitive_mvc.py",
+      "dependencies": [],
+      "owner": "AI implementer + separate AI verifier",
+      "evaluator_task": "R004",
+      "implementation_task": "R005",
+      "verification_task": "R006",
+      "evaluator_selector": "tests/integration/test_competitive_remediation.py::test_rm01",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_competitive_remediation.py::test_rm01"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/rehearse_competitive_remediation.py",
+        "--obligation",
+        "RM01",
+        "--output",
+        "evidence/competitive-remediation/<run>/RM01.json"
+      ],
+      "command_state": "PLANNED",
+      "profile": "UNIT",
+      "required_children": [
+        "RM01.history",
+        "RM01.partial",
+        "RM01.external",
+        "RM01.legacy"
+      ],
+      "verification_evidence": []
+    },
+    {
+      "id": "RM02",
+      "title": "Per-child semantic proof profiles",
+      "source_clauses": [
+        "FR-R02",
+        "CT-R02",
+        "RC02"
+      ],
+      "parent_obligations": [
+        "CM01",
+        "CM12",
+        "CM23",
+        "CM34"
+      ],
+      "status": "PLANNED",
+      "implementation_path": "scripts/verify_competitive_mvc.py",
+      "dependencies": [
+        "RM01"
+      ],
+      "owner": "AI implementer + separate AI verifier",
+      "evaluator_task": "R007",
+      "implementation_task": "R008",
+      "verification_task": "R009",
+      "evaluator_selector": "tests/integration/test_competitive_remediation.py::test_rm02",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_competitive_remediation.py::test_rm02"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/rehearse_competitive_remediation.py",
+        "--obligation",
+        "RM02",
+        "--output",
+        "evidence/competitive-remediation/<run>/RM02.json"
+      ],
+      "command_state": "PLANNED",
+      "profile": "UNIT+REAL_CONTROL",
+      "required_children": [
+        "RM02.helper_only",
+        "RM02.foreign_artifact",
+        "RM02.absent_bytes",
+        "RM02.self_review",
+        "RM02.artifact_integrity",
+        "RM02.control_execution"
+      ],
+      "verification_evidence": []
+    },
+    {
+      "id": "RM03",
+      "title": "Process exit and exact test execution",
+      "source_clauses": [
+        "FR-R03",
+        "CT-R03",
+        "RC03"
+      ],
+      "parent_obligations": [
+        "CM01",
+        "CM34"
+      ],
+      "status": "PLANNED",
+      "implementation_path": "scripts/verify_competitive_mvc.py",
+      "dependencies": [
+        "RM02"
+      ],
+      "owner": "AI implementer + separate AI verifier",
+      "evaluator_task": "R010",
+      "implementation_task": "R011",
+      "verification_task": "R012",
+      "evaluator_selector": "tests/integration/test_competitive_remediation.py::test_rm03",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_competitive_remediation.py::test_rm03"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/rehearse_competitive_remediation.py",
+        "--obligation",
+        "RM03",
+        "--output",
+        "evidence/competitive-remediation/<run>/RM03.json"
+      ],
+      "command_state": "PLANNED",
+      "profile": "UNIT+SUBPROCESS",
+      "required_children": [
+        "RM03.nonzero_exit",
+        "RM03.wrong_node",
+        "RM03.multi_suite",
+        "RM03.stale_xml",
+        "RM03.zero_skip",
+        "RM03.junit_outcomes"
+      ],
+      "verification_evidence": []
+    },
+    {
+      "id": "RM04",
+      "title": "Complete immutable dependency manifest",
+      "source_clauses": [
+        "FR-R04",
+        "CT-R04",
+        "RC04"
+      ],
+      "parent_obligations": [
+        "CM01",
+        "CM23",
+        "CM34"
+      ],
+      "status": "PLANNED",
+      "implementation_path": "scripts/verify_competitive_mvc.py",
+      "dependencies": [
+        "RM03"
+      ],
+      "owner": "AI implementer + separate AI verifier",
+      "evaluator_task": "R013",
+      "implementation_task": "R014",
+      "verification_task": "R015",
+      "evaluator_selector": "tests/integration/test_competitive_remediation.py::test_rm04",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_competitive_remediation.py::test_rm04"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/rehearse_competitive_remediation.py",
+        "--obligation",
+        "RM04",
+        "--output",
+        "evidence/competitive-remediation/<run>/RM04.json"
+      ],
+      "command_state": "PLANNED",
+      "profile": "UNIT+SUBPROCESS+BROWSER",
+      "required_children": [
+        "RM04.case_module",
+        "RM04.browser_module",
+        "RM04.fixture_model",
+        "RM04.dynamic_addition",
+        "RM04.mid_run",
+        "RM04.path_alias",
+        "RM04.installed_dependency",
+        "RM04.runtime_build",
+        "RM04.restore_attack"
+      ],
+      "verification_evidence": []
+    },
+    {
+      "id": "RM05",
+      "title": "Real paper admission extraction and persistence",
+      "source_clauses": [
+        "FR-R05",
+        "CT-R05",
+        "RC05"
+      ],
+      "parent_obligations": [
+        "CM12"
+      ],
+      "status": "PLANNED",
+      "implementation_path": "src/khtn/application/paper_assessments.py",
+      "dependencies": [
+        "RM04"
+      ],
+      "owner": "AI implementer + separate AI verifier",
+      "evaluator_task": "R016",
+      "implementation_task": "R017",
+      "verification_task": "R018",
+      "evaluator_selector": "tests/integration/test_competitive_remediation.py::test_rm05",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_competitive_remediation.py::test_rm05"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/rehearse_competitive_remediation.py",
+        "--obligation",
+        "RM05",
+        "--output",
+        "evidence/competitive-remediation/<run>/RM05.json"
+      ],
+      "command_state": "PLANNED",
+      "profile": "API_DB+WORKER+BROWSER",
+      "required_children": [
+        "RM05.raw_bytes",
+        "RM05.format",
+        "RM05.uncertainty",
+        "RM05.identity",
+        "RM05.restart"
+      ],
+      "verification_evidence": []
+    },
+    {
+      "id": "RM06",
+      "title": "Paper correction to ordinary scoring",
+      "source_clauses": [
+        "FR-R06",
+        "CT-R06",
+        "RC06"
+      ],
+      "parent_obligations": [
+        "CM12",
+        "CM11",
+        "CM13",
+        "CM14"
+      ],
+      "status": "PLANNED",
+      "implementation_path": "src/khtn/domain/student_submissions.py",
+      "dependencies": [
+        "RM05"
+      ],
+      "owner": "AI implementer + separate AI verifier",
+      "evaluator_task": "R019",
+      "implementation_task": "R020",
+      "verification_task": "R021",
+      "evaluator_selector": "tests/integration/test_competitive_remediation.py::test_rm06",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_competitive_remediation.py::test_rm06"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/rehearse_competitive_remediation.py",
+        "--obligation",
+        "RM06",
+        "--output",
+        "evidence/competitive-remediation/<run>/RM06.json"
+      ],
+      "command_state": "PLANNED",
+      "profile": "API_DB+WORKER+BROWSER",
+      "required_children": [
+        "RM06.correction",
+        "RM06.confirmation_conflict",
+        "RM06.cross_actor_key",
+        "RM06.authority",
+        "RM06.inventory"
+      ],
+      "verification_evidence": []
+    },
+    {
+      "id": "RM07",
+      "title": "Paper and job failure timelines",
+      "source_clauses": [
+        "FR-R07",
+        "CT-R07",
+        "RC07"
+      ],
+      "parent_obligations": [
+        "CM12",
+        "CM22"
+      ],
+      "status": "PLANNED",
+      "implementation_path": "src/khtn/worker.py",
+      "dependencies": [
+        "RM06"
+      ],
+      "owner": "AI implementer + separate AI verifier",
+      "evaluator_task": "R022",
+      "implementation_task": "R023",
+      "verification_task": "R024",
+      "evaluator_selector": "tests/integration/test_competitive_remediation.py::test_rm07",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_competitive_remediation.py::test_rm07"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/rehearse_competitive_remediation.py",
+        "--obligation",
+        "RM07",
+        "--output",
+        "evidence/competitive-remediation/<run>/RM07.json"
+      ],
+      "command_state": "PLANNED",
+      "profile": "API_DB+WORKER+BROWSER",
+      "required_children": [
+        "RM07.claim_kill",
+        "RM07.commit_kill",
+        "RM07.old_lease",
+        "RM07.revoke_cancel",
+        "RM07.response_loss"
+      ],
+      "verification_evidence": []
+    },
+    {
+      "id": "RM08",
+      "title": "Persisted blueprint and mixed-format delivery",
+      "source_clauses": [
+        "FR-R08",
+        "CT-R08",
+        "RC08"
+      ],
+      "parent_obligations": [
+        "CM08",
+        "CM09",
+        "CM11"
+      ],
+      "status": "PLANNED",
+      "implementation_path": "src/khtn/api/questions.py",
+      "dependencies": [
+        "RM04"
+      ],
+      "owner": "AI implementer + separate AI verifier",
+      "evaluator_task": "R025",
+      "implementation_task": "R026",
+      "verification_task": "R027",
+      "evaluator_selector": "tests/integration/test_competitive_remediation.py::test_rm08",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_competitive_remediation.py::test_rm08"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/rehearse_competitive_remediation.py",
+        "--obligation",
+        "RM08",
+        "--output",
+        "evidence/competitive-remediation/<run>/RM08.json"
+      ],
+      "command_state": "PLANNED",
+      "profile": "API_DB+WORKER+BROWSER",
+      "required_children": [
+        "RM08.matrix",
+        "RM08.formats",
+        "RM08.revision_pin",
+        "RM08.query",
+        "RM08.copy"
+      ],
+      "verification_evidence": []
+    },
+    {
+      "id": "RM09",
+      "title": "Delivered differentiated content and assignments",
+      "source_clauses": [
+        "FR-R09",
+        "CT-R09",
+        "RC09"
+      ],
+      "parent_obligations": [
+        "CM15"
+      ],
+      "status": "PLANNED",
+      "implementation_path": "src/khtn/application/assessment_variants.py",
+      "dependencies": [
+        "RM08"
+      ],
+      "owner": "AI implementer + separate AI verifier",
+      "evaluator_task": "R028",
+      "implementation_task": "R029",
+      "verification_task": "R030",
+      "evaluator_selector": "tests/integration/test_competitive_remediation.py::test_rm09",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_competitive_remediation.py::test_rm09"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/rehearse_competitive_remediation.py",
+        "--obligation",
+        "RM09",
+        "--output",
+        "evidence/competitive-remediation/<run>/RM09.json"
+      ],
+      "command_state": "PLANNED",
+      "profile": "API_DB+WORKER+BROWSER",
+      "required_children": [
+        "RM09.content",
+        "RM09.assign",
+        "RM09.bounds_reset",
+        "RM09.unknown",
+        "RM09.context",
+        "RM09.unassigned",
+        "RM09.forged_approval"
+      ],
+      "verification_evidence": []
+    },
+    {
+      "id": "RM10",
+      "title": "Approved feedback jobs and consumer completeness",
+      "source_clauses": [
+        "FR-R10",
+        "CT-R10",
+        "RC10"
+      ],
+      "parent_obligations": [
+        "CM17",
+        "CM16",
+        "CM14"
+      ],
+      "status": "PLANNED",
+      "implementation_path": "src/khtn/application/exports.py",
+      "dependencies": [
+        "RM06",
+        "RM09"
+      ],
+      "owner": "AI implementer + separate AI verifier",
+      "evaluator_task": "R031",
+      "implementation_task": "R032",
+      "verification_task": "R033",
+      "evaluator_selector": "tests/integration/test_competitive_remediation.py::test_rm10",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_competitive_remediation.py::test_rm10"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/rehearse_competitive_remediation.py",
+        "--obligation",
+        "RM10",
+        "--output",
+        "evidence/competitive-remediation/<run>/RM10.json"
+      ],
+      "command_state": "PLANNED",
+      "profile": "API_DB+WORKER+BROWSER+DOWNLOAD",
+      "required_children": [
+        "RM10.multi_question",
+        "RM10.queue_readback",
+        "RM10.correction_race",
+        "RM10.publication_crash",
+        "RM10.scope_key",
+        "RM10.ready_stale"
+      ],
+      "verification_evidence": []
+    },
+    {
+      "id": "RM11",
+      "title": "Real rendered artifact validity",
+      "source_clauses": [
+        "FR-R11",
+        "CT-R11",
+        "RC11"
+      ],
+      "parent_obligations": [
+        "CM17"
+      ],
+      "status": "PLANNED",
+      "implementation_path": "src/khtn/application/exports.py",
+      "dependencies": [
+        "RM10"
+      ],
+      "owner": "AI implementer + separate AI verifier",
+      "evaluator_task": "R034",
+      "implementation_task": "R035",
+      "verification_task": "R036",
+      "evaluator_selector": "tests/integration/test_competitive_remediation.py::test_rm11",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_competitive_remediation.py::test_rm11"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/rehearse_competitive_remediation.py",
+        "--obligation",
+        "RM11",
+        "--output",
+        "evidence/competitive-remediation/<run>/RM11.json"
+      ],
+      "command_state": "PLANNED",
+      "profile": "DOWNLOAD+INDEPENDENT_PARSE+RENDER",
+      "required_children": [
+        "RM11.pdf_pages",
+        "RM11.docx_visible",
+        "RM11.private_marker",
+        "RM11.csv_xlsx",
+        "RM11.layout"
+      ],
+      "verification_evidence": []
+    },
+    {
+      "id": "RM12",
+      "title": "Actual browser accessibility and interaction",
+      "source_clauses": [
+        "FR-R12",
+        "CT-R12",
+        "RC12"
+      ],
+      "parent_obligations": [
+        "CM23",
+        "CM11",
+        "CM13"
+      ],
+      "status": "PLANNED",
+      "implementation_path": "scripts/rehearse_accessibility.py",
+      "dependencies": [
+        "RM07",
+        "RM08",
+        "RM09",
+        "RM11"
+      ],
+      "owner": "AI implementer + separate AI verifier",
+      "evaluator_task": "R037",
+      "implementation_task": "R038",
+      "verification_task": "R039",
+      "evaluator_selector": "tests/integration/test_competitive_remediation.py::test_rm12",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_competitive_remediation.py::test_rm12"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/rehearse_competitive_remediation.py",
+        "--obligation",
+        "RM12",
+        "--output",
+        "evidence/competitive-remediation/<run>/RM12.json"
+      ],
+      "command_state": "PLANNED",
+      "profile": "BROWSER",
+      "required_children": [
+        "RM12.mobile",
+        "RM12.zoom",
+        "RM12.keyboard",
+        "RM12.focus",
+        "RM12.negative_css",
+        "RM12.context_states"
+      ],
+      "verification_evidence": []
+    },
+    {
+      "id": "RM13",
+      "title": "Identity and legacy regression preservation",
+      "source_clauses": [
+        "FR-R13",
+        "CT-R13",
+        "RC13"
+      ],
+      "parent_obligations": [
+        "CM11",
+        "CM16"
+      ],
+      "status": "PLANNED",
+      "implementation_path": "src/khtn/domain/aggregate_snapshot.py",
+      "dependencies": [
+        "RM04"
+      ],
+      "owner": "AI implementer + separate AI verifier",
+      "evaluator_task": "R040",
+      "implementation_task": "R041",
+      "verification_task": "R042",
+      "evaluator_selector": "tests/integration/test_competitive_remediation.py::test_rm13",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_competitive_remediation.py::test_rm13"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/rehearse_competitive_remediation.py",
+        "--obligation",
+        "RM13",
+        "--output",
+        "evidence/competitive-remediation/<run>/RM13.json"
+      ],
+      "command_state": "PLANNED",
+      "profile": "API_DB+BROWSER",
+      "required_children": [
+        "RM13.idempotency_migration",
+        "RM13.explicit_snapshot",
+        "RM13.legacy_empty",
+        "RM13.divergent_consumers"
+      ],
+      "verification_evidence": []
+    },
+    {
+      "id": "RM14",
+      "title": "Exhaustive inherited proof-depth audit",
+      "source_clauses": [
+        "FR-R14",
+        "CT-R14",
+        "RC14"
+      ],
+      "parent_obligations": [
+        "CM01",
+        "CM03",
+        "CM04",
+        "CM19",
+        "CM20",
+        "CM21",
+        "CM22",
+        "CM24",
+        "CM27",
+        "CM34"
+      ],
+      "status": "PLANNED",
+      "implementation_path": "feature_list.json",
+      "dependencies": [
+        "RM12",
+        "RM13"
+      ],
+      "owner": "AI implementer + separate AI verifier",
+      "evaluator_task": "R043",
+      "implementation_task": "R044",
+      "verification_task": "R045",
+      "evaluator_selector": "tests/integration/test_competitive_remediation.py::test_rm14",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_competitive_remediation.py::test_rm14"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/rehearse_competitive_remediation.py",
+        "--obligation",
+        "RM14",
+        "--output",
+        "evidence/competitive-remediation/<run>/RM14.json"
+      ],
+      "command_state": "PLANNED",
+      "profile": "ALL_DECLARED_PROFILES",
+      "required_children": [
+        "RM14.inventory",
+        "RM14.runtime",
+        "RM14.model_transport",
+        "RM14.ops",
+        "RM14.escapes"
+      ],
+      "verification_evidence": []
+    },
+    {
+      "id": "RM15",
+      "title": "Scope-separated qualifier and external adapters",
+      "source_clauses": [
+        "FR-R15",
+        "CT-R15",
+        "RC15"
+      ],
+      "parent_obligations": [
+        "CM25",
+        "CM28",
+        "CM29",
+        "CM30",
+        "CM31",
+        "CM32",
+        "CM33",
+        "CM34"
+      ],
+      "status": "PLANNED",
+      "implementation_path": "scripts/qualify_competitive_mvc.py",
+      "dependencies": [
+        "RM14"
+      ],
+      "owner": "AI implementer + separate AI verifier",
+      "evaluator_task": "R046",
+      "implementation_task": "R047",
+      "verification_task": "R048",
+      "evaluator_selector": "tests/integration/test_competitive_remediation.py::test_rm15",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_competitive_remediation.py::test_rm15"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/rehearse_competitive_remediation.py",
+        "--obligation",
+        "RM15",
+        "--output",
+        "evidence/competitive-remediation/<run>/RM15.json"
+      ],
+      "command_state": "PLANNED",
+      "profile": "CLI+SEMANTIC_VALIDATION",
+      "required_children": [
+        "RM15.local",
+        "RM15.selector_consistency",
+        "RM15.external_missing",
+        "RM15.external_rejected",
+        "RM15.catalog_duplicates"
+      ],
+      "verification_evidence": []
+    },
+    {
+      "id": "RM16",
+      "title": "Frozen final run and independent challenge",
+      "source_clauses": [
+        "FR-R16",
+        "CT-R16",
+        "RC16"
+      ],
+      "parent_obligations": [
+        "CM34"
+      ],
+      "status": "PLANNED",
+      "implementation_path": "scripts/verify_competitive_mvc.py",
+      "dependencies": [
+        "RM15"
+      ],
+      "owner": "AI implementer + separate AI verifier",
+      "evaluator_task": "R049",
+      "implementation_task": "R050",
+      "verification_task": "R051",
+      "evaluator_selector": "tests/integration/test_competitive_remediation.py::test_rm16",
+      "evaluator_command": [
+        ".venv/bin/pytest",
+        "-q",
+        "tests/integration/test_competitive_remediation.py::test_rm16"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/rehearse_competitive_remediation.py",
+        "--obligation",
+        "RM16",
+        "--output",
+        "evidence/competitive-remediation/<run>/RM16.json"
+      ],
+      "command_state": "PLANNED",
+      "profile": "ALL_DECLARED_PROFILES",
+      "required_children": [
+        "RM16.exact_sets",
+        "RM16.challenge",
+        "RM16.stop_restore",
+        "RM16.ledger_final"
+      ],
+      "verification_evidence": []
+    }
+  ]
+}

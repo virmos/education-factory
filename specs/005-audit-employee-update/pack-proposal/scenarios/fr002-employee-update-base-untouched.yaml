@@ -1,0 +1,75 @@
+{
+  "schema": "reasonix-human-scenario/v1",
+  "id": "fr002-employee-update-base-untouched",
+  "feature": "audit-employee-update",
+  "requirements": [
+    "FR-002",
+    "ER-02"
+  ],
+  "journey": "audit-employee-update-isolation",
+  "risk": "browser-required",
+  "given": {
+    "fixture": "audit-employee.fixture",
+    "facts": {
+      "identity_mode": "logical aliases mapped to run-owned actual IDs",
+      "client_id": 901,
+      "branch_id": 9101,
+      "group_id": 101,
+      "sibling_group_id": 102,
+      "foreign_branch_id": 9102,
+      "foreign_client_id": 902,
+      "subject_employee_id": 91001,
+      "control_employee_id": 91002,
+      "base_title": "Kỹ sư phần mềm",
+      "audit_title": "Chuyên viên vận hành",
+      "base_department_code": "TECH01",
+      "audit_department_code": "OPS01"
+    }
+  },
+  "when": [
+    "Use the visible Audit edit form to save title Chuyên viên vận hành and department 502 for An; verify POST update 204-empty plus GET readback, PATCH detail 200 wrapped result, and the admitted v2 worker variant."
+  ],
+  "then": [
+    {
+      "id": "OB-FR002",
+      "requirement_ids": [
+        "FR-002"
+      ],
+      "outcome": "Audit immediate and fresh readback show title Chuyên viên vận hành and department 502 for the same employee ID; every pre-existing HRE Employee column remains equal to its before snapshot."
+    },
+    {
+      "id": "OB-FR002-ui",
+      "requirement_ids": [
+        "ER-02"
+      ],
+      "outcome": "Save originates from the visible control; frontend request, committed read, immediate rendered values and fresh navigation converge. Cancel/reopen and invalid-then-corrected form preserve saved state without duplicate submission."
+    }
+  ],
+  "forbid": [
+    {
+      "outcome": "Success/row existence/HTTP status/probe silence without the exact changed values, scoped identity, independent consumer results and unchanged controls."
+    },
+    {
+      "outcome": "Executing model_update or changing any field on the base Employee row"
+    }
+  ],
+  "control": {
+    "fixture": "audit-employee.control",
+    "assert": {
+      "hre_title": "Kỹ sư phần mềm",
+      "hre_department_id": 501,
+      "unchanged_employee_id": 91002
+    }
+  },
+  "evidence": {
+    "require": [
+      "screenshot",
+      "browser-network",
+      "browser-console",
+      "api-response",
+      "database-row"
+    ]
+  },
+  "status": "active",
+  "review_required": true
+}

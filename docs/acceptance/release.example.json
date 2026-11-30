@@ -1,0 +1,27 @@
+{
+  "versions": {
+    "build": null,
+    "config": null,
+    "schema": null,
+    "model": null,
+    "content": null,
+    "vendor": null,
+    "dependencies": null
+  },
+  "scope": {
+    "environment": null,
+    "deployment": null,
+    "cohort": null,
+    "purposes": null,
+    "recipients": null,
+    "region": null
+  },
+  "criteria": {
+    "A1": "mvc-08-20260905-v1",
+    "A2": "mvc-08-20260905-v1",
+    "A3": "mvc-08-20260905-v1",
+    "A4": "mvc-08-20260905-v1",
+    "A5": "mvc-08-20260905-v1",
+    "A6": "mvc-08-20260905-v1"
+  }
+}

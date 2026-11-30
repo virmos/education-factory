@@ -1,0 +1,110 @@
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "khtn-evidence-assistant"
+version = "0.2.0"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "fastapi==0.116.1",
+  "uvicorn==0.35.0",
+  "psycopg[binary,pool]==3.2.9",
+  "pydantic-settings==2.10.1",
+  "authlib==1.6.7",
+  "httpx==0.28.1",
+  "boto3==1.40.18",
+  "openpyxl==3.1.5",
+  "pymupdf==1.28.2",
+  "reportlab==5.0.1",
+  "Pillow==12.3.0",
+  "python-docx==1.2.0",
+  "cryptography==45.0.7",
+  "PyYAML==6.0.2",
+]
+[project.optional-dependencies]
+ml = ["torch==2.8.0", "transformers==4.56.2", "numpy==2.2.6", "sentencepiece==0.2.1", "safetensors==0.6.2"]
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+[dependency-groups]
+dev = [
+    "pytest==8.4.2",
+    "pytest-cov==6.3.0",
+    "ruff==0.12.12",
+    "jsonschema==4.25.1",
+    "referencing==0.36.2",
+    "hypothesis==6.140.3",
+    "pyright==1.1.407",
+]
+[tool.hatch.build.targets.wheel]
+packages = ["src/khtn"]
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+
+[tool.pyright]
+include = ["src/khtn", "ml", "tools"]
+extraPaths = ["src"]
+pythonVersion = "3.12"
+typeCheckingMode = "basic"
+
+# 94.5% of legacy callees are untyped, so reportUnknown* over the whole tree would
+# bury every real finding. These catch an unannotated *signature* or an unsafe
+# optional access, which is what an agent actually introduces.
+reportMissingParameterType = "error"
+reportUnknownParameterType = "error"
+reportOptionalMemberAccess = "error"
+reportOptionalCall = "error"
+reportOptionalSubscript = "error"
+reportUnusedCoroutine = "error"
+
+exclude = [
+  ".local", ".agent-factory", "node_modules", "kindergarten-reporting",
+  "tests", "scripts",
+]
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E722", "S110", "PGH004", "T100", "F821", "S608"]
+ignore = ["PLC0415", "E702"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/khtn/worker.py" = ["T201"]
+"src/khtn/library/worker.py" = ["T201"]
+"src/khtn/library/extraction.py" = ["T201"]
+"tools/factory_gate.py" = ["T201"]
+"tests/**" = ["S608", "S110", "T201"]
+"scripts/rehearse_library_browser.py" = ["S110"]
+"src/khtn/api/library.py" = ["S608"]
+"src/khtn/application/assessment_blueprints.py" = ["S608"]
+"src/khtn/application/data_reviews.py" = ["S608"]
+"src/khtn/application/exports.py" = ["S608"]
+"src/khtn/application/paper_assessments.py" = ["S608"]
+"src/khtn/application/pedagogical_recommendations.py" = ["S608"]
+"src/khtn/domain/assessment_authoring.py" = ["S608"]
+"src/khtn/domain/assessment_common.py" = ["S608"]
+"src/khtn/domain/boundary_activation.py" = ["S608"]
+"src/khtn/domain/collaboration.py" = ["S608"]
+"src/khtn/domain/curriculum.py" = ["S608"]
+"src/khtn/domain/evaluation_review.py" = ["S608"]
+"src/khtn/domain/evidence.py" = ["S608"]
+"src/khtn/domain/evidence_events.py" = ["S608"]
+"src/khtn/domain/imports.py" = ["S608"]
+"src/khtn/domain/instruction.py" = ["S608"]
+"src/khtn/domain/instructional_planner.py" = ["S608"]
+"src/khtn/domain/knowledge_diagnostics.py" = ["S608"]
+"src/khtn/domain/lesson_planner.py" = ["S608"]
+"src/khtn/domain/reporting.py" = ["S608"]
+"src/khtn/domain/results.py" = ["S608"]
+"src/khtn/domain/taxonomy_crosswalk.py" = ["S608"]
+"src/khtn/domain/telemetry.py" = ["S608"]
+"src/khtn/library/accounting.py" = ["S608"]
+"src/khtn/library/objects.py" = ["S608"]
+"src/khtn/library/questions.py" = ["S608"]
+"src/khtn/library/service.py" = ["S608"]

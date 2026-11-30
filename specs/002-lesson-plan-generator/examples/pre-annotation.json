@@ -1,0 +1,72 @@
+{
+  "knowledge_domain": "CONCEPTUAL",
+  "misconception_severity": "HIGH",
+  "empirical_misconception": true,
+  "cognitive_load_index": 3,
+  "eligible_candidate_ids": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+  ],
+  "candidate_resources": [
+    {
+      "candidate_id": "A",
+      "requirements": [
+        {
+          "resource_id": "student-kit",
+          "count": 1,
+          "basis": "PER_GROUP"
+        }
+      ]
+    },
+    {
+      "candidate_id": "B",
+      "requirements": [
+        {
+          "resource_id": "demo-kit",
+          "count": 1,
+          "basis": "CLASS"
+        }
+      ]
+    },
+    {
+      "candidate_id": "C",
+      "requirements": []
+    },
+    {
+      "candidate_id": "D",
+      "requirements": []
+    },
+    {
+      "candidate_id": "E",
+      "requirements": []
+    },
+    {
+      "candidate_id": "F",
+      "requirements": []
+    }
+  ],
+  "observation_claim_ids": [
+    "synthetic-observation"
+  ],
+  "simulation_claim_ids": [
+    "synthetic-simulation"
+  ],
+  "visual_claim_ids": [
+    "synthetic-visual"
+  ],
+  "worked_example_claim_ids": [
+    "synthetic-example"
+  ],
+  "spoken_claim_ids": [
+    "synthetic-spoken"
+  ],
+  "jigsaw_segment_ids": [
+    "segment1",
+    "segment2",
+    "segment3"
+  ]
+}

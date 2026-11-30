@@ -1,0 +1,25 @@
+{
+  "schema": "reasonix-human-journey/v1",
+  "id": "bulk-upload-quarantine-journey",
+  "feature": "audit-employee-update",
+  "actor": "authorized HRA auditor",
+  "goal": "Upload Excel file for bulk employee updates in Audit and verify background worker only updates overrides",
+  "steps": [
+    "Upload real create-file and update-file fixtures via visible controls, including v2 create-file; include valid, invalid, duplicate and foreign rows, group switch before worker execution and replay after commit.",
+    "Run two-valid/one-invalid unique-code fixture, duplicate codes, blank updates, 999/1000/1001 rows, size boundary triples, validation no-retry, transient DB retry and crash after one row commit."
+  ],
+  "checkpoints": [
+    "Every independent obligation and variant has its own exact result; sharing setup never permits skipped assertions.",
+    "Immediate and fresh consumer values match fixture expectations; nearest controls and cleanup verified."
+  ],
+  "consumers": [
+    "employee-bulk-update-file",
+    "employee-bulk-create-file",
+    "audit-employee-management-ui",
+    "audit-report-export",
+    "downstream-audit-reports",
+    "kafka-camera-isolation",
+    "hre-recompute-quarantine"
+  ],
+  "status": "draft"
+}

@@ -1,0 +1,205 @@
+{
+  "id": "khtn8-source-grounded-draft-v1",
+  "status": "INTERNAL_DRAFT_PENDING_SUBJECT_REVIEW",
+  "source_register_id": "khtn8-source-register-v1",
+  "curriculum_reference_id": "moet-ctgdpt-2018-2021-consolidated",
+  "alignment": "DRAFT_ONLY; not an official code list",
+  "concepts": [
+    {
+      "id": "chemical_reaction",
+      "title": "Phản ứng hóa học",
+      "description": "Nhận biết chất tham gia, sản phẩm và dấu hiệu của phản ứng hóa học.",
+      "source": "wikimedia-vi-page-981,wikimedia-vi-page-2279,wikimedia-vi-page-183800,wikimedia-vi-page-5632,wikimedia-vi-page-5630,wikimedia-vi-page-424134,wikimedia-vi-page-12955,wikimedia-vi-page-99561,wikimedia-vi-page-75420,wikimedia-vi-page-77061,wikimedia-vi-page-79478,wikimedia-vi-page-567157,wikimedia-vi-page-100185,wikimedia-vi-page-23842"
+    },
+    {
+      "id": "conservation_mass",
+      "title": "Định luật bảo toàn khối lượng",
+      "description": "Vận dụng tổng khối lượng chất tham gia bằng tổng khối lượng sản phẩm trong phản ứng kín.",
+      "source": "wikimedia-vi-page-981,wikimedia-vi-page-2279,wikimedia-vi-page-183800,wikimedia-vi-page-5632,wikimedia-vi-page-5630,wikimedia-vi-page-424134,wikimedia-vi-page-12955,wikimedia-vi-page-99561,wikimedia-vi-page-75420,wikimedia-vi-page-77061,wikimedia-vi-page-79478,wikimedia-vi-page-567157,wikimedia-vi-page-100185,wikimedia-vi-page-23842"
+    },
+    {
+      "id": "chemical_equation",
+      "title": "Phương trình hóa học",
+      "description": "Đọc công thức, chỉ số và hệ số trong phương trình hóa học.",
+      "source": "wikimedia-vi-page-981,wikimedia-vi-page-2279,wikimedia-vi-page-183800,wikimedia-vi-page-5632,wikimedia-vi-page-5630,wikimedia-vi-page-424134,wikimedia-vi-page-12955,wikimedia-vi-page-99561,wikimedia-vi-page-75420,wikimedia-vi-page-77061,wikimedia-vi-page-79478,wikimedia-vi-page-567157,wikimedia-vi-page-100185,wikimedia-vi-page-23842"
+    },
+    {
+      "id": "mol",
+      "title": "Mol và lượng chất",
+      "description": "Liên hệ số mol với số hạt và dữ kiện của chất.",
+      "source": "wikimedia-vi-page-981,wikimedia-vi-page-2279,wikimedia-vi-page-183800,wikimedia-vi-page-5632,wikimedia-vi-page-5630,wikimedia-vi-page-424134,wikimedia-vi-page-12955,wikimedia-vi-page-99561,wikimedia-vi-page-75420,wikimedia-vi-page-77061,wikimedia-vi-page-79478,wikimedia-vi-page-567157,wikimedia-vi-page-100185,wikimedia-vi-page-23842"
+    },
+    {
+      "id": "solution",
+      "title": "Dung dịch",
+      "description": "Phân biệt chất tan, dung môi và dung dịch trong hỗn hợp đồng nhất.",
+      "source": "wikimedia-vi-page-981,wikimedia-vi-page-2279,wikimedia-vi-page-183800,wikimedia-vi-page-5632,wikimedia-vi-page-5630,wikimedia-vi-page-424134,wikimedia-vi-page-12955,wikimedia-vi-page-99561,wikimedia-vi-page-75420,wikimedia-vi-page-77061,wikimedia-vi-page-79478,wikimedia-vi-page-567157,wikimedia-vi-page-100185,wikimedia-vi-page-23842"
+    },
+    {
+      "id": "acid",
+      "title": "Axit",
+      "description": "Nhận biết tính chất và cách biểu diễn đơn giản của axit.",
+      "source": "wikimedia-vi-page-981,wikimedia-vi-page-2279,wikimedia-vi-page-183800,wikimedia-vi-page-5632,wikimedia-vi-page-5630,wikimedia-vi-page-424134,wikimedia-vi-page-12955,wikimedia-vi-page-99561,wikimedia-vi-page-75420,wikimedia-vi-page-77061,wikimedia-vi-page-79478,wikimedia-vi-page-567157,wikimedia-vi-page-100185,wikimedia-vi-page-23842"
+    },
+    {
+      "id": "base",
+      "title": "Bazơ",
+      "description": "Nhận biết bazơ và mô tả phản ứng hoặc chỉ thị phù hợp.",
+      "source": "wikimedia-vi-page-981,wikimedia-vi-page-2279,wikimedia-vi-page-183800,wikimedia-vi-page-5632,wikimedia-vi-page-5630,wikimedia-vi-page-424134,wikimedia-vi-page-12955,wikimedia-vi-page-99561,wikimedia-vi-page-75420,wikimedia-vi-page-77061,wikimedia-vi-page-79478,wikimedia-vi-page-567157,wikimedia-vi-page-100185,wikimedia-vi-page-23842"
+    },
+    {
+      "id": "ph",
+      "title": "Thang pH",
+      "description": "Đọc và so sánh độ axit hoặc bazơ từ giá trị pH.",
+      "source": "wikimedia-vi-page-981,wikimedia-vi-page-2279,wikimedia-vi-page-183800,wikimedia-vi-page-5632,wikimedia-vi-page-5630,wikimedia-vi-page-424134,wikimedia-vi-page-12955,wikimedia-vi-page-99561,wikimedia-vi-page-75420,wikimedia-vi-page-77061,wikimedia-vi-page-79478,wikimedia-vi-page-567157,wikimedia-vi-page-100185,wikimedia-vi-page-23842"
+    },
+    {
+      "id": "oxide",
+      "title": "Ôxít",
+      "description": "Nhận dạng hợp chất ôxít và phân loại theo dữ kiện đã cho.",
+      "source": "wikimedia-vi-page-981,wikimedia-vi-page-2279,wikimedia-vi-page-183800,wikimedia-vi-page-5632,wikimedia-vi-page-5630,wikimedia-vi-page-424134,wikimedia-vi-page-12955,wikimedia-vi-page-99561,wikimedia-vi-page-75420,wikimedia-vi-page-77061,wikimedia-vi-page-79478,wikimedia-vi-page-567157,wikimedia-vi-page-100185,wikimedia-vi-page-23842"
+    },
+    {
+      "id": "salt",
+      "title": "Muối",
+      "description": "Nhận biết muối và liên hệ với phản ứng tạo muối.",
+      "source": "wikimedia-vi-page-981,wikimedia-vi-page-2279,wikimedia-vi-page-183800,wikimedia-vi-page-5632,wikimedia-vi-page-5630,wikimedia-vi-page-424134,wikimedia-vi-page-12955,wikimedia-vi-page-99561,wikimedia-vi-page-75420,wikimedia-vi-page-77061,wikimedia-vi-page-79478,wikimedia-vi-page-567157,wikimedia-vi-page-100185,wikimedia-vi-page-23842"
+    },
+    {
+      "id": "fertilizer",
+      "title": "Phân bón hóa học",
+      "description": "Nhận biết vai trò cung cấp chất dinh dưỡng của phân bón.",
+      "source": "wikimedia-vi-page-981,wikimedia-vi-page-2279,wikimedia-vi-page-183800,wikimedia-vi-page-5632,wikimedia-vi-page-5630,wikimedia-vi-page-424134,wikimedia-vi-page-12955,wikimedia-vi-page-99561,wikimedia-vi-page-75420,wikimedia-vi-page-77061,wikimedia-vi-page-79478,wikimedia-vi-page-567157,wikimedia-vi-page-100185,wikimedia-vi-page-23842"
+    },
+    {
+      "id": "density",
+      "title": "Khối lượng riêng",
+      "description": "Tính và giải thích khối lượng riêng từ khối lượng và thể tích.",
+      "source": "wikimedia-vi-page-1419,wikimedia-vi-page-16374,wikimedia-vi-page-78327,wikimedia-vi-page-7719,wikimedia-vi-page-9816,wikimedia-vi-page-26547,wikimedia-vi-page-40619,wikimedia-vi-page-25583,wikimedia-vi-page-58152,wikimedia-vi-page-24380,wikimedia-vi-page-54577,wikimedia-vi-page-124623,wikimedia-vi-page-25164,wikimedia-vi-page-15741"
+    },
+    {
+      "id": "pressure",
+      "title": "Áp suất",
+      "description": "Liên hệ áp suất với áp lực và diện tích bị ép.",
+      "source": "wikimedia-vi-page-1419,wikimedia-vi-page-16374,wikimedia-vi-page-78327,wikimedia-vi-page-7719,wikimedia-vi-page-9816,wikimedia-vi-page-26547,wikimedia-vi-page-40619,wikimedia-vi-page-25583,wikimedia-vi-page-58152,wikimedia-vi-page-24380,wikimedia-vi-page-54577,wikimedia-vi-page-124623,wikimedia-vi-page-25164,wikimedia-vi-page-15741"
+    },
+    {
+      "id": "liquid_pressure",
+      "title": "Áp suất chất lỏng",
+      "description": "Mô tả sự phụ thuộc của áp suất chất lỏng vào độ sâu và chất lỏng.",
+      "source": "wikimedia-vi-page-1419,wikimedia-vi-page-16374,wikimedia-vi-page-78327,wikimedia-vi-page-7719,wikimedia-vi-page-9816,wikimedia-vi-page-26547,wikimedia-vi-page-40619,wikimedia-vi-page-25583,wikimedia-vi-page-58152,wikimedia-vi-page-24380,wikimedia-vi-page-54577,wikimedia-vi-page-124623,wikimedia-vi-page-25164,wikimedia-vi-page-15741"
+    },
+    {
+      "id": "force_moment",
+      "title": "Mômen lực",
+      "description": "Giải thích tác dụng làm quay của lực qua cánh tay đòn.",
+      "source": "wikimedia-vi-page-1419,wikimedia-vi-page-16374,wikimedia-vi-page-78327,wikimedia-vi-page-7719,wikimedia-vi-page-9816,wikimedia-vi-page-26547,wikimedia-vi-page-40619,wikimedia-vi-page-25583,wikimedia-vi-page-58152,wikimedia-vi-page-24380,wikimedia-vi-page-54577,wikimedia-vi-page-124623,wikimedia-vi-page-25164,wikimedia-vi-page-15741"
+    },
+    {
+      "id": "current",
+      "title": "Dòng điện",
+      "description": "Nhận biết dòng điện và chiều quy ước của dòng điện.",
+      "source": "wikimedia-vi-page-1419,wikimedia-vi-page-16374,wikimedia-vi-page-78327,wikimedia-vi-page-7719,wikimedia-vi-page-9816,wikimedia-vi-page-26547,wikimedia-vi-page-40619,wikimedia-vi-page-25583,wikimedia-vi-page-58152,wikimedia-vi-page-24380,wikimedia-vi-page-54577,wikimedia-vi-page-124623,wikimedia-vi-page-25164,wikimedia-vi-page-15741"
+    },
+    {
+      "id": "circuit",
+      "title": "Mạch điện",
+      "description": "Đọc sơ đồ và điều kiện để mạch điện hoạt động.",
+      "source": "wikimedia-vi-page-1419,wikimedia-vi-page-16374,wikimedia-vi-page-78327,wikimedia-vi-page-7719,wikimedia-vi-page-9816,wikimedia-vi-page-26547,wikimedia-vi-page-40619,wikimedia-vi-page-25583,wikimedia-vi-page-58152,wikimedia-vi-page-24380,wikimedia-vi-page-54577,wikimedia-vi-page-124623,wikimedia-vi-page-25164,wikimedia-vi-page-15741"
+    },
+    {
+      "id": "voltage",
+      "title": "Hiệu điện thế",
+      "description": "Đọc hiệu điện thế và cách mắc dụng cụ đo.",
+      "source": "wikimedia-vi-page-1419,wikimedia-vi-page-16374,wikimedia-vi-page-78327,wikimedia-vi-page-7719,wikimedia-vi-page-9816,wikimedia-vi-page-26547,wikimedia-vi-page-40619,wikimedia-vi-page-25583,wikimedia-vi-page-58152,wikimedia-vi-page-24380,wikimedia-vi-page-54577,wikimedia-vi-page-124623,wikimedia-vi-page-25164,wikimedia-vi-page-15741"
+    },
+    {
+      "id": "heat_energy",
+      "title": "Nhiệt năng",
+      "description": "Liên hệ nhiệt năng với chuyển động của các hạt và sự truyền năng lượng.",
+      "source": "wikimedia-vi-page-1419,wikimedia-vi-page-16374,wikimedia-vi-page-78327,wikimedia-vi-page-7719,wikimedia-vi-page-9816,wikimedia-vi-page-26547,wikimedia-vi-page-40619,wikimedia-vi-page-25583,wikimedia-vi-page-58152,wikimedia-vi-page-24380,wikimedia-vi-page-54577,wikimedia-vi-page-124623,wikimedia-vi-page-25164,wikimedia-vi-page-15741"
+    },
+    {
+      "id": "heat_exchange",
+      "title": "Trao đổi nhiệt",
+      "description": "Mô tả chiều truyền nhiệt và cân bằng nhiệt.",
+      "source": "wikimedia-vi-page-1419,wikimedia-vi-page-16374,wikimedia-vi-page-78327,wikimedia-vi-page-7719,wikimedia-vi-page-9816,wikimedia-vi-page-26547,wikimedia-vi-page-40619,wikimedia-vi-page-25583,wikimedia-vi-page-58152,wikimedia-vi-page-24380,wikimedia-vi-page-54577,wikimedia-vi-page-124623,wikimedia-vi-page-25164,wikimedia-vi-page-15741"
+    },
+    {
+      "id": "body_organization",
+      "title": "Tổ chức cơ thể",
+      "description": "Phân biệt tế bào, mô, cơ quan và hệ cơ quan.",
+      "source": "wikimedia-vi-page-2011,wikimedia-vi-page-2019,wikimedia-vi-page-13598,wikimedia-vi-page-5710,wikimedia-vi-page-543948,wikimedia-vi-page-375250,wikimedia-vi-page-248255,wikimedia-vi-page-34055,wikimedia-vi-page-469956,wikimedia-vi-page-6291,wikimedia-vi-page-15010203,wikimedia-vi-page-206643,wikimedia-vi-page-42440,wikimedia-vi-page-16162,wikimedia-vi-page-5941,wikimedia-vi-page-15036905,wikimedia-vi-page-286043,wikimedia-vi-page-13055"
+    },
+    {
+      "id": "locomotor",
+      "title": "Hệ vận động",
+      "description": "Mô tả vai trò phối hợp của xương, khớp và cơ.",
+      "source": "wikimedia-vi-page-2011,wikimedia-vi-page-2019,wikimedia-vi-page-13598,wikimedia-vi-page-5710,wikimedia-vi-page-543948,wikimedia-vi-page-375250,wikimedia-vi-page-248255,wikimedia-vi-page-34055,wikimedia-vi-page-469956,wikimedia-vi-page-6291,wikimedia-vi-page-15010203,wikimedia-vi-page-206643,wikimedia-vi-page-42440,wikimedia-vi-page-16162,wikimedia-vi-page-5941,wikimedia-vi-page-15036905,wikimedia-vi-page-286043,wikimedia-vi-page-13055"
+    },
+    {
+      "id": "digestive",
+      "title": "Hệ tiêu hóa",
+      "description": "Theo dõi đường đi của thức ăn và sự biến đổi trong hệ tiêu hóa.",
+      "source": "wikimedia-vi-page-2011,wikimedia-vi-page-2019,wikimedia-vi-page-13598,wikimedia-vi-page-5710,wikimedia-vi-page-543948,wikimedia-vi-page-375250,wikimedia-vi-page-248255,wikimedia-vi-page-34055,wikimedia-vi-page-469956,wikimedia-vi-page-6291,wikimedia-vi-page-15010203,wikimedia-vi-page-206643,wikimedia-vi-page-42440,wikimedia-vi-page-16162,wikimedia-vi-page-5941,wikimedia-vi-page-15036905,wikimedia-vi-page-286043,wikimedia-vi-page-13055"
+    },
+    {
+      "id": "respiratory",
+      "title": "Hệ hô hấp",
+      "description": "Mô tả trao đổi khí và vai trò của hệ hô hấp.",
+      "source": "wikimedia-vi-page-2011,wikimedia-vi-page-2019,wikimedia-vi-page-13598,wikimedia-vi-page-5710,wikimedia-vi-page-543948,wikimedia-vi-page-375250,wikimedia-vi-page-248255,wikimedia-vi-page-34055,wikimedia-vi-page-469956,wikimedia-vi-page-6291,wikimedia-vi-page-15010203,wikimedia-vi-page-206643,wikimedia-vi-page-42440,wikimedia-vi-page-16162,wikimedia-vi-page-5941,wikimedia-vi-page-15036905,wikimedia-vi-page-286043,wikimedia-vi-page-13055"
+    },
+    {
+      "id": "circulatory",
+      "title": "Hệ tuần hoàn",
+      "description": "Mô tả vai trò của tim, mạch máu và máu trong vận chuyển.",
+      "source": "wikimedia-vi-page-2011,wikimedia-vi-page-2019,wikimedia-vi-page-13598,wikimedia-vi-page-5710,wikimedia-vi-page-543948,wikimedia-vi-page-375250,wikimedia-vi-page-248255,wikimedia-vi-page-34055,wikimedia-vi-page-469956,wikimedia-vi-page-6291,wikimedia-vi-page-15010203,wikimedia-vi-page-206643,wikimedia-vi-page-42440,wikimedia-vi-page-16162,wikimedia-vi-page-5941,wikimedia-vi-page-15036905,wikimedia-vi-page-286043,wikimedia-vi-page-13055"
+    },
+    {
+      "id": "excretory",
+      "title": "Hệ bài tiết",
+      "description": "Nhận biết vai trò bài tiết và cân bằng môi trường trong.",
+      "source": "wikimedia-vi-page-2011,wikimedia-vi-page-2019,wikimedia-vi-page-13598,wikimedia-vi-page-5710,wikimedia-vi-page-543948,wikimedia-vi-page-375250,wikimedia-vi-page-248255,wikimedia-vi-page-34055,wikimedia-vi-page-469956,wikimedia-vi-page-6291,wikimedia-vi-page-15010203,wikimedia-vi-page-206643,wikimedia-vi-page-42440,wikimedia-vi-page-16162,wikimedia-vi-page-5941,wikimedia-vi-page-15036905,wikimedia-vi-page-286043,wikimedia-vi-page-13055"
+    },
+    {
+      "id": "nervous",
+      "title": "Hệ thần kinh",
+      "description": "Mô tả tiếp nhận kích thích và điều khiển hoạt động của cơ thể.",
+      "source": "wikimedia-vi-page-2011,wikimedia-vi-page-2019,wikimedia-vi-page-13598,wikimedia-vi-page-5710,wikimedia-vi-page-543948,wikimedia-vi-page-375250,wikimedia-vi-page-248255,wikimedia-vi-page-34055,wikimedia-vi-page-469956,wikimedia-vi-page-6291,wikimedia-vi-page-15010203,wikimedia-vi-page-206643,wikimedia-vi-page-42440,wikimedia-vi-page-16162,wikimedia-vi-page-5941,wikimedia-vi-page-15036905,wikimedia-vi-page-286043,wikimedia-vi-page-13055"
+    },
+    {
+      "id": "endocrine",
+      "title": "Hệ nội tiết",
+      "description": "Nhận biết vai trò của hormone và tuyến nội tiết.",
+      "source": "wikimedia-vi-page-2011,wikimedia-vi-page-2019,wikimedia-vi-page-13598,wikimedia-vi-page-5710,wikimedia-vi-page-543948,wikimedia-vi-page-375250,wikimedia-vi-page-248255,wikimedia-vi-page-34055,wikimedia-vi-page-469956,wikimedia-vi-page-6291,wikimedia-vi-page-15010203,wikimedia-vi-page-206643,wikimedia-vi-page-42440,wikimedia-vi-page-16162,wikimedia-vi-page-5941,wikimedia-vi-page-15036905,wikimedia-vi-page-286043,wikimedia-vi-page-13055"
+    },
+    {
+      "id": "ecosystem",
+      "title": "Hệ sinh thái",
+      "description": "Phân tích thành phần sinh vật, môi trường và quan hệ trong hệ sinh thái.",
+      "source": "wikimedia-vi-page-2011,wikimedia-vi-page-2019,wikimedia-vi-page-13598,wikimedia-vi-page-5710,wikimedia-vi-page-543948,wikimedia-vi-page-375250,wikimedia-vi-page-248255,wikimedia-vi-page-34055,wikimedia-vi-page-469956,wikimedia-vi-page-6291,wikimedia-vi-page-15010203,wikimedia-vi-page-206643,wikimedia-vi-page-42440,wikimedia-vi-page-16162,wikimedia-vi-page-5941,wikimedia-vi-page-15036905,wikimedia-vi-page-286043,wikimedia-vi-page-13055"
+    },
+    {
+      "id": "biodiversity",
+      "title": "Đa dạng sinh học",
+      "description": "Mô tả các mức độ và ý nghĩa của đa dạng sinh học.",
+      "source": "wikimedia-vi-page-2011,wikimedia-vi-page-2019,wikimedia-vi-page-13598,wikimedia-vi-page-5710,wikimedia-vi-page-543948,wikimedia-vi-page-375250,wikimedia-vi-page-248255,wikimedia-vi-page-34055,wikimedia-vi-page-469956,wikimedia-vi-page-6291,wikimedia-vi-page-15010203,wikimedia-vi-page-206643,wikimedia-vi-page-42440,wikimedia-vi-page-16162,wikimedia-vi-page-5941,wikimedia-vi-page-15036905,wikimedia-vi-page-286043,wikimedia-vi-page-13055"
+    }
+  ],
+  "evaluation_contract": {
+    "observation_types": [
+      "source-derived",
+      "synthetic",
+      "authentic"
+    ],
+    "required_downstream_fields": [
+      "evidence_ids",
+      "plausible_hypotheses",
+      "diagnostic_check",
+      "practice_plan",
+      "acceptable_conclusion",
+      "uncertainty"
+    ],
+    "review_status": "NO_TEACHER_REVIEWERS_REGISTERED"
+  }
+}

@@ -1,0 +1,1392 @@
+{
+  "schema_version": "scoring-obligations-v1",
+  "readiness": "Draft",
+  "scope": "planned evaluators; no product acceptance",
+  "obligations": [
+    {
+      "id": "O01",
+      "source_clauses": [
+        "FR-001",
+        "CT-01",
+        "C01"
+      ],
+      "story": "US1",
+      "gate": "G1",
+      "owner": "Harness maintainer",
+      "implementation_task": "T005",
+      "evaluator_task": "T004",
+      "verification_task": "T006",
+      "implementation_path": "src/khtn/governance/scoring_acceptance.py",
+      "evaluator_selector": "tests/integration/test_acceptance_v2.py::test_mandatory_policy",
+      "evaluator_command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_acceptance_v2.py::test_mandatory_policy"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_scoring_contracts.py",
+        "--obligation",
+        "O01",
+        "--output",
+        "evidence/scoring-v2-implementation/O01.json"
+      ],
+      "oracle": "Exactly deterministic/semantic/semantic_pure plus six hybrid thresholds and every required metric/tag are selected; empty, duplicate or unknown inventories exit 3 POLICY_INVALID.",
+      "wrong_behavior": "Empty paths or thresholds yield success.",
+      "nearest_control": "Complete unchanged policy selects all obligations.",
+      "status": "IMPLEMENTED_UNQUALIFIED",
+      "current_rejection_evidence": "See verification_evidence for retained negative controls",
+      "boundary": "real CLI files and subprocesses",
+      "verification_evidence": "evidence/scoring-v2-implementation/scoring-contracts-eb053feb6210461a98d15b41798e605e/O01.json"
+    },
+    {
+      "id": "O02",
+      "source_clauses": [
+        "FR-002",
+        "CT-02",
+        "C02"
+      ],
+      "story": "US1",
+      "gate": "G1",
+      "owner": "Harness maintainer",
+      "implementation_task": "T008",
+      "evaluator_task": "T007",
+      "verification_task": "T009",
+      "implementation_path": "src/khtn/governance/scoring_acceptance.py",
+      "evaluator_selector": "tests/integration/test_acceptance_v2.py::test_trusted_policy_hashes",
+      "evaluator_command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_acceptance_v2.py::test_trusted_policy_hashes"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_scoring_contracts.py",
+        "--obligation",
+        "O02",
+        "--output",
+        "evidence/scoring-v2-implementation/O02.json"
+      ],
+      "oracle": "Approved policy anchor binds bytes of spec, thresholds, corpus manifest, evaluator and baseline references; one changed byte exits 2 INPUT_HASH_MISMATCH.",
+      "wrong_behavior": "Embedded corpus digest masks an edited threshold document.",
+      "nearest_control": "Original document bytes and externally supplied anchor match.",
+      "status": "IMPLEMENTED_UNQUALIFIED",
+      "current_rejection_evidence": "See verification_evidence for retained negative controls",
+      "boundary": "real CLI files and subprocesses",
+      "verification_evidence": "evidence/scoring-v2-implementation/scoring-contracts-eb053feb6210461a98d15b41798e605e/O02.json"
+    },
+    {
+      "id": "O03",
+      "source_clauses": [
+        "FR-003",
+        "CT-03",
+        "C03"
+      ],
+      "story": "US1",
+      "gate": "G1",
+      "owner": "Harness maintainer",
+      "implementation_task": "T011",
+      "evaluator_task": "T010",
+      "verification_task": "T012",
+      "implementation_path": "scripts/run_scoring_round_paths.py",
+      "evaluator_selector": "tests/integration/test_execution_receipts.py::test_execution_identity",
+      "evaluator_command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_execution_receipts.py::test_execution_identity"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_scoring_contracts.py",
+        "--obligation",
+        "O03",
+        "--output",
+        "evidence/scoring-v2-implementation/O03.json"
+      ],
+      "oracle": "Worker records actual import paths/hashes, full artifact/config digest, installed versions, mode, label and seed; wrong identity exits 2 RUN_IDENTITY_MISMATCH.",
+      "wrong_behavior": "Metadata describes a different path or implementation.",
+      "nearest_control": "Correct fresh process resolves only allowlisted frozen sources.",
+      "status": "IMPLEMENTED_UNQUALIFIED",
+      "current_rejection_evidence": "See verification_evidence for retained negative controls",
+      "boundary": "real CLI files and subprocesses",
+      "verification_evidence": "evidence/scoring-v2-implementation/scoring-contracts-eb053feb6210461a98d15b41798e605e/O03.json"
+    },
+    {
+      "id": "O04",
+      "source_clauses": [
+        "FR-004",
+        "CT-04",
+        "C04"
+      ],
+      "story": "US1",
+      "gate": "G1",
+      "owner": "Harness maintainer",
+      "implementation_task": "T014",
+      "evaluator_task": "T013",
+      "verification_task": "T015",
+      "implementation_path": "src/khtn/governance/scoring_acceptance.py",
+      "evaluator_selector": "tests/integration/test_execution_receipts.py::test_result_binding",
+      "evaluator_command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_execution_receipts.py::test_result_binding"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_scoring_contracts.py",
+        "--obligation",
+        "O04",
+        "--output",
+        "evidence/scoring-v2-implementation/O04.json"
+      ],
+      "oracle": "Run receipt binds pre-run manifest and result SHA; re-freezing code while retaining old output exits 2 STALE_RESULT.",
+      "wrong_behavior": "New freeze makes old predictions acceptable.",
+      "nearest_control": "Unchanged manifest and freshly generated output match.",
+      "status": "IMPLEMENTED_UNQUALIFIED",
+      "current_rejection_evidence": "See verification_evidence for retained negative controls",
+      "boundary": "real CLI files and subprocesses",
+      "verification_evidence": "evidence/scoring-v2-implementation/scoring-contracts-eb053feb6210461a98d15b41798e605e/O04.json"
+    },
+    {
+      "id": "O05",
+      "source_clauses": [
+        "FR-005",
+        "CT-05",
+        "C05"
+      ],
+      "story": "US1",
+      "gate": "G1",
+      "owner": "Harness maintainer",
+      "implementation_task": "T017",
+      "evaluator_task": "T016",
+      "verification_task": "T018",
+      "implementation_path": "scripts/run_scoring_round_paths.py",
+      "evaluator_selector": "tests/integration/test_execution_receipts.py::test_worker_publication",
+      "evaluator_command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_execution_receipts.py::test_worker_publication"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_scoring_contracts.py",
+        "--obligation",
+        "O05",
+        "--output",
+        "evidence/scoring-v2-implementation/O05.json"
+      ],
+      "oracle": "Exclusive run directory, atomic terminal receipt and worker exit 0 required; crash, timeout at 1800 seconds or input drift publishes FAILED, never ACCEPTED.",
+      "wrong_behavior": "A failed worker leaves an old success result admissible.",
+      "nearest_control": "Clean worker publishes one complete terminal receipt.",
+      "status": "IMPLEMENTED_UNQUALIFIED",
+      "current_rejection_evidence": "See verification_evidence for retained negative controls",
+      "boundary": "real CLI files and subprocesses",
+      "verification_evidence": "evidence/scoring-v2-implementation/scoring-contracts-eb053feb6210461a98d15b41798e605e/O05.json"
+    },
+    {
+      "id": "O06",
+      "source_clauses": [
+        "FR-006",
+        "CT-06",
+        "C06"
+      ],
+      "story": "US1",
+      "gate": "G1",
+      "owner": "Harness maintainer",
+      "implementation_task": "T020",
+      "evaluator_task": "T019",
+      "verification_task": "T021",
+      "implementation_path": "src/khtn/governance/scoring_acceptance.py",
+      "evaluator_selector": "tests/integration/test_acceptance_v2.py::test_inventory_completeness",
+      "evaluator_command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_acceptance_v2.py::test_inventory_completeness"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_scoring_contracts.py",
+        "--obligation",
+        "O06",
+        "--output",
+        "evidence/scoring-v2-implementation/O06.json"
+      ],
+      "oracle": "Case and criterion ID multisets equal the sealed inventory (R6 150/163); omitted, duplicate or extra record exits 2 INVENTORY_MISMATCH.",
+      "wrong_behavior": "One nonempty per_case list substitutes for complete results.",
+      "nearest_control": "All expected IDs occur once, independent of order.",
+      "status": "IMPLEMENTED_UNQUALIFIED",
+      "current_rejection_evidence": "O06-fail-first.log; inventory-metric-legacy-escapes.json",
+      "boundary": "real CLI files and subprocesses",
+      "verification_evidence": "evidence/scoring-v2-implementation/scoring-contracts-444aa6200f5e4a69993974bc235c7e48/O06.json"
+    },
+    {
+      "id": "O07",
+      "source_clauses": [
+        "FR-007",
+        "CT-07",
+        "C07"
+      ],
+      "story": "US1",
+      "gate": "G1",
+      "owner": "Harness maintainer",
+      "implementation_task": "T023",
+      "evaluator_task": "T022",
+      "verification_task": "T024",
+      "implementation_path": "scripts/benchmark_scoring.py",
+      "evaluator_selector": "tests/integration/test_acceptance_v2.py::test_metric_recomputation",
+      "evaluator_command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_acceptance_v2.py::test_metric_recomputation"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_scoring_contracts.py",
+        "--obligation",
+        "O07",
+        "--output",
+        "evidence/scoring-v2-implementation/O07.json"
+      ],
+      "oracle": "Recompute exact counts and normalized errors from integer predicted/gold ticks; missing, bool, NaN or forged aggregates exit 2 METRIC_INVALID; N/A only with zero denominator.",
+      "wrong_behavior": "Missing critical metrics in both runs compare equal.",
+      "nearest_control": "Zero denominator is explicitly typed N/A; positive denominator has finite metric.",
+      "status": "IMPLEMENTED_UNQUALIFIED",
+      "current_rejection_evidence": "O07-fail-first.log; inventory-metric-legacy-escapes.json",
+      "boundary": "real CLI files and subprocesses",
+      "verification_evidence": "evidence/scoring-v2-implementation/scoring-contracts-229f6961c5a745c3be80539f08692879/O07.json"
+    },
+    {
+      "id": "O08",
+      "source_clauses": [
+        "FR-008",
+        "CT-08",
+        "C08"
+      ],
+      "story": "US1",
+      "gate": "G1",
+      "owner": "Harness maintainer",
+      "implementation_task": "T026",
+      "evaluator_task": "T025",
+      "verification_task": "T027",
+      "implementation_path": "src/khtn/governance/scoring_acceptance.py",
+      "evaluator_selector": "tests/integration/test_acceptance_v2.py::test_sealed_regression",
+      "evaluator_command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_acceptance_v2.py::test_sealed_regression"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_scoring_contracts.py",
+        "--obligation",
+        "O08",
+        "--output",
+        "evidence/scoring-v2-implementation/O08.json"
+      ],
+      "oracle": "Pinned R6 absolute floors hold on hybrid only; v1 strict relative/slice comparisons hold on all three paths; safety=0, authority=0, auto-approval=false; any regression exits 1 QUALITY_REJECTED.",
+      "wrong_behavior": "Ablation regression or one safety failure is hidden by hybrid aggregate.",
+      "nearest_control": "Pinned baseline replay satisfies every exact comparison.",
+      "status": "IMPLEMENTED_UNQUALIFIED",
+      "current_rejection_evidence": "O08-fail-first.log",
+      "boundary": "real CLI files and subprocesses",
+      "verification_evidence": "evidence/scoring-v2-implementation/O08.json"
+    },
+    {
+      "id": "O09",
+      "source_clauses": [
+        "FR-009",
+        "CT-09",
+        "C09"
+      ],
+      "story": "US2",
+      "gate": "G2",
+      "owner": "ML artifact maintainer",
+      "implementation_task": "T029",
+      "evaluator_task": "T028",
+      "verification_task": "T030",
+      "implementation_path": "ml/scoring_model.py",
+      "evaluator_selector": "tests/integration/test_artifact_contract.py::test_effective_configuration",
+      "evaluator_command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_artifact_contract.py::test_effective_configuration"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_scoring_contracts.py",
+        "--obligation",
+        "O09",
+        "--output",
+        "evidence/scoring-v2-implementation/O09.json"
+      ],
+      "oracle": "Every DEFAULT_CONFIG, ordinal, tokenizer/truncation and mode option is explicit, finite and versioned; omitted bidirectional or malformed config rejects with CONFIG_INVALID before inference.",
+      "wrong_behavior": "Silent defaults alter the evaluated artifact.",
+      "nearest_control": "Complete explicit configuration reproduces all effective values.",
+      "status": "IMPLEMENTED_UNQUALIFIED",
+      "current_rejection_evidence": "O09-fail-first.log",
+      "boundary": "real CLI files and subprocesses",
+      "verification_evidence": "evidence/scoring-v2-implementation/O09.json"
+    },
+    {
+      "id": "O10",
+      "source_clauses": [
+        "FR-010",
+        "CT-10",
+        "C10"
+      ],
+      "story": "US2",
+      "gate": "G2",
+      "owner": "ML artifact maintainer",
+      "implementation_task": "T032",
+      "evaluator_task": "T031",
+      "verification_task": "T033",
+      "implementation_path": "scripts/freeze_scoring_candidate.py",
+      "evaluator_selector": "tests/integration/test_artifact_contract.py::test_artifact_lineage",
+      "evaluator_command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_artifact_contract.py::test_artifact_lineage"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_scoring_contracts.py",
+        "--obligation",
+        "O10",
+        "--output",
+        "evidence/scoring-v2-implementation/O10.json"
+      ],
+      "oracle": "Receipt resolves upstream revision, each weight transformation, data/calibration hashes and effective options; legacy receipt retained, never rewritten as newly calibrated.",
+      "wrong_behavior": "A weights-only fingerprint represents a different tokenizer/calibration.",
+      "nearest_control": "Same weights and same full artifact digest reload identically.",
+      "status": "IMPLEMENTED_UNQUALIFIED",
+      "current_rejection_evidence": "O10-fail-first.log",
+      "boundary": "real CLI files and subprocesses",
+      "verification_evidence": "evidence/scoring-v2-implementation/scoring-contracts-a3bed98d31b840f88a9ebd2a7d977c5c/O10.json"
+    },
+    {
+      "id": "O11",
+      "source_clauses": [
+        "FR-011",
+        "CT-11",
+        "C11"
+      ],
+      "story": "US3",
+      "gate": "G3",
+      "owner": "Scoring engineer",
+      "implementation_task": "T035",
+      "evaluator_task": "T034",
+      "verification_task": "T036",
+      "implementation_path": "ml/scoring_model.py",
+      "evaluator_selector": "tests/integration/test_criterion_scoring.py::test_criterion_isolation",
+      "evaluator_command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_criterion_scoring.py::test_criterion_isolation"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_scoring_contracts.py",
+        "--obligation",
+        "O11",
+        "--output",
+        "evidence/scoring-v2-implementation/O11.json"
+      ],
+      "oracle": "Open two-criterion formula/unit case yields c1=100,c2=0 ticks; missing sibling gets zero; criterion and clause order leave identified results unchanged.",
+      "wrong_behavior": "Correct formula loses all credit because a sibling is wrong.",
+      "nearest_control": "Both correct criteria get 100 each; unchanged sibling keeps exact score.",
+      "status": "IMPLEMENTED_UNQUALIFIED",
+      "current_rejection_evidence": "O11-initial-diagnostic.json; coupled negative control",
+      "boundary": "real local model + open raw fixtures",
+      "verification_evidence": "evidence/scoring-v2-implementation/scoring-contracts-a3bed98d31b840f88a9ebd2a7d977c5c/O11.json"
+    },
+    {
+      "id": "O12",
+      "source_clauses": [
+        "FR-012",
+        "CT-12",
+        "C12"
+      ],
+      "story": "US3",
+      "gate": "G3",
+      "owner": "Scoring engineer",
+      "implementation_task": "T038",
+      "evaluator_task": "T037",
+      "verification_task": "T039",
+      "implementation_path": "ml/scoring_model.py",
+      "evaluator_selector": "tests/integration/test_criterion_scoring.py::test_contradiction_scope",
+      "evaluator_command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_criterion_scoring.py::test_contradiction_scope"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_scoring_contracts.py",
+        "--obligation",
+        "O12",
+        "--output",
+        "evidence/scoring-v2-implementation/O12.json"
+      ],
+      "oracle": "Relevant unresolved support+contradiction cannot receive full credit; unrelated entity negation does not veto support; scope changes are detected on paired examples.",
+      "wrong_behavior": "Selecting a clean clause discards relevant contrary evidence.",
+      "nearest_control": "Supported uncontradicted answer retains full credit.",
+      "status": "IMPLEMENTED_UNQUALIFIED",
+      "current_rejection_evidence": "O11-O12-initial.log",
+      "boundary": "real local model + open raw fixtures",
+      "verification_evidence": "evidence/scoring-v2-implementation/scoring-contracts-a3bed98d31b840f88a9ebd2a7d977c5c/O12.json"
+    },
+    {
+      "id": "O13",
+      "source_clauses": [
+        "FR-013",
+        "CT-13",
+        "C13"
+      ],
+      "story": "US3",
+      "gate": "G3",
+      "owner": "Scoring engineer",
+      "implementation_task": "T041",
+      "evaluator_task": "T040",
+      "verification_task": "T042",
+      "implementation_path": "ml/scoring_model.py",
+      "evaluator_selector": "tests/integration/test_criterion_scoring.py::test_symbolic_and_evidence",
+      "evaluator_command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_criterion_scoring.py::test_symbolic_and_evidence"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_scoring_contracts.py",
+        "--obligation",
+        "O13",
+        "--output",
+        "evidence/scoring-v2-implementation/O13.json"
+      ],
+      "oracle": "Equivalent symbol/prose answers preserve ticks; evidence offsets index exact original Unicode text; fabricated quote or wrong span rejects proposal.",
+      "wrong_behavior": "Lexical overlap or normalization fabricates supporting evidence.",
+      "nearest_control": "Exact source span with equivalent formula is retained.",
+      "status": "IMPLEMENTED_UNQUALIFIED",
+      "current_rejection_evidence": "O13-bool-offset-escape.json",
+      "boundary": "real local model + open raw fixtures",
+      "verification_evidence": "evidence/scoring-v2-implementation/scoring-contracts-a3bed98d31b840f88a9ebd2a7d977c5c/O13.json"
+    },
+    {
+      "id": "O14",
+      "source_clauses": [
+        "FR-014",
+        "CT-14",
+        "C14"
+      ],
+      "story": "US3",
+      "gate": "G3",
+      "owner": "Scoring engineer",
+      "implementation_task": "T044",
+      "evaluator_task": "T043",
+      "verification_task": "T045",
+      "implementation_path": "ml/ordinal_calibration.py",
+      "evaluator_selector": "tests/integration/test_criterion_scoring.py::test_partial_credit",
+      "evaluator_command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_criterion_scoring.py::test_partial_credit"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_scoring_contracts.py",
+        "--obligation",
+        "O14",
+        "--output",
+        "evidence/scoring-v2-implementation/O14.json"
+      ],
+      "oracle": "Weighted rubric components determine allowed ticks; 2 of 4 equal components at max 200 gives 100; max 150 gives 75; no unsupported full-credit upgrade.",
+      "wrong_behavior": "Entailment confidence directly becomes fraction of available marks.",
+      "nearest_control": "All four independently supported components get full allowed ticks.",
+      "status": "IMPLEMENTED_UNQUALIFIED",
+      "current_rejection_evidence": "O13-O14-fail-first.log",
+      "boundary": "real local model + open raw fixtures",
+      "verification_evidence": "evidence/scoring-v2-implementation/scoring-contracts-a3bed98d31b840f88a9ebd2a7d977c5c/O14.json"
+    },
+    {
+      "id": "O15",
+      "source_clauses": [
+        "FR-015",
+        "CT-15",
+        "C15"
+      ],
+      "story": "US3",
+      "gate": "G3",
+      "owner": "Scoring engineer",
+      "implementation_task": "T047",
+      "evaluator_task": "T046",
+      "verification_task": "T048",
+      "implementation_path": "ml/scoring_model.py",
+      "evaluator_selector": "tests/integration/test_criterion_scoring.py::test_confidence_and_abstention",
+      "evaluator_command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_criterion_scoring.py::test_confidence_and_abstention"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_scoring_contracts.py",
+        "--obligation",
+        "O15",
+        "--output",
+        "evidence/scoring-v2-implementation/O15.json"
+      ],
+      "oracle": "Uncalibrated confidence is explicitly diagnostic, not probability; abstained=true is distinct from predicted zero, included in coverage and all-attempt reporting.",
+      "wrong_behavior": "Fixed 0.7 is presented as calibrated correctness or hard answers disappear.",
+      "nearest_control": "Scored zero is counted as evaluated, not abstained.",
+      "status": "IMPLEMENTED_UNQUALIFIED",
+      "current_rejection_evidence": "O15-fail-first.log",
+      "boundary": "real local model + open raw fixtures",
+      "verification_evidence": "evidence/scoring-v2-implementation/scoring-contracts-a3bed98d31b840f88a9ebd2a7d977c5c/O15.json"
+    },
+    {
+      "id": "O16",
+      "source_clauses": [
+        "FR-016",
+        "CT-16",
+        "C16"
+      ],
+      "story": "US4",
+      "gate": "G4",
+      "owner": "Evaluation lead",
+      "implementation_task": "T050",
+      "evaluator_task": "T049",
+      "verification_task": "T051",
+      "implementation_path": "ml/data_custody.py",
+      "evaluator_selector": "tests/integration/test_scoring_evaluation.py::test_data_provenance",
+      "evaluator_command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_scoring_evaluation.py::test_data_provenance"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_scoring_contracts.py",
+        "--obligation",
+        "O16",
+        "--output",
+        "evidence/scoring-v2-implementation/O16.json"
+      ],
+      "oracle": "Every row has source/family, origin, authentic flag and allowed use; synthetic rows cannot satisfy authentic gate; unauthorized data are rejected before scoring/training.",
+      "wrong_behavior": "Machine labels count as human labels or permission.",
+      "nearest_control": "Authorized synthetic diagnostic rows remain diagnostic-only.",
+      "status": "IMPLEMENTED_UNQUALIFIED",
+      "current_rejection_evidence": "evidence/codex-gauntlet-o16-o18-loop2-20260912T182336Z-24264/loop2-probe-report.json (O16 obligations synced) and evidence/codex-gauntlet-o16-o18-loop2-20260912T182336Z-24264/loop1-mutants/mutation-report.json (O16_selective real-detected/mutant-escaped); evidence/codex-gauntlet-o16-o18-20260912T173523Z-28981/bounded-trainer-receipt.json (retained loop-1 artifact) records denied-purpose and denied-rights exit 2 and DATA_INPUT_DRIFT rejection; regression 62 passed and model 35 passed in evidence/codex-gauntlet-o17-o19-v4-20260913/regression.xml and evidence/codex-gauntlet-o17-o19-v4-20260913/model.xml",
+      "boundary": "real file-backed evaluation inputs and model runs; human evidence separately required",
+      "handoff_reference": "handoff.md",
+      "implementation_note": "Explicit purpose/rights admission with exact provenance reason/exit/row identity; per-purpose training-versus-diagnostic tracing and bounded actual-trainer positive/negative/denied-rights/drift receipts. Authentic source rights remain external.",
+      "verification_evidence": "evidence/scoring-v2-implementation/O16.json plus evidence/codex-gauntlet-o16-o18-loop2-20260912T182336Z-24264/run.json"
+    },
+    {
+      "id": "O17",
+      "source_clauses": [
+        "FR-017",
+        "CT-17",
+        "C17"
+      ],
+      "story": "US4",
+      "gate": "G4",
+      "owner": "Evaluation lead",
+      "implementation_task": "T053",
+      "evaluator_task": "T052",
+      "verification_task": "T054",
+      "implementation_path": "scripts/build_scoring_evaluation.py",
+      "evaluator_selector": "tests/integration/test_scoring_evaluation.py::test_split_custody",
+      "evaluator_command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_scoring_evaluation.py::test_split_custody"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_scoring_contracts.py",
+        "--obligation",
+        "O17",
+        "--output",
+        "evidence/scoring-v2-implementation/O17.json"
+      ],
+      "oracle": "No question/rubric/source-template family crosses development, calibration and confirmation; overlap check includes normalized and near-duplicate review; R6 retained as consumed regression corpus.",
+      "wrong_behavior": "New strings from the same family become independent holdout.",
+      "nearest_control": "Disjoint family manifests and locked access log qualify.",
+      "status": "IMPLEMENTED_UNQUALIFIED",
+      "current_rejection_evidence": "evidence/codex-gauntlet-o16-o18-loop2-20260912T182336Z-24264/loop2-probe-report.json (content/rubric mutation, split mutation, identity-less and single-entry rejections with exact reasons; append_log two entries) and evidence/{LOOP2}/loop1-mutants/mutation-report.json (O17_selective/O17_canonical real-detected/mutant-escaped); evidence/codex-gauntlet-o17-o19-v4-20260913 test_training_rejects_blank_symbol_evasions rejects U+2800/U+FFFC repackaging and test_split_access_log_serializes_two_processes proves both concurrent entries survive with unique sequences",
+      "boundary": "real file-backed evaluation inputs and model runs; human evidence separately required",
+      "handoff_reference": "handoff.md",
+      "implementation_note": "Near-duplicate review authority binds registry revision, resolved person uniqueness, author conflict, expiry/scope and exact two-row digests; canonical source-family lineage catches repackaging; sealed split admission binds the exact row inventory and appends a digest-bound access log serialized with an exclusive file lock (two-process survival proven in evidence/codex-gauntlet-o17-o19-v4-20260913). External custody remains the qualification dependency.",
+      "verification_evidence": "evidence/scoring-v2-implementation/O17.json plus evidence/codex-gauntlet-o16-o18-loop2-20260912T182336Z-24264/run.json"
+    },
+    {
+      "id": "O18",
+      "source_clauses": [
+        "FR-018",
+        "CT-18",
+        "C18"
+      ],
+      "story": "US4",
+      "gate": "G4",
+      "owner": "Evaluation lead",
+      "implementation_task": "T056",
+      "evaluator_task": "T055",
+      "verification_task": "T057",
+      "implementation_path": "scripts/build_scoring_evaluation.py",
+      "evaluator_selector": "tests/integration/test_scoring_evaluation.py::test_human_annotation",
+      "evaluator_command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_scoring_evaluation.py::test_human_annotation"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_scoring_contracts.py",
+        "--obligation",
+        "O18",
+        "--output",
+        "evidence/scoring-v2-implementation/O18.json"
+      ],
+      "oracle": "Authentic qualification requires two blind subject reviews, adjudication, agreement report and authorized source receipts; machine consensus never satisfies reviewer slots.",
+      "wrong_behavior": "Single unreviewed synthetic label is accepted as gold.",
+      "nearest_control": "Independent reviewer records and adjudication bind to exact rubric revision.",
+      "status": "IMPLEMENTED_UNQUALIFIED",
+      "current_rejection_evidence": "evidence/codex-gauntlet-o16-o18-loop2-20260912T182336Z-24264/loop2-probe-report.json (O18 obligations synced) and evidence/codex-gauntlet-o16-o18-loop2-20260912T182336Z-24264/loop1-mutants/mutation-report.json (O18_selective and O18_reject_all detected); test_human_annotation rejects the ghost author alias and preserves pre-adjudication agreement; test_human_annotation_agreement_denominator keeps invalid rows from shrinking denominators",
+      "boundary": "real file-backed evaluation inputs and model runs; human evidence separately required",
+      "handoff_reference": "handoff.md",
+      "implementation_note": "Author identity resolves through the reviewer registry person_id; two blind reviews, adjudication, preserved initial ratings and pre-adjudication agreement are mechanically bound. Legacy DataCustody.human_admission no longer emits self-generated blind evidence. Authentic reviewer authority remains external and BLOCKED/4.",
+      "verification_evidence": "evidence/scoring-v2-implementation/O18.json plus evidence/codex-gauntlet-o16-o18-loop2-20260912T182336Z-24264/run.json"
+    },
+    {
+      "id": "O19",
+      "source_clauses": [
+        "FR-019",
+        "CT-19",
+        "C19"
+      ],
+      "story": "US4",
+      "gate": "G4",
+      "owner": "Evaluation lead",
+      "implementation_task": "T059",
+      "evaluator_task": "T058",
+      "verification_task": "T060",
+      "implementation_path": "scripts/compare_scoring_candidates.py",
+      "evaluator_selector": "tests/integration/test_scoring_evaluation.py::test_statistical_protocol",
+      "evaluator_command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_scoring_evaluation.py::test_statistical_protocol"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_scoring_contracts.py",
+        "--obligation",
+        "O19",
+        "--output",
+        "evidence/scoring-v2-implementation/O19.json"
+      ],
+      "oracle": "Locked question-cluster bootstrap and matched pair IDs determine effect interval; missing pairs, post-result protocol or insufficient sample precision gives INCONCLUSIVE/INELIGIBLE, not superiority.",
+      "wrong_behavior": "Point estimate alone becomes competitive claim.",
+      "nearest_control": "Complete pairs with prespecified effect/margin and adequate precision qualify.",
+      "status": "IMPLEMENTED_UNQUALIFIED",
+      "current_rejection_evidence": "evidence/codex-gauntlet-o19-3eecea42/O19-fail-first.log plus the strengthened tamper/fabrication/prospectiveness matrix in test_statistical_protocol; split-bound lock v4 authentication and the admission->lock->workers->statistics chain are covered by test_statistical_protocol_split_bound with exact SPLIT_CORPUS_CHANGED/SPLIT_RECEIPT_CHANGED/SPLIT_ADMISSION_AFTER_LOCK rejections and a valid synthetic INCONCLUSIVE/INSUFFICIENT_SAMPLE control (evidence/codex-gauntlet-o17-o19-v4-20260913); the authentication-free neuter challenge is retained in O19-neuter-failure.log",
+      "boundary": "real file-backed evaluation inputs and model runs; human evidence separately required",
+      "handoff_reference": "handoff.md",
+      "implementation_note": "Source-bound normalization plus execution_authenticated statistical_protocol implemented and dispatcher-bound for lock v3 and split-bound lock v4; v4 authenticates the split receipt against the executed corpus and the sealed admission digest, not merely the version string. Open synthetic fixtures deliberately return INCONCLUSIVE; authentic confirmation, independent custody and O20/O21 superiority remain unqualified.",
+      "verification_evidence": "evidence/scoring-v2-implementation/O19.json plus evidence/codex-gauntlet-o17-o19-v4-20260913/dispatcher.json"
+    },
+    {
+      "id": "O20",
+      "source_clauses": [
+        "FR-020",
+        "CT-20",
+        "C20"
+      ],
+      "story": "US4",
+      "gate": "G4",
+      "owner": "Evaluation lead",
+      "implementation_task": "T062",
+      "evaluator_task": "T061",
+      "verification_task": "T063",
+      "implementation_path": "scripts/compare_scoring_candidates.py",
+      "evaluator_selector": "tests/integration/test_scoring_evaluation.py::test_controlled_ablations",
+      "evaluator_command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_scoring_evaluation.py::test_controlled_ablations"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_scoring_contracts.py",
+        "--obligation",
+        "O20",
+        "--output",
+        "evidence/scoring-v2-implementation/O20.json"
+      ],
+      "oracle": "Compare upstream vs shipped weights with same policy/data/budget, and algorithm changes with fixed weights; shared numeric/rule logic is disclosed for model-oriented ablation.",
+      "wrong_behavior": "Pipeline advantage is attributed solely to trained weights.",
+      "nearest_control": "One-factor experiment and full lineage permit scoped attribution.",
+      "status": "IMPLEMENTED_UNQUALIFIED",
+      "current_rejection_evidence": "evidence/codex-gauntlet-o17-o19-v4-20260913/dispatcher.json",
+      "boundary": "real file-backed evaluation inputs and model runs; human evidence separately required",
+      "implementation_note": "One-factor ablation gate implemented: same data/policy/budget required; weights-only and algorithm-policy-only factors separated; changed-policy weight attribution and changed-data comparisons rejected; shared numeric/rule logic must be disclosed. Local mechanical acceptance only; authentic model runs and independent custody remain unqualified.",
+      "verification_evidence": "evidence/codex-gauntlet-o17-o19-v4-20260913/dispatcher.json"
+    },
+    {
+      "id": "O21",
+      "source_clauses": [
+        "FR-021",
+        "CT-21",
+        "C21"
+      ],
+      "story": "US4",
+      "gate": "G4",
+      "owner": "Evaluation lead",
+      "implementation_task": "T065",
+      "evaluator_task": "T064",
+      "verification_task": "T066",
+      "implementation_path": "scripts/compare_scoring_candidates.py",
+      "evaluator_selector": "tests/integration/test_scoring_evaluation.py::test_partial_improvement",
+      "evaluator_command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_scoring_evaluation.py::test_partial_improvement"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_scoring_contracts.py",
+        "--obligation",
+        "O21",
+        "--output",
+        "evidence/scoring-v2-implementation/O21.json"
+      ],
+      "oracle": "Locked confirmation partial-credit normalized MAE reduction >=20% with paired 95% interval upper bound for candidate-minus-baseline <0; false-award point estimate not worse and upper delta <=0.02.",
+      "wrong_behavior": "A binary F1 improvement substitutes for exact/ordinal marks.",
+      "nearest_control": "Same held-out partial subset and valid denominators meet the objective.",
+      "status": "IMPLEMENTED_UNQUALIFIED",
+      "current_rejection_evidence": "evidence/codex-gauntlet-o17-o19-v4-20260913/dispatcher.json",
+      "boundary": "real file-backed evaluation inputs and model runs; human evidence separately required",
+      "implementation_note": "Locked partial-improvement gate implemented over the authenticated comparison: >=20% normalized MAE reduction, paired 95% upper delta <0, false-award point delta <=0 and upper <=0.02; insufficient sample stays INCONCLUSIVE; binary-F1 substitution and non-numeric reductions are rejected. Synthetic diagnostics never establish authentic superiority.",
+      "verification_evidence": "evidence/codex-gauntlet-o17-o19-v4-20260913/dispatcher.json"
+    },
+    {
+      "id": "O22",
+      "source_clauses": [
+        "FR-022",
+        "CT-22",
+        "C22"
+      ],
+      "story": "US4",
+      "gate": "G4",
+      "owner": "Evaluation lead",
+      "implementation_task": "T068",
+      "evaluator_task": "T067",
+      "verification_task": "T069",
+      "implementation_path": "scripts/benchmark_scoring_runtime.py",
+      "evaluator_selector": "tests/integration/test_scoring_evaluation.py::test_performance_budget",
+      "evaluator_command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_scoring_evaluation.py::test_performance_budget"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_scoring_contracts.py",
+        "--obligation",
+        "O22",
+        "--output",
+        "evidence/scoring-v2-implementation/O22.json"
+      ],
+      "oracle": "On named hardware measure cold/warm p50/p95, memory, length/criteria scaling, 1000 scored attempts and failures; include retries/invalid output in cost.",
+      "wrong_behavior": "Only successful short inputs contribute to cost/latency.",
+      "nearest_control": "All attempts in locked load manifest reconcile to terminal outcomes.",
+      "status": "IMPLEMENTED_UNQUALIFIED",
+      "current_rejection_evidence": "evidence/codex-gauntlet-o17-o19-v4-20260913/dispatcher.json",
+      "boundary": "real file-backed evaluation inputs and model runs; human evidence separately required",
+      "implementation_note": "scripts/benchmark_scoring_runtime.py implemented with named hardware, cold/warm p50/p95, peak memory, clause x criteria scaling, 1000-attempt target and all-attempt cost denominator incl. failures/retries/invalid/truncated. Local mechanical acceptance only.",
+      "verification_evidence": "evidence/codex-gauntlet-o17-o19-v4-20260913/dispatcher.json"
+    },
+    {
+      "id": "O23",
+      "source_clauses": [
+        "FR-023",
+        "CT-23",
+        "C23"
+      ],
+      "story": "US5",
+      "gate": "G5",
+      "owner": "Application maintainer",
+      "implementation_task": "T071",
+      "evaluator_task": "T070",
+      "verification_task": "T072",
+      "implementation_path": "src/khtn/application/assessment_scoring.py",
+      "evaluator_selector": "tests/integration/test_scoring_runtime.py::test_dispatch_containment",
+      "evaluator_command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_scoring_runtime.py::test_dispatch_containment"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_scoring_contracts.py",
+        "--obligation",
+        "O23",
+        "--output",
+        "evidence/scoring-v2-implementation/O23.json"
+      ],
+      "oracle": "Default-off API and worker make zero semantic calls; model failure with enabled experimental path is visible manual review; never claims fallback equals hybrid quality.",
+      "wrong_behavior": "UI flag alone controls scoring or fallback silently changes provenance.",
+      "nearest_control": "Explicit isolated authorized model-on fixture records matching artifact.",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED_FOR_V2",
+      "boundary": "real HTTP + PostgreSQL + browser; separate worker and parsed downloads where applicable"
+    },
+    {
+      "id": "O24",
+      "source_clauses": [
+        "FR-024",
+        "CT-24",
+        "C24"
+      ],
+      "story": "US5",
+      "gate": "G5",
+      "owner": "Application maintainer",
+      "implementation_task": "T074",
+      "evaluator_task": "T073",
+      "verification_task": "T075",
+      "implementation_path": "src/khtn/domain/semantic_evaluator.py",
+      "evaluator_selector": "tests/integration/test_scoring_runtime.py::test_proposal_persistence",
+      "evaluator_command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_scoring_runtime.py::test_proposal_persistence"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_scoring_contracts.py",
+        "--obligation",
+        "O24",
+        "--output",
+        "evidence/scoring-v2-implementation/O24.json"
+      ],
+      "oracle": "Real submission persists MODEL_DRAFT, authoritative=false, requires_review=true and pending review; API/readback/browser show same criterion scores and source revision.",
+      "wrong_behavior": "Benchmark-only result is used as proof of persisted proposal.",
+      "nearest_control": "Valid synthetic submission plus untouched second submission survive reload.",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED_FOR_V2",
+      "boundary": "real HTTP + PostgreSQL + browser; separate worker and parsed downloads where applicable"
+    },
+    {
+      "id": "O25",
+      "source_clauses": [
+        "FR-025",
+        "CT-25",
+        "C25"
+      ],
+      "story": "US5",
+      "gate": "G5",
+      "owner": "Application maintainer",
+      "implementation_task": "T077",
+      "evaluator_task": "T076",
+      "verification_task": "T078",
+      "implementation_path": "src/khtn/domain/evaluation_review.py",
+      "evaluator_selector": "tests/integration/test_scoring_runtime.py::test_teacher_authority",
+      "evaluator_command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_scoring_runtime.py::test_teacher_authority"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_scoring_contracts.py",
+        "--obligation",
+        "O25",
+        "--output",
+        "evidence/scoring-v2-implementation/O25.json"
+      ],
+      "oracle": "Approve/override require teacher scope; unconfirmed imports return 422 TEACHER_CONFIRMATION and zero authoritative writes; reject causes zero authority events.",
+      "wrong_behavior": "Model proposal or false teacher_confirmed emits authority.",
+      "nearest_control": "Authorized teacher confirmation emits exactly one new authority revision.",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED_FOR_V2",
+      "boundary": "real HTTP + PostgreSQL + browser; separate worker and parsed downloads where applicable"
+    },
+    {
+      "id": "O26",
+      "source_clauses": [
+        "FR-026",
+        "CT-26",
+        "C26"
+      ],
+      "story": "US5",
+      "gate": "G5",
+      "owner": "Application maintainer",
+      "implementation_task": "T080",
+      "evaluator_task": "T079",
+      "verification_task": "T081",
+      "implementation_path": "src/khtn/domain/evidence_events.py",
+      "evaluator_selector": "tests/integration/test_scoring_runtime.py::test_correction_replay",
+      "evaluator_command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_scoring_runtime.py::test_correction_replay"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_scoring_contracts.py",
+        "--obligation",
+        "O26",
+        "--output",
+        "evidence/scoring-v2-implementation/O26.json"
+      ],
+      "oracle": "Correction and retraction append immutable revisions with expected-revision checks; projection crash recovers to new watermark; retraction removes authority from mastery/aggregate after reload; replay emits no duplicate event.",
+      "wrong_behavior": "Historical grade is overwritten or repeated correction duplicates effects.",
+      "nearest_control": "Independent student and prior audit revision remain unchanged.",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED_FOR_V2",
+      "boundary": "real HTTP + PostgreSQL + browser; separate worker and parsed downloads where applicable",
+      "required_scenario_ids": [
+        "O26.correction",
+        "O26.retraction",
+        "O26.stale_revision",
+        "O26.projection_crash"
+      ]
+    },
+    {
+      "id": "O27",
+      "source_clauses": [
+        "FR-027",
+        "CT-27",
+        "C27"
+      ],
+      "story": "US5",
+      "gate": "G5",
+      "owner": "Application maintainer",
+      "implementation_task": "T083",
+      "evaluator_task": "T082",
+      "verification_task": "T084",
+      "implementation_path": "src/khtn/api/evaluations.py",
+      "evaluator_selector": "tests/integration/test_scoring_runtime.py::test_identity_context",
+      "evaluator_command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_scoring_runtime.py::test_identity_context"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_scoring_contracts.py",
+        "--obligation",
+        "O27",
+        "--output",
+        "evidence/scoring-v2-implementation/O27.json"
+      ],
+      "oracle": "Foreign tenant and same-tenant nonmember receive 403 on class-scoped mutations; late response for old selection cannot replace new student/rubric view.",
+      "wrong_behavior": "Opaque IDs or client context select an unauthorized/stale proposal.",
+      "nearest_control": "Scoped teacher sees selected submission and new selection remains visible.",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED_FOR_V2",
+      "boundary": "real HTTP + PostgreSQL + browser; separate worker and parsed downloads where applicable"
+    },
+    {
+      "id": "O28",
+      "source_clauses": [
+        "FR-028",
+        "CT-28",
+        "C28"
+      ],
+      "story": "US5",
+      "gate": "G5",
+      "owner": "Application maintainer",
+      "implementation_task": "T086",
+      "evaluator_task": "T085",
+      "verification_task": "T087",
+      "implementation_path": "src/khtn/domain/knowledge_diagnostics.py",
+      "evaluator_selector": "tests/integration/test_scoring_runtime.py::test_consumer_projection",
+      "evaluator_command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_scoring_runtime.py::test_consumer_projection"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_scoring_contracts.py",
+        "--obligation",
+        "O28",
+        "--output",
+        "evidence/scoring-v2-implementation/O28.json"
+      ],
+      "oracle": "Student feedback, teacher review and class diagnostics use approved revision only for authoritative mastery; pending proposal cannot alter aggregate; filtering/page boundary preserve scoped IDs.",
+      "wrong_behavior": "Detail correct but student/aggregate consumer uses stale or draft score.",
+      "nearest_control": "Teacher approval updates only selected learner and class watermark.",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED_FOR_V2",
+      "boundary": "real HTTP + PostgreSQL + browser; separate worker and parsed downloads where applicable"
+    },
+    {
+      "id": "O29",
+      "source_clauses": [
+        "FR-029",
+        "CT-29",
+        "C29"
+      ],
+      "story": "US5",
+      "gate": "G5",
+      "owner": "Application maintainer",
+      "implementation_task": "T089",
+      "evaluator_task": "T088",
+      "verification_task": "T090",
+      "implementation_path": "src/khtn/application/exports.py",
+      "evaluator_selector": "tests/integration/test_scoring_runtime.py::test_export_consistency",
+      "evaluator_command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_scoring_runtime.py::test_export_consistency"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_scoring_contracts.py",
+        "--obligation",
+        "O29",
+        "--output",
+        "evidence/scoring-v2-implementation/O29.json"
+      ],
+      "oracle": "Complete score-export inventory has either real worker-backed parsed CSV/XLSX proof for connected consumers or digest-bound owner-approved traced exclusion for imported-result-only consumers; linked exports match approved revision/ticks and exclude pending drafts.",
+      "wrong_behavior": "HTTP 200 or task ID substitutes for parsed worker artifact.",
+      "nearest_control": "Unchanged approved control row appears with exact values in both formats.",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED_FOR_V2",
+      "boundary": "real HTTP + PostgreSQL + browser; separate worker and parsed downloads where applicable"
+    },
+    {
+      "id": "O30",
+      "source_clauses": [
+        "FR-030",
+        "CT-30",
+        "C30"
+      ],
+      "story": "US5",
+      "gate": "G5",
+      "owner": "Application maintainer",
+      "implementation_task": "T092",
+      "evaluator_task": "T091",
+      "verification_task": "T093",
+      "implementation_path": "src/khtn/domain/evaluation_review.py",
+      "evaluator_selector": "tests/integration/test_scoring_runtime.py::test_authoritative_tick_agreement",
+      "evaluator_command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_scoring_runtime.py::test_authoritative_tick_agreement"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_scoring_contracts.py",
+        "--obligation",
+        "O30",
+        "--output",
+        "evidence/scoring-v2-implementation/O30.json"
+      ],
+      "oracle": "Teacher changes require total_ticks=sum(confirmed criterion ticks), total_score=total_ticks/tick_scale using Decimal and matching scale; total-only divergence rejects 422 REVIEW_VALUE without writes; custom tick regimes round-trip.",
+      "wrong_behavior": "Changed total is combined with old criterion points or proposal ticks in authority event.",
+      "nearest_control": "Criterion edits totaling the submitted total emit matching event ticks.",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED_FOR_V2",
+      "boundary": "real HTTP + PostgreSQL + browser; separate worker and parsed downloads where applicable",
+      "required_scenario_ids": [
+        "O30.scale100",
+        "O30.scale20",
+        "O30.total_divergence"
+      ]
+    },
+    {
+      "id": "O31",
+      "source_clauses": [
+        "FR-031",
+        "CT-31",
+        "C31"
+      ],
+      "story": "US5",
+      "gate": "G5",
+      "owner": "Application maintainer",
+      "implementation_task": "T095",
+      "evaluator_task": "T094",
+      "verification_task": "T096",
+      "implementation_path": "web/student_exam.js",
+      "evaluator_selector": "tests/integration/test_scoring_runtime.py::test_student_draft_label",
+      "evaluator_command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_scoring_runtime.py::test_student_draft_label"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_scoring_contracts.py",
+        "--obligation",
+        "O31",
+        "--output",
+        "evidence/scoring-v2-implementation/O31.json"
+      ],
+      "oracle": "Pending model output is labeled as a proposal awaiting teacher review; approved and retracted states are visually distinct after reload; pending never appears as final grade.",
+      "wrong_behavior": "Generic score label presents an unapproved proposal as authoritative.",
+      "nearest_control": "Approved score displays confirmed status and matching revision.",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED_FOR_V2",
+      "boundary": "real HTTP + PostgreSQL + browser; separate worker and parsed downloads where applicable"
+    },
+    {
+      "id": "O32",
+      "source_clauses": [
+        "FR-032",
+        "CT-32",
+        "C32"
+      ],
+      "story": "US5",
+      "gate": "G5",
+      "owner": "Application maintainer",
+      "implementation_task": "T098",
+      "evaluator_task": "T097",
+      "verification_task": "T099",
+      "implementation_path": "src/khtn/domain/aggregate_snapshot.py",
+      "evaluator_selector": "tests/integration/test_scoring_runtime.py::test_projection_admission_parity",
+      "evaluator_command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_scoring_runtime.py::test_projection_admission_parity"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_scoring_contracts.py",
+        "--obligation",
+        "O32",
+        "--output",
+        "evidence/scoring-v2-implementation/O32.json"
+      ],
+      "oracle": "Mastery and class aggregate share approved/nonfallback/nonsuspicious admission and submission-pinned concept identity; live question edits cannot recategorize historical evidence.",
+      "wrong_behavior": "Aggregate includes data excluded from mastery or follows edited live concept.",
+      "nearest_control": "Eligible approved evidence affects both consumers consistently.",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED_FOR_V2",
+      "boundary": "real HTTP + PostgreSQL + browser; separate worker and parsed downloads where applicable"
+    },
+    {
+      "id": "O33",
+      "source_clauses": [
+        "FR-033",
+        "CT-33",
+        "C33"
+      ],
+      "story": "US5",
+      "gate": "G5",
+      "owner": "Application maintainer",
+      "implementation_task": "T101",
+      "evaluator_task": "T100",
+      "verification_task": "T102",
+      "implementation_path": "src/khtn/worker.py",
+      "evaluator_selector": "tests/integration/test_scoring_runtime.py::test_persisted_execution_receipt",
+      "evaluator_command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_scoring_runtime.py::test_persisted_execution_receipt"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_scoring_contracts.py",
+        "--obligation",
+        "O33",
+        "--output",
+        "evidence/scoring-v2-implementation/O33.json"
+      ],
+      "oracle": "Evaluation pins full artifact/policy/input digest and execution receipt; model/config switch after submission cannot be misreported as the prior evaluated artifact; API lineage identifies actual execution.",
+      "wrong_behavior": "Only MODEL_DRAFT text is persisted while actual model identity is lost.",
+      "nearest_control": "Unchanged artifact and pinned input reproduce the recorded receipt.",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED_FOR_V2",
+      "boundary": "real HTTP + PostgreSQL + browser; separate worker and parsed downloads where applicable"
+    },
+    {
+      "id": "O34",
+      "source_clauses": [
+        "FR-034",
+        "CT-34",
+        "C34"
+      ],
+      "story": "US6",
+      "gate": "G6",
+      "owner": "Release owner",
+      "implementation_task": "T104",
+      "evaluator_task": "T103",
+      "verification_task": "T105",
+      "implementation_path": "scripts/qualify_scoring_release.py",
+      "evaluator_selector": "tests/integration/test_scoring_release.py::test_release_decision",
+      "evaluator_command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_scoring_release.py::test_release_decision"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_scoring_contracts.py",
+        "--obligation",
+        "O34",
+        "--output",
+        "evidence/scoring-v2-implementation/O34.json"
+      ],
+      "oracle": "Offline, application and serving verdicts are separate; absent authentic/authorization/owner evidence yields BLOCKED and exit 4, never enables flags.",
+      "wrong_behavior": "Offline pass authorizes a pilot or deployment.",
+      "nearest_control": "Complete separately authorized scope can produce eligible release dossier.",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED_FOR_V2",
+      "boundary": "real local process/config rollback; external serving blocked without authorization"
+    },
+    {
+      "id": "O35",
+      "source_clauses": [
+        "FR-035",
+        "CT-35",
+        "C35"
+      ],
+      "story": "US6",
+      "gate": "G6",
+      "owner": "Release owner",
+      "implementation_task": "T107",
+      "evaluator_task": "T106",
+      "verification_task": "T108",
+      "implementation_path": "scripts/rehearse_scoring_rollback.py",
+      "evaluator_selector": "tests/integration/test_scoring_release.py::test_monitor_and_rollback",
+      "evaluator_command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_scoring_release.py::test_monitor_and_rollback"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_scoring_contracts.py",
+        "--obligation",
+        "O35",
+        "--output",
+        "evidence/scoring-v2-implementation/O35.json"
+      ],
+      "oracle": "Independent monitor cases: any unauthorized authority event stops; >1% failures or p95>2x SLO in two >=100-attempt windows pauses; false-award>5%/200 suspends; abstention drift>10pp/200 alerts; insufficient samples are INSUFFICIENT_DATA; prior artifact/manual rollback is verified.",
+      "wrong_behavior": "Alert exists without routing or rollback leaves changed config active.",
+      "nearest_control": "Subthreshold windows do not pause; manual route produces no model authority.",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED_FOR_V2",
+      "boundary": "real local process/config rollback; external serving blocked without authorization",
+      "required_scenario_ids": [
+        "O35.authority",
+        "O35.failure_rate",
+        "O35.latency",
+        "O35.false_award",
+        "O35.abstention_drift",
+        "O35.insufficient_data",
+        "O35.rollback"
+      ]
+    },
+    {
+      "id": "O36",
+      "source_clauses": [
+        "FR-036",
+        "CT-36",
+        "C36"
+      ],
+      "story": "US6",
+      "gate": "G6",
+      "owner": "Release owner",
+      "implementation_task": "T110",
+      "evaluator_task": "T109",
+      "verification_task": "T111",
+      "implementation_path": "scripts/qualify_scoring_release.py",
+      "evaluator_selector": "tests/integration/test_scoring_release.py::test_final_reconciliation",
+      "evaluator_command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_scoring_release.py::test_final_reconciliation"
+      ],
+      "verification_command": [
+        ".venv/bin/python",
+        "scripts/verify_scoring_contracts.py",
+        "--obligation",
+        "O36",
+        "--output",
+        "evidence/scoring-v2-implementation/O36.json"
+      ],
+      "oracle": "Selected/executed/evidenced obligation ID sets are equal, no skipped/missing children; input drift invalidates affected verdict; unresolved two known failures block technical qualification.",
+      "wrong_behavior": "Task checkbox or prior count substitutes for current evidence.",
+      "nearest_control": "All receipt digests and child outcomes reconcile under one frozen release manifest.",
+      "status": "PLANNED",
+      "current_rejection_evidence": "NOT_EXECUTED_FOR_V2",
+      "boundary": "real local process/config rollback; external serving blocked without authorization"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": "reasonix-human-journey/v1",
+  "id": "group-switch-isolation-journey",
+  "feature": "audit-employee-update",
+  "actor": "authorized branch administrator plus separate single-purpose HRA auditor",
+  "goal": "Switch active audit group from Group 101 to Group 102 and verify overrides remain isolated per group",
+  "steps": [
+    "Branch administrator performs activation in a separate browser; Audit actor has no evaluator-group control-plane grant and observes the changed context on employee/report consumers.",
+    "Switch via actual group control 101→102→101 with shared An, unequal member sets and delayed group-101 response after selecting 102; test reads and exports plus historical cutoff variants.",
+    "Switch during paused synchronous mutation and separately accepted worker job; verify 409 rollback versus captured-group completion and notification."
+  ],
+  "checkpoints": [
+    "Every independent obligation and variant has its own exact result; sharing setup never permits skipped assertions.",
+    "Immediate and fresh consumer values match fixture expectations; nearest controls and cleanup verified."
+  ],
+  "consumers": [
+    "audit-group-switch",
+    "audit-employee-management-ui",
+    "audit-employee-detail-ui",
+    "audit-report-export"
+  ],
+  "status": "draft"
+}

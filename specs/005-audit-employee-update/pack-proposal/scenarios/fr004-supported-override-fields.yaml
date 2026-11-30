@@ -1,0 +1,94 @@
+{
+  "schema": "reasonix-human-scenario/v1",
+  "id": "fr004-supported-override-fields",
+  "feature": "audit-employee-update",
+  "requirements": [
+    "FR-004",
+    "ER-04",
+    "FR-013"
+  ],
+  "journey": "audit-employee-update-isolation",
+  "risk": "api-contract-required",
+  "given": {
+    "fixture": "audit-employee.fixture",
+    "facts": {
+      "identity_mode": "logical aliases mapped to run-owned actual IDs",
+      "client_id": 901,
+      "branch_id": 9101,
+      "group_id": 101,
+      "sibling_group_id": 102,
+      "foreign_branch_id": 9102,
+      "foreign_client_id": 902,
+      "subject_employee_id": 91001,
+      "control_employee_id": 91002,
+      "base_title": "Kỹ sư phần mềm",
+      "audit_title": "Chuyên viên vận hành",
+      "base_department_code": "TECH01",
+      "audit_department_code": "OPS01"
+    }
+  },
+  "when": [
+    "Parameterize all declared scalar fields including phone_number, rejoin_date, seniority and both insurance dates, plus typed invalid and unsupported field cases.",
+    "Upload photo with Triton unavailable, reload Audit visual reference, update pregnancy/extended fields and inspect HRE controls."
+  ],
+  "then": [
+    {
+      "id": "OB-FR004",
+      "requirement_ids": [
+        "FR-004"
+      ],
+      "outcome": "Every supported scalar value survives persistence/detail readback with exact type, including phone_number, email, government_id, birth_date, rejoin_date, seniority and both insurance dates. Omission preserves prior override; valid false/zero/blank do not inherit."
+    },
+    {
+      "id": "OB-FR004-validation",
+      "requirement_ids": [
+        "ER-04"
+      ],
+      "outcome": "Invalid date/enum/phone/foreign department and unknown mutable keys return field errors with zero partial writes. Insurance validation uses effective merged values; false does not inherit true."
+    },
+    {
+      "id": "OB-FR004-extended",
+      "requirement_ids": [
+        "FR-013"
+      ],
+      "outcome": "D04/D08: photo is stored in standard media/S3 for Audit reference; audit-only embedding is null and Triton is bypassed. Pregnancy persists in HraEmployeeOverride.pregnancy and feeds HRA projections; email/government_id round-trip exactly. HRE Employee, photo, embedding and Pregnancy remain unchanged."
+    },
+    {
+      "id": "OB-FR004-pregnancy-collection",
+      "requirement_ids": [
+        "FR-004"
+      ],
+      "outcome": "Pregnancy omission preserves, null inherits and [] explicitly clears; max five episodes and nested date/gender/ID validation apply. Fresh edit/save preserves []; HRE pregnancies and other group unchanged."
+    },
+    {
+      "id": "OB-FR004-media-ownership",
+      "requirement_ids": [
+        "FR-004"
+      ],
+      "outcome": "Photo replacement/reset changes only group-owned reference; failed upload retains previous profile and orphan staging is cleaned; no Triton or HRE image/embedding changes."
+    }
+  ],
+  "forbid": [
+    {
+      "outcome": "Success/row existence/HTTP status/probe silence without the exact changed values, scoped identity, independent consumer results and unchanged controls."
+    },
+    {
+      "outcome": "Silently dropping any supported field from persistence"
+    }
+  ],
+  "control": {
+    "fixture": "audit-employee.control",
+    "assert": {
+      "employee_id": 91002,
+      "state": "before snapshot unchanged"
+    }
+  },
+  "evidence": {
+    "require": [
+      "api-response",
+      "database-row"
+    ]
+  },
+  "status": "active",
+  "review_required": true
+}
