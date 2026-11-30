@@ -50,7 +50,7 @@ Verified by running each item on 2026-11-30. Where a later section of either doc
 | `tests/formal/` | **1** target file, not 4 |
 | `tests/e2e/` | **8** functions / **20** cases; do not replace the 26 legacy scripts |
 | `.agents/skills/` consolidation | **NOT done** — 10 skills live in `.agent/skills/` |
-| `.github/` CI + `CODEOWNERS` (Threat Class 3) | **NOT created** — delegated in prose only |
+| `.github/` CI + `CODEOWNERS` (Threat Class 3) | **Implemented** — `.github/workflows/verify.yml` (4 required checks), `CODEOWNERS`, and branch protection on `main` (enforce admins, 1 code-owner approval, linear history, no force pushes). Direct pushes to `main` are rejected by GitHub. Note the hierarchy: the repository must be public on the Free plan, because branch protection and rulesets return `403` on private repositories there. |
 | Child RSS/swap watchdog (`250 ms` poll) | **NOT implemented** — admission check only |
 | `--interrogate-vendor` | Records the vendor id; performs no automated interrogation |
 
