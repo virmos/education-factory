@@ -176,6 +176,11 @@ jobs:
           uv pip install --python .venv/bin/python \
             numpy==2.2.6 transformers==4.56.2 sentencepiece==0.2.1 safetensors==0.6.2
 
+      - name: Install sandbox tooling
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends bubblewrap
+
       - name: Provision database configuration
         run: |
           mkdir -p .local
